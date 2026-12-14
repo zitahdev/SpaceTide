@@ -1,0 +1,56 @@
+<GridView xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <GridViewColumn Header="Extension" Width="150">
+        <GridViewColumn.CellTemplate>
+            <DataTemplate>
+                <DockPanel Margin="12,6,2,6" MinHeight="20">
+                    <Border Width="9" Height="9" CornerRadius="{DynamicResource SwatchCorners}" Background="{Binding Chip}" Margin="0,0,9,0" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Ext}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                </DockPanel>
+            </DataTemplate>
+        </GridViewColumn.CellTemplate>
+    </GridViewColumn>
+    <GridViewColumn Header="Type" Width="170">
+        <GridViewColumn.CellTemplate>
+            <DataTemplate>
+                <TextBlock Text="{Binding TypeName}" Foreground="{DynamicResource Text2}" TextTrimming="CharacterEllipsis" />
+            </DataTemplate>
+        </GridViewColumn.CellTemplate>
+    </GridViewColumn>
+    <GridViewColumn Header="On disk" Width="100">
+        <GridViewColumn.CellTemplate>
+            <DataTemplate>
+                <TextBlock Text="{Binding SizeText}" FontWeight="SemiBold" HorizontalAlignment="Right" />
+            </DataTemplate>
+        </GridViewColumn.CellTemplate>
+    </GridViewColumn>
+    <GridViewColumn Header="Size Proportion" Width="132">
+        <GridViewColumn.CellTemplate>
+            <DataTemplate>
+                <Grid Height="6" Margin="0,0,10,0" VerticalAlignment="Center">
+                    <Border Background="{DynamicResource Track}" CornerRadius="{DynamicResource Radius3}" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="{Binding BarPart}" />
+                            <ColumnDefinition Width="{Binding BarRest}" />
+                        </Grid.ColumnDefinitions>
+                        <Border CornerRadius="{DynamicResource Radius3}" Background="{Binding Chip}" />
+                    </Grid>
+                </Grid>
+            </DataTemplate>
+        </GridViewColumn.CellTemplate>
+    </GridViewColumn>
+    <GridViewColumn Header="Files" Width="90">
+        <GridViewColumn.CellTemplate>
+            <DataTemplate>
+                <TextBlock Text="{Binding FilesText}" Foreground="{DynamicResource Text2}" HorizontalAlignment="Right" />
+            </DataTemplate>
+        </GridViewColumn.CellTemplate>
+    </GridViewColumn>
+    <GridViewColumn Header="Average" Width="100">
+        <GridViewColumn.CellTemplate>
+            <DataTemplate>
+                <TextBlock Text="{Binding AvgText}" Foreground="{DynamicResource Text2}" HorizontalAlignment="Right" />
+            </DataTemplate>
+        </GridViewColumn.CellTemplate>
+    </GridViewColumn>
+</GridView>

@@ -1,0 +1,142 @@
+<UserControl x:Class="Spacetide.UI.Views.PermissionReportDialog" x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="clr-namespace:Spacetide.UI.Controls">
+    <UserControl.Resources><ResourceDictionary Source="PermissionTemplates.xaml" /></UserControl.Resources>
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top">
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition /></Grid.ColumnDefinitions>
+                <Border Width="42" Height="42" CornerRadius="{DynamicResource Radius10}" Background="{DynamicResource AccentSoft}" VerticalAlignment="Top">
+                    <Path Data="{StaticResource IcShield}" Width="21" Height="21" Stretch="Uniform" Fill="{DynamicResource Accent}" />
+                </Border>
+                <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                    <ContentControl x:Name="HeaderHost" Margin="0,0,0,-8" />
+                    <ProgressBar DockPanel.Dock="Top" Style="{StaticResource LoadingBar}" DataContext="{Binding RelativeSource={RelativeSource AncestorType=UserControl}}" />
+                    <TextBlock x:Name="Location" Style="{StaticResource Caption}" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+            </Grid>
+            <Grid x:Name="Toolbar" Margin="0,16,0,12">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <c:Picker x:Name="ScopePicker" Caption="Scope" Margin="0,0,10,0">
+                    <RadioButton x:Name="Selected" Content="Selected items" />
+                    <RadioButton x:Name="Children" Content="Include one level" />
+                    <RadioButton x:Name="Folders" Content="All folders" />
+                    <RadioButton x:Name="Everything" Content="All files and folders" />
+                </c:Picker>
+                <c:SearchBox x:Name="Account" Grid.Column="1" HorizontalAlignment="Stretch"
+                             Tag="Find account or SID" AutomationProperties.Name="Filter by account name or security ID (SID)" />
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="10,0,0,0">
+                    <Button x:Name="FilterButton" Content="Filters" Click="Filters_Click" AutomationProperties.Name="Show or hide permission filters" />
+                    <Button x:Name="Refresh" Width="36" Margin="6,0,0,0" Padding="8" Click="Refresh_Click" ToolTip="Refresh permissions" AutomationProperties.Name="Refresh permissions">
+                        <Path Data="{StaticResource IcRefresh}" Width="15" Height="15" Stretch="Uniform" Fill="{DynamicResource Text2}" />
+                    </Button>
+                    <Button x:Name="Stop" Content="Stop" Click="Stop_Click" Margin="6,0,0,0" Visibility="Collapsed" />
+                    <Button x:Name="Save" Content="Export report…" Click="Save_Click" Style="{StaticResource Primary}" Margin="10,0,0,0" />
+                </StackPanel>
+            </Grid>
+            <Border x:Name="FilterPanel" Background="{DynamicResource Panel}" BorderBrush="{DynamicResource Line}" BorderThickness="1"
+                    CornerRadius="{DynamicResource Radius7}" Padding="10,9,4,3" Margin="0,0,0,12" Visibility="Collapsed">
+                <DockPanel x:Name="Filters" LastChildFill="False">
+                    <c:SearchBox x:Name="OwnerSearch" Width="200" Tag="Owner name or SID" AutomationProperties.Name="Filter by owner" Margin="0,0,6,6" />
+                    <c:Picker x:Name="Origin" Caption="Source" Margin="0,0,6,6">
+                        <RadioButton Content="All sources" IsChecked="True" /><RadioButton Content="Explicit" /><RadioButton Content="Inherited" />
+                    </c:Picker>
+                    <c:OverflowGroup Label="Permissions" MenuTip="Filter by access, right or item status" Margin="0,0,6,6">
+                        <c:Picker x:Name="Access" Caption="Access" Margin="0,0,6,0">
+                            <RadioButton Content="All rules" IsChecked="True" /><RadioButton Content="Allow" /><RadioButton Content="Deny" />
+                        </c:Picker>
+                        <c:Picker x:Name="Rights" Caption="Right" Margin="0,0,6,0">
+                            <RadioButton Content="Any right" IsChecked="True" /><RadioButton Content="Read or list" /><RadioButton Content="Write" />
+                            <RadioButton Content="Execute or traverse" /><RadioButton Content="Delete" /><RadioButton Content="Change permissions" />
+                            <RadioButton Content="Full control" />
+                        </c:Picker>
+                        <c:Picker x:Name="State" Caption="Show">
+                            <RadioButton Content="All items" IsChecked="True" /><RadioButton Content="Inheritance disabled" /><RadioButton Content="Unreadable" />
+                        </c:Picker>
+                    </c:OverflowGroup>
+                </DockPanel>
+            </Border>
+            <c:ActiveFilterBar x:Name="ActiveFilters" Margin="0,0,0,10" />
+        </StackPanel>
+        <DockPanel DockPanel.Dock="Bottom" MinHeight="32" Margin="0,9,0,0">
+            <StackPanel x:Name="Pages" DockPanel.Dock="Right" Orientation="Horizontal" Visibility="Collapsed">
+                <Button x:Name="Previous" Content="Previous" Click="Previous_Click" Margin="0,0,6,0" />
+                <Button x:Name="Next" Content="Next" Click="Next_Click" />
+            </StackPanel>
+            <TextBlock x:Name="LookupStatus" DockPanel.Dock="Right" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,0,8,0" Visibility="Collapsed" Text="Looking up account names…" />
+            <TextBlock x:Name="Status" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,0,8,0"
+                       TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+        </DockPanel>
+        <Grid x:Name="Body">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="0.84*" /><ColumnDefinition Width="1.4*" /></Grid.ColumnDefinitions>
+            <Border Background="{DynamicResource Panel}" CornerRadius="{DynamicResource Radius8}" BorderBrush="{DynamicResource Line}" BorderThickness="1" Padding="5">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="9,8,8,9">
+                        <TextBlock x:Name="Count" DockPanel.Dock="Right" Style="{StaticResource Caption}" VerticalAlignment="Center" />
+                        <TextBlock Text="Files and folders" Style="{StaticResource H3}" />
+                    </DockPanel>
+                    <Grid>
+                        <ListBox x:Name="Results" SelectionMode="Single" AutomationProperties.Name="Files and folders in permission report"
+                                 SelectionChanged="Selection_Changed" MouseDoubleClick="Inspect_Click" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                                    <Setter Property="AutomationProperties.Name" Value="{Binding Description}" />
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="8,7" ToolTip="{Binding Detail}">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="25" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                        <Path x:Name="Icon" Data="{StaticResource IcFile}" Width="15" Height="15" HorizontalAlignment="Left" VerticalAlignment="Top"
+                                              Margin="0,2,0,0" Stretch="Uniform" Fill="{DynamicResource Muted}" />
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock x:Name="Note" Text="{Binding Note}" Style="{StaticResource Caption}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                    </Grid>
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding Folder}" Value="True">
+                                            <Setter TargetName="Icon" Property="Data" Value="{StaticResource IcFolder}" />
+                                            <Setter TargetName="Icon" Property="Fill" Value="{DynamicResource Accent}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Problem}" Value="True">
+                                            <Setter TargetName="Note" Property="Foreground" Value="{DynamicResource DangerText}" />
+                                        </DataTrigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <TextBlock x:Name="Message" Style="{StaticResource Sub}" Margin="12" VerticalAlignment="Center" TextAlignment="Center"
+                                   TextWrapping="Wrap" IsHitTestVisible="False" />
+                    </Grid>
+                </DockPanel>
+            </Border>
+            <DockPanel x:Name="DetailPane" Grid.Column="1" Margin="20,6,0,0" Visibility="Hidden">
+                <StackPanel DockPanel.Dock="Top">
+                    <TextBlock x:Name="ItemName" Style="{StaticResource H2}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock x:Name="ItemPath" Style="{StaticResource Caption}" TextTrimming="CharacterEllipsis" Margin="0,3,0,0" />
+                    <Border Margin="0,13,0,12" Padding="12,9" Background="{DynamicResource Panel}" CornerRadius="{DynamicResource Radius7}">
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="1.45*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,10,0">
+                                <TextBlock Text="Owner" Style="{StaticResource Caption}" />
+                                <TextBlock x:Name="DetailOwner" Margin="0,3,0,0" FontWeight="SemiBold" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Inheritance" Style="{StaticResource Caption}" />
+                                <TextBlock x:Name="DetailState" Margin="0,3,0,0" FontWeight="SemiBold" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                    <DockPanel Margin="0,0,0,3">
+                        <Button x:Name="Inspect" DockPanel.Dock="Right" Content="Open inspector" Style="{StaticResource LinkButton}" Click="Inspect_Click"
+                                ToolTip="Open current permissions and the option to copy the security descriptor" />
+                        <TextBlock x:Name="RulesTitle" Style="{StaticResource H3}" VerticalAlignment="Center" />
+                    </DockPanel>
+                    <TextBlock x:Name="RuleMessage" Style="{StaticResource Sub}" TextWrapping="Wrap" />
+                </StackPanel>
+                <ListBox x:Name="Preview" ItemTemplate="{StaticResource PermissionRule}" AutomationProperties.Name="Access rules for the selected item" />
+            </DockPanel>
+        </Grid>
+    </DockPanel>
+</UserControl>

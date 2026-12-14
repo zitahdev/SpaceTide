@@ -1,0 +1,55 @@
+<UserControl xmlns:ui="clr-namespace:Spacetide.UI" x:Class="Spacetide.UI.Controls.LocationProgress"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Visibility="Collapsed">
+    <StackPanel>
+        <Button x:Name="Toggle" Style="{StaticResource Ghost}" HorizontalAlignment="Left" Padding="5,2" Click="Toggle_Click"
+                ToolTip="Show or hide progress for each location">
+            <StackPanel Orientation="Horizontal">
+                <Path x:Name="Chevron" Data="{StaticResource IcChevronRight}" Fill="{DynamicResource Text2}" Stretch="Uniform"
+                      Width="10" Height="10" Margin="0,0,6,0" VerticalAlignment="Center" />
+                <TextBlock x:Name="Summary" Style="{StaticResource Caption}" VerticalAlignment="Center" />
+            </StackPanel>
+        </Button>
+        <Grid Visibility="{Binding Visibility, ElementName=Rows}" Height="20" Margin="6,0,16,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="98"/><ColumnDefinition Width="1.5*"/><ColumnDefinition Width="1.15*"/><ColumnDefinition Width="86"/><ColumnDefinition Width="1.7*"/></Grid.ColumnDefinitions>
+            <TextBlock Style="{StaticResource Caption}" Text="Location" VerticalAlignment="Center"/>
+            <TextBlock Grid.Column="1" Style="{StaticResource Caption}" Text="Scan method" VerticalAlignment="Center"/>
+            <TextBlock Grid.Column="2" Style="{StaticResource Caption}" Text="Current step" VerticalAlignment="Center"/>
+            <TextBlock Grid.Column="3" Style="{StaticResource Caption}" Text="Step progress" VerticalAlignment="Center"/>
+            <TextBlock Grid.Column="4" Style="{StaticResource Caption}" Text="Elapsed time" VerticalAlignment="Center"
+                       ToolTip="Elapsed time for this drive, excluding pauses. Drives run at the same time."/>
+            <TextBlock Grid.Column="5" Style="{StaticResource Caption}" Text="Current path" VerticalAlignment="Center"/>
+        </Grid>
+        <ListBox x:Name="Rows" BorderThickness="0" Background="Transparent" HorizontalContentAlignment="Stretch" Visibility="Collapsed" MaxHeight="{Binding ActualHeight, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource ProgressListHeight}}" Margin="0,3,0,0"
+                  AutomationProperties.Name="Location progress" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                  ScrollViewer.VerticalScrollBarVisibility="Auto" VirtualizingPanel.ScrollUnit="Item">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid MinHeight="23" ToolTip="{Binding Detail}">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="98"/><ColumnDefinition Width="1.5*"/><ColumnDefinition Width="1.15*"/><ColumnDefinition Width="86"/><ColumnDefinition Width="1.7*"/></Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding Path}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="4,0,12,0" />
+                        <TextBlock Grid.Column="1" Text="{Binding Method}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="0,0,10,0" />
+                        <TextBlock Grid.Column="2" Text="{Binding Step}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="0,0,12,0" />
+                        <Grid Grid.Column="3" Margin="0,0,12,0" Visibility="{Binding Meter}">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="42"/></Grid.ColumnDefinitions>
+                            <Grid Width="13" Margin="0,0,5,0">
+                                <Control x:Name="WorkRing" Style="{StaticResource TaskIndicator}" Width="13" Height="13" VerticalAlignment="Center" />
+                                <Path x:Name="PauseMark" Style="{StaticResource TaskPausedMark}" Visibility="Collapsed" />
+                            </Grid>
+                            <ProgressBar Grid.Column="1" ui:Loading.Held="{Binding Held}" Height="4" Maximum="1" Value="{Binding Fraction, Mode=OneWay}" IsIndeterminate="{Binding Unknown}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="2" Text="{Binding Percent}" Style="{StaticResource Caption}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        </Grid>
+                        <TextBlock Grid.Column="4" Text="{Binding Elapsed}" Style="{StaticResource Caption}" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="5" Text="{Binding Latest}" Style="{StaticResource Caption}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                    </Grid>
+                    <DataTemplate.Triggers>
+                        <DataTrigger Binding="{Binding Step}" Value="Paused">
+                            <Setter TargetName="WorkRing" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="PauseMark" Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                    </DataTemplate.Triggers>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </StackPanel>
+</UserControl>

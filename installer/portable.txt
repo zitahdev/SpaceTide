@@ -1,0 +1,7 @@
+This file makes SpaceTide portable.
+
+While portable.txt sits beside SpaceTide.exe, SpaceTide keeps its settings and data (saved scans, history) in a
+Data folder beside it, made the first time it starts. If that folder cannot be made there, such as on a read-only
+drive, SpaceTide uses the normal location instead: %LOCALAPPDATA%\SpaceTide.
+
+Delete this file to use the normal location.

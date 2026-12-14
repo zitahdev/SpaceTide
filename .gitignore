@@ -1,0 +1,57 @@
+# build output
+bin/
+obj/
+dist/
+*.exe
+*.dll
+*.pdb
+*.msi
+*.zip
+*.user
+*.suo
+.vs/
+
+# local test artefacts
+selftest/
+selftest-results*.txt
+fixtures*/
+*.error.txt
+*.scan
+*.snap
+*.dmp
+crash.log
+/Data/
+/docs/design/simple-view/
+
+# local tool state (worktrees of other sessions, settings)
+.claude/
+/.codex-attachments/
+
+# Local environment and deployment settings
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+
+# Code-signing credentials stay in the signing service or the Windows certificate store.
+*.pfx
+*.p12
+*.pem
+*.key
+*.snk
+*.pvk
+.codex/
+
+# Private website checkout and distribution files, including copies outside the checkout
+/website
+/spacetide.app
+build-site.ps1
+build-demo.ps1
+demo.patch
+publish.ps1
+shop-test.mjs
+worker.js
+wrangler.json
+wrangler.jsonc
+wrangler.toml

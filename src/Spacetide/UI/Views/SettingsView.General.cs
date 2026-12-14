@@ -1,0 +1,108 @@
+using System;
+using System.Windows;
+using System.Windows.Controls;
+using Spacetide.Core;
+using Spacetide.Core.Scanning;
+
+namespace Spacetide.UI.Views
+{
+    public sealed partial class SettingsView
+    {
+        /// <summary>General: what happens at startup, work in the background and the notification area, File
+        /// Explorer's shortcut, and putting every preference back as it was at first.</summary>
+        void AddGeneral(Panel page)
+        {
+            page.Children.Add(Section("IcPlay", "Startup and File Explorer",
+                Row("Save and reopen scans", "Keep results on this PC and open the last scan at startup.",
+                    Toggle(S.ReopenLastScan, v =>
+                    {
+                        S.ReopenLastScan = v;
+                        Dispatcher.BeginInvoke(new Action(Build));
+                    })),
+                !S.ReopenLastScan ? null : Row("Refresh on startup",
+                    "Check the last scan for changes when SpaceTide opens. Press F5 to refresh at any time.",
+                    Toggle(S.UpdateAtStart != StartUpdate.Off, v =>
+                    {
+                        S.UpdateAtStart = v ? StartUpdate.Background : StartUpdate.Off;
+                        Dispatcher.BeginInvoke(new Action(Build));
+                    })),
+                !S.ReopenLastScan || S.UpdateAtStart == StartUpdate.Off ? null : Row("Show startup scan progress",
+                    "Show progress during startup refresh. Turn this off to browse saved results while they update.",
+                    Toggle(S.UpdateAtStart == StartUpdate.Visible, v => S.UpdateAtStart = v ? StartUpdate.Visible : StartUpdate.Background)),
+                Row("Start as administrator", "Ask Windows for permission at every launch, so Fast scan is ready without a restart.",
+                    Toggle(S.AlwaysAdmin, v => S.AlwaysAdmin = v)),
+                Row("Fast scan reminder", "If Fast scan is unavailable at startup, offer to restart as administrator or enable it.",
+                    Toggle(!S.HideAdminNotice, v => { S.HideAdminNotice = !v; _main.RefreshStartupReminder(); })),
+                Row("File Explorer shortcut", "Add a scan command to the right-click menu for folders and drives in your Windows account.",
+                    Toggle(_shellShortcut = ShellIntegration.IsEnabled, v =>
+                    {
+                        string problem = ShellIntegration.SetEnabled(v);
+                        if (problem != null) { _main.Toast(problem); Dispatcher.BeginInvoke(new Action(Build)); }
+                    }))));
+
+            page.Children.Add(Section("IcClock", "Background work",
+                Row("Task scheduling", "Run independent tasks together or one at a time. File changes always run one at a time.",
+                    Choice("workmode", S.OneJobAtATime, v =>
+                    {
+                        S.OneJobAtATime = v;
+                        _main.ApplyWorkMode();
+                    }, ("Parallel tasks", false), ("Queued tasks", true))),
+                Row("Keep running in the system tray",
+                    "Keep tasks running after the window closes and enable disk space alerts. Reopen from the icon by the clock.",
+                    Toggle(S.TrayMode, v =>
+                    {
+                        S.TrayMode = v;
+                        S.TrayAsked = true;   // chosen here: the first close does not ask
+                        if (!v) S.StartInTray = false;
+                        BackgroundTasks.Apply();
+                        Dispatcher.BeginInvoke(new Action(Build));   // the rows that depend on it
+                    })),
+                !S.TrayMode ? null : Row("Start in the tray at sign-in",
+                    "Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.",
+                    Toggle(S.StartInTray, v => { S.StartInTray = v; BackgroundTasks.Apply(); })),
+                !S.TrayMode ? null : Row("Disk space alerts",
+                    "Warn about low space only, or also when used space grows by this much between checks.",
+                    Choice("alert", S.AlertGB, v => S.AlertGB = v, ("Low space only", 0), ("1 GB", 1), ("5 GB", 5), ("20 GB", 20))),
+                !S.TrayMode ? null : Row("Low space warning",
+                    "Warn when a drive drops below this much free space. The warning only repeats after space recovers.",
+                    Choice("low-space", S.LowSpacePercent, v => S.LowSpacePercent = v,
+                        ("5%", 5), ("10%", 10), ("15%", 15), ("20%", 20)))));
+
+            var reset = V.Button("Restore defaults", (s, e) => RestoreDefaults());
+            page.Children.Add(Section("IcUndo", "Reset",
+                Row("Restore default settings", "Keep saved locations, results, history, searches, chart presets and the File Explorer shortcut.", reset)));
+        }
+
+        void RestoreDefaults()
+        {
+            if (!Dialogs.Confirm(Window.GetWindow(this), "Restore default settings?", "Reset app preferences, including the theme, scan schedule and run mode. Saved locations, results, search history, chart presets and the File Explorer shortcut are kept.", "Restore defaults")) return;
+            if (S.FollowChanges)
+            {
+                string problem = JournalFollower.SetEnabled(false);
+                if (problem != null) { _main.Toast(problem); return; }
+            }
+            var explore = _main.GetView<ExploreView>("explore");
+            explore.SetHideEmptyFolders(false);   // the folder list made again, with them
+            bool wasClassic = S.UseClassicLayout;
+            Settings.Reset();
+            _main.RefreshStartupReminder();
+            _main.ApplyTaskAnimation();
+            BackgroundTasks.Apply();
+            _main.ApplyWorkMode();
+            bool recolor = Theme.Apply(S.Theme);
+            if (wasClassic) _main.ApplyLayout(redraw: !recolor);
+            if (recolor) _main.Recolor();
+            _main.ApplyMemoryUse();
+            _main.ApplyScale();
+            _main.SetSidebarWidth(S.SidebarWidth);
+            _main.ApplySimple();
+            AppState.I.SetMetric(SizeMetric.OnDisk);
+            explore.ResetDisplay();   // the treemap's light too
+            ShareBars.Repaint(explore);
+            ExploreScope.I.FiltersChanged();
+            AppState.I.NotifyDataChanged();
+            Build();
+            _main.Toast("Settings restored to their defaults");
+        }
+    }
+}

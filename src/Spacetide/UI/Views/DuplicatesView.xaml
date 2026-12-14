@@ -1,0 +1,195 @@
+<UserControl x:Class="Spacetide.UI.Views.DuplicatesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:Spacetide.UI.Controls">
+    <Grid>
+        <Grid x:Name="Main" Margin="{DynamicResource ListMargin}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <StackPanel>
+                <TextBlock Text="Duplicate files" Style="{StaticResource H1}" />
+                <TextBlock Style="{StaticResource Sub}" Margin="0,4,0,0"
+                           Text="Compare files across folders and drives. Games and apps may need a copy at every path." />
+            </StackPanel>
+            <Border Grid.Row="1" Style="{StaticResource ToolLocations}">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid VerticalAlignment="Center" HorizontalAlignment="Left">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <c:LocationButton x:Name="ScopeButton" Click="ChangeScope_Click" MinHeight="{DynamicResource FieldHeight}" Margin="0,2,16,2" />
+                            <CheckBox x:Name="UseExistingScan" Grid.Column="1" Content="Use existing scan" VerticalAlignment="Center" Margin="0,2,16,2"
+                                      ToolTip="Reuse scanned locations and read only missing ones. New or resized files can be missed. Matching content is checked now." />
+                            <c:ToggleSwitch x:Name="ShowOptions" Grid.Column="2" Content="Show filters" Padding="0,0,0,1" VerticalAlignment="Center" Margin="0,2" />
+                        </Grid>
+                        <Button x:Name="FindBtn" Grid.Column="1" Style="{StaticResource ToolFind}" Click="Find_Click"
+                                Content="Find duplicates" ToolTip="Find duplicates in the selected locations (Enter)." />
+                    </Grid>
+                    <WrapPanel Margin="0,8,0,0">
+                        <WrapPanel.Style>
+                            <Style TargetType="WrapPanel">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsChecked, ElementName=ShowOptions}" Value="False">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </WrapPanel.Style>
+                        <ContentControl x:Name="SizeControls" Margin="0,2,16,2" VerticalAlignment="Center"
+                                        ToolTip="Skip files smaller than this size." />
+                        <CheckBox x:Name="SkipSystem" Content="Skip system folders" IsChecked="True" VerticalAlignment="Center" Margin="0,2"
+                                  ToolTip="Skip Windows, Program Files, ProgramData and app data folders. Apps may need those copies." />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+            <Border x:Name="ProgressPanel" Grid.Row="2" Style="{StaticResource Card}" Margin="0,12,0,0" Padding="16,12" Visibility="Collapsed">
+                <StackPanel>
+                    <DockPanel>
+                        <TextBlock x:Name="StageText" FontWeight="SemiBold" Margin="0,0,12,0" />
+                        <TextBlock x:Name="SearchPath" Style="{StaticResource Sub}"
+                                   TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+                    </DockPanel>
+                    <DockPanel Margin="0,8,0,6">
+                        <TextBlock x:Name="ProgressPercent" DockPanel.Dock="Right" Style="{StaticResource Caption}" Margin="8,0,0,0"/>
+                        <ProgressBar x:Name="Progress" VerticalAlignment="Center" Maximum="1" />
+                    </DockPanel>
+                    <TextBlock x:Name="ProgressText" Style="{StaticResource Caption}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+                    <c:LocationProgress x:Name="LocationDetails" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Row="3" Style="{StaticResource Card}" Margin="0,12,0,0" Padding="0">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                    <!-- before a search, and when a search finds nothing: one calm line instead of an empty table -->
+                    <StackPanel x:Name="EmptyHint" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="420">
+                        <Border Width="64" Height="64" CornerRadius="{DynamicResource Radius18}" Background="{DynamicResource AccentSoft}" HorizontalAlignment="Center">
+                            <Path Data="{StaticResource IcFiles}" Width="26" Height="26" Stretch="Uniform" Fill="{DynamicResource AccentHover}" />
+                        </Border>
+                        <TextBlock x:Name="EmptyTitle" Style="{StaticResource H2}" HorizontalAlignment="Center" Margin="0,18,0,6" />
+                        <TextBlock x:Name="EmptyText" Style="{StaticResource Sub}" TextAlignment="Center" />
+                    </StackPanel>
+                    <ListView x:Name="Results" SelectionMode="Extended" Margin="8,4" VirtualizingPanel.CacheLength="0"
+                              MouseDoubleClick="Results_MouseDoubleClick" ToolTip="Double-click a file to show it in File Explorer">
+                        <ListView.ItemContainerStyle>
+                            <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsHeader}" Value="True">
+                                        <Setter Property="FontWeight" Value="SemiBold" />
+                                        <Setter Property="IsEnabled" Value="False" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ListView.ItemContainerStyle>
+                        <ListView.View>
+                            <GridView AllowsColumnReorder="False">
+                                <GridViewColumn x:Name="MarkColumn" Header="Mark" Width="54">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding Marked, Mode=TwoWay}" VerticalAlignment="Center"
+                                                      AutomationProperties.Name="{Binding Title, StringFormat='Mark {0} as an extra copy'}"
+                                                      ToolTip="Mark this copy for removal or replacement with a hard link">
+                                                <CheckBox.Style>
+                                                    <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsHeader}" Value="True">
+                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </CheckBox.Style>
+                                            </CheckBox>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn x:Name="PathColumn" Header="File" Width="420">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
+                                                       ToolTip="{Binding Title}" Margin="0,2" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn x:Name="ModifiedColumn" Header="Last change" Width="170">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Sub}" Style="{StaticResource Caption}" TextTrimming="CharacterEllipsis"
+                                                       ToolTip="{Binding Sub}" VerticalAlignment="Center" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn x:Name="CopiesColumn" Header="Copies" Width="70" DisplayMemberBinding="{Binding Copies}" />
+                                <GridViewColumn x:Name="ReclaimableColumn" Header="Reclaimable space" Width="145"
+                                                DisplayMemberBinding="{Binding Reclaimable}" />
+                                <GridViewColumn x:Name="StatusColumn" Header="Status" Width="76">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border Style="{StaticResource Badge}" Visibility="{Binding KeepVisibility}"
+                                                    Background="{DynamicResource SuccessSoft}" HorizontalAlignment="Left">
+                                                <TextBlock Text="keep" FontSize="10.5" Foreground="{DynamicResource Success}" FontWeight="SemiBold" />
+                                            </Border>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                    <Border Grid.Row="1" Padding="12,5" BorderBrush="{DynamicResource CardLine}" BorderThickness="0,1,0,0"
+                            Visibility="{Binding Visibility, ElementName=ResultHeader}">
+                        <DockPanel>
+                            <Button x:Name="ClearList" DockPanel.Dock="Right" Content="Clear list" Click="ClearList_Click"
+                                    VerticalAlignment="Center" Margin="8,0,0,0" IsEnabled="False"
+                                    ToolTip="Clear the search results and selection." />
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock x:Name="ResultSummary" Style="{StaticResource ListSummary}" TextWrapping="Wrap" />
+                                <TextBlock x:Name="SelectionText" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,3,0,0" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+            </Border>
+            <Border x:Name="ResultHeader" Grid.Row="4" Style="{StaticResource Card}" Margin="0,12,0,0" Padding="12"
+                    Visibility="Collapsed">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <DockPanel x:Name="SelectTools" HorizontalAlignment="Left" Margin="0,0,12,0" VerticalAlignment="Center" Visibility="Collapsed"
+                               KeyboardNavigation.TabNavigation="Local">
+                        <Button x:Name="ClearMarks" DockPanel.Dock="Right" Content="Clear marks" Click="Clear_Click" IsEnabled="False"
+                                MinHeight="{DynamicResource FieldHeight}" Margin="8,2,0,2" KeyboardNavigation.TabIndex="1" />
+                        <c:OverflowGroup x:Name="MarkTools" Label="Mark extra copies" Margin="0,2" KeyboardNavigation.TabIndex="0"
+                                         MenuTip="Choose which copy to keep and mark the others. Program files are skipped.">
+                            <TextBlock Text="Mark extra copies" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <c:Picker x:Name="KeepRule" MinWidth="145" Margin="0,0,8,0">
+                                <RadioButton Content="Keep newest" IsChecked="True" />
+                                <RadioButton Content="Keep oldest" />
+                                <RadioButton Content="Keep shortest path" />
+                            </c:Picker>
+                            <Button Content="Mark" Click="Select_Click" MinHeight="{DynamicResource FieldHeight}"
+                                    ToolTip="Mark extra copies using this rule. Program files are skipped." />
+                        </c:OverflowGroup>
+                    </DockPanel>
+                    <StackPanel x:Name="CopyActions" Grid.Column="1" Orientation="Horizontal" Margin="0,2"
+                                MinHeight="{DynamicResource FieldHeight}" VerticalAlignment="Top" Visibility="Hidden">
+                        <Button x:Name="LinkBtn" Content="Replace with hard links" Margin="0,0,8,0" Click="HardLink_Click" IsEnabled="False"
+                                ToolTip="Keeps every file name but stores the content only once (NTFS, same drive). Editing one copy changes all of them." />
+                        <Button x:Name="RemoveBtn" Style="{StaticResource Danger}" Content="Remove marked copies…" Click="Remove_Click" IsEnabled="False" ToolTip="Review marked copies before recycling or permanently deleting them. At least one copy in each set stays." />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

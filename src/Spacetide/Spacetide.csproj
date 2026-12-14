@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SpaceTide - WPF desktop app targeting .NET Framework 4.8 (in-box on Windows 10 1903+ and Windows 11,
+  installable on Windows 7 SP1 / 8.1).
+
+  Builds with Visual Studio 2019/2022 or the matching Build Tools (MSBuild 16+).  When the .NET Framework 4.8
+  Developer Pack (reference assemblies) is not installed, the project compiles against the in-box runtime
+  assemblies instead, so a stock "Visual Studio Build Tools" install is enough.  See build.ps1.
+-->
+<Project ToolsVersion="Current" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7B3E2A51-9C4D-4E8F-A1B2-5D6E7F8A9B0C}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Spacetide</RootNamespace>
+    <AssemblyName>SpaceTide</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <LangVersion>9.0</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Prefer32Bit>false</Prefer32Bit>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon Condition="Exists('Assets\app.ico')">Assets\app.ico</ApplicationIcon>
+    <Deterministic>true</Deterministic>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <GenerateManifests>false</GenerateManifests>
+    <WarningLevel>4</WarningLevel>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <!-- The app carries no debug information: no .pdb is handed out, so it would only name a file nobody has.  The
+         developer copy keeps it, for line numbers in its reports. -->
+    <DebugType Condition=" '$(Tests)' != 'true' ">none</DebugType>
+    <DebugType Condition=" '$(Tests)' == 'true' ">pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <!-- no local folder names in the program: source paths in it read Spacetide\... wherever it was built -->
+    <PathMap>$(MSBuildProjectDirectory)=Spacetide</PathMap>
+  </PropertyGroup>
+  <!-- The developer copy: the app people run leaves out the automated tests (Cli\Tests), the checks, benchmarks and
+       tools (Cli\Diagnostics, Cli\Tools) and the window's screenshot and timing modes (UI\MainWindow.TestModes.cs) -
+       together about a sixth of the program.  build.ps1 -Tests (or /p:Tests=true) builds a copy with all of them, in
+       bin\Tests\. -->
+  <PropertyGroup Condition=" '$(Tests)' == 'true' ">
+    <DefineConstants>$(DefineConstants);TESTS</DefineConstants>
+  </PropertyGroup>
+
+  <!-- No .NET Framework 4.8 Developer Pack installed?  Compile against the in-box runtime assemblies. -->
+  <PropertyGroup Condition="!Exists('$(MSBuildProgramFiles32)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\mscorlib.dll')">
+    <InBoxFrameworkDir Condition="Exists('$(WINDIR)\Microsoft.NET\Framework64\v4.0.30319\mscorlib.dll')">$(WINDIR)\Microsoft.NET\Framework64\v4.0.30319</InBoxFrameworkDir>
+    <InBoxFrameworkDir Condition="'$(InBoxFrameworkDir)' == ''">$(WINDIR)\Microsoft.NET\Framework\v4.0.30319</InBoxFrameworkDir>
+    <FrameworkPathOverride>$(InBoxFrameworkDir)</FrameworkPathOverride>
+    <AssemblySearchPaths>$(InBoxFrameworkDir);$(InBoxFrameworkDir)\WPF;$(AssemblySearchPaths)</AssemblySearchPaths>
+    <!-- The in-box mscorlib is processor specific; the produced assembly is still AnyCPU. -->
+    <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Page Include="**\*.xaml" Exclude="App.xaml;bin\**;obj\**">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="**\*.cs" Exclude="bin\**;obj\**" />
+    <Compile Remove="Cli\Tests\**;Cli\Diagnostics\**;Cli\Tools\**;UI\MainWindow.TestModes.cs" Condition=" '$(Tests)' != 'true' " />
+    <!-- The icon is in the program once, as its Windows icon (ApplicationIcon above); the window takes it from
+         there.  The app.png in Assets is only for the README. -->
+    <None Include="app.manifest" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
