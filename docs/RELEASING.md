@@ -3,7 +3,7 @@
 ## Code signing policy
 
 Zitah LLC builds, signs and publishes SpaceTide's Windows downloads: the full app, its installer and portable ZIP,
-and the free demo. The official downloads come from [spacetide.app](https://www.spacetide.app/#get). Every
+and SpaceTide Free. The official downloads come from [spacetide.app](https://www.spacetide.app/#get). Every
 executable, including the copy inside the portable ZIP, carries a valid, timestamped signature from Zitah LLC before
 it is published. Copies you build yourself from this source are unsigned.
 
@@ -21,7 +21,7 @@ Check the installer and the app extracted from the portable ZIP. Both must show 
 a timestamp.
 
 ```powershell
-Get-AuthenticodeSignature .\SpaceTide-*-setup.exe, .\SpaceTide.exe |
+Get-AuthenticodeSignature .\SpaceTide*.exe |
     Select-Object Path, Status, SignerCertificate, TimeStamperCertificate
 ```
 

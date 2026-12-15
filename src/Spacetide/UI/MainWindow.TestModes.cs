@@ -2882,7 +2882,7 @@ namespace Spacetide.UI
                 var savedSets = prefs.ScanSets.ToArray();
                 var searches = prefs.RecentSearches.ToArray();
                 prefs.ExploreFilter.HideFiles = "*.tmp";   // Explore's own settings go back too, and Explore shows the whole scan
-                prefs.Bars = BarColoring.Levels;
+                prefs.Bars = BarColoring.Accent;
                 prefs.TreemapLight.Brightness = 120;
                 prefs.ScanPriority = ScanPriority.Low;
                 // Answer the real confirmation in its modal dispatcher loop. The render copy uses isolated settings.
@@ -2896,9 +2896,10 @@ namespace Spacetide.UI
                 bool defaults = Settings.Current.Schedule.IsOff && Toggle("Refresh on startup").IsChecked == false &&
                     !Says().Contains("Show startup scan progress") && !_oneAtATime && Mode("Parallel tasks").IsChecked == true &&
                     Settings.Current.LastScan == shown && Settings.Current.ScanSets.SequenceEqual(savedSets) &&
-                    Settings.Current.RecentSearches.SequenceEqual(searches) && Settings.Current.Treemap.PresetNames.SequenceEqual(new[] { keptPreset }) && Settings.Current.Chart == ChartKind.Sunburst && !Theme.IsLight &&
+                    Settings.Current.RecentSearches.SequenceEqual(searches) && Settings.Current.Treemap.PresetNames.SequenceEqual(new[] { keptPreset }) && Settings.Current.Chart == ChartKind.Treemap && Settings.Current.ExploreChartPosition == ChartPosition.Bottom &&
+                    Settings.Current.TreemapFreeSpace && !Settings.Current.Simple && !Theme.IsLight &&
                     Settings.Current.Animation == TaskAnimation.Spinner &&
-                    Settings.Current.ExploreFilter.RuleCount == 0 && Settings.Current.Bars == BarColoring.Accent && Settings.Current.TreemapLight.IsDefault &&
+                    Settings.Current.ExploreFilter.RuleCount == 0 && Settings.Current.Bars == BarColoring.Levels && Settings.Current.TreemapLight.IsDefault &&
                     Settings.Current.ScanPriority == ScanPriority.Normal && ExploreScope.I.Tree == AppState.I.Tree;
                 // and the settings added with the sections, each as it was at first and put in place again
                 bool addedDefaults = iconsChanged && Settings.Current.Icons == IconTheme.SpaceTide && Settings.Current.SidebarIcons == SidebarColors.Neutral &&
@@ -3011,7 +3012,7 @@ namespace Spacetide.UI
                 }
                 string scan = Arg("--scan");
                 if (Arg("--folds-open") != null) Views.V.OpenAllFolds = true;   // every "more settings" open, to see what is under them
-                if (Arg("--simple") != null)   // the simple view, as a first start shows it (pictures are of every tool otherwise)
+                if (Arg("--simple") != null)   // the optional simple view
                 {
                     Settings.Current.Simple = true;
                     ApplySimple();

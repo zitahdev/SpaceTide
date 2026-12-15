@@ -150,6 +150,14 @@ namespace Spacetide.Cli
                 File.WriteAllText(file, $"ExploreChartPosition={edge}\r\nChart=Treemap\r\nTreemapBelow=true\r\n");
                 check(Settings.Read(file).ExploreChartPosition == edge, $"the shared {edge} layout takes precedence over old defaults");
             }
+            File.WriteAllText(file, "Treemap=False\r\nTreemapFreeSpace=False\r\n");
+            var legacyLayout = Settings.Read(file);
+            check(legacyLayout.Chart == ChartKind.Sunburst && !legacyLayout.TreemapFreeSpace && legacyLayout.ExploreChartPosition == ChartPosition.Right,
+                "the original two-chart setting still restores a side-by-side sunburst");
+            File.WriteAllText(file, "Chart=Sunburst\r\nSimple=True\r\nExploreChartPosition=Left\r\nTreemapFreeSpace=False\r\n");
+            var existing = Settings.Read(file);
+            check(existing.Simple && existing.Chart == ChartKind.Sunburst && existing.ExploreChartPosition == ChartPosition.Left &&
+                existing.Bars == BarColoring.Accent && !existing.TreemapFreeSpace, "an existing layout survives changed defaults");
             var defaults = Charts.ReadOrder(null);
             check(defaults.Take(4).SequenceEqual(new[] { ChartKind.Sunburst, ChartKind.Treemap, ChartKind.FolderMap, ChartKind.Bars }) &&
                 defaults.Length == kinds.Length && kinds.All(defaults.Contains), "the four default shortcuts include Folder map and every chart stays available");
@@ -167,8 +175,8 @@ namespace Spacetide.Cli
             var unknown = Settings.Read(file).Chart;
             File.WriteAllText(file, "Chart=99\r\n");
             var number = Settings.Read(file).Chart;
-            check(timeline == ChartKind.Timeline && unknown == ChartKind.Sunburst && number == ChartKind.Sunburst,
-                "a chart chosen from the new ones is read back from the settings; a name that is no chart, or a number, gives the sunburst");
+            check(timeline == ChartKind.Timeline && unknown == ChartKind.Treemap && number == ChartKind.Treemap,
+                "a chart chosen from the new ones is read back from the settings; a name that is no chart, or a number, gives the treemap");
             File.WriteAllText(file, "ColorMode=Age\r\nAppearance.Treemap.ColorMode=Type\r\nAppearance.Bars.ColorMode=Folder\r\nAppearance.Sunburst.ColorMode=99");
             var legacyModes = Settings.Read(file);
             check(legacyModes.ChartColoringFor(ChartKind.Treemap) == ChartColoring.FileTypes &&
@@ -180,8 +188,8 @@ namespace Spacetide.Cli
 
             File.WriteAllText(file, "TreemapTheme=99\r\nTreemapGradient=missing\r\nTreemapStrength=-1\r\nTreemapColours=00FF00,bad");
             var prefs = Settings.Read(file);
-            check(prefs.ExploreChartPosition == ChartPosition.Right && prefs.TreemapHeightPercent == 50 && prefs.TreemapLegend && !prefs.TreemapFreeSpace && !prefs.TreemapOtherSpace,
-                "the default chart opens beside the tree and a stacked chart uses half its height");
+            check(prefs.Chart == ChartKind.Treemap && prefs.ExploreChartPosition == ChartPosition.Bottom && prefs.TreemapHeightPercent == 50 && prefs.TreemapLegend && prefs.TreemapFreeSpace && !prefs.TreemapOtherSpace,
+                "the treemap opens below the tree at half height with the legend and free space");
             var map = prefs.Treemap;
             check(prefs.TreemapExtensions && map.Theme == ChartTheme.Prism && map.Gradient == TileGradient.Glow && map.Strength == GradientStrength.Strong &&
                   map.SavedColours == "", "unrecognized treemap preferences use the vivid defaults");
@@ -230,6 +238,8 @@ namespace Spacetide.Cli
             prefs.ChartOrder = order;
             prefs.Chart = ChartKind.Icicle;
             prefs.ExploreTreeWidth = 47;
+            prefs.ExploreSort = "name";
+            prefs.ExploreDescending = false;
             prefs.LiveScanTreeWidth = 64;
             prefs.ExploreColumns = "name,size,app,files,type";
             prefs.DividerWidths["default"] = 16;
@@ -279,7 +289,7 @@ namespace Spacetide.Cli
                 check(saved.ExploreTreeWidth == 47, "the tree's share beside the chart survives a restart");
                 check(saved.LiveScanTreeWidth == 64 && saved.DividerWidths["default"] == 16 && saved.DividerWidths["explore"] == 24,
                     "live scan proportions and section-specific grab widths survive a restart");
-                check(saved.ExploreColumns == "name,size,app,files,type", "the folder tree's chosen columns and their order survive a restart");
+                check(saved.ExploreSort == "name" && !saved.ExploreDescending && saved.ExploreColumns == "name,size,app,files,type", "the folder tree's chosen columns and their order survive a restart");
                 foreach (var chart in Charts.All.Where(c => c.Kind != ChartKind.Treemap))
                 {
                     var restored = saved.Appearance(chart.Kind);

@@ -19,9 +19,6 @@ namespace Spacetide.UI.Views
         static readonly string[] ColumnKeys =
             { "name", "bar", "size", "disk", "logical", "totalPercent", "ofFolder", "files", "folders", "changed", "recent", "type", "app" };
 
-        /// <summary>What the tree shows until the user chooses.</summary>
-        static readonly string[] DefaultColumns = { "name", "bar", "size", "totalPercent", "ofFolder", "files", "changed", "recent", "app" };
-
         /// <summary>Names A to Z, then the entries without one.</summary>
         static readonly IComparer<string> NamedFirst = Comparer<string>.Create((x, y) =>
             x.Length == 0 ? (y.Length == 0 ? 0 : 1) : y.Length == 0 ? -1 : StringComparer.CurrentCultureIgnoreCase.Compare(x, y));
@@ -65,7 +62,7 @@ namespace Spacetide.UI.Views
         {
             var keys = new List<string>();
             string saved = Settings.Current.ExploreColumns;
-            foreach (string key in string.IsNullOrEmpty(saved) ? DefaultColumns : saved.Split(','))
+            foreach (string key in string.IsNullOrEmpty(saved) ? ColumnKeys : saved.Split(','))
                 if (Array.IndexOf(ColumnKeys, key) >= 0 && !keys.Contains(key)) keys.Add(key);
             if (!keys.Contains("name")) keys.Insert(0, "name");
             if (!keys.Contains("size")) InsertInPlace(keys, "size");
@@ -151,6 +148,11 @@ namespace Spacetide.UI.Views
             if (key == "name" || key == "size") return;
             var keys = ChosenColumns();
             if (!keys.Remove(key)) InsertInPlace(keys, key);
+            else if (_sort.IsSortedBy(_columnByKey[Array.IndexOf(ColumnKeys, key)]))
+            {
+                ResetTreeSort();
+                RebuildTree();
+            }
             SaveColumns(keys);
         }
 

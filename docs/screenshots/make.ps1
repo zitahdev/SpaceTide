@@ -42,9 +42,10 @@ try {
     # the made-up drive's history, for the Changes page: eight weeks of scans, and a cleanup just before the last one
     Run @('--demo-history', 'demo', '--drop', '60', '--out', "`"$(Join-Path $scratch 'history.txt')`"", '--no-elevate')
 
-    Shot 'explore-sunburst'       @('--view', 'explore')
-    Shot 'explore-sunburst-light' @('--view', 'explore', '--theme', 'light')
-    Shot 'explore-charts'         @('--view', 'explore', '--chart-beside', '--add-charts', 'treemap,foldermap')
+    Shot 'explore-default'        @('--view', 'explore')
+    Shot 'explore-sunburst'       @('--view', 'explore', '--chart', 'sunburst', '--chart-beside')
+    Shot 'explore-sunburst-light' @('--view', 'explore', '--theme', 'light', '--chart', 'sunburst', '--chart-beside')
+    Shot 'explore-charts'         @('--view', 'explore', '--chart', 'sunburst', '--chart-beside', '--add-charts', 'treemap,foldermap')
     Shot 'explore-treemap'        @('--view', 'explore', '--treemap', '--folder', '"C:\Users\Alex"', '--select', '"C:\Users\Alex\Videos"')
     Shot 'explore-treemap-light'  @('--view', 'explore', '--treemap', '--theme', 'light', '--chart-beside', '--folder', '"C:\Users\Alex"', '--select', '"C:\Users\Alex\Videos"')
     Shot 'explore-pie'            @('--view', 'explore', '--chart', 'pie')
@@ -76,7 +77,7 @@ try {
     Shot 'growth-light'           @('--view', 'changes', '--action', 'oldest', '--theme', 'light')
     Shot 'cleanup'                @('--view', 'clean')
     Shot 'scanning'               @('--view', 'explore', '--treemap', '--dialog', 'scan')
-    Shot 'scanning-slow'          @('--view', 'explore', '--dialog', 'scan-slow')
+    Shot 'scanning-slow'          @('--view', 'explore', '--chart', 'sunburst', '--chart-beside', '--dialog', 'scan-slow')
     # Recover lists made-up deleted files: on a hard disk, most of them complete; on an SSD, nearly all erased
     Shot 'recover'                @('--view', 'recover', '--action', 'demo')
     Shot 'recover-locations'      @('--view', 'recover', '--action', 'demo', '--fake-drives', '--dialog', 'set', '--dialog-target', 'C:\|D:\')

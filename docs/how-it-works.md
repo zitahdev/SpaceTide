@@ -161,6 +161,16 @@ files included), hard-linked files once, and junctions and symbolic links never 
 
 ## Measurements
 
+### Explore layout in 1.3.1
+
+On the same generated drive (298,073 entries), the median first treemap draw was 37.5 ms in 1.3.0
+and 29 ms in 1.3.1. A repeat draw took 3 and 3.5 ms respectively. Six pairs of developer builds ran
+in alternating order with `--render out.png --demo --size 1500x882 --view explore --chart sunburst
+--chart-below --chart-capacity --chart-times`. Both started the timing sequence from Sunburst to measure
+the same switch. The figures cover drawing, not reading a physical drive.
+
+### Scan measurements
+
 On a laptop with a Ryzen 7 5800H (16 threads) and a 476 GB NVMe SSD, 431 GB of it used by about 2.5 million files
 (Windows 10 22H2). Most rows were measured while other programs were building software on the same PC.
 

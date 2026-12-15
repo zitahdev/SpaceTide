@@ -97,6 +97,9 @@ namespace Spacetide.UI.Views
             // a click on a header sorts each folder's contents by that column (the charts stay largest first)
             _sort = new HeaderSort(TreeList, (key, descending) =>
             {
+                Settings.Current.ExploreSort = key;
+                Settings.Current.ExploreDescending = descending;
+                Settings.Current.Save();
                 _rows.Order = SortOrder(key, descending);
                 RebuildTree();
             })
@@ -108,8 +111,10 @@ namespace Spacetide.UI.Views
                 .Column(FilesColumn, "files", descendingFirst: true)
                 .Column(ChangedColumn, "changed", descendingFirst: true)
                 .Column(RecentColumn, "recent", descendingFirst: true);
-            _sort.Set("size", true);
             SetUpColumns();
+            var settings = Settings.Current;
+            if (_sort.HasKey(settings.ExploreSort)) _sort.Set(settings.ExploreSort, settings.ExploreDescending);
+            else ResetTreeSort();
             foreach (var chart in _charts) Listen(chart);
             S.TreeChanged += OnTreeChanged;
             S.FolderChanged += OnFolderChanged;
@@ -902,7 +907,7 @@ namespace Spacetide.UI.Views
 
         void ShowChart(ChartKind kind, bool updateLegend)
         {
-            if (!Enum.IsDefined(typeof(ChartKind), kind)) kind = ChartKind.Sunburst;
+            if (!Enum.IsDefined(typeof(ChartKind), kind)) kind = ChartKind.Treemap;
             if (_kind != kind)
             {
                 ResetTreemapInput();
@@ -1002,11 +1007,21 @@ namespace Spacetide.UI.Views
             ApplyPaneLayout();
             ShowChart(Settings.Current.Chart);
             _suppress = true;
+            ResetTreeSort();
             SyncMeasure();
             _suppress = false;
-            if (_rows.HasDetails) RebuildTree();
+            if (S.Tree != null) RebuildTree();
             UpdateTreeSummary();
             ResetColumns();
+        }
+
+        void ResetTreeSort()
+        {
+            var settings = Settings.Current;
+            settings.ExploreSort = "size";
+            settings.ExploreDescending = true;
+            _sort.Set("size", true);
+            _rows.Order = SortOrder("size", true);
         }
 
         void Metric_Checked(object sender, RoutedEventArgs e)
@@ -1017,12 +1032,11 @@ namespace Spacetide.UI.Views
                 MetricPercent.IsChecked == true ? TreeMeasure.Percentage : TreeMeasure.Bytes;
             bool logical = settings.ExploreMeasure == TreeMeasure.Bytes ? MetricSize.IsChecked == true : S.Tree.Metric == SizeMetric.Logical;
             settings.LogicalSize = logical;
+            ResetTreeSort();
             settings.Save();
             var metric = logical ? SizeMetric.Logical : SizeMetric.OnDisk;
             bool metricChanged = S.Tree.Metric != metric;
             if (metricChanged) S.Tree.SortChildren(metric);
-            _sort.Set("size", true);
-            _rows.Order = SortOrder("size", true);
             S.NotifyDataChanged();
             if (!metricChanged) RebuildTree();
         }

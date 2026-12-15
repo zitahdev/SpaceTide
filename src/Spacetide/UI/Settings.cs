@@ -158,12 +158,8 @@ namespace Spacetide.UI
         public bool DuplicatesFromDrive = true; // Duplicates, as an administrator: read plain files straight from the drive (RawFiles)
 
         // ---- appearance
-        /// <summary>
-        /// Simple view: only the main tools (Overview, Explore, Search, Rename) and none of the chart's
-        /// switches, so a first start is not a wall of choices; "More tools" under the list shows everything.  On for a
-        /// new user; someone who has settings from before it existed keeps every tool, as they had it.
-        /// </summary>
-        public bool Simple = true;
+        // Simple view keeps just Overview, Explore, Search and Rename with compact chart controls.
+        public bool Simple;
         public ThemeMode Theme = ThemeMode.Dark;    // dark unless the user picks another
         /// <summary>The look while the app is dark, and the look while it is light, by name (UI.Theme.Looks).  Empty:
         /// the first of each, which is the easiest to read.</summary>
@@ -178,7 +174,7 @@ namespace Spacetide.UI
         public double Zoom = 1.0;               // Ctrl and + / -: on top of UiScale, 0.7 to 1.6
         public bool ShowMemory = true;          // the memory SpaceTide uses, at the top right of the window
         public bool Animations = true;          // pages fade in and notifications slide into view
-        public ChartKind Chart = ChartKind.Sunburst;
+        public ChartKind Chart = ChartKind.Treemap;
         internal ChartKind[] ChartOrder = Charts.ReadOrder(null);
         internal ChartKind[] ExtraCharts = new ChartKind[0];   // the charts added beside Explore's own, in their order
         public bool ChartNames = true;          // names drawn on the charts
@@ -203,11 +199,12 @@ namespace Spacetide.UI
         }
 
         internal bool TreemapExtensions = true;
-        internal bool TreemapFreeSpace, TreemapOtherSpace, TreemapLegend = true;
+        internal bool TreemapFreeSpace = true, TreemapOtherSpace, TreemapLegend = true;
         internal int FolderMapLevels = 7;
         internal bool FolderMapFreeSpace = true;
         internal int TreemapHeightPercent = 50;
-        internal ChartPosition ExploreChartPosition = ChartPosition.Right;
+        internal const ChartPosition DefaultChartPosition = ChartPosition.Bottom;
+        internal ChartPosition ExploreChartPosition = DefaultChartPosition;
         internal bool ChartStacked => ExploreChartPosition == ChartPosition.Top || ExploreChartPosition == ChartPosition.Bottom;
         internal int ExploreTreeWidth = 55;
         /// <summary>The folder tree's columns in their order ("name,bar,size,..."); empty for the usual ones.</summary>
@@ -401,7 +398,7 @@ namespace Spacetide.UI
                     s.Animations = Bool(map, "Animations", true);
                     // "Treemap=True" is how versions with only two charts stored the choice
                     if (map.TryGetValue("Chart", out var ck) && Enum.TryParse(ck, out ChartKind kind) && Enum.IsDefined(typeof(ChartKind), kind)) s.Chart = kind;
-                    else if (Bool(map, "Treemap", false)) s.Chart = ChartKind.Treemap;
+                    else if (!Bool(map, "Treemap", true)) s.Chart = ChartKind.Sunburst;
                     s.ChartNames = Bool(map, "ChartNames", true);
                     if (map.TryGetValue("ChartOrder", out var order)) s.ChartOrder = Charts.ReadOrder(order);
                     if (map.TryGetValue("ExtraCharts", out var extra)) s.ExtraCharts = Charts.ReadPanels(extra);
@@ -426,7 +423,7 @@ namespace Spacetide.UI
                     }
                     s.FolderMapLevels = Math.Max(1, Math.Min(7, Int(map, "FolderMapLevels", 7)));
                     s.FolderMapFreeSpace = Bool(map, "FolderMapFreeSpace", true);
-                    s.TreemapFreeSpace = Bool(map, "TreemapFreeSpace", false);
+                    s.TreemapFreeSpace = Bool(map, "TreemapFreeSpace", true);
                     s.TreemapOtherSpace = Bool(map, "TreemapOtherSpace", false);
                     s.TreemapLegend = Bool(map, "TreemapLegend", true);
                     s.TreemapHeightPercent = Math.Max(1, Math.Min(99, Int(map, "TreemapHeightPercent", 50)));

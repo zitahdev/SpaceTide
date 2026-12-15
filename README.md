@@ -11,7 +11,7 @@ search as you type, compare scans over time and copy files with read-back verifi
 
 [**20,000 small files copied and verified in 1.12 s**](#copy-speed) · [**20,000 files renamed in 1.52 s**](#desktop-benchmarks) · [**Under 90 MiB of private memory browsing a saved scan of 3 million entries**](docs/how-it-works.md#memory-while-browsing-a-large-scan)
 
-[**Official website**](https://www.spacetide.app) · [**Get the app**](https://www.spacetide.app/#get) · [**What’s new in 1.3.0**](https://github.com/zitahdev/SpaceTide/releases/tag/v1.3.0) · [**Build from source**](#build-it-yourself) · [**User guide**](docs/user-guide.md)
+[**Official website**](https://www.spacetide.app) · [**Get the app**](https://www.spacetide.app/#get) · [**What’s new in 1.3.1**](https://github.com/zitahdev/SpaceTide/releases/tag/v1.3.1) · [**Build from source**](#build-it-yourself) · [**User guide**](docs/user-guide.md)
 
 ![Windows 7 SP1 to 11](https://img.shields.io/badge/Windows-7%20SP1%20to%2011-0078D4)
 [![License: FSL-1.1-MIT](https://img.shields.io/badge/license-FSL--1.1--MIT-green)](LICENSE.md)
@@ -19,9 +19,11 @@ search as you type, compare scans over time and copy files with read-back verifi
 
 </div>
 
-![Modern Explore with the folder tree, sunburst, treemap and folder map linked to the same sample drive](docs/screenshots/explore-charts.png)
+![SpaceTide Explore with the folder tree above a treemap showing free space and files colored by extension](docs/screenshots/explore-default.png)
 
-[Modern light](docs/screenshots/explore-sunburst-light.png) · [Classic dark](docs/screenshots/explore-classic.png) · [Pie chart](docs/screenshots/explore-pie.png) · [Copy / Move](docs/screenshots/copy-move.png) · [All screenshots](docs/screenshots)
+Explore starts with the folder tree above the treemap. Drag the divider, rearrange charts or click a column to sort. SpaceTide saves your layout automatically.
+
+[Three linked charts](docs/screenshots/explore-charts.png) · [Modern light](docs/screenshots/explore-sunburst-light.png) · [Classic dark](docs/screenshots/explore-classic.png) · [Pie chart](docs/screenshots/explore-pie.png) · [Copy / Move](docs/screenshots/copy-move.png) · [All screenshots](docs/screenshots)
 
 ## Copy speed
 
@@ -177,6 +179,10 @@ SpaceTide.exe --drives
 
 ## How it compares
 
+[WizTree](https://diskanalyzer.com/) is free for personal use. Both tools can read the NTFS Master File Table
+directly and show a treemap. [WizTree’s duplicate search](https://diskanalyzer.com/guide) matches names and sizes,
+with an optional date check. SpaceTide compares file contents and can show which folders grew between two scans.
+
 WinDirStat maps a drive for free, and TreeSize ranges from a free treemap to reporting for IT teams. SpaceTide also
 keeps a history of your scans, so you can trace a full drive back to whatever grew.
 
@@ -199,7 +205,7 @@ each tool is the better choice. Corrections are welcome.
 
 | If you use | SpaceTide adds |
 | --- | --- |
-| [WizTree](https://www.spacetide.app/wiztree-alternative) | What grew, not only what is big. Fourteen chart views, duplicates found by content, and the tools to act on what you find. |
+| [WizTree](https://www.spacetide.app/wiztree-alternative) | Compare two scans, verify duplicates by content and switch among fourteen chart views. |
 | [WinDirStat](https://www.spacetide.app/windirstat-alternative) | Size changes between any two scans, ranked by growth, then a previewed batch move or rename of what you find |
 | [TreeSize](https://www.spacetide.app/treesize-alternative) | Scan history, duplicates, permissions, scheduled scans and the command line in one $10 app, at home and at work |
 | [SpaceSniffer](https://www.spacetide.app/spacesniffer-alternative) | Thirteen more charts beside the treemap, a sorted list that stays in step, and every scan kept for comparison |
@@ -249,7 +255,7 @@ Please report mistranslations with the language and page name, leaving out perso
 
 Ready-to-run downloads come from **[www.spacetide.app](https://www.spacetide.app/#get)**:
 
-- **Free demo.** Scan your own drives with every chart, Search, Largest files, duplicates, Drive health and scan
+- **[SpaceTide Free](https://www.spacetide.app/#get).** Scan your own drives with every chart, Search, Largest files, duplicates, Drive health and scan
   history, to see what grew. Rename or restore up to 10 items per run, copy or move up to 10 files
   (1 GB total), and delete or clean up to 1 GB per run. NTFS compression, decompression and sparse file
   operations have the same 10-file, 1 GB limit. Whole-folder moves and Explorer transfers require the full app.
@@ -326,7 +332,7 @@ set `SPACETIDE_DATA` to a separate folder first. The [contributor guide](CONTRIB
 
 ## Code signing policy
 
-Zitah LLC signs SpaceTide's Windows downloads, the demo included. The [release policy](docs/RELEASING.md) explains
+Zitah LLC signs SpaceTide's Windows downloads, including SpaceTide Free. The [release policy](docs/RELEASING.md) explains
 who reviews the source, how downloads are built and how to check a signature.
 
 ## License

@@ -1,6 +1,6 @@
 # Using SpaceTide
 
-Start on **Overview** and choose a drive or folder. Open **Explore** to see which folders take up the most space, or **Search** to find a file by name. Choose **More tools** in the sidebar for cleanup, recovery and drive health. The screenshots in this guide use sample data.
+Start on **Overview** and choose a drive or folder. Open **Explore** to see which folders take up the most space, or **Search** to find a file by name. The sidebar lists cleanup, recovery and drive health under **Tools**. The screenshots in this guide use sample data.
 
 Click the sidebar button to the left of the SpaceTide logo or press **Ctrl+B** to give the current page the full window width.
 Use the same button or shortcut to bring the sidebar back. SpaceTide remembers its width and whether you left it open.
@@ -24,9 +24,8 @@ its original positions and sizes. Choose **Done** or press **Esc** to finish arr
 
 - **Scans fast.** A whole drive with millions of files in seconds - about three on the test PC, with
   administrator rights and an NVMe drive; about ten without. Press **F5** to refresh. SpaceTide reads just the changes when the drive has a usable change journal.
-- **Starts simple.** A first start shows four tools - Overview, Explore, Search and Rename - and pages without rows
-  of switches: what fills the disk, where a file is, and new names for many files. **More tools** under the list
-  shows everything else described here. Nothing is switched off; whatever you open another way joins the list.
+- **Choose your tools.** SpaceTide starts with the full toolbar and sidebar. **Fewer tools** switches to compact
+  controls and keeps Overview, Explore, Search and Rename in the sidebar. Choose **More tools** to restore the full list.
 - **Browse scans** groups Overview, Explore, Search, Largest files, File types and Changes. Their header selects the
   scan location. Search and Largest files use the Explore scan. **Tools** groups Rename, Copy / Move, Delete, Duplicates,
   Cleanup, Recover, Apps & games and Drive health. Each tool shows its own files, locations or devices.
@@ -231,8 +230,9 @@ visualization. All open charts show the same folder. A click, a double-click or 
 of them, and the list follows. SpaceTide remembers the open charts and whether the chart pane is visible.
 
 Open **Layout** and pick **Left of tree**, **Right of tree**, **Above tree** or **Below tree**.
-To put the treemap across the bottom, choose **Below tree**.
-The chart stays in that position when you switch visualizations or reopen SpaceTide.
+Explore starts with the folder tree above the treemap, each taking half the available height.
+Drag the divider to adjust the split. Click a column heading to sort and click again to reverse the order.
+SpaceTide automatically saves the split, chart position, chart choices, columns and sort order for the next session.
 
 You can also choose **Arrange layout** and drag the tree or chart to an edge. With several charts open,
 drag **All charts** in the center of the chart area to move them together. The highlighted outline shows where
@@ -248,8 +248,8 @@ In the folder tree, a computer represents the whole group of scanned locations. 
 and folders have gold tabs. File icons show the kind of file, such as a musical note for audio or a zipper
 for archives. A plain page means SpaceTide doesn't recognize the file type.
 
-Right-click the treemap and open **Treemap options** to toggle the legend. Free space and unaccounted occupied
-space are off by default. You can include either one when showing allocated space on whole drives. The
+Right-click the treemap and open **Treemap options** to toggle the legend. On whole drives, the treemap shows
+free space by default when measuring size on disk. You can also include unaccounted occupied space. The
 **Free space** switch above the treemap turns the drive's free space on or off.
 Files too small to distinguish at the current zoom share a tile.
 
@@ -263,7 +263,7 @@ Under **Settings → Explore → Folder list**, try the controls on the example 
 - **Compare bars with** can show either share on its own or both together. The percentage columns stay available.
 - **Bold large folders** emphasizes names at or above a share of the browsed location. A 10% threshold uses
   a tenth of the total size in size mode or a tenth of the files in file count mode. The default is **Off**.
-- **Bar color** uses the accent color by default. Choose **By folder level**, then select a swatch to change
+- **Bar color** defaults to **By folder level**. Select a swatch to change
   a level's color. Apps & games and the Cleanup preview use the first level's color.
 
 **Ignore a file or folder throughout SpaceTide.** Right-click one or more items and choose **Add to ignore list**.
@@ -537,7 +537,7 @@ How it is this fast is in [How it works](how-it-works.md#renaming-many-files-fas
 
 ## Copy and move files
 
-**Copy / Move** is under **Tools** (**More tools** shows it on a first start). It copies or moves files and folders
+**Copy / Move** is under **Tools**. It copies or moves files and folders
 to another folder or drive, and checks every copy.
 
 ![The Copy / Move page: files and folders listed, where they go, and what happens to a file that is already there](screenshots/copy-move.png)
@@ -680,7 +680,7 @@ the measurements, are in [How it works](how-it-works.md#finding-and-restoring-de
 
 ![Drive health: each drive's temperature, wear and connection, what would help it, and its speed](screenshots/drive-health.png)
 
-**Drive health** (under "More tools") shows every drive in the PC as a card: what kind it is and how it is
+**Drive health** (under **Tools**) shows every drive in the PC as a card: what kind it is and how it is
 connected, and what it reports about itself - read without administrator rights, in a fraction of a second. Choose drives or folders to show the physical drives behind them. **Show all** returns to the whole computer.
 
 - **A verdict, with its reasons.** "Good", "Keep an eye on it" or "Back it up now" - decided only by what the drive

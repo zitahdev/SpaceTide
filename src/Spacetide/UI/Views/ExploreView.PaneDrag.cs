@@ -29,7 +29,7 @@ namespace Spacetide.UI.Views
         void ResetLayout()
         {
             var settings = Settings.Current;
-            settings.ExploreChartPosition = ChartPosition.Right;
+            settings.ExploreChartPosition = Settings.DefaultChartPosition;
             settings.ExploreTreeWidth = 55;
             settings.TreemapHeightPercent = 50;
             foreach (string key in settings.SectionLayouts.Keys.Where(k => k.StartsWith("Charts.")).ToArray())

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.1
+
+- **SpaceTide Free** is the new name for the free edition. Its features and batch limits stay the same.
+- **Explore** starts with the folder tree above an extension-colored treemap. Whole drives show free space alongside files. The list shows both size measures, folder counts, file types and bars colored by folder level.
+- New installations show the full chart toolbar. Choose **Fewer tools** for the compact view.
+- SpaceTide now remembers the tree’s sort column and direction alongside pane positions, sizes and chart choices. Existing saved layouts carry over.
+
 ## 1.3.0
 
 - **Display language** follows Windows or a choice in Settings → General after a restart. The 24 preview translations work offline. Some messages remain in English.

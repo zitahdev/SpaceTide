@@ -119,38 +119,39 @@ namespace Spacetide.UI
             }
             var size = page.SizeColumn;
             var bar = page.BarColumn;
-            var recent = page.RecentColumn;
+            var last = page.TypeColumn;
             var nameColumn = page.NameColumn;
             var columns = ((GridView)list.View).Columns;
             var scroll = Find<ScrollViewer>(list, _ => true);
             double[] Widths() => columns.Select(c => c.Width).ToArray();
             await Dispatcher.InvokeAsync(UpdateLayout, DispatcherPriority.ApplicationIdle);
-            check(columns.Contains(recent) && columns.Contains(page.ChangedColumn) && columns.Contains(page.FilesColumn) &&
+            check(columns.Last() == last && columns[columns.Count - 2] == page.RecentColumn &&
+                columns.Contains(page.ChangedColumn) && columns.Contains(page.FilesColumn) &&
                 columns.All(c => c.Width > 0) && scroll.ScrollableWidth > 0,
                 "The narrow tree keeps its default columns and offers a horizontal scrollbar to reach them.");
             scroll.ScrollToRightEnd();
             await Dispatcher.InvokeAsync(UpdateLayout, DispatcherPriority.ApplicationIdle);
-            var recentGrip = Grip(recent);
-            var recentLabel = Find<TextBlock>(list, t => t.Text == HeaderSort.Title(recent));
-            var heading = new TextBlock { Text = recentLabel.Text, FontFamily = recentLabel.FontFamily, FontSize = recentLabel.FontSize, FontWeight = recentLabel.FontWeight };
+            var lastGrip = Grip(last);
+            var lastLabel = Find<TextBlock>(list, t => t.Text == HeaderSort.Title(last));
+            var heading = new TextBlock { Text = lastLabel.Text, FontFamily = lastLabel.FontFamily, FontSize = lastLabel.FontSize, FontWeight = lastLabel.FontWeight };
             heading.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-            check(CanGrab(recentGrip) && recent.Width >= heading.DesiredSize.Width + 16 &&
+            check(CanGrab(lastGrip) && last.Width >= heading.DesiredSize.Width + 16 &&
                 Find<GridViewColumnHeader>(list, h => h.Role == GridViewColumnHeaderRole.Padding) is GridViewColumnHeader padding &&
                 ((Thumb)padding.Template.FindName("PART_HeaderGripper", padding)).Visibility == Visibility.Collapsed,
                 "The last heading fits its label and its divider receives pointer hits after scrolling right.");
             var beforeDrag = Widths();
             double extent = scroll.ScrollableWidth;
-            Drag(recentGrip, 56);
+            Drag(lastGrip, 56);
             check(Widths().Select((width, i) => width - beforeDrag[i]).SequenceEqual(beforeDrag.Select((_, i) => i == columns.Count - 1 ? 56d : 0d)) &&
-                scroll.ScrollableWidth > extent && ColumnFit.Load("explore").TryGetValue("recent", out double trailingWidth) && trailingWidth == recent.Width,
+                scroll.ScrollableWidth > extent && ColumnFit.Load("explore").TryGetValue("type", out double trailingWidth) && trailingWidth == last.Width,
                 "The rightmost divider changes and saves only the last column and extends the scrollbar.");
-            recent.Width = double.NaN;
+            last.Width = double.NaN;
             scroll.ScrollToRightEnd();
             await Dispatcher.InvokeAsync(UpdateLayout, DispatcherPriority.ApplicationIdle);
             check(Widths().SequenceEqual(beforeDrag) && ColumnFit.Load("explore").Count == 0,
                 "The rightmost divider also resets to automatic width.");
 
-            var changed = page.ChangedColumn;
+            var changed = page.RecentColumn;
             int changedIndex = columns.IndexOf(changed);
             var changedGrip = Grip(changed);
             check(CanGrab(changedGrip), "The divider immediately before the last heading still receives pointer hits.");
@@ -158,7 +159,7 @@ namespace Spacetide.UI
             AppState.I.NotifyDataChanged();
             await Dispatcher.InvokeAsync(UpdateLayout, DispatcherPriority.ApplicationIdle);
             var saved = ColumnFit.Load("explore");
-            check(saved.TryGetValue("changed", out var stored) &&
+            check(saved.TryGetValue("recent", out var stored) &&
                 Widths().Select((width, i) => width - beforeDrag[i]).SequenceEqual(beforeDrag.Select((_, i) => i == changedIndex ? 96d : 0d)) &&
                 saved.Count == 1 && Math.Abs(stored - changed.Width) <= 0.5,
                 "The divider before the last heading changes and saves only its own column, including after a refresh.");
@@ -171,6 +172,8 @@ namespace Spacetide.UI
                 "Double-clicking the divider restores the measured width and follows future content again.");
 
             Width = 1500;
+            await Dispatcher.InvokeAsync(UpdateLayout, DispatcherPriority.ApplicationIdle);
+            scroll.ScrollToLeftEnd();
             await Dispatcher.InvokeAsync(UpdateLayout, DispatcherPriority.ApplicationIdle);
             var label = Find<TextBlock>(list, t => t.Text == Format.Bytes(bytes));
             var probe = new TextBlock { Text = label.Text, FontFamily = label.FontFamily, FontSize = label.FontSize, FontWeight = label.FontWeight };
@@ -618,6 +621,12 @@ namespace Spacetide.UI
             UpdateLayout();
             Check(page.Treemap.IsVisible && ChartBox() == originalChartBox,
                 "Switching from Sunburst to Treemap before touching Layout keeps the same chart bounds.");
+            Check(Settings.Current.ExploreChartPosition == ChartPosition.Bottom && page.HeightSplitter.IsVisible &&
+                page.ListCard.ActualWidth == page.ChartCard.ActualWidth && Math.Abs(page.ListCard.ActualHeight - page.ChartCard.ActualHeight) <= 1,
+                "Explore starts with equal full-width panes and the chart below the tree.");
+            // Exercise the tall plot and the narrow tree footer in the side-by-side layout.
+            page.LayoutMenu().Items.OfType<MenuItem>().Single(i => Equals(i.Header, "Right of tree"))
+                .RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
             await CheckSunburstDetails(page, Check);
             state.SetTree(t);
             TreeRow Row(int n) => page.TreeList.Items.Cast<TreeRow>().FirstOrDefault(r => r.Node == n);
@@ -1410,6 +1419,11 @@ namespace Spacetide.UI
                             ResetArrangement.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                             SetArranging(false);
                             await Draw();
+                            check(s.ExploreChartPosition == ChartPosition.Bottom && page.HeightSplitter.IsVisible,
+                                "Reset layout returns the charts below the tree.");
+                            s.ExploreChartPosition = position;
+                            page.ApplyPaneLayout();
+                            await Draw();
                         }
                         if (count == 3 && !s.ChartStacked)
                             fits &= Grid.GetColumnSpan(page.MainCell) == 3 && page.ChartSplit.ColumnDefinitions.Count == 3 &&
@@ -1480,6 +1494,8 @@ namespace Spacetide.UI
                             "Arrange layout swaps two individual charts without closing either.");
                         ResetArrangement.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                         SetArranging(false);
+                        s.ExploreChartPosition = position;
+                        page.ApplyPaneLayout();
                         await Draw();
                         check(Grid.GetColumn(page.MainCell) == 0 && Math.Abs(page.MainCell.ActualWidth - initial) < 2,
                             "Reset layout restores the original charts and their split.");

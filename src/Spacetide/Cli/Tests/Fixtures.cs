@@ -257,7 +257,7 @@ namespace Spacetide.Cli
                   $"the words found are marked where they begin a word of the text as written, places that overlap joined, a letter alone not ({string.Join(" ", marks)})");
         }
 
-        /// <summary>The simple view: on for a first start, off for settings from before it existed, kept as chosen.</summary>
+        /// <summary>The simple view: off for a first start and for settings from before it existed, kept as chosen.</summary>
         /// <summary>A command's report (--out) is written without ever ending the program over it: two copies of one
         /// command, given the same file, finished in the same moment on a real PC, and the second ended with
         /// "Something went wrong" instead of its report.</summary>
@@ -359,7 +359,7 @@ namespace Spacetide.Cli
             sb.AppendLine("-- the simple view --");
             Directory.CreateDirectory(dir);
             string file = Path.Combine(dir, "settings.ini");
-            Check(sb, Spacetide.UI.Settings.Read(file).Simple, "a first start, with no settings yet, is the simple view");
+            Check(sb, !Spacetide.UI.Settings.Read(file).Simple, "a first start shows the full chart controls");
             File.WriteAllText(file, "AlwaysAdmin=True\r\nChart=Treemap\r\nRecentDays=14\r\n");
             var before = Spacetide.UI.Settings.Read(file);
             Check(sb, !before.Simple && before.Chart == Spacetide.UI.ChartKind.Treemap && before.RecentDays == 14,

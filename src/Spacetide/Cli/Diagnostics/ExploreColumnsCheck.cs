@@ -117,8 +117,8 @@ namespace Spacetide.UI
             var cols = ((GridView)list.View).Columns;
             bool Has(GridViewColumn c) => cols.Contains(c);
             check(Has(page.NameColumn) && cols.All(c => !Equals(c.Header, "Protected")) && Has(page.BarColumn) &&
-                Has(page.SizeColumn) && Has(page.PercentColumn) && Has(page.FilesColumn) && Has(page.ChangedColumn) && Has(page.AppColumn) && !Has(page.DiskColumn) && !Has(page.LogicalColumn) && !Has(page.FoldersColumn) &&
-                !Has(page.TypeColumn), "The tree starts with its usual columns, and Installed app where the location has an app.");
+                Has(page.SizeColumn) && Has(page.PercentColumn) && Has(page.FilesColumn) && Has(page.ChangedColumn) && Has(page.AppColumn) && !Has(page.DiskColumn) && Has(page.LogicalColumn) && Has(page.FoldersColumn) &&
+                Has(page.TypeColumn) && cols.IndexOf(page.LogicalColumn) == cols.IndexOf(page.SizeColumn) + 1, "The tree starts with its usual columns, and Installed app where the location has an app.");
 
             TreeRow Row(string path) => list.Items.OfType<TreeRow>().First(r => r.Node == t.FindByPath(path));
             double Left(GridViewColumn column) =>
@@ -155,9 +155,9 @@ namespace Spacetide.UI
             MenuItem Item(string header) => Menu().SingleOrDefault(i => Equals(i.Header, header));
             void Toggle(string header) => Item(header).RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
             var measure = Item("On disk (what the tree measures)");
-            check(measure != null && !measure.IsEnabled && measure.IsChecked && Item("On disk") == null && Item("Size")?.IsChecked == false &&
+            check(measure != null && !measure.IsEnabled && measure.IsChecked && Item("On disk") == null && Item("Size")?.IsChecked == true &&
                 Item("Protected") == null &&
-                Item("Folders")?.IsChecked == false && Item("Type")?.IsChecked == false && Item("Installed app")?.IsChecked == true &&
+                Item("Folders")?.IsChecked == true && Item("Type")?.IsChecked == true && Item("Installed app")?.IsChecked == true &&
                 Item("Reset columns") != null && Menu().All(i => i.StaysOpenOnClick || Equals(i.Header, "Reset columns")),
                 "The Columns menu lists every figure once, the measure as always shown, and stays open for several changes.");
 
@@ -215,10 +215,10 @@ namespace Spacetide.UI
 
             Find<GridViewColumnHeader>(list, h => h.Column == page.AppColumn).RaiseEvent(new RoutedEventArgs(GridViewColumnHeader.ClickEvent));
             await Settle();
-            bool appsFirst = list.Items.Count > 1 && ((TreeRow)list.Items[1]).Node == tool;
+            bool appsFirst = s.ExploreSort == "app" && !s.ExploreDescending && list.Items.Count > 1 && ((TreeRow)list.Items[1]).Node == tool;
             Find<GridViewColumnHeader>(list, h => h.Column == page.SizeColumn).RaiseEvent(new RoutedEventArgs(GridViewColumnHeader.ClickEvent));
             await Settle();
-            check(appsFirst && ((TreeRow)list.Items[1]).Node == big, "A click on Installed app puts the app folders first; the measure puts the largest first again.");
+            check(appsFirst && s.ExploreSort == "size" && s.ExploreDescending && ((TreeRow)list.Items[1]).Node == big, "A click on Installed app puts the app folders first; the measure puts the largest first again.");
 
             var wideWidths = cols.Select(c => c.ActualWidth).ToArray();
             Width = 1040;
@@ -234,7 +234,7 @@ namespace Spacetide.UI
 
             page.ResetColumns();
             await Settle();
-            check(s.ExploreColumns == "" && !Has(page.FoldersColumn) && !Has(page.TypeColumn) && Has(page.ParentShareColumn) &&
+            check(s.ExploreColumns == "" && Has(page.FoldersColumn) && Has(page.TypeColumn) && Has(page.LogicalColumn) && Has(page.ParentShareColumn) &&
                 cols.IndexOf(page.FilesColumn) > cols.IndexOf(page.SizeColumn) && ColumnFit.Load("explore").Count == 0,
                 "Reset columns brings back the usual columns, in their order, at their own widths.");
             state.SetAppsForTest(apps);

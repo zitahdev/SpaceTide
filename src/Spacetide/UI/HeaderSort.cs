@@ -33,6 +33,15 @@ namespace Spacetide.UI
             return this;
         }
 
+        internal bool IsSortedBy(GridViewColumn column) => _columns.TryGetValue(column, out var c) && c.Key == Key;
+
+        internal bool HasKey(string key)
+        {
+            foreach (var c in _columns.Values)
+                if (c.Key == key) return true;
+            return false;
+        }
+
         /// <summary>Sets the order without a click (a page's own sort switch, or the order it starts in).</summary>
         public void Set(string key, bool descending)
         {

@@ -34,7 +34,9 @@ namespace Spacetide.UI
         /// <summary>What Explore leaves out of its view of a scan (every other page sees all of it).</summary>
         internal readonly ItemFilter ExploreFilter = new ItemFilter();
         internal readonly TreemapLighting TreemapLight = new TreemapLighting();
-        internal BarColoring Bars;
+        internal BarColoring Bars = BarColoring.Levels;
+        internal string ExploreSort = "size";
+        internal bool ExploreDescending = true;
         internal BarComparison CompareBars;
         internal int BoldFolderPercent;
 
@@ -75,7 +77,10 @@ namespace Spacetide.UI
             string Get(string key) => map.TryGetValue(key, out string value) ? value : null;
             ExploreFilter.Read(Get);
             TreemapLight.Read(Get);
-            Bars = Choice(map, "BarColoring", BarColoring.Accent);
+            // Earlier versions omitted the accent setting but always saved the chart.
+            Bars = Choice(map, "BarColoring", map.ContainsKey("Chart") ? BarColoring.Accent : BarColoring.Levels);
+            ExploreSort = Get("ExploreSort") ?? "size";
+            ExploreDescending = Bool(map, "ExploreDescending", true);
             CompareBars = Choice(map, "BarComparison", BarComparison.Both);
             int percent = Int(map, "BoldFolderPercent", 0);
             BoldFolderPercent = percent is 5 or 10 or 25 or 50 ? percent : 0;
@@ -108,7 +113,9 @@ namespace Spacetide.UI
         {
             ExploreFilter.Write(w);
             TreemapLight.Write(w);
-            if (Bars != BarColoring.Accent) w("BarColoring", Bars);
+            w("BarColoring", Bars);
+            if (ExploreSort != "size") w("ExploreSort", ExploreSort);
+            if (!ExploreDescending) w("ExploreDescending", false);
             if (CompareBars != BarComparison.Both) w("BarComparison", CompareBars);
             if (BoldFolderPercent != 0) w("BoldFolderPercent", BoldFolderPercent);
             if (!ExploreChartVisible) w("ExploreChartVisible", false);

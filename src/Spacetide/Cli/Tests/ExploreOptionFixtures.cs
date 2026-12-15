@@ -184,10 +184,10 @@ namespace Spacetide.Cli
             var ours = new[] { "TreemapGlowLight", "TreemapCushionLight", "TreemapBrightness", "TreemapCushionHeight", "TreemapCushionFalloff", "TreemapGrid",
                 "TreemapGridColour", "TreemapSelectionColour", "BarColoring", "BarLevelColours", "ScanPriority", "ExploreHideFolders", "ExploreHideFiles",
                 "ExploreOnlyFiles", "ExploreFilterRegex", "ExploreHideSize", "ExploreHideAgeDays", "ExploreHideHidden", "ExploreHideSystem", "ExploreFilterPaused" };
-            check(fresh.TreemapLight.IsDefault && fresh.Bars == BarColoring.Accent && fresh.BarLevels.SequenceEqual(ShareBars.DefaultLevels) &&
+            check(fresh.TreemapLight.IsDefault && fresh.Bars == BarColoring.Levels && fresh.BarLevels.SequenceEqual(ShareBars.DefaultLevels) &&
                   fresh.ScanPriority == ScanPriority.Normal && fresh.ExploreFilter.RuleCount == 0 &&
-                  !fresh.Entries().Any(kv => ours.Contains(kv.Key)),
-                "as they come, none of them is written to settings.ini");
+                  fresh.Entries().Where(kv => ours.Contains(kv.Key)).Select(kv => kv.Key + "=" + kv.Value).SequenceEqual(new[] { "BarColoring=Levels" }),
+                "only the new bar color default needs an explicit value for older settings");
 
             var s = fresh;
             s.TreemapLight.SetPad(TileGradient.Glow, 0.5, -0.25);
