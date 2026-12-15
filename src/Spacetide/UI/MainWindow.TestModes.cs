@@ -2356,9 +2356,9 @@ namespace Spacetide.UI
                 }
                 bool Has(string key, params string[] texts) => texts.All(seen[key].Contains);
                 bool Lacks(string key, params string[] texts) => !texts.Any(seen[key].Contains);
-                sectionsOk &= allCards == 22 &&
+                sectionsOk &= allCards == 23 &&
                     Has("ignore", "Ignore list", "Files and folders", "Ignored paths", "Add path", "Remove selected") &&
-                    Has("general", "General", "Startup and File Explorer", "Background work", "Reset", "Save and reopen scans", "Task scheduling", reset) &&
+                    Has("general", "General", "Language", "Display language", "Startup and File Explorer", "Background work", "Reset", "Save and reopen scans", "Task scheduling", reset) &&
                     Lacks("general", "Light or dark", "Chart", "Units", "Chart to customize") &&
                     Has("appearance", "Appearance", "Theme", "Size and layout", "Motion and status", "Light or dark", "Classic layout", "Interface size", "Zoom", "Sidebar width",
                         "Divider size", "Animations", "Task animation", "Memory use", "Icon theme", "Sidebar icon colors") && Lacks("appearance", "Save and reopen scans", "Units") &&
@@ -2373,6 +2373,14 @@ namespace Spacetide.UI
 
                 var whole = await Open("general");
                 int wholeRows = Rows(), wholeCards = Cards();
+                var language = Descendants<Controls.Picker>(page).Single(p => p.IsVisible &&
+                    p.Choices.Any(c => Equals(c.Content, "Use Windows display language")));
+                sectionsOk &= language.Choices.Count == Words.Languages.Length + 1 &&
+                    Words.Languages.All(l => language.Choices.Any(c => Equals(c.Content, l.Label)));
+                language.Choices.Single(c => Equals(c.Content, "Español")).IsChecked = true;
+                sectionsOk &= Settings.Current.DisplayLanguage == "es";
+                language.Choices.Single(c => Equals(c.Content, "Use Windows display language")).IsChecked = true;
+                sectionsOk &= Settings.Current.DisplayLanguage == "";
                 box.Focus();
                 var choice = await Typed("treemap");
                 int treemapRows = Rows();

@@ -66,22 +66,7 @@ namespace Spacetide.Cli
             var none = CancellationToken.None;
             var clock = Stopwatch.StartNew();
             var reads = RenameList.ReadWhole(folder, true, null, none);
-            // As the window hands a folder over: each folder read gives all its files, and the folders in it as rows
-            // of their own, in File Explorer's order, named by their place in the read.
-            var parts = new List<FolderPicks>(reads.Count);
-            var logical = Organizer.LogicalComparer.Instance;
-            var order = new List<int>();
-            files = 0;
-            for (int r = 0; r < reads.Count; r++)
-            {
-                var entries = reads[r].Entries;
-                order.Clear();
-                for (int k = 0; k < entries.Count; k++)
-                    if (entries[k].IsFolder) order.Add(k);
-                    else files++;
-                if (order.Count > 1) order.Sort((a, b) => logical.Compare(entries[a].Name, entries[b].Name));
-                parts.Add(new FolderPicks { Read = reads[r], AllFiles = true, Entries = order.Count > 0 ? order.ToArray() : null });
-            }
+            var parts = PickAll(reads, out files);
             double counted = clock.Elapsed.TotalMilliseconds;
             heldPrivate = Private();
             heldHeap = GC.GetTotalMemory(false);
@@ -99,6 +84,27 @@ namespace Spacetide.Cli
             byPaths = clock.Elapsed.TotalMilliseconds;
             if (different == null) different = Difference(list, paths) ?? "";
             return list;
+        }
+
+        internal static List<FolderPicks> PickAll(List<FolderRead> reads, out int files)
+        {
+            // As the window hands a folder over: each folder read gives all its files, and the folders in it as rows
+            // of their own, in File Explorer's order, named by their place in the read.
+            var parts = new List<FolderPicks>(reads.Count);
+            var logical = Organizer.LogicalComparer.Instance;
+            var order = new List<int>();
+            files = 0;
+            for (int r = 0; r < reads.Count; r++)
+            {
+                var entries = reads[r].Entries;
+                order.Clear();
+                for (int k = 0; k < entries.Count; k++)
+                    if (entries[k].IsFolder) order.Add(k);
+                    else files++;
+                if (order.Count > 1) order.Sort((a, b) => logical.Compare(entries[a].Name, entries[b].Name));
+                parts.Add(new FolderPicks { Read = reads[r], AllFiles = true, Entries = order.Count > 0 ? order.ToArray() : null });
+            }
+            return parts;
         }
 
         // Where two lists differ, the first place; null when they are the same list.

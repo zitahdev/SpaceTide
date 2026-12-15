@@ -670,6 +670,11 @@ namespace Spacetide.UI.Views
         async Task RunSteps(string action)
         {
             if (string.IsNullOrEmpty(action)) return;
+            if (action.StartsWith("memory:", StringComparison.OrdinalIgnoreCase))
+            {
+                await CheckListMemory(action.Substring("memory:".Length));
+                return;
+            }
             var parts = action.Split('|');
             Rules.Clear();
             var then = new List<string>();

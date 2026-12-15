@@ -20,7 +20,9 @@ namespace Spacetide.UI
             int index = Array.IndexOf(args, "--transfer-test");
             if (index < 0 || index + 1 >= args.Length) { Application.Current.Shutdown(1); return; }
             string output = Path.GetFullPath(args[index + 1]);
-            string work = Path.Combine(Path.GetTempPath(), "SpaceTide-transfer-" + Guid.NewGuid().ToString("N"));
+            // Windows normally places TEMP under AppData, where moving files is deliberately blocked.
+            // Use a fresh child of the caller's test directory for a real move between ordinary folders.
+            string work = Path.Combine(output, "SpaceTide-transfer-" + Guid.NewGuid().ToString("N"));
             string key = @"Software\SpaceTide-TransferTest-" + Guid.NewGuid().ToString("N");
             Directory.CreateDirectory(output);
             var file = Path.Combine(output, "transfer-test.txt");
