@@ -4,7 +4,9 @@
 
 # SpaceTide
 
-**Scan millions of files in seconds. See what grew. Move it with confidence.**
+**3.3 TB drive scanned in 1.6 seconds.** One NTFS Fast scan with administrator rights on our test PC.
+
+[**50,000 files scanned and exported to CSV in 166 ms vs. 493 ms for WizTree**](docs/benchmarks.md#scan-and-export) · Median of eight runs without elevation. Results vary by system and workload.
 
 SpaceTide is a fast, offline disk explorer for Windows. Browse the same drive in **14 linked views**,
 search as you type, compare scans over time and copy files with read-back verification.

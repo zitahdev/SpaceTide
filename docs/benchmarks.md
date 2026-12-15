@@ -1,4 +1,39 @@
-# Copy performance · SpaceTide 1.2.0
+# SpaceTide performance tests
+
+## Scan and export
+
+**Full drive.** On 15 December 2026, SpaceTide 1.3.1 reported **1.6 seconds** for one
+elevated Fast scan of a 3.3 TB NTFS system drive (rounded as displayed). We used the signed Windows
+app with `--find <unique-name> C:\ --method mft --top 1 --out result.txt` and recorded the scan time
+separately from the search. This excludes startup and drawing the interface. Cache state was uncontrolled.
+Drive capacity describes the volume, not bytes read. Fast scan reads filesystem metadata.
+
+**Same-folder comparison.** SpaceTide completed the following scan and CSV export in about
+one third of WizTree’s time on this PC. Both programs ran without administrator rights on the same
+NTFS folder, with a warm filesystem cache. Each number includes process startup, scanning, CSV writing
+and exit. This measures the entire command, not an isolated scan of the NTFS file table.
+
+| Windows app | Elapsed milliseconds in order | Median |
+| --- | --- | ---: |
+| SpaceTide 1.3.1 | 166, 173, 185, 157, 166, 161, 167, 157 | **166 ms** |
+| WizTree 4.34 | 502, 503, 482, 496, 482, 504, 462, 490 | **493 ms** |
+
+To repeat it, create 100 subfolders, each with 500 files named image-1.jpg through image-500.jpg,
+each containing 100 zero bytes. Use an empty output folder outside that tree. Run each command once
+to warm up, then time eight pairs with fresh output filenames, alternating which app goes first.
+Start with SpaceTide in the first measured pair. Wait for each process to exit before starting the next.
+
+```text
+SpaceTide.exe --export <csv> <folder> --files --no-elevate --out <status-file>
+WizTree64.exe <folder> /export=<csv> /admin=0 /exportfolders=0
+```
+
+All eight pairs returned the same 50,000 paths and logical sizes (5,000,000 bytes). The output formats
+and fields differ. For these very small files, SpaceTide reported 104 bytes on disk per file and
+WizTree reported zero allocated bytes. We compared logical sizes only. Hardware, file mix, permissions
+and caching can all change the result.
+
+## Copy performance · SpaceTide 1.2.0
 
 ![Median throughput for 20,000 small files](copy-benchmark.svg)
 
