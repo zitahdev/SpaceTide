@@ -30,6 +30,7 @@ namespace Spacetide.UI
         static Dispatcher _dispatcher;
         static Stopwatch _clock;
 
+        internal static bool AwaitingInteraction;
         internal static bool Started => _dispatcher != null;
         internal static bool Done { get; private set; }
         /// <summary>Methods compiled ahead, and the window's time it took (for the developer copy's timings).</summary>
@@ -61,7 +62,7 @@ namespace Spacetide.UI
 
         internal static void Start(Dispatcher dispatcher)
         {
-            if (Started) return;
+            if (Started || AwaitingInteraction) return;
             _dispatcher = dispatcher;
             _clock = new Stopwatch();
             Task.Delay(AfterMs).ContinueWith(_ =>

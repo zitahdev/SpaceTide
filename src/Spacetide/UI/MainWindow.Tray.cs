@@ -125,16 +125,16 @@ namespace Spacetide.UI
         }
 
         /// <summary>A scheduled check while the window is open: the scan on screen is brought up to date behind the page.</summary>
-        internal async Task CheckQuietly()
+        internal async Task CheckQuietly(bool scheduled)
         {
             var t = AppState.I.Tree;
             if (t == null || IsBusy || _quietUpdate || Wsl.Touches(t.Target)) return;   // (a Linux distro is never started by a check)
             bool viaChanges = t.FileId != null && t.JournalId != 0;
             bool viaFastScan = !viaChanges && FastScanOn && Format.ScanName(t.ScanMethod) == "Fast scan";
-            // only a full standard scan would do: not without being asked - except for drives and folders the user
-            // chose to keep an eye on together (a set), which are always scanned again in full
-            if (!viaChanges && !viaFastScan && !t.IsSet) return;
-            await UpdateBehindThePage(t, Format.Age(t.ScannedAt.ToUniversalTime().ToFileTimeUtc()), System.Diagnostics.Stopwatch.StartNew(), viaFastScan || t.IsSet);
+            // An explicit schedule also covers drives without a usable change journal.
+            if (!scheduled && !viaChanges && !viaFastScan && !t.IsSet) return;
+            await UpdateBehindThePage(t, Format.Age(t.ScannedAt.ToUniversalTime().ToFileTimeUtc()),
+                System.Diagnostics.Stopwatch.StartNew(), scheduled || viaFastScan || t.IsSet, scheduled: scheduled);
         }
     }
 }

@@ -34,8 +34,8 @@ namespace Spacetide.Core.Scanning
         sealed class Worker
         {
             public IntPtr Buffer;
-            public Entry[] Entries = new Entry[512];
-            public byte[] NameBuf = new byte[32768];
+            public Entry[] Entries = new Entry[128];
+            public byte[] NameBuf = new byte[8192];
             public char[] WideBuf;  // names with a letter beyond U+00FF (made when the first is listed)
             public int Count, NameLen, WideLen;
             public int Dirs;
@@ -298,7 +298,9 @@ namespace Spacetide.Core.Scanning
 
         void WorkerLoop()
         {
-            var w = new Worker { Buffer = Marshal.AllocHGlobal(_bufferSize) };
+            // Return the listing pages to Windows when the worker exits, before building the tree.
+            using var buffer = new NativeScratch<byte>(_bufferSize);
+            var w = new Worker { Buffer = (IntPtr)buffer.Ptr };
             var local = new List<Work>(128);
             try
             {
@@ -369,7 +371,6 @@ namespace Spacetide.Core.Scanning
             }
             finally
             {
-                Marshal.FreeHGlobal(w.Buffer);
 #if TESTS
                 Interlocked.Add(ref _tOpen, w.TOpen);
                 Interlocked.Add(ref _tQuery, w.TQuery);
@@ -816,8 +817,8 @@ namespace Spacetide.Core.Scanning
             if (maxRec < (1L << 31))
             {
                 int words = (int)(maxRec >> 6) + 1;
-                using (var seen = new NativeScratch<ulong>(words))
-                using (var multi = new NativeScratch<ulong>(words))
+                using (var seen = new NativeScratch<ulong>(words, preferFileBacked: true))
+                using (var multi = new NativeScratch<ulong>(words, preferFileBacked: true))
                 {
                     ulong* seenPtr = seen.Ptr, multiPtr = multi.Ptr;
                     bool any = false;

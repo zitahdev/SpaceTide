@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using Spacetide.Core;
 
 namespace Spacetide.UI.Controls
 {
@@ -78,7 +79,7 @@ namespace Spacetide.UI.Controls
         struct PaintTile
         {
             public int Index, X0, Y0, X1, Y1;
-            public int[] Ramp;
+            public int Ramp;
         }
 
         /// <summary>What every band of rows paints with: worked out once, then only read.</summary>
@@ -89,7 +90,8 @@ namespace Spacetide.UI.Controls
             public double Sx, Sy, Strength, Brightness;
             public bool Flat, ShowNames;
             public TreemapLighting Light;
-            public PaintTile[] Tiles;
+            public NativeScratch<PaintTile> Tiles;
+            public List<int[]> Ramps;
             public int TileCount;
             public uint[] Labels;                   // the colour under each name, read once its tile is painted
             public bool[] Labelled;
@@ -111,9 +113,12 @@ namespace Spacetide.UI.Controls
             bool gaps = appearance.Gradient == TileGradient.Flat || light.Grid;
             bool glow = appearance.Gradient == TileGradient.Glow;
             double strength = Strength(appearance.Strength), brightness = light.BrightnessShade;
-            var ramps = glow ? new Dictionary<uint, int[]>() : null;
+            var ramps = glow ? new Dictionary<uint, int>() : null;
+            var palette = glow ? new List<int[]> { null } : null;
             // Pre-compute scaled integer pixel bounds and glow ramps once instead of repeating per band thread.
-            var tiles = new PaintTile[_rects.Count];
+            // Painting finishes before returning. Return its largest temporary array immediately.
+            using var storage = new NativeScratch<PaintTile>(_rects.Count, preferFileBacked: true);
+            var tiles = storage;
             int tileCount = 0;
             for (int i = 0; i < _rects.Count; i++)
             {
@@ -132,11 +137,14 @@ namespace Spacetide.UI.Controls
                     if (x1 - x0 >= 3) x1--;
                     if (y1 - y0 >= 3) y1--;
                 }
-                int[] ramp = null;
+                int ramp = 0;
                 if (ramps != null && !rc.Unshaded)
                 {
                     if (!ramps.TryGetValue(rc.Color, out ramp))
-                        ramps[rc.Color] = ramp = GlowRamp(rc.Color, strength, brightness);
+                    {
+                        ramps[rc.Color] = ramp = palette.Count;
+                        palette.Add(GlowRamp(rc.Color, strength, brightness));
+                    }
                 }
                 tiles[tileCount++] = new PaintTile { Index = i, X0 = x0, Y0 = y0, X1 = x1, Y1 = y1, Ramp = ramp };
             }
@@ -147,7 +155,7 @@ namespace Spacetide.UI.Controls
                 Flat = appearance.Gradient == TileGradient.Flat,
                 ShowNames = ShowNames,
                 Background = (int)(light.Grid && light.GridColour != 0 ? light.GridColour : Background),
-                Tiles = tiles,
+                Tiles = tiles, Ramps = palette,
                 TileCount = tileCount,
                 Labels = new uint[_rects.Count],
                 Labelled = new bool[_rects.Count],
@@ -198,7 +206,7 @@ namespace Spacetide.UI.Controls
             FillRect(buf, stride, 0, top, pw, bottom, job.Background);
             for (int t = 0; t < tileCount; t++)
             {
-                ref readonly var tile = ref tiles[t];
+                var tile = tiles[t];
                 int y0 = tile.Y0, y1 = tile.Y1;
                 if (y1 <= top || y0 >= bottom) continue;
                 int i = tile.Index, x0 = tile.X0, x1 = tile.X1;
@@ -215,8 +223,8 @@ namespace Spacetide.UI.Controls
                         FillRect(buf, stride, x0, from, x1, to, (int)rc.Color);
                     else if (job.Flat)
                         FillRect(buf, stride, x0, from, x1, to, (int)(job.Brightness == 0 ? rc.Color : Visuals.Shade(rc.Color, job.Brightness)));
-                    else if (tile.Ramp != null)
-                        DrawGlow(buf, stride, x0, from, x1, to, rc, sx, sy, tile.Ramp, light.GlowLightX, light.GlowLightY);
+                    else if (tile.Ramp != 0)
+                        DrawGlow(buf, stride, x0, from, x1, to, rc, sx, sy, job.Ramps[tile.Ramp], light.GlowLightX, light.GlowLightY);
                     else DrawCushion(buf, stride, x0, from, x1, to, rc, sx, sy, job.Strength, light);
                 }
                 if (job.ShowNames && rc.W > 40 && rc.H > 17)

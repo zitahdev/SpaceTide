@@ -21,6 +21,7 @@
 12 hours	12 часов
 24 hours	24 часа
 3 months	3 месяца
+3D pie	Объёмная диаграмма
 6 hours	6 часов
 A balance between read speed and space saved.	Баланс между скоростью чтения и экономией места.
 A band is as wide as what it leads to is large	Группа так же широка, как и то, к чему она ведет
@@ -240,6 +241,7 @@ Checking the Windows change journal. You can keep using the current results.	П�
 Checking where files will go	Проверка, куда будут отправлены файлы
 Checking...	Проверка...
 Checking…	Проверка…
+Checks can run with the window closed. The low space warning is set to {0}% free.	Проверки идут и при закрытом окне. Предупреждение появится, когда останется {0}% свободного места.
 Chomper	Шомпер
 Choose Add next to the typed paths to put them among the items to add.	Выберите Добавить рядом с введенными путями, чтобы добавить их в список элементов для добавления.
 Choose Both to show the share of the location in front and the share of the parent folder behind it.	Выберите И то, и другое, чтобы показать общий ресурс расположения перед ним и общий ресурс родительской папки за ним.
@@ -1106,7 +1108,7 @@ Only matching items are included. Enter words or a pattern, or turn on .* for a 
 Open	Открыть
 Open Optimize Drives	Открыть Оптимизация дисков
 Open SpaceTide	Открыть SpaceTide
-Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	Открыть SpaceTide
+Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	SpaceTide запускается вместе с Windows с обычными правами. Проверки по расписанию могут идти ещё до открытия окна.
 Open a chart before exporting it.	Откройте диаграмму перед ее экспортом.
 Open calendar	Открытый календарь
 Open current permissions and the option to copy the security descriptor	Открыть текущие разрешения и возможность копирования дескриптора безопасности

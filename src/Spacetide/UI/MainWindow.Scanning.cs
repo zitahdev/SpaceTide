@@ -598,6 +598,7 @@ namespace Spacetide.UI
                     string.Equals(progress.Live.PreferredPath, start, StringComparison.OrdinalIgnoreCase) && _liveTree.FindByPath(start) >= 0)
                     ShowScanLocation(page, _liveTree, start, chooseRoot: false);
                 var tree = await scanning;
+                if (opening != null) { tree.TrimWorkingSet(); TrimWorkingSet(); }
                 if (_browseLive && ReferenceEquals(AppState.I.Tree, _liveTree) && _liveTree != null)
                 {
                     var metric = _liveTree.Metric;

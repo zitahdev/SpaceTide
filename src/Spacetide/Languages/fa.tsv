@@ -21,6 +21,7 @@
 12 hours	12 ساعت
 24 hours	24 ساعت
 3 months	3 ماه
+3D pie	نمودار دایره‌ای سه‌بعدی
 6 hours	6 ساعت
 A balance between read speed and space saved.	یک تعادل بین سرعت خواندن و فضای ذخیره شده.
 A band is as wide as what it leads to is large	يه نوار به اندازه اي پهن هست که چيزي که بهش ميرسه بزرگ باشه
@@ -240,6 +241,7 @@ Checking the Windows change journal. You can keep using the current results.	ب�
 Checking where files will go	بررسی محلی که پرونده‌ها می‌روند
 Checking...	در حال بررسی...
 Checking…	در حال بررسی…
+Checks can run with the window closed. The low space warning is set to {0}% free.	بررسی‌ها با پنجرهٔ بسته ادامه دارند. هشدار در {0}٪ فضای آزاد نمایش داده می‌شود.
 Chomper	فشردن
 Choose Add next to the typed paths to put them among the items to add.	برای قرار دادن مسیرهای تایپ‌شده در میان عناصری که باید اضافه شوند ، در کنار آن‌ها گزینه افزودن را انتخاب کنید.
 Choose Both to show the share of the location in front and the share of the parent folder behind it.	هر دو را برای نمایش اشتراک مکان در جلو و اشتراک پوشۀ پدر در پشت آن ، برگزینید.
@@ -1106,7 +1108,7 @@ Only matching items are included. Enter words or a pattern, or turn on .* for a 
 Open	باز کردن
 Open Optimize Drives	باز کردن بهینه‌سازی درایوها
 Open SpaceTide	باز کردن SpaceTide
-Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	باز کردن SpaceTide
+Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	SpaceTide با دسترسی عادی همراه Windows آغاز می‌شود. اسکن‌های زمان‌بندی‌شده پیش از باز کردن پنجره هم اجرا می‌شوند.
 Open a chart before exporting it.	باز کردن یک نمودار قبل از صادرات آن.
 Open calendar	باز کردن تقویم
 Open current permissions and the option to copy the security descriptor	باز کردن مجوزهای جاری و گزینۀ رونوشت توصیف‌گر امنیت

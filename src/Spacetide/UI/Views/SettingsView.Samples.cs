@@ -1,8 +1,10 @@
 using System;
+using System.Linq;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Media;
 using Spacetide.Core;
 using Spacetide.UI.Controls;
 
@@ -114,24 +116,83 @@ namespace Spacetide.UI.Views
             return SampleBox("File list preview", row);
         }
 
+        // A static clock face per preview, drawn once. No timers or live controls.
+        sealed class ScanDial : FrameworkElement
+        {
+            readonly DateTime _at;
+            readonly Brush _ink;
+            public ScanDial(DateTime at, Brush ink)
+            {
+                _at = at;
+                _ink = ink;
+                Width = Height = 34;
+                FlowDirection = FlowDirection.LeftToRight;
+            }
+            protected override void OnRender(DrawingContext dc)
+            {
+                var center = new Point(17, 17);
+                Point At(double turns, double radius) => center + new Vector(Math.Sin(turns * 2 * Math.PI) * radius,
+                    -Math.Cos(turns * 2 * Math.PI) * radius);
+                var hand = new Pen(_ink, 2) { EndLineCap = PenLineCap.Round };
+                dc.PushOpacity(0.13);
+                dc.DrawEllipse(_ink, null, center, 17, 17);
+                dc.Pop();
+                var tick = new Pen(_ink, 1.2);
+                for (int i = 0; i < 12; i++)
+                    dc.DrawLine(tick, At(i / 12.0, i % 3 == 0 ? 12 : 14), At(i / 12.0, 15));
+                dc.DrawLine(hand, center, At(_at.TimeOfDay.TotalHours / 12, 6.5));
+                dc.DrawLine(hand, center, At(_at.Minute / 60.0, 10));
+                dc.DrawEllipse(_ink, null, center, 2, 2);
+            }
+        }
+
         static FrameworkElement ScheduleSample(ScanSchedule schedule)
         {
-            var row = new UniformGrid { Rows = 1 };
-            var after = DateTime.Now;
-            for (int i = 0; i < 3; i++)
+            var panel = new StackPanel();
+            DateTime now = DateTime.Now;
+            DateTime[] Following(DateTime next)
             {
-                var next = schedule.NextDue(after, after);
-                if (!next.HasValue) return null;
-                after = next.Value;
-                var column = new StackPanel();
-                var day = V.Text(after.ToString("ddd, MMM d"), "H3", brush: i == 0 ? V.Res("Accent2") : V.Res("Text"));
-                var time = V.Text(schedule.Time, "Sub");
-                time.Margin = V.Space(top: 2);
-                column.Children.Add(day);
-                column.Children.Add(time);
-                row.Children.Add(column);
+                var second = schedule.NextDue(next, next).Value;
+                return new[] { next, second, schedule.NextDue(second, second).Value };
             }
-            return SampleBox("Next three scheduled times", row);
+            var first = schedule.NextDue(now, now);
+            if (!first.HasValue) return null;
+            var times = Following(first.Value);
+            // Calendar schedules share a time. Intervals run on each location's own clock.
+            if (schedule.Kind == ScheduleKind.Every && !Settings.Disabled)
+            {
+                var locations = BackgroundTasks.Watched().Select(i => (i.Target, Due: BackgroundTasks.NextCheck(i, now)))
+                    .Where(item => item.Due.HasValue).OrderBy(item => item.Due).ToList();
+                if (locations.Count == 0) return null;
+                times = locations.SelectMany(item => Following(item.Due.Value)).Distinct().OrderBy(time => time).Take(3).ToArray();
+                foreach (var location in locations)
+                {
+                    var next = V.Text(ScanSet.Label(location.Target) + "   ·   " + location.Due.Value.ToString("g"), "Sub");
+                    next.TextWrapping = TextWrapping.Wrap;
+                    next.Margin = V.Space(top: 5);
+                    panel.Children.Add(next);
+                }
+            }
+            var row = new UniformGrid { Rows = 1 };
+            for (int i = 0; i < times.Length; i++)
+            {
+                var after = times[i];
+                var ink = i == 0 ? V.Res("Accent2") : V.Res("Text2");
+                var cell = new DockPanel { Margin = V.Space(top: 4, bottom: 4, right: 6) };
+                var clock = new ScanDial(after, ink);
+                clock.Margin = V.Space(right: 10);
+                cell.Children.Add(clock);
+                var column = new StackPanel();
+                var time = V.Text(schedule.Kind == ScheduleKind.Every ? after.ToString("HH:mm", System.Globalization.CultureInfo.InvariantCulture) : schedule.Time, size: 22, brush: ink, weight: FontWeights.SemiBold);
+                var day = V.Text(after.ToString("ddd, MMM d"), "Caption");
+                day.TextWrapping = TextWrapping.Wrap;
+                column.Children.Add(time);
+                column.Children.Add(day);
+                cell.Children.Add(column);
+                row.Children.Add(cell);
+            }
+            panel.Children.Insert(0, row);
+            return SampleBox("Next three scheduled times", panel);
         }
     }
 }

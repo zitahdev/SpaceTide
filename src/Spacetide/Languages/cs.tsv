@@ -21,6 +21,7 @@
 12 hours	12 hodin
 24 hours	24 hodin denně
 3 months	3 měsíce
+3D pie	3D výsečový graf
 6 hours	6 hodin
 A balance between read speed and space saved.	Rovnováha mezi rychlostí čtení a ušetřeným prostorem.
 A band is as wide as what it leads to is large	Kapela je tak široká, jak je velké to, k čemu vede
@@ -240,6 +241,7 @@ Checking the Windows change journal. You can keep using the current results.	Kon
 Checking where files will go	Kontrola, kam se soubory dostanou
 Checking...	Zkontrolovat dostupnost...
 Checking…	Kontrola…
+Checks can run with the window closed. The low space warning is set to {0}% free.	Kontroly pokračují i po zavření okna. Upozornění se zobrazí při {0} % volného místa.
 Chomper	Chomper
 Choose Add next to the typed paths to put them among the items to add.	Kliknutím na Přidat vedle zadaných cest je přidáte mezi položky, které chcete přidat.
 Choose Both to show the share of the location in front and the share of the parent folder behind it.	Chcete-li zobrazit sdílené umístění umístěné před tímto umístěním a sdílené úložiště nadřazené složky za ním, vyberte možnost Oba.
@@ -1106,7 +1108,7 @@ Only matching items are included. Enter words or a pattern, or turn on .* for a 
 Open	Otevřít
 Open Optimize Drives	Otevřete Optimalizovat disky
 Open SpaceTide	Otevřít SpaceTide
-Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	Otevřít SpaceTide
+Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	SpaceTide se spustí s Windows s běžnými právy. Naplánované kontroly mohou běžet už před otevřením okna.
 Open a chart before exporting it.	Před exportem graf otevřete.
 Open calendar	Otevřít kalendář
 Open current permissions and the option to copy the security descriptor	Otevření aktuálních oprávnění a možnost kopírování popisovače zabezpečení

@@ -28,7 +28,7 @@ namespace Spacetide.UI
 
     internal enum ChartPosition { Right, Bottom, Left, Top }
 
-    public enum ChartKind { Sunburst, Treemap, Icicle, Bars, Bubbles, Flow, Squares, Scatter, Cloud, Timeline, Sizes, Kinds, FolderMap, Pie }
+    public enum ChartKind { Sunburst, Treemap, Icicle, Bars, Bubbles, Flow, Squares, Scatter, Cloud, Timeline, Sizes, Kinds, FolderMap, Pie, Pie3D }
 
     /// <summary>What each chart is called, its icon, and what it is good for - one line, as the chart menu says it.</summary>
     public static class Charts
@@ -61,6 +61,7 @@ namespace Spacetide.UI
             C(ChartKind.Kinds, "Kinds", "IcKinds", "Space used by each file type."),
             C(ChartKind.FolderMap, "Folder map", "IcFolderMap", "Nested folders by size, with a color for each level"),
             C(ChartKind.Pie, "Pie", "IcSlice", "Compare files and folders at one level by their share of space."),
+            C(ChartKind.Pie3D, "3D pie", "IcPie3D", "See each item’s share of the folder as a slice of a raised pie."),
         };
 
         public static Info Of(ChartKind kind) => All[(int)kind];
@@ -271,6 +272,15 @@ namespace Spacetide.UI
         public DateTime ScheduleSince;
         /// <summary>The scheduled scans are of every drive of this PC, not only of what was scanned last.</summary>
         public bool ScheduleAllDrives;
+        // Selected drives are an exclusive scope. Keep both the letter and volume identity:
+        // an unplugged disk's replacement must never be scanned under its old schedule.
+        public bool ScheduleSelected;
+        public readonly Dictionary<char, string> ScheduleVolumes = new Dictionary<char, string>();
+        internal bool WatchesDrive(char letter)
+        {
+            return ScheduleVolumes.TryGetValue(letter, out string id) && !string.IsNullOrEmpty(id) &&
+                string.Equals(id, VolumeInfo.VolumeName(letter), StringComparison.OrdinalIgnoreCase);
+        }
         /// <summary>The schedule of earlier versions - every 1, 6 or 24 hours, 0 = never - as part of the one above.</summary>
         public int CheckEveryHours
         {
@@ -464,6 +474,10 @@ namespace Spacetide.UI
                     if (map.TryGetValue("TaskAnimation", out var animation) && Enum.TryParse(animation, out TaskAnimation style) &&
                         Enum.IsDefined(typeof(TaskAnimation), style)) s.Animation = style;
                     s.ScheduleAllDrives = Bool(map, "ScheduleAllDrives", false);
+                    s.ScheduleSelected = Bool(map, "ScheduleSelected", false);
+                    for (char drive = 'A'; drive <= 'Z'; drive++)
+                        if (map.TryGetValue("ScheduleVolume." + drive, out var id) && id.Length > 0)
+                            s.ScheduleVolumes[drive] = id;
                     if (map.TryGetValue("ScheduleSince", out var since) && long.TryParse(since, NumberStyles.Integer, CultureInfo.InvariantCulture, out long sinceTicks) &&
                         sinceTicks > 0 && sinceTicks < DateTime.MaxValue.Ticks) s.ScheduleSince = new DateTime(sinceTicks);
                     int low = Int(map, "LowSpacePercent", 10);
@@ -712,6 +726,8 @@ namespace Spacetide.UI
                 W("ProgressStyle", ProgressStyle);
                 W("Schedule", Schedule);
                 W("ScheduleAllDrives", ScheduleAllDrives);
+                W("ScheduleSelected", ScheduleSelected);
+                foreach (var drive in ScheduleVolumes) W("ScheduleVolume." + drive.Key, drive.Value);
                 W("ScheduleSince", ScheduleSince.Ticks);
                 W("AlertGB", AlertGB);
                 if (LowSpacePercent != 10) W("LowSpacePercent", LowSpacePercent);

@@ -39,13 +39,16 @@
             else if (!keys.SequenceEqual(labels.Keys))
                 throw new InvalidDataException("Translation keys do not match in " + source.ItemSpec);
 
+            // Keep short labels together within Deflate's window. The stable ordering
+            // is identical for the shared English keys and every translation.
+            var ordered = keys.OrderBy(key => key.Length / 38);
             string language = Path.GetFileNameWithoutExtension(source.ItemSpec);
             foreach (string code in first ? new[] { "en", language } : new[] { language })
             {
                 using (var file = File.Create(Path.Combine(Destination, code + ".deflate")))
                 using (var zip = new DeflateStream(file, CompressionLevel.Optimal))
                 using (var writer = new StreamWriter(zip, new UTF8Encoding(false)))
-                    foreach (string key in keys)
+                    foreach (string key in ordered)
                     {
                         // Empty lines stand for unchanged labels, already present in the shared key stream.
                         if (code == "en") writer.Write(key);

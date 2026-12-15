@@ -153,7 +153,16 @@ namespace Spacetide.UI
                 {
                     if (!button.IsVisible) { report.Add($"---- {name}: not on the page"); continue; }
                     var menu = await Press(button);
-                    Measure(name, button, CardIn(menu), button == page.ExportBtn ? "over" : "under");
+                    var card = CardIn(menu);
+                    // In the stacked layout the chart selector can be too tall for the lower pane.
+                    bool above = button == page.ExportBtn;
+                    if (button == page.ViewMore && card != null)
+                    {
+                        var room = Screen(this);
+                        var anchor = Screen(button);
+                        above = room.Bottom - anchor.Bottom < Math.Min(Screen(card).Height + 2 * ButtonMenu.Gap * scale.DpiScaleY, anchor.Top - room.Top);
+                    }
+                    Measure(name, button, card, above ? "over" : "under");
                     if (name == "Tree options" && menu != null)
                     {
                         var units = menu.Items.OfType<MenuItem>().Single(i => Equals(i.Header, "Units"));
@@ -182,6 +191,16 @@ namespace Spacetide.UI
                     if (menu != null) menu.IsOpen = false;
                     await Settle();
                 }
+                // Also require the chart selector to open below the button with the chart above the tree.
+                void PositionChart(string label) => page.LayoutMenu().Items.OfType<MenuItem>()
+                    .Single(i => Equals(i.Header, Words.Get(label))).RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+                PositionChart("Above tree");
+                await Settle();
+                var charts = await Press(page.ViewMore);
+                Measure("Charts above tree", page.ViewMore, CardIn(charts), "under");
+                if (charts != null) charts.IsOpen = false;
+                PositionChart("Below tree");
+                await Settle();
                 var edge = new ContextMenu { PlacementTarget = page.ExportBtn };
                 var row = new MenuItem { Header = "Formats" };
                 row.Items.Add(new MenuItem { Header = "Image" });

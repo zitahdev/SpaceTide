@@ -520,7 +520,7 @@ namespace Spacetide.UI.Views
 
 #if TESTS
         internal bool ChartsOnlyForTest => _room != ChartRoom.Page;
-        internal MenuItem ChartsOnlyMenuForTest() => ChartSettingsMenu().Items.OfType<MenuItem>().Single(m => Equals(m.Header, "Hide folder list and navigation"));
+        internal MenuItem ChartsOnlyMenuForTest() => ChartSettingsMenu().Items.OfType<MenuItem>().Single(m => Equals(m.Header, Words.Get("Hide folder list and navigation")));
         internal int PanelCountForTest => _panels.Count;
         internal IFolderChart PanelChartForTest(int i) => _panels[i].Chart;
         internal ChartKind PanelKindForTest(int i) => _panels[i].Kind;

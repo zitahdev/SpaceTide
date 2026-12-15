@@ -2567,6 +2567,22 @@ namespace Spacetide.UI
                 schedule &= Says().Contains("Upcoming scans in local time") && Descendants<TextBlock>(page)
                     .Count(t => t.IsVisible && t.Text == Settings.Current.Schedule.Time) == 3;
                 await Capture(Path.Combine(dir, "settings-monthly.png"));
+                Toggle("Start in the tray at sign-in").IsChecked = true;
+                await Idle();
+                schedule &= Settings.Current.StartInTray && Settings.Current.TrayMode;
+                Toggle("Keep running in the system tray").IsChecked = false;
+                await Idle();
+                schedule &= !Settings.Current.StartInTray && !Settings.Current.TrayMode;
+                Mode("Interval").IsChecked = true;
+                await Idle();
+                Mode("6 hours").IsChecked = true;
+                await Idle();
+                schedule &= Settings.Current.Schedule.Hours == 6 && Says().Contains("Upcoming scans in local time");
+                Mode("Selected drives").IsChecked = true;
+                await Idle();
+                schedule &= Settings.Current.ScheduleSelected && !Settings.Current.ScheduleAllDrives;
+                Mode("Saved locations").IsChecked = true;
+                await Idle();
                 Descendants<Button>(page).Single(b => b.IsVisible && Equals(b.Content, "Tray settings")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 await Idle();
                 schedule &= Nav("general").IsChecked == true && Says().Contains("Keep running in the system tray");
@@ -3009,6 +3025,14 @@ namespace Spacetide.UI
                 {
                     Settings.Current.Schedule = ScanSchedule.Parse(picturedSchedule);
                     Settings.Current.ScheduleAllDrives = true;
+                    if (demo && Arg("--schedule-drives") is string letters)
+                    {
+                        Settings.Current.ScheduleAllDrives = false;
+                        Settings.Current.ScheduleSelected = true;
+                        Settings.Current.TrayMode = Settings.Current.StartInTray = true;
+                        foreach (var disk in HomeView.FakeDrives.Where(item => letters.Contains(item.Letter)))
+                            Settings.Current.ScheduleVolumes[disk.Letter] = "sample-" + disk.Letter;
+                    }
                 }
                 string scan = Arg("--scan");
                 if (Arg("--folds-open") != null) Views.V.OpenAllFolds = true;   // every "more settings" open, to see what is under them

@@ -17,25 +17,28 @@ namespace Spacetide.UI.Views
         int _pageSize;
         const string Title = "Scan history";
         int _offset;
+        readonly bool _scheduledOnly;
 
-        ScanHistoryDialog(Window window, int pageSize)
+        ScanHistoryDialog(Window window, int pageSize, bool scheduledOnly)
         {
+            _scheduledOnly = scheduledOnly;
             _pageSize = pageSize;
             InitializeComponent();
             Pages.Turn += async direction => await Load(_offset + direction * _pageSize);
             HeaderHost.Content = Dialogs.Header(window.Title, window.Close);
         }
 
-        internal static async Task Toggle(Window owner)
+        internal static async Task Toggle(Window owner, bool scheduledOnly = false)
         {
-            var open = owner.OwnedWindows.OfType<Window>().FirstOrDefault(w => w.Title == Title);
+            string title = scheduledOnly ? Words.Get(ScanHistory.Scheduled) + " · " + Words.Get(Title) : Title;
+            var open = owner.OwnedWindows.OfType<Window>().FirstOrDefault(w => w.Title == title);
             if (open != null) { open.Close(); return; }
 
             int pageSize = Settings.Current.PageSize(PagedList.ScanHistory);
-            var firstPage = ReadPage(0, pageSize);
-            var window = Dialogs.NewWindow(owner, Title);
+            var firstPage = ReadPage(0, pageSize, scheduledOnly);
+            var window = Dialogs.NewWindow(owner, title);
             double scale = MainWindow.UiScale;
-            var view = new ScanHistoryDialog(window, pageSize)
+            var view = new ScanHistoryDialog(window, pageSize, scheduledOnly)
             {
                 Width = Math.Min(760, SystemParameters.WorkArea.Width / scale - 80),
                 Height = Math.Min(500, SystemParameters.WorkArea.Height / scale - 80),
@@ -62,7 +65,7 @@ namespace Spacetide.UI.Views
             {
                 Day = entry.Start == default ? "Date unavailable" : entry.Start.ToString("D"),
                 Time = entry.Start == default ? "" : entry.Start.ToString("T"),
-                Kind = entry.Kind ?? "Scan",
+                Kind = entry.Kind == ScanHistory.Scheduled ? Words.Get(entry.Kind) : entry.Kind ?? "Scan",
                 Target = ScanSet.Describe(entry.Target),
                 Detail = entry.Detail ?? "",
                 entry.Status,
@@ -72,7 +75,7 @@ namespace Spacetide.UI.Views
             };
         }
 
-        static Task<List<ScanHistory.Entry>> ReadPage(int offset, int pageSize) => Task.Run(() => ScanHistory.Read(offset, pageSize + 1));
+        static Task<List<ScanHistory.Entry>> ReadPage(int offset, int pageSize, bool scheduledOnly) => Task.Run(() => ScanHistory.Read(offset, pageSize + 1, scheduledOnly));
 
         async Task Load(int offset, Task<List<ScanHistory.Entry>> reading = null)
         {
@@ -87,7 +90,7 @@ namespace Spacetide.UI.Views
             Footer.IsEnabled = false;
             try
             {
-                var entries = await (reading ?? ReadPage(offset, size));
+                var entries = await (reading ?? ReadPage(offset, size, _scheduledOnly));
                 if (Window.GetWindow(this)?.IsVisible != true) return;
                 var rows = entries.Take(size).Select(Row).ToArray();
                 var view = new ListCollectionView(rows);

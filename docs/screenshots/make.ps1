@@ -49,6 +49,8 @@ try {
     Shot 'explore-treemap'        @('--view', 'explore', '--treemap', '--folder', '"C:\Users\Alex"', '--select', '"C:\Users\Alex\Videos"')
     Shot 'explore-treemap-light'  @('--view', 'explore', '--treemap', '--theme', 'light', '--chart-beside', '--folder', '"C:\Users\Alex"', '--select', '"C:\Users\Alex\Videos"')
     Shot 'explore-pie'            @('--view', 'explore', '--chart', 'pie')
+    Shot 'explore-pie3d'          @('--view', 'explore', '--chart', 'Pie3D', '--enlarge')
+    Shot 'schedule'               @('--view', 'settings', '--section', 'schedule', '--schedule', '"every 6"', '--schedule-drives', 'CD')
     Shot 'explore-classic'        @('--view', 'explore', '--theme', 'classicdark', '--action', 'classic-treemap')
     Shot 'appearance'             @('--view', 'settings', '--theme', 'classic', '--section', 'appearance')
     Shot 'explore-folder-map'     @('--view', 'explore', '--chart', 'foldermap')

@@ -21,6 +21,7 @@
 12 hours	12 jam
 24 hours	24 jam
 3 months	3 bulan
+3D pie	Carta pai 3D
 6 hours	6 jam
 A balance between read speed and space saved.	Seimbangan antara kelajuan bacaan dan ruang yang disimpan.
 A band is as wide as what it leads to is large	Sebuah pita adalah selebar apa yang ia membawa kepada adalah besar
@@ -240,6 +241,7 @@ Checking the Windows change journal. You can keep using the current results.	Men
 Checking where files will go	Memeriksa ke mana fail akan pergi
 Checking...	Memeriksa...
 Checking…	Memeriksa…
+Checks can run with the window closed. The low space warning is set to {0}% free.	Semakan diteruskan walaupun tetingkap ditutup. Amaran muncul apabila ruang kosong tinggal {0}%.
 Chomper	Chomper
 Choose Add next to the typed paths to put them among the items to add.	Pilih Tambah di sebelah laluan yang ditakrifkan untuk meletakkannya di antara item untuk ditambah.
 Choose Both to show the share of the location in front and the share of the parent folder behind it.	Pilih Kedua-dua untuk memaparkan kongsi lokasi di hadapan dan kongsi folder induk di belakangnya.
@@ -1106,7 +1108,7 @@ Only matching items are included. Enter words or a pattern, or turn on .* for a 
 Open	Buka
 Open Optimize Drives	Buka Optimumkan Pemacu
 Open SpaceTide	Buka SpaceTide
-Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	Buka SpaceTide
+Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	SpaceTide bermula bersama Windows dengan keizinan biasa. Imbasan berjadual boleh berjalan sebelum tetingkap dibuka.
 Open a chart before exporting it.	Buka carta sebelum mengeksportnya.
 Open calendar	Buka kalendar
 Open current permissions and the option to copy the security descriptor	Buka keizinan semasa dan pilihan untuk menyalin penghuraian keselamatan

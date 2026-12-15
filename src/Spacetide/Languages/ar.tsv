@@ -21,6 +21,7 @@
 12 hours	12 ساعة
 24 hours	24 ساعة
 3 months	3 أشهر
+3D pie	مخطط دائري ثلاثي الأبعاد
 6 hours	6 ساعات
 A balance between read speed and space saved.	توازن بين سرعة القراءة والمساحة الموفرة.
 A band is as wide as what it leads to is large	النطاق واسع بقدر ما يؤدي إليه من اتساع
@@ -240,6 +241,7 @@ Checking the Windows change journal. You can keep using the current results.	ي�
 Checking where files will go	التحقق من المكان الذي ستذهب إليه الملفات
 Checking...	أتحقق...
 Checking…	أتحقق…
+Checks can run with the window closed. The low space warning is set to {0}% free.	تستمر الفحوص بعد إغلاق النافذة. يظهر تنبيه عند بقاء {0}% من المساحة.
 Chomper	تشومبير
 Choose Add next to the typed paths to put them among the items to add.	اختر إضافة بجانب المسارات المطبوعة لوضعها بين البنود التي ستضاف.
 Choose Both to show the share of the location in front and the share of the parent folder behind it.	اختار كلاهما لإظهار تقاسم الموقع في الأمام وتقاسم المجلد الأم خلفه.
@@ -1106,7 +1108,7 @@ Only matching items are included. Enter words or a pattern, or turn on .* for a 
 Open	مفتوح
 Open Optimize Drives	افتح تحسين محركات الأقراص
 Open SpaceTide	فتح SpaceTide
-Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	مفتوح SpaceTide
+Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	يبدأ SpaceTide مع Windows بأذونات عادية ويُجري الفحوص المجدولة قبل فتح النافذة.
 Open a chart before exporting it.	افتح الرسم البياني قبل تصديره.
 Open calendar	جدول زمني مفتوح
 Open current permissions and the option to copy the security descriptor	فتح الأذون الحالية وخيار نسخ الموجز الأمني

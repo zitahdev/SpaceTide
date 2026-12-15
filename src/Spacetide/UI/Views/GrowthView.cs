@@ -124,6 +124,14 @@ namespace Spacetide.UI.Views
             history.Margin = V.Space(left: 14);
             DockPanel.SetDock(history, Dock.Right);
             heading.Children.Add(history);
+            var schedule = V.Button(Words.Get("Scheduled scans"), (s, e) =>
+            {
+                main.ShowView("settings");
+                main.GetView<SettingsView>("settings").ShowCategory("schedule");
+            }, "LinkButton", "IcCalendar");
+            schedule.VerticalAlignment = VerticalAlignment.Center;
+            DockPanel.SetDock(schedule, Dock.Right);
+            heading.Children.Add(schedule);
             heading.Children.Add(V.Text(Words.Get("Changes over time"), "H1"));
             _page.Children.Add(heading);
             var sub = V.Text(Words.Get("Compare folder sizes between scans or see which files changed recently."), "Sub");

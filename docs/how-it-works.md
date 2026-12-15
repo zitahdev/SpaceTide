@@ -2957,6 +2957,48 @@ large blocks. Run again 13 minutes later through the page's own button (with the
 9.7 s: a drive's figures move by a tenth from run to run with what else the PC does, so compare tests made in the
 same conditions. The fixtures' short test (64 MB, 0.15 s a step) on the same drive gave 7,123 and 6,971 MB/s.
 
+## Scheduling and memory in 1.4.0
+
+The schedule and preview use the same next-due calculation. The tray timer reads the clock once a
+minute and revisits watched drives when due, when settings change or after at most 15 minutes.
+A late check runs once. A selected drive is matched by letter and volume identity when available.
+The scheduler uses the normal scan and refresh paths. If there is no usable journal, it can read the
+previous usage from the cache header without unpacking an entire old tree before scanning again.
+Closing to the tray releases the displayed tree. The scheduled history index is the set of
+scheduled run files in the existing scan log. A check with unchanged usage still gets a timestamp.
+The Changes highlight travels over the original line once and stops when hidden.
+
+For direct launches the first static view uses software rendering. User input enables acceleration
+and background preparation of methods. This defers some work to first interaction. A large treemap
+can put temporary layout data in file-backed mappings, so a drop in private commit does not mean
+the same drop in total RAM. Cache name tables grow with distinct names and smaller saves limit
+concurrent packing. There is no new runtime or chart library. The unsigned full program went from
+3,760,128 to 3,769,856 bytes, including the schedule, new chart and translations.
+
+### Developer checks on 15 December 2026
+
+On the same Windows 11 desktop we alternated 1.3.3 and 1.4.0 developer copies on an NTFS folder
+of 250,000 files and 5,100 folders. Values below are medians of three processes per version.
+Enumeration includes three runs per process. Timings vary with disk caches and other activity.
+
+| Check | 1.3.3 | 1.4.0 |
+| --- | ---: | ---: |
+| Directory enumeration, nine runs | 58 ms | 52 ms |
+| Write / read saved scan | 38 / 20 ms | 38 / 20 ms |
+| Reopen, first display / saved results ready | 254 / 377 ms | 259 / 393 ms |
+| Private working set after collection | 62.5 MiB | 49.3 MiB |
+| Live managed heap / file-backed arenas | 17.2 / 9.2 MiB | 9.9 / 18.2 MiB |
+| Background check, unchanged / updated | 890 / 43 ms | 872 / 48 ms |
+| Sample treemap, first / repeat draw | 2 / 4 ms | 2 / 2 ms |
+
+The cache comparison checked all 255,101 entries and 2,000 random paths. The 2 million record
+in-memory MFT test took 174 and 160 ms respectively (best repeat). On a SATA hard disk the
+400,000-record generated index took 1,626 and 1,638 ms for dense reads, 1,679 and 1,690 ms
+for sparse reads. Each result matched the in-memory scan. There is no measured hard disk speedup.
+The tray test held no scan arenas while hidden and measured 38.1 MiB private working set
+(131.8 MiB private commit) after closing the window. These developer checks are separate from
+the [signed desktop applications](benchmarks.md#desktop-scan-times).
+
 ## The program itself
 
 ### Compress and Sparsify

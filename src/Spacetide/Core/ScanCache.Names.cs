@@ -39,7 +39,7 @@ namespace Spacetide.Core
             var result = new SharedNamesResult();
             if (n == 0) return result;
 
-            bool large = n >= 500_000;
+            bool large = n >= 65_536;
             var firstBuf = new NativeScratch<int>(n, preferFileBacked: large);
             try
             {
@@ -124,6 +124,11 @@ namespace Spacetide.Core
                         int* byGroup = (int*)byGroupInt;
                         int lo = groupStart[g], hi = groupStart[g + 1], size = 64;
                         while (size < 2 * (hi - lo)) size <<= 1;
+                        // A skewed group can contain millions of repetitions of a few names.
+                        // Grow on distinct insertions, keeping the common small table reusable.
+                        int capacity = size;
+                        if (n < 500_000 || size > 16384) size = Math.Min(size, 1024);
+                        int used = 0;
                         if (table.Length < size) table = new long[size];
                         else Array.Clear(table, 0, size);
                         int mask = size - 1;
@@ -144,6 +149,21 @@ namespace Spacetide.Core
                                 if (seen == 0)
                                 {
                                     table[slot] = mine;
+                                    if (++used == size / 2 && size < capacity)
+                                    {
+                                        var old = table;
+                                        table = new long[size * 2];
+                                        mask = table.Length - 1;
+                                        for (int j = 0; j < size; j++)
+                                        {
+                                            long entry = old[j];
+                                            if (entry == 0) continue;
+                                            int next = (int)entry & mask;
+                                            while (table[next] != 0) next = (next + 1) & mask;
+                                            table[next] = entry;
+                                        }
+                                        size *= 2;
+                                    }
                                     first[i] = i;
                                     break;
                                 }

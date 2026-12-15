@@ -21,6 +21,7 @@
 12 hours	12시간
 24 hours	24시간
 3 months	3개월
+3D pie	3D 원형 차트
 6 hours	6시간
 A balance between read speed and space saved.	읽기 속도와 저장 공간 사이의 균형.
 A band is as wide as what it leads to is large	밴드는 그것이 이끄는 것만큼 넓습니다.
@@ -240,6 +241,7 @@ Checking the Windows change journal. You can keep using the current results.	Win
 Checking where files will go	파일이 어디로 가는지 확인
 Checking...	검사 중...
 Checking…	검사 중…
+Checks can run with the window closed. The low space warning is set to {0}% free.	창을 닫아도 확인을 계속합니다. 여유 공간이 {0}%가 되면 경고합니다.
 Chomper	초퍼
 Choose Add next to the typed paths to put them among the items to add.	입력한 경로 옆에 있는 추가 를 선택하여 추가할 항목에 추가합니다.
 Choose Both to show the share of the location in front and the share of the parent folder behind it.	모두를 선택하여 앞쪽 위치의 공유와 그 뒤에 있는 부모 폴더의 공유를 표시합니다.
@@ -1106,7 +1108,7 @@ Only matching items are included. Enter words or a pattern, or turn on .* for a 
 Open	열기
 Open Optimize Drives	드라이브 최적화 열기
 Open SpaceTide	열기 SpaceTide
-Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	열기 SpaceTide
+Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	Windows 시작 시 일반 권한으로 SpaceTide를 실행합니다. 창을 열기 전에도 예약 검사가 실행됩니다.
 Open a chart before exporting it.	보내기 전에 차트를 여십시오.
 Open calendar	달력 열기
 Open current permissions and the option to copy the security descriptor	현재 권한 열기 및 보안 기술자 복사 옵션

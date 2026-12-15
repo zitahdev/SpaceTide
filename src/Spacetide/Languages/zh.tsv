@@ -21,6 +21,7 @@
 12 hours	12小时
 24 hours	24小时
 3 months	3个月
+3D pie	三维饼图
 6 hours	6小时
 A balance between read speed and space saved.	读取速度和节省空间之间的平衡。
 A band is as wide as what it leads to is large	一个带的宽度等于它导致的大小
@@ -240,6 +241,7 @@ Checking the Windows change journal. You can keep using the current results.	检
 Checking where files will go	检查文件将去哪里
 Checking...	正在检查...
 Checking…	正在检查…
+Checks can run with the window closed. The low space warning is set to {0}% free.	关闭窗口后仍会继续检查。可用空间降至 {0}% 时会发出警告。
 Chomper	尚佩尔
 Choose Add next to the typed paths to put them among the items to add.	选择键入的路径旁边的添加 ,将它们放在要添加的项目中。
 Choose Both to show the share of the location in front and the share of the parent folder behind it.	选择两者 显示前面位置的共享和后面父文件夹的共享。
@@ -1106,7 +1108,7 @@ Only matching items are included. Enter words or a pattern, or turn on .* for a 
 Open	开放
 Open Optimize Drives	打开优化驱动器
 Open SpaceTide	开放 SpaceTide
-Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	开放 SpaceTide
+Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	以普通权限随 Windows 启动 SpaceTide。打开窗口前即可运行定时扫描。
 Open a chart before exporting it.	在导出图表之前打开它。
 Open calendar	开放日历
 Open current permissions and the option to copy the security descriptor	打开当前权限和复制安全描述符的选项

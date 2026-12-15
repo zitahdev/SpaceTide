@@ -273,10 +273,10 @@ namespace Spacetide.UI
 
         Task _quietFinished = Task.CompletedTask;
 
-        Task UpdateBehindThePage(FileTree t, string age, System.Diagnostics.Stopwatch sw, bool fastScan, ScanOptions manualOptions = null) =>
-            _quietFinished = RunSavedScanUpdate(t, age, sw, fastScan, manualOptions);
+        Task UpdateBehindThePage(FileTree t, string age, System.Diagnostics.Stopwatch sw, bool fastScan, ScanOptions manualOptions = null, bool scheduled = false) =>
+            _quietFinished = RunSavedScanUpdate(t, age, sw, fastScan, manualOptions, scheduled);
 
-        async Task RunSavedScanUpdate(FileTree t, string age, System.Diagnostics.Stopwatch sw, bool fastScan, ScanOptions manualOptions)
+        async Task RunSavedScanUpdate(FileTree t, string age, System.Diagnostics.Stopwatch sw, bool fastScan, ScanOptions manualOptions, bool scheduled)
         {
             using var turn = manualOptions == null ? ScheduleWork("home", "Check " + ScanSet.Label(t.Target), resource: WorkResource.LiveBrowser) : null;
             if (turn != null && (!await turn.Ready || !ReferenceEquals(t, AppState.I.Tree) || IsClosed)) return;
@@ -286,13 +286,15 @@ namespace Spacetide.UI
             _quietUpdate = true;
             UpdateStatus();
             int versionBefore = t.Version;
-            var opts = manualOptions ?? Settings.Current.ScanOptionsFor(fastScan && !string.IsNullOrEmpty(t.RequestedPath) ? t.RequestedPath : t.RootPath);
+            var opts = manualOptions ?? Settings.Current.ScanOptionsFor(scheduled && !t.IsSet ? t.RootPath :
+                fastScan && !string.IsNullOrEmpty(t.RequestedPath) ? t.RequestedPath : t.RootPath);
             if (manualOptions == null) opts.UseSavedDriveIndex = t.IsSet && Settings.Current.ReopenLastScan;
 #if TESTS
             if (FullUpdateForTest) opts.UseSavedDriveIndex = false;
 #endif
             if (string.Equals(t.RootPath, opts.Path, StringComparison.OrdinalIgnoreCase)) opts.LimitToFolder = true;
-            opts.HistoryName = manualOptions == null ? "Background drive check" : "Check saved scan";
+            opts.HistoryName = scheduled ? null : manualOptions == null ? "Background drive check" : "Check saved scan";
+            using var run = scheduled ? new ScanHistory.BackgroundRun(ScanHistory.Scheduled, t.Target) : null;
             if (t.IsSet) opts.PreviousSet = t;
             opts.Background = true;   // the window stays first in line for the processor
             FileTree fresh = null;
@@ -324,7 +326,7 @@ namespace Spacetide.UI
                     if (FullUpdateForTest) tryFastRefresh = false;
 #endif
                     if (opts.KeepRefreshState && !t.IsSet && (tryFastRefresh ||
-                        (manualOptions != null && t.FileId != null && t.JournalId != 0 && (opts.Method == ScanMethod.Enumerate || !FastScanOn))))
+                        ((manualOptions != null || scheduled) && t.FileId != null && t.JournalId != 0 && (opts.Method == ScanMethod.Enumerate || !FastScanOn))))
                     {
                         var updated = ScanEngine.Refresh(t, opts, progress, cts.Token, out _);
                         if (updated != null) return updated;
@@ -336,6 +338,12 @@ namespace Spacetide.UI
             catch (OperationCanceledException) { }
             catch (ScanUnavailableException ex) { unavailable = ex.Message; }
             catch (Exception ex) { App.WriteCrash("refresh saved scan", ex); }
+            if (run != null)
+            {
+                string result = cts.IsCancellationRequested ? "Stopped" : unavailable != null ? "Unavailable" :
+                    fresh == null ? "Failed" : fresh.MissingParts.Length > 0 ? "Partial" : "Completed";
+                await run.FinishAsync(result, fresh != null ? ScanHistory.Summary(fresh) : unavailable ?? progress.Phase);
+            }
             EndCheckFooter(progress);
             if (manualOptions == null) ShowToolActivity(GetView("home"), "home", null, operation: "saved-check");
             Mark("rescanned");
@@ -348,7 +356,8 @@ namespace Spacetide.UI
             sw.Stop();
             _refreshing = false;
             _quietUpdate = false;
-            if (fresh != null && t.Version == versionBefore && (manualOptions != null || !ReferenceEquals(fresh, t)))
+            if (scheduled && ReferenceEquals(fresh, t) && t.Version == versionBefore) t.ScannedAt = DateTime.Now;
+            if (fresh != null && t.Version == versionBefore && (scheduled || manualOptions != null || !ReferenceEquals(fresh, t)))
                 QueueScanHistory(fresh, progress.Live);
             if (manualOptions == null && fresh?.MissingParts.Length > 0 && t.MissingParts.Length == 0)
             {

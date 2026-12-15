@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using Spacetide.Core;
@@ -109,7 +111,7 @@ namespace Spacetide.UI.Views
                     Choice("scheduleevery", schedule.Hours, v =>
                     {
                         schedule.Hours = v;
-                        ScheduleChanged(rebuild: false);
+                        ScheduleChanged();
                     }, (Words.Get("1 hour"), 1), (Words.Get("6 hours"), 6), (Words.Get("12 hours"), 12), (Words.Get("24 hours"), 24))));
             else if (schedule.Kind == ScheduleKind.Daily)
                 scheduled.Add(Row("Scan time", "Use this PC's local time.", TimeBox()));
@@ -148,29 +150,95 @@ namespace Spacetide.UI.Views
                 scheduled.Add(Row("Day and time", "In shorter months, use the last day of the month.", Line(Word("Day"), dayBox, Word("at"), TimeBox())));
             }
             if (!schedule.IsOff)
-                scheduled.Add(Row("Locations to check",
+            {
+                scheduled.Add(Row("Locations to check", S.ScheduleSelected ? "Selected drives" :
                     "Check the last scan and saved groups from Overview. “Include all drives” also checks each drive separately.",
-                    Choice("scheduleall", S.ScheduleAllDrives, v =>
+                    Choice("scheduleall", S.ScheduleSelected ? 2 : S.ScheduleAllDrives ? 1 : 0, v =>
                     {
-                        S.ScheduleAllDrives = v;
-                        ScheduleChanged(rebuild: false);
-                    }, (Words.Get("Saved locations"), false), (Words.Get("Include all drives"), true))));
+                        S.ScheduleAllDrives = v == 1;
+                        S.ScheduleSelected = v == 2;
+                        ScheduleChanged();
+                    }, (Words.Get("Saved locations"), 0), (Words.Get("Include all drives"), 1), (Words.Get("Selected drives"), 2))));
+                if (S.ScheduleSelected)
+                    scheduled.Add(Wide("Selected drives", DriveChoices(() => ScheduleChanged())));
+                // The search already includes these controls from General and History.
+                if (!_searched)
+                    scheduled.Add(Row("Record every scan", "Save a snapshot of folder sizes after each scan so you can compare them on the Changes page.",
+                        Toggle(S.KeepHistory, v => S.KeepHistory = v)));
+            }
+            if (!_searched)
+            {
+                scheduled.Add(TrayChoice());
+                scheduled.Add(SignInChoice());
+                scheduled.Add(Row("Scan history", "Scheduled scans", V.Button(Words.Get("Scan history"),
+                    async (s, e) => await ScanHistoryDialog.Toggle(_main, scheduledOnly: true), null, "IcHistory")));
+            }
             scheduled.Add(Row("System tray and alerts", S.TrayMode
-                ? $"Checks can run with the window closed. The low space warning is set to {S.LowSpacePercent}% free."
+                ? string.Format(Words.Get("Checks can run with the window closed. The low space warning is set to {0}% free."), S.LowSpacePercent)
                 : "Closing the window stops scheduled checks. Turn on the system tray to keep checking and get low space warnings.",
                 V.Button(Words.Get("Tray settings"), (s, e) => ShowCard("general", "Background work"))));
-            page.Children.Add(Section("IcCalendar", "Scan schedule", scheduled));
-            if (!_searched && schedule.Kind is ScheduleKind.Daily or ScheduleKind.Weekly or ScheduleKind.Monthly)
+            if (!_searched && !schedule.IsOff)
             {
                 var sample = ScheduleSample(schedule);
                 if (sample != null)
                 {
                     var heading = V.Text(Words.Get("Upcoming scans in local time"), "H3");
-                    heading.Margin = V.Space(top: 18);
+                    heading.Margin = V.Space(top: 10);
                     page.Children.Add(heading);
                     page.Children.Add(sample);
                 }
             }
+            page.Children.Add(Section("IcCalendar", "Scan schedule", scheduled));
+        }
+
+        FrameworkElement DriveChoices(Action changed)
+        {
+            var drives = new WrapPanel();
+            var settings = S;
+            drives.Loaded += async (s, e) =>
+            {
+                if (drives.Children.Count > 0) return;
+                // A slow or sleeping device must not block Settings. Only probe when the picker is open.
+                (char Letter, string DisplayName, string Id)[] found;
+                try
+                {
+#if TESTS
+                    if (HomeView.FakeDrives != null)
+                        found = HomeView.FakeDrives.Select(d => (d.Letter, d.DisplayName, "sample-" + d.Letter)).ToArray();
+                    else
+#endif
+                        found = await Task.Run(() => ScanSet.LocalDrives().Select(d =>
+                            (d.Letter, d.DisplayName, VolumeInfo.VolumeName(d.Letter))).ToArray());
+                }
+                catch (Exception ex)
+                {
+                    App.WriteCrash("reading drives for scheduled scans", ex);
+                    drives.Children.Add(V.Text(Words.Get("Unavailable"), "Caption"));
+                    return;
+                }
+                if (!drives.IsLoaded || settings != S || drives.Children.Count > 0) return;
+                void Add(char letter, string label, string id, bool selected)
+                {
+                    var box = new CheckBox { Content = label, IsChecked = selected, IsEnabled = id != null,
+                        Margin = V.Space(top: 4, right: 18, bottom: 6) };
+                    box.Click += (sender, args) =>
+                    {
+                        if (box.IsChecked == true) settings.ScheduleVolumes[letter] = id;
+                        else settings.ScheduleVolumes.Remove(letter);
+                        changed();
+                    };
+                    drives.Children.Add(box);
+                }
+                if (found.Length == 0 && settings.ScheduleVolumes.Count == 0)
+                    drives.Children.Add(V.Text(Words.Get("Unavailable"), "Caption"));
+                foreach (var disk in found)
+                    Add(disk.Letter, disk.DisplayName, disk.Id, settings.ScheduleVolumes.TryGetValue(disk.Letter, out string id) &&
+                        string.Equals(id, disk.Id, StringComparison.OrdinalIgnoreCase));
+                foreach (var old in settings.ScheduleVolumes)
+                    if (!found.Any(d => d.Letter == old.Key && string.Equals(d.Id, old.Value, StringComparison.OrdinalIgnoreCase)))
+                        Add(old.Key, old.Key + ": · " + Words.Get("Unavailable"), old.Value, true);
+            };
+            return drives;
         }
     }
 }

@@ -85,6 +85,7 @@ namespace Spacetide.UI.Controls
         {
             switch (kind)
             {
+                case ChartKind.Pie3D:
                 case ChartKind.Pie:
                 case ChartKind.Sunburst: return new SunburstChart();
                 case ChartKind.Treemap: return new TreemapChart { ExploreMode = true };

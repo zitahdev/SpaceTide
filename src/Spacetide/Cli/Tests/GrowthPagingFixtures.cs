@@ -275,6 +275,10 @@ namespace Spacetide.UI.Controls
                     foreach (string label in group.Children.SelectMany(Labels)) yield return label;
             }
 
+            chart.SetPoints(new List<Pt> { new Pt { Time = date, Value = current.Value }, current }, 0, 1);
+            Render();
+            check(chart._xy.Count == 2 && chart._xy[0].X < chart._xy[1].X && chart._xy[0].Y == chart._xy[1].Y,
+                "two unchanged scans at different times draw a flat line");
             chart.SetPoints(new List<Pt> { older, current }, 0, 1);
             var single = Render();
             check(chart.VisibleDay == date && chart._shown.SequenceEqual(new[] { 1 }) && chart._fromLabel.IsEmpty && !chart._toLabel.IsEmpty &&

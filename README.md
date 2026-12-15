@@ -8,14 +8,14 @@
 
 [**50,000 files scanned and exported to CSV in 152 ms vs. 389 ms for WizTree**](docs/benchmarks.md#scan-and-export) · Median of eight runs without elevation. Results vary by system and workload.
 
-Explore a drive in **14 linked views**. Search as you type, track what grew, find duplicates,
+Explore a drive in **15 linked views**. Search as you type, track what grew, find duplicates,
 rename batches with undo and copy with read-back verification, all in one offline Windows app.
 
-[**New in 1.3.3**](docs/how-it-works.md#faster-scans-and-lower-memory-in-133) · Faster NTFS scans, lower peak memory, quicker wildcard searches and faster rename previews.
+[**New in 1.4.0**](#watch-your-drive-over-time) · Choose which drives to watch, follow changes over time and explore a new 3D pie chart.
 
 [**20,000 small files copied and verified in 0.94 s**](#copy-speed) · [**20,000 files renamed in 1.02 s**](#desktop-benchmarks) · [**Under 90 MiB of private memory browsing a saved scan of 3 million entries**](docs/how-it-works.md#memory-while-browsing-a-large-scan)
 
-[**Official website**](https://www.spacetide.app) · [**Get the app**](https://www.spacetide.app/#get) · [**What’s new in 1.3.3**](https://github.com/zitahdev/SpaceTide/releases/tag/v1.3.3) · [**Build from source**](#build-it-yourself) · [**User guide**](docs/user-guide.md)
+[**Official website**](https://www.spacetide.app) · [**Get the app**](https://www.spacetide.app/#get) · [**What’s new in 1.4.0**](https://github.com/zitahdev/SpaceTide/releases/tag/v1.4.0) · [**Build from source**](#build-it-yourself) · [**User guide**](docs/user-guide.md)
 
 ![Windows 7 SP1 to 11](https://img.shields.io/badge/Windows-7%20SP1%20to%2011-0078D4)
 [![License: FSL-1.1-MIT](https://img.shields.io/badge/license-FSL--1.1--MIT-green)](LICENSE.md)
@@ -89,7 +89,7 @@ during the transfer. All nine runs passed a separate byte-for-byte comparison af
 <tr>
   <td width="50%" valign="top">
     <img src="docs/screenshots/explore-treemap.png" alt="Treemap of a made-up drive" width="100%"><br>
-    <strong>Explore.</strong> Choose from fourteen views of the same folder, including sunburst, pie, treemap, folder map, icicle, bars, bubbles, flow, squares, scatter, name cloud, timeline, file sizes and kinds. Choose <strong>Add chart</strong> at the top right of the chart area to compare up to four views beside, above or below the folder tree. The charts fit the available space as you resize the window. Each has its own labels, colour mode and depth where supported. Open any chart full screen or export its image. Export the full scan to CSV from Overview or Explore, or export the current folder with Explore filters applied. Hide folders and files by name, size or age without scanning again, zoom with the mouse wheel, or close the charts to see the folder tree on its own. In <strong>Tree options</strong>, show free and unaccounted space on whole drives or browse hard links and see which name counts toward the total.
+    <strong>Explore.</strong> Choose from fifteen views of the same folder, including sunburst, pie, 3D pie, treemap, folder map, icicle, bars, bubbles, flow, squares, scatter, name cloud, timeline, file sizes and kinds. Choose <strong>Add chart</strong> at the top right of the chart area to compare up to four views beside, above or below the folder tree. The charts fit the available space as you resize the window. Each has its own labels, colour mode and depth where supported. Open any chart full screen or export its image. Export the full scan to CSV from Overview or Explore, or export the current folder with Explore filters applied. Hide folders and files by name, size or age without scanning again, zoom with the mouse wheel, or close the charts to see the folder tree on its own. In <strong>Tree options</strong>, show free and unaccounted space on whole drives or browse hard links and see which name counts toward the total.
   </td>
   <td width="50%" valign="top">
     <img src="docs/screenshots/search.png" alt="Search results across a drive" width="100%"><br>
@@ -165,7 +165,7 @@ during the transfer. All nine runs passed a separate byte-for-byte comparison af
 - In **[Settings](docs/user-guide.md#settings)**, search all nine sections at once. Press Enter to go to the first match.
 - **Classic treemap** in Settings → Charts puts shaded tiles below the tree, with colors for file extensions.
 - **Live previews** in Settings show folder bars, bold folder names, file sizes and dates as you adjust them.
-- **Scheduled scans** show the next three daily, weekly or monthly checks. From the notification area,
+- **Scheduled scans** preview the next three checks, including hourly intervals. From the notification area,
   SpaceTide can warn you about rapid growth or low free space. The warning threshold defaults to 10%.
 - SpaceTide can scan **Linux (WSL) distros**, and as administrator it reads **exFAT and FAT** drives directly.
 - **Analyze with SpaceTide** can be added to File Explorer's right-click menu, and charts can be saved as PNG images.
@@ -180,6 +180,21 @@ SpaceTide.exe --drives
 ```
 
 </details>
+
+## Watch your drive over time
+
+Watch disk usage rise and fall like the tide. In the full app, go to **Settings → Scheduled scans**,
+choose drives and check them every 1, 6, 12 or 24 hours, or set a daily, weekly or monthly time.
+You can start SpaceTide in the system tray when you sign in to Windows. Both options are off by default.
+**Scan history** in this section lists scheduled runs and their outcomes.
+
+Turn on **Record every scan** to plot folder sizes in **Changes**. Each unchanged check adds a point at
+the same height. Pick two points to see which folders grew or shrank. The highlight follows the measured
+line and respects reduced motion. Manual scans and the new 3D pie are also available in SpaceTide Free.
+
+| [Scheduled scans](docs/user-guide.md#settings) | [Changes over time](docs/screenshots/growth.png) | [3D pie](docs/screenshots/explore-pie3d.png) |
+| --- | --- | --- |
+| ![Selected drives and the next three checks](docs/screenshots/schedule.png) | ![Disk usage with two points selected](docs/screenshots/growth.png) | ![Projected slices showing folder sizes](docs/screenshots/explore-pie3d.png) |
 
 ## How it compares
 
@@ -205,7 +220,7 @@ keeps a history of your scans, so you can trace a full drive back to whatever gr
 
 | | SpaceTide | WinDirStat | TreeSize Free | TreeSize (paid) |
 | --- | :---: | :---: | :---: | :---: |
-| Map disk usage | ✅ 14 linked views | ✅ Treemap, sunburst, flame graph | ✅ Treemap | ✅ Treemap and charts |
+| Map disk usage | ✅ 15 linked views | ✅ Treemap, sunburst, flame graph | ✅ Treemap | ✅ Treemap and charts |
 | See which folders grew between two scans | ✅ Any two scans | ◐ Reopen a saved scan | ❌ | ✅ Saved scans |
 | Find duplicate files by content | ✅ Full hash, then byte for byte | ✅ Hashes | ❌ | ✅ Checksums |
 | Inspect NTFS permissions | ✅ | ✅ | ❌ | ✅ Personal and Pro |
@@ -222,7 +237,7 @@ each tool is the better choice. Corrections are welcome.
 
 | If you use | SpaceTide adds |
 | --- | --- |
-| [WizTree](https://www.spacetide.app/wiztree-alternative) | Compare two scans, verify duplicates by content and switch among fourteen chart views. |
+| [WizTree](https://www.spacetide.app/wiztree-alternative) | Compare two scans, verify duplicates by content and switch among fifteen chart views. |
 | [WinDirStat](https://www.spacetide.app/windirstat-alternative) | Size changes between any two scans, ranked by growth, then a previewed batch move or rename of what you find |
 | [TreeSize](https://www.spacetide.app/treesize-alternative) | Scan history, duplicates, permissions, scheduled scans and the command line in one $10 app, at home and at work |
 | [SpaceSniffer](https://www.spacetide.app/spacesniffer-alternative) | Thirteen more charts beside the treemap, a sorted list that stays in step, and every scan kept for comparison |

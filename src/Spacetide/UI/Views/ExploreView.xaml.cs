@@ -67,7 +67,7 @@ namespace Spacetide.UI.Views
             {
                 Entry = (DataTemplate)FindResource("SizeShare"), Location = (DataTemplate)FindResource("LiveSizeShare")
             };
-            _charts = new IFolderChart[] { Sunburst, Treemap, Icicle, Bars, Bubbles, Flow, Squares, Scatter, Cloud, Timeline, Sizes, Kinds, FolderMap, Pie };
+            _charts = new IFolderChart[] { Sunburst, Treemap, Icicle, Bars, Bubbles, Flow, Squares, Scatter, Cloud, Timeline, Sizes, Kinds, FolderMap, Pie, Pie3D };
             ApplyMainDisplays();
             BuildChartShortcuts();
             TreeDisplay.More.MinHeight = 28;

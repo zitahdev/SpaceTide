@@ -44,7 +44,7 @@ namespace Spacetide.UI
             Theme = ChartTheme.Original;
         }
 
-        internal int DefaultDetail => _kind == ChartKind.Pie ? 0 : 1;
+        internal int DefaultDetail => _kind is ChartKind.Pie or ChartKind.Pie3D ? 0 : 1;
         public int Detail = 1;
         public ColorMode Mode;
         public ChartTheme Theme;
@@ -129,7 +129,8 @@ namespace Spacetide.UI
             if (chart is SunburstChart rings)
             {
                 rings.Palette = RenderPalette;
-                bool pie = _kind == ChartKind.Pie;
+                bool pie = _kind is ChartKind.Pie or ChartKind.Pie3D;
+                rings.Raised = _kind == ChartKind.Pie3D;
                 rings.PieOpening = pie ? Detail == 0 ? 0 : Detail == 1 ? 0.32 : 0.6 : (double?)null;
                 rings.MaxDepth = pie ? 1 : display.Levels > 0 ? display.Levels : Detail == 0 ? 3 : Detail == 2 ? SunburstChart.LevelCount : 5;
                 rings.GroupingOverride = pie ? SunburstGrouping.Items : display.Coloring switch

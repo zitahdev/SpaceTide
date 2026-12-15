@@ -43,6 +43,7 @@ namespace Spacetide.Core
             internal TimeSpan Elapsed;
             internal string Method;
             public long Bytes;
+            internal long UsedBytes;
             public ulong JournalId;   // change-journal position the saved scan can be refreshed from (0 = none)
             public long JournalUsn;
             /// <summary>A scan of several drives and folders (<see cref="ScanSet"/>).</summary>
@@ -263,6 +264,10 @@ namespace Spacetide.Core
                 var writtenPos = new long[n];
                 var writtenLen = new int[n];
                 int waveSize = Math.Max(16, Math.Min(32, Environment.ProcessorCount * 2));
+                // Small scans finish in one wave. Bound simultaneous deflaters and the
+                // first allocation per column without limiting throughput on entire drives.
+                bool smallSave = n <= waveSize;
+                var compression = new ParallelOptions { MaxDegreeOfParallelism = smallSave ? 4 : -1 };
                 int waveStart = 0, waveEnd = 0;
                 var waveStreams = new MemoryStream[waveSize];
                 var packed = new MemoryStream[waveSize];
@@ -272,7 +277,7 @@ namespace Spacetide.Core
                 {
                     int lenWave = to - from;
                     Array.Clear(packed, 0, lenWave);
-                    Parallel.For(from, to, () => new PackWorker(old?.File), (k, loop, worker) =>
+                    Parallel.For(from, to, compression, () => new PackWorker(old?.File), (k, loop, worker) =>
                     {
                         var previous = worker.Previous;
                         var buffer = worker.Scratch;
@@ -307,7 +312,11 @@ namespace Spacetide.Core
                             *(ulong*)(data + 8) == *(ulong*)(data + 24) &&
                             CompareBytes(data, data + 16, (UIntPtr)(len - 16)) == 0;
                         var output = waveStreams[slot];
-                        if (output == null) waveStreams[slot] = output = new MemoryStream(repeats ? 16384 : len / 3 + 4096);
+                        if (output == null)
+                        {
+                            int initial = repeats ? 16384 : len / 3 + 4096;
+                            waveStreams[slot] = output = new MemoryStream(smallSave ? Math.Min(CopyBytes, initial) : initial);
+                        }
                         else output.SetLength(0);
                         packed[slot] = output;
                         using (var z = new DeflateStream(output, CompressionLevel.Fastest, leaveOpen: true))
@@ -1188,7 +1197,7 @@ namespace Spacetide.Core
                             info.ScannedAt = DateTime.FromBinary(r.ReadInt64());
                             // the rest of the fixed header, up to the change-journal position (see Save)
                             info.Elapsed = TimeSpan.FromTicks(r.ReadInt64());
-                            r.ReadInt64(); r.ReadInt64();                                                    // volume total, volume free
+                            info.UsedBytes = r.ReadInt64() - r.ReadInt64();                                  // volume total, volume free
                             for (int i = 0; i < 9; i++) r.ReadInt32();                                       // root .. scan threads
                             r.ReadInt64();                                                                   // hard-link duplicate bytes
                             int notes = r.ReadInt32();

@@ -53,6 +53,8 @@ namespace Spacetide.UI.Controls
 
         internal uint[] Palette;
         internal double? PieOpening;
+        internal bool Raised;
+        double _tilt = 1, _depth;
         internal SunburstGrouping? GroupingOverride;
         internal SunburstGrouping Grouping => Mode == ColorMode.Folder
             ? GroupingOverride ?? Settings.Current.SunburstColorGrouping : SunburstGrouping.Items;
@@ -163,7 +165,10 @@ namespace Spacetide.UI.Controls
             double w = ActualWidth, h = ActualHeight;
             _cx = w / 2;
             _cy = h / 2;
-            double radius = Math.Max(10, Math.Min(w, h) / 2 - 6);
+            _tilt = Raised ? 0.68 : 1;
+            _depth = Raised ? Math.Min(32, Math.Min(h * 0.115, w * 0.08)) : 0;
+            _cy -= _depth / 2;
+            double radius = Math.Max(10, Math.Min(w, (h - _depth) / _tilt) / 2 - 6);
             // In a small comparison pane leave room for a complete size and the way back up.
             _r0 = PieOpening.HasValue ? radius * PieOpening.Value : Math.Max(radius * 0.30, Math.Min(28, radius * 0.46));
             _ringCount = 0;
@@ -333,6 +338,7 @@ namespace Spacetide.UI.Controls
                     ctx.ArcTo(Polar(_cx, _cy, rIn, a0), new Size(rIn, rIn), 0, large, SweepDirection.Counterclockwise, true, false);
                 }
             }
+            if (Raised) g.Transform = new ScaleTransform(1, _tilt, _cx, _cy);
             g.FillRule = FillRule.EvenOdd;
             g.Freeze();
             return g;
@@ -343,6 +349,36 @@ namespace Spacetide.UI.Controls
             double inset = Math.Min(1.5, (_ringIn[depth + 1] - _ringIn[depth]) * 0.2);
             rIn = _ringIn[depth] + inset;
             rOut = _ringIn[depth + 1] - inset;
+        }
+
+        // Orthographic extrusion. The far half of the hole and near half of the rim
+        // are visible. Draw each exposed arc once, behind the top faces and labels.
+        void DrawRim(DrawingContext dc, Seg slice, double r, double start, double end)
+        {
+            double a = Math.Max(start, slice.A0), b = Math.Min(end, slice.A1);
+            if (a >= b || r <= 0) return;
+            Point Face(double angle)
+            {
+                var p = Polar(_cx, _cy, r, angle);
+                return new Point(p.X, _cy + (p.Y - _cy) * _tilt);
+            }
+            var first = Face(a);
+            var last = Face(b);
+            var drop = new Vector(0, _depth);
+            var ellipse = new Size(r, r * _tilt);
+            var side = new StreamGeometry();
+            using (var path = side.Open())
+            {
+                path.BeginFigure(first, true, true);
+                path.ArcTo(last, ellipse, 0, false, SweepDirection.Clockwise, true, false);
+                path.LineTo(last + drop, true, false);
+                path.ArcTo(first + drop, ellipse, 0, false, SweepDirection.Counterclockwise, true, false);
+            }
+            side.Freeze();
+            var wall = new LinearGradientBrush(Visuals.FromArgb(Visuals.Shade(slice.Color, -0.28)),
+                Visuals.FromArgb(Visuals.Shade(slice.Color, -0.62)), 90);
+            wall.Freeze();
+            dc.DrawGeometry(wall, null, side);
         }
 
         void DrawBase()
@@ -359,6 +395,17 @@ namespace Spacetide.UI.Controls
                 sep.Freeze();
                 Brush LabelOn(uint argb) => 0.299 * ((argb >> 16) & 0xFF) + 0.587 * ((argb >> 8) & 0xFF) + 0.114 * (argb & 0xFF) > 165 ? Theme.OnLight : Theme.OnDark;
                 double ppd = VisualTreeHelper.GetDpi(this).PixelsPerDip;
+                if (Raised)
+                {
+                    RingRadii(0, out double inner, out double outer);
+                    foreach (var slice in _segs)
+                    {
+                        DrawRim(dc, slice, outer, 90, 270);
+                        if (_r0 == 0) continue;
+                        DrawRim(dc, slice, inner, 0, 90);
+                        DrawRim(dc, slice, inner, 270, 360);
+                    }
+                }
                 foreach (var s in _segs)
                 {
                     RingRadii(s.Depth, out double rIn, out double rOut);
@@ -388,12 +435,13 @@ namespace Spacetide.UI.Controls
                         // on the diagonals. Keep labels upright, and leave slivers to the hover readout.
                         double anchor = rIn + ring * 0.61;
                         double safe = Math.Min(rOut - anchor, anchor * Math.Sin(Math.Min(Math.PI, sweep) / 2)) - 3;
-                        if (safe < 15) continue;
+                        if (safe * _tilt < 15) continue;
                         var point = Polar(_cx, _cy, anchor, (s.A0 + s.A1) / 2);
                         double lineHeight = ft.Height;
-                        bool twoLines = safe >= 28;
+                        point.Y = _cy + (point.Y - _cy) * _tilt;
+                        bool twoLines = safe * _tilt >= 28;
                         double h = twoLines ? lineHeight : lineHeight / 2;
-                        double max = 2 * Math.Sqrt(Math.Max(0, safe * safe - h * h));
+                        double max = 2 * Math.Sqrt(Math.Max(0, safe * safe - h * h / (_tilt * _tilt)));
                         if (max < 26) continue;
                         var percent = new FormattedText(Format.Percent(sweep / (2 * Math.PI)), CultureInfo.CurrentUICulture,
                             FlowDirection.LeftToRight, face, 11.5, LabelOn(s.Color), ppd);
@@ -491,7 +539,7 @@ namespace Spacetide.UI.Controls
                     infoExtra = $"{_tree.Files[_root]:N0} {Words.Get("files")}";
                 }
 
-                if (_r0 >= 24) DrawCentre(dc, infoName, infoBytes, infoExtra, ppd);
+                if (_r0 * _tilt >= 24) DrawCentre(dc, infoName, infoBytes, infoExtra, ppd);
 
                 // The name of what is under the mouse, right at the mouse: slivers too thin for a name of their own
                 // are named this way, and nobody has to look away to the centre to read it.
@@ -523,17 +571,17 @@ namespace Spacetide.UI.Controls
                 discPen = new Pen(new SolidColorBrush(accent), 2);
                 discPen.Freeze();
             }
-            dc.DrawEllipse(disc, discPen, new Point(_cx, _cy), _r0 - 3, _r0 - 3);
-            bool small = _r0 < 36;
+            dc.DrawEllipse(disc, discPen, new Point(_cx, _cy), _r0 - 3, _r0 * _tilt - 3);
+            bool small = _r0 * _tilt < 36;
             double maxW = (_r0 - (small ? 5 : 8)) * 1.8;
-            bool tight = _r0 < 52;
+            bool tight = _r0 * _tilt < 52;
             var nameFt = new FormattedText(infoName, CultureInfo.CurrentUICulture, FlowDirection.LeftToRight,
                 new Typeface("Segoe UI"), 12.5, Visuals.FileBrush, ppd)
             { MaxTextWidth = Math.Max(20, maxW), MaxLineCount = canGoUp || tight ? 1 : 2, Trimming = TextTrimming.CharacterEllipsis, TextAlignment = TextAlignment.Center };
             // the size is shown whole: on a small disc its font shrinks instead of the figure being cut ("446...")
             var bold = new Typeface(new FontFamily("Segoe UI"), FontStyles.Normal, FontWeights.SemiBold, FontStretches.Normal);
             string sizeText = Format.Bytes(infoBytes);
-            double sizeFont = Math.Max(13, Math.Min(26, _r0 * 0.26));
+            double sizeFont = Math.Max(13, Math.Min(26, _r0 * _tilt * 0.26));
             double sizeWidth = new FormattedText(sizeText, CultureInfo.CurrentUICulture, FlowDirection.LeftToRight, bold, sizeFont, Theme.Text, ppd).Width;
             if (sizeWidth > maxW - 2) sizeFont = Math.Max(9, sizeFont * (maxW - 2) / sizeWidth);
             var sizeFt = new FormattedText(sizeText, CultureInfo.CurrentUICulture, FlowDirection.LeftToRight, bold, sizeFont, Theme.Text, ppd);
@@ -544,7 +592,7 @@ namespace Spacetide.UI.Controls
             // a small disc keeps its room for the button; and a figure is shown whole or not at all (never "3,945 fi...")
             var extraWhole = new FormattedText(infoExtra, CultureInfo.CurrentUICulture, FlowDirection.LeftToRight, new Typeface("Segoe UI"), 11.5, Visuals.MetaBrush, ppd);
             bool showExtra = !small && !(canGoUp && tight) && extraWhole.Width <= maxW;
-            bool showName = !small && !(canGoUp && _r0 < 44);
+            bool showName = !small && !(canGoUp && _r0 * _tilt < 44);
             bool showSize = sizeFt.Width <= maxW;
             double total = (showName ? nameFt.Height + 1 : 0) + (showSize ? sizeFt.Height : 0) +
                 (showExtra ? 3 + extraFt.Height : 0) + (canGoUp ? small ? 14 : 6 + PillH : 0);
@@ -607,6 +655,7 @@ namespace Spacetide.UI.Controls
                 var s = _segs[i];
                 RingRadii(s.Depth, out double rIn, out double rOut);
                 _mouse = Polar(_cx, _cy, (rIn + rOut) / 2, (s.A0 + s.A1) / 2);
+                _mouse.Y = _cy + (_mouse.Y - _cy) * _tilt;
                 _hover = i;
                 DrawOverlay();
                 return true;
@@ -625,7 +674,16 @@ namespace Spacetide.UI.Controls
 
         int HitTest(Point p)
         {
-            double dx = p.X - _cx, dy = p.Y - _cy;
+            double dx = p.X - _cx, dy = (p.Y - _cy) / _tilt;
+            if (Raised && _ringCount > 0 && dy > 0)
+            {
+                double outer = _ringIn[_ringCount];
+                if (Math.Abs(dx) < outer)
+                {
+                    double edge = Math.Sqrt(outer * outer - dx * dx);
+                    if (dy > edge && dy <= edge + _depth / _tilt) dy = edge * 0.999999;
+                }
+            }
             double r = Math.Sqrt(dx * dx + dy * dy);
             if (r < _r0 - 2) return -2;
             int ring = -1;

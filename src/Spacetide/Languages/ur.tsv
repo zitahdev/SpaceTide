@@ -21,6 +21,7 @@
 12 hours	12 گھنٹے
 24 hours	24 گھنٹے
 3 months	3 ماہ
+3D pie	تھری ڈی پائی چارٹ
 6 hours	6 گھنٹے
 A balance between read speed and space saved.	پڑھنے کی رفتار اور محفوظ جگہ کے درمیان ایک توازن.
 A band is as wide as what it leads to is large	ایک بینڈ کے طور پر وسیع ہے کہ یہ کیا لے جاتا ہے بڑی ہے
@@ -240,6 +241,7 @@ Checking the Windows change journal. You can keep using the current results.	و�
 Checking where files will go	فائلیں کہاں جائیں گی اس کی جانچ
 Checking...	جانچ رہی ہے...
 Checking…	جانچ رہی ہے…
+Checks can run with the window closed. The low space warning is set to {0}% free.	ونڈو بند ہونے پر بھی جانچ جاری رہتی ہے۔ {0}% جگہ خالی رہ جانے پر انتباہ ملے گا۔
 Chomper	چمپر
 Choose Add next to the typed paths to put them among the items to add.	ان کو شامل کرنے کے لیے آیٹم کے درمیان رکھنے کے لیے ٹائپ کیے گئے راستوں کے ساتھ شامل کرنا منتخب کریں.
 Choose Both to show the share of the location in front and the share of the parent folder behind it.	دونوں کو منتخب کریں تاکہ آپ سامنے کی جگہ کی شیئر اور پیچھے کی والدین فولڈر کی شیئر دیکھ سکیں.
@@ -1106,7 +1108,7 @@ Only matching items are included. Enter words or a pattern, or turn on .* for a 
 Open	کھولیں
 Open Optimize Drives	ڈرائیو کھولیں
 Open SpaceTide	کھولیں SpaceTide
-Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	کھولیں SpaceTide
+Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	SpaceTide عام اجازتوں کے ساتھ Windows کے ساتھ شروع ہوتا ہے۔ مقررہ اسکین ونڈو کھولنے سے پہلے بھی چل سکتے ہیں۔
 Open a chart before exporting it.	چارٹ کھولیں اس کو برآمد کرنے سے پہلے
 Open calendar	کلنڈر کھولیں
 Open current permissions and the option to copy the security descriptor	جاری اجازتیں کھولیں اور سیکورٹی بیان کرنے والے کی کاپی کرنے کا اختیار

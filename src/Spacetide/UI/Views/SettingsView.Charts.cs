@@ -100,6 +100,7 @@ namespace Spacetide.UI.Views
         {
             switch (kind)
             {
+                case ChartKind.Pie3D:
                 case ChartKind.Pie: return ("center", "Choose a filled pie or leave room for details in the center.", "Solid", "Small opening", "Large opening");
                 case ChartKind.Sunburst: return ("rings", "Set how many folder levels the rings can show.", "3", "5", "8");
                 case ChartKind.Icicle: return ("columns", "Set how many levels fit across the chart.", "2", "Auto", "7");

@@ -449,6 +449,7 @@
                                 <c:SpreadChart x:Name="Sizes" By="Size" Visibility="Collapsed" Margin="8,4,8,0" />
                                 <c:FolderMapChart x:Name="FolderMap" Visibility="Collapsed" />
                                 <c:SunburstChart x:Name="Pie" Visibility="Collapsed" />
+                                <c:SunburstChart x:Name="Pie3D" Visibility="Collapsed" />
                                 <c:SpreadChart x:Name="Kinds" By="Kind" Visibility="Collapsed" Margin="8,4,8,0" />
                             </Grid>
                         </DockPanel>

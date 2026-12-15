@@ -21,6 +21,7 @@
 12 hours	12 timmar
 24 hours	24 timmar
 3 months	3 månader
+3D pie	3D-cirkeldiagram
 6 hours	6 timmar
 A balance between read speed and space saved.	En balans mellan läshastighet och sparat utrymme.
 A band is as wide as what it leads to is large	Ett band är lika brett som det det leder till är stort
@@ -240,6 +241,7 @@ Checking the Windows change journal. You can keep using the current results.	Kon
 Checking where files will go	Kontrollera var filerna kommer att hamna
 Checking...	Läs in mer...
 Checking…	Kollar…
+Checks can run with the window closed. The low space warning is set to {0}% free.	Kontrollerna fortsätter när fönstret är stängt. Varningen visas vid {0} % ledigt utrymme.
 Chomper	Chomper
 Choose Add next to the typed paths to put them among the items to add.	Välj Lägg till bredvid de skrivna sökvägarna för att placera dem bland de objekt som ska läggas till.
 Choose Both to show the share of the location in front and the share of the parent folder behind it.	Välj Båda om du vill visa resursen för platsen framför och resursen för den överordnade mappen bakom den.
@@ -1106,7 +1108,7 @@ Only matching items are included. Enter words or a pattern, or turn on .* for a 
 Open	Öppna
 Open Optimize Drives	Öppna Optimera enheter
 Open SpaceTide	Öppna SpaceTide
-Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	Öppna SpaceTide
+Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	SpaceTide startar med Windows med vanliga behörigheter. Schemalagda skanningar kan köras innan du öppnar fönstret.
 Open a chart before exporting it.	Öppna ett diagram innan du exporterar det.
 Open calendar	Öppna kalendern
 Open current permissions and the option to copy the security descriptor	Öppna aktuella behörigheter och alternativet att kopiera säkerhetsbeskrivningen

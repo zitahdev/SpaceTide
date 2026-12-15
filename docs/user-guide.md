@@ -94,8 +94,8 @@ its original positions and sizes. Choose **Done** or press **Esc** to finish arr
   to build or wait for. Words, patterns such as `*.mp4`, or regular expressions - narrowed down by size, date, kind
   and folder (`size:>1gb`, `date:7days`, `video:`, `downloads\`), with `!` for not and `|` for either. See
   [below](#find-any-file-instantly).
-- **Shows where the space went.** Explore offers fourteen charts. The toolbar starts with sunburst, treemap,
-  folder map and bars. Open the chart menu for pie, icicle, bubbles, flow, squares, scatter, name cloud, timeline,
+- **Shows where the space went.** Explore offers fifteen charts. The toolbar starts with sunburst, treemap,
+  folder map and bars. Open the chart menu for pie, 3D pie, icicle, bubbles, flow, squares, scatter, name cloud, timeline,
   file sizes and kinds. The charts use color to show depth, folder, file type or recent activity.
   [Compare up to four charts](#ways-to-look-at-a-folder) or open a chart full screen. Browse the same folder in
   every chart as you click or zoom.
@@ -755,8 +755,23 @@ Settings saves each change as you make it. The nine sections are grouped by task
   **History and data** shows how much space saved results and snapshots use
   when present. Undo history has its own controls.
 
-**Scheduled scans** shows the next three local times for daily, weekly and monthly checks. An interval runs
-from each location’s last scan or check. Choose **Tray settings** to keep checking with the window closed.
+In the full app, **Scheduled scans** previews three upcoming local times. Choose **Interval** for checks
+every 1, 6, 12 or 24 hours from each location’s last scan or check. Or set a daily, weekly or monthly time.
+Choose **Selected drives** and tick each drive you want to follow. An empty selection scans nothing.
+A disconnected drive is skipped. A different volume on the same letter does not inherit the selection.
+
+Turn on **Keep running in the system tray** to continue checking after closing the window.
+**Start in the tray at sign-in** also enables the tray and starts SpaceTide with standard permissions
+when you sign in to Windows. While SpaceTide is closed or the PC is asleep, scans wait. A missed check
+runs once when the app can run again. Choose **Scan history** here to see scheduled runs, including
+unchanged checks and failures. The general **Scan history** lists all scans.
+
+Enable **Record every scan** to compare folder sizes in **Changes**. Equal measurements stay level.
+A brief highlight follows the line without changing the readings. Use the **Scheduled scans** shortcut
+on Changes or in the tray to adjust the schedule.
+
+![Scheduled scans and the next three local times](screenshots/schedule.png)
+
 With the tray enabled, **General → Background work → Low space warning** lets you set a threshold of 5%, 10%
 (the default), 15% or 20% free. A warning repeats only after space recovers and drops below the threshold
 again. **Disk space alerts** can also warn about growth between checks.

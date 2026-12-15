@@ -155,7 +155,11 @@ namespace Spacetide
 
             string scan = transfer || trayStart ? null : UI.MainWindow.ScanArgument(e.Args);
             bool directScan = !Unattended && !string.IsNullOrEmpty(scan) && !Has("--recover-locations");
-            if (directScan) UI.WarmUp.PrepareScan();
+            if (directScan)
+            {
+                UI.WarmUp.AwaitingInteraction = true;
+                UI.WarmUp.PrepareScan();
+            }
             var opening = directScan && !diagnostic && !Core.ScanSet.IsSet(scan)
                 ? new UI.MainWindow.OpeningScan(scan) : null;
 
@@ -230,8 +234,8 @@ namespace Spacetide
             }
             else
             {
-                // Don't wait for the graphics driver to start before showing a requested scan. Once the
-                // first layout is idle, return to WPF's usual acceleration for browsing and animation.
+                // A static scan needs no additional hardware surfaces. Switch to normal WPF
+                // acceleration on the first interaction for browsing and animation.
                 var rendering = System.Windows.Media.RenderOptions.ProcessRenderMode;
                 if (directScan) System.Windows.Media.RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
                 var window = new UI.MainWindow(e.Args, scan) { Opening = opening };
@@ -251,19 +255,17 @@ namespace Spacetide
                         window.PreviewMouseWheel -= Restore;
                         window.Closed -= Restore;
                         System.Windows.Media.RenderOptions.ProcessRenderMode = rendering;
+                        UI.WarmUp.AwaitingInteraction = false;
+                        if (!window.IsClosed && !UI.Settings.Disabled) UI.WarmUp.Start(Dispatcher);
                     }
                     window.PreviewMouseDown += Restore;
                     window.PreviewKeyDown += Restore;
                     window.PreviewMouseWheel += Restore;
                     window.Closed += Restore;
-                    Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(async () =>
+                    // Keep start.jit confined to startup even when the result is left on screen.
+                    Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(() =>
                     {
-                        try
-                        {
-                            if (opening?.FirstLayout is Task layout && await Task.WhenAny(layout, Task.Delay(3000)) == layout)
-                                await layout;
-                        }
-                        finally { Restore(null, EventArgs.Empty); }
+                        try { System.Runtime.ProfileOptimization.StartProfile(null); } catch { }
                     }));
                 }
             }

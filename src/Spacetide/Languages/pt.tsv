@@ -21,6 +21,7 @@
 12 hours	12 horas
 24 hours	24 horas
 3 months	3 meses
+3D pie	Gráfico de pizza 3D
 6 hours	6 horas
 A balance between read speed and space saved.	Um equilíbrio entre velocidade de leitura e espaço economizado.
 A band is as wide as what it leads to is large	Uma banda é tão larga quanto o que ela leva é grande
@@ -240,6 +241,7 @@ Checking the Windows change journal. You can keep using the current results.	Ver
 Checking where files will go	Verificando para onde os arquivos irão
 Checking...	A verificar...
 Checking…	A verificar…
+Checks can run with the window closed. The low space warning is set to {0}% free.	As verificações continuam com a janela fechada. O aviso aparece quando restam {0}% de espaço livre.
 Chomper	Chomper
 Choose Add next to the typed paths to put them among the items to add.	Escolha Adicionar ao lado dos caminhos digitados para colocá-los entre os itens a serem adicionados.
 Choose Both to show the share of the location in front and the share of the parent folder behind it.	Escolha Ambos para mostrar o compartilhamento do local à frente e o compartilhamentos da pasta pai atrás dele.
@@ -1106,7 +1108,7 @@ Only matching items are included. Enter words or a pattern, or turn on .* for a 
 Open	Abrir
 Open Optimize Drives	Abrir o Optimize Drives
 Open SpaceTide	Abrir SpaceTide
-Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	Abrir SpaceTide
+Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	O SpaceTide inicia com o Windows com permissões comuns. As verificações agendadas podem ocorrer antes de abrir a janela.
 Open a chart before exporting it.	Abra um gráfico antes de exportá-lo.
 Open calendar	Abrir o calendário
 Open current permissions and the option to copy the security descriptor	Abra as permissões atuais e a opção de copiar o descritor de segurança

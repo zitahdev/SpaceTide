@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0
+
+- Choose individual drives for scheduled checks in the full app. Preview the next three checks, start in the tray at Windows sign-in and review scheduled runs in one place.
+- Compare points on the Changes line, including checks with no growth. A short highlight follows the readings when motion is enabled.
+- Explore adds an interactive 3D pie. Both editions now include 15 linked views.
+- Direct scans defer graphics initialization until interaction. Large treemaps and cache saves use less private memory.
+
 ## 1.3.3
 
 - NTFS scans read fragmented allocation maps and reuse large index columns. On our 3.3 TB drive the new version scanned faster and used substantially less peak memory.

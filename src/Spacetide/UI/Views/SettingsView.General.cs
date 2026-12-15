@@ -9,6 +9,30 @@ namespace Spacetide.UI.Views
 {
     public sealed partial class SettingsView
     {
+        FrameworkElement TrayChoice() => Row("Keep running in the system tray",
+            "Keep tasks running after the window closes and enable disk space alerts. Reopen from the icon by the clock.",
+            Toggle(S.TrayMode, v =>
+            {
+                S.TrayMode = v;
+                S.TrayAsked = true;   // chosen here: the first close does not ask
+                if (!v) S.StartInTray = false;
+                BackgroundTasks.Apply();
+                Dispatcher.BeginInvoke(new Action(Build));   // the rows that depend on it
+            }));
+
+        FrameworkElement SignInChoice() => Row("Start in the tray at sign-in",
+            "Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.",
+            Toggle(S.StartInTray, v =>
+            {
+                S.StartInTray = v;
+                if (v && !S.TrayMode)
+                {
+                    S.TrayMode = S.TrayAsked = true;
+                    Dispatcher.BeginInvoke(new Action(Build));
+                }
+                BackgroundTasks.Apply();
+            }));
+
         /// <summary>General: what happens at startup, work in the background and the notification area, File
         /// Explorer's shortcut, and putting every preference back as it was at first.</summary>
         void AddGeneral(Panel page)
@@ -65,19 +89,8 @@ namespace Spacetide.UI.Views
                         S.OneJobAtATime = v;
                         _main.ApplyWorkMode();
                     }, (Words.Get("Parallel tasks"), false), (Words.Get("Queued tasks"), true))),
-                Row("Keep running in the system tray",
-                    "Keep tasks running after the window closes and enable disk space alerts. Reopen from the icon by the clock.",
-                    Toggle(S.TrayMode, v =>
-                    {
-                        S.TrayMode = v;
-                        S.TrayAsked = true;   // chosen here: the first close does not ask
-                        if (!v) S.StartInTray = false;
-                        BackgroundTasks.Apply();
-                        Dispatcher.BeginInvoke(new Action(Build));   // the rows that depend on it
-                    })),
-                !S.TrayMode ? null : Row("Start in the tray at sign-in",
-                    "Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.",
-                    Toggle(S.StartInTray, v => { S.StartInTray = v; BackgroundTasks.Apply(); })),
+                TrayChoice(),
+                !S.TrayMode ? null : SignInChoice(),
                 !S.TrayMode ? null : Row("Disk space alerts",
                     "Warn about low space only, or also when used space grows by this much between checks.",
                     Choice("alert", S.AlertGB, v => S.AlertGB = v, (Words.Get("Low space only"), 0), ("1 GB", 1), ("5 GB", 5), ("20 GB", 20))),

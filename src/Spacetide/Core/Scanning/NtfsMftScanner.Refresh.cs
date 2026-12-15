@@ -616,7 +616,8 @@ namespace Spacetide.Core.Scanning
         /// </summary>
         Worker[] ReadRecords(List<int> pending, int maxWorkers, out int rounds, out int total)
         {
-            int bufBytes = RunBytes + 2 * (int)Math.Max(_clusterSize, _recSize);
+            // The cached NTFS query returns just one record plus its header.
+            int bufBytes = _queryRecords ? _recSize + 16 : RunBytes + 2 * (int)Math.Max(_clusterSize, _recSize);
             var workers = new List<Worker>();
             rounds = 0;
             total = 0;

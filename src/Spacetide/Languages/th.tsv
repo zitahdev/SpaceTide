@@ -21,6 +21,7 @@
 12 hours	12 ชั่วโมง
 24 hours	24 ชั่วโมง
 3 months	3 เดือน
+3D pie	แผนภูมิวงกลม 3 มิติ
 6 hours	6 ชั่วโมง
 A balance between read speed and space saved.	สมดุลระหว่างความเร็วในการอ่านและพื้นที่ที่ประหยัด
 A band is as wide as what it leads to is large	วงดนตรีนั้นกว้างเท่ากับสิ่งที่มันนำไปสู่
@@ -240,6 +241,7 @@ Checking the Windows change journal. You can keep using the current results.	ก
 Checking where files will go	กำลังตรวจสอบที่ที่แฟ้มจะไป
 Checking...	กำลังตรวจสอบ...
 Checking…	กำลังตรวจสอบ…
+Checks can run with the window closed. The low space warning is set to {0}% free.	ตรวจสอบต่อเมื่อปิดหน้าต่าง แจ้งเตือนเมื่อเหลือพื้นที่ว่าง {0}%
 Chomper	ช็อมเปอร์
 Choose Add next to the typed paths to put them among the items to add.	เลือก เพิ่ม ด้านข้างพาธที่พิมพ์ไว้ เพื่อเพิ่มมันเข้าไปในรายการที่จะเพิ่ม
 Choose Both to show the share of the location in front and the share of the parent folder behind it.	เลือกทั้งสองตัว เพื่อแสดงการแบ่งปันของตำแหน่งที่อยู่ด้านหน้า และโฟลเดอร์แม่ที่อยู่ด้านหลัง
@@ -1106,7 +1108,7 @@ Only matching items are included. Enter words or a pattern, or turn on .* for a 
 Open	เปิด
 Open Optimize Drives	เปิด ปรับแต่งไดรฟ์ให้ดีที่สุด
 Open SpaceTide	เปิด SpaceTide
-Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	เปิด SpaceTide
+Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	เริ่ม SpaceTide พร้อม Windows ด้วยสิทธิ์ปกติ การสแกนตามกำหนดทำงานได้ก่อนเปิดหน้าต่าง
 Open a chart before exporting it.	เปิดแผนภูมิก่อนส่งออก
 Open calendar	เปิดปฏิทิน
 Open current permissions and the option to copy the security descriptor	เปิดใช้สิทธิ์ปัจจุบันและตัวเลือกในการคัดลอกคำอธิบายความปลอดภัย

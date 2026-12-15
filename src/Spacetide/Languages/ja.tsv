@@ -21,6 +21,7 @@
 12 hours	12時間
 24 hours	24時間
 3 months	3ヶ月
+3D pie	3D 円グラフ
 6 hours	6時間
 A balance between read speed and space saved.	読み込み速度と空間のバランスを取った。
 A band is as wide as what it leads to is large	バンドの幅は、それが導くものの大きさに等しい。
@@ -240,6 +241,7 @@ Checking the Windows change journal. You can keep using the current results.	Win
 Checking where files will go	ファイルの移動先をチェック
 Checking...	チェック中...
 Checking…	チェック中…
+Checks can run with the window closed. The low space warning is set to {0}% free.	ウィンドウを閉じても確認を続けます。空き容量が {0}% になると警告します。
 Chomper	チョンパー
 Choose Add next to the typed paths to put them among the items to add.	タイプしたパスの隣の 追加を選択して、追加するアイテムに追加します。
 Choose Both to show the share of the location in front and the share of the parent folder behind it.	両方を選択すると、先頭の場所の共有とその後ろの親フォルダの共有を表示します。
@@ -1106,7 +1108,7 @@ Only matching items are included. Enter words or a pattern, or turn on .* for a 
 Open	オープン
 Open Optimize Drives	ドライブの最適化を開く
 Open SpaceTide	オープン SpaceTide
-Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	オープン SpaceTide
+Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	標準権限で Windows と同時に SpaceTide を起動します。ウィンドウを開く前でも予約したスキャンが実行されます。
 Open a chart before exporting it.	エクスポートする前にチャートを開きます。
 Open calendar	カレンダーを開く
 Open current permissions and the option to copy the security descriptor	現在の権限を開き、セキュリティディスクリプタをコピーするオプション

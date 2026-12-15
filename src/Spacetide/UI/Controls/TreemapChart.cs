@@ -47,7 +47,35 @@ namespace Spacetide.UI.Controls
         }
 
         const double TitleHeight = 19;
-        readonly List<Rc> _rects = new List<Rc>();
+        // Grow in place for small maps, then use the same disposable backing as the scan.
+        // No managed array doubling and no stale rectangles to clear on every resize.
+        sealed class Tiles
+        {
+            NativeGrowBuffer<Rc> _items = new NativeGrowBuffer<Rc>(0, 2L << 20, preferFileBacked: true);
+            public int Count { get; private set; }
+            public Rc this[int i]
+            {
+                get => (uint)i < (uint)Count ? _items[i] : throw new ArgumentOutOfRangeException(nameof(i));
+                set
+                {
+                    if ((uint)i >= (uint)Count) throw new ArgumentOutOfRangeException(nameof(i));
+                    _items[i] = value;
+                }
+            }
+            public void Add(Rc item)
+            {
+                if (Count == _items.Capacity) _items.EnsureCapacity(Math.Max(600, checked(Count * 2)));
+                _items[Count++] = item;
+            }
+            public void Clear() => Count = 0;
+            public void TrimExcess()
+            {
+                _items.Dispose();
+                _items = new NativeGrowBuffer<Rc>(0, 2L << 20, preferFileBacked: true);
+                Count = 0;
+            }
+        }
+        readonly Tiles _rects = new Tiles();
         readonly List<LayoutLevel> _levels = new List<LayoutLevel>();
         readonly DrawingVisual _picture = new DrawingVisual();
         readonly DrawingVisual _labels = new DrawingVisual();
@@ -595,8 +623,9 @@ namespace Spacetide.UI.Controls
                 }
                 else if (_highlightNode >= 0)
                 {
-                    foreach (var rc in _rects)
+                    for (int i = 0; i < _rects.Count; i++)
                     {
+                        var rc = _rects[i];
                         if (!Shows(rc, _highlightNode)) continue;
                         var pen = Settings.Current.TreemapLight.SelectPen;
                         dc.DrawRectangle(null, pen, new Rect(rc.X + 1, rc.Y + 1, Math.Max(0, rc.W - 2), Math.Max(0, rc.H - 2)));
@@ -676,8 +705,11 @@ namespace Spacetide.UI.Controls
         internal double LeafArea(int node)
         {
             double area = 0;
-            foreach (var tile in _rects)
+            for (int i = 0; i < _rects.Count; i++)
+            {
+                var tile = _rects[i];
                 if (tile.Leaf && tile.Node == node) area += tile.W * tile.H;
+            }
             return area / (ActualWidth * ActualHeight);
         }
 #endif

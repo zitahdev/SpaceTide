@@ -21,6 +21,7 @@
 12 hours	12 giờ.
 24 hours	24 giờ.
 3 months	3 tháng
+3D pie	Biểu đồ tròn 3D
 6 hours	6 giờ.
 A balance between read speed and space saved.	Một sự cân bằng giữa tốc độ đọc và không gian được tiết kiệm.
 A band is as wide as what it leads to is large	Một dải rộng bằng những gì nó dẫn đến là lớn
@@ -240,6 +241,7 @@ Checking the Windows change journal. You can keep using the current results.	Đa
 Checking where files will go	Đang kiểm tra vị trí tập tin
 Checking...	Đang kiểm tra...
 Checking…	Đang kiểm tra…
+Checks can run with the window closed. The low space warning is set to {0}% free.	Việc kiểm tra tiếp tục khi đóng cửa sổ. Cảnh báo xuất hiện khi còn trống {0}%.
 Chomper	Chomper
 Choose Add next to the typed paths to put them among the items to add.	Chọn Thêm bên cạnh đường dẫn đã gõ để đặt chúng trong danh sách mục cần thêm.
 Choose Both to show the share of the location in front and the share of the parent folder behind it.	Chọn Cả hai để hiển thị sự chia sẻ của vị trí phía trước và sự chia sẵn của thư mục mẹ phía sau nó.
@@ -1106,7 +1108,7 @@ Only matching items are included. Enter words or a pattern, or turn on .* for a 
 Open	Mở
 Open Optimize Drives	Mở tối ưu ổ đĩa
 Open SpaceTide	Mở SpaceTide
-Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	Mở SpaceTide
+Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	SpaceTide khởi động cùng Windows với quyền thông thường. Lịch quét có thể chạy trước khi bạn mở cửa sổ.
 Open a chart before exporting it.	Mở biểu đồ trước khi xuất nó.
 Open calendar	Mở lịch
 Open current permissions and the option to copy the security descriptor	Mở quyền hiện tại và tùy chọn sao chép mô tả bảo mật

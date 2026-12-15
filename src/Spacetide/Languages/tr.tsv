@@ -21,6 +21,7 @@
 12 hours	12 saat.
 24 hours	24 saat.
 3 months	3 ay.
+3D pie	3B pasta grafik
 6 hours	6 saat.
 A balance between read speed and space saved.	Okuma hızı ve tasarruf edilen alan arasında bir denge.
 A band is as wide as what it leads to is large	Bir bant o kadar geniştir ki, o bant nereye götürürse oraya kadar geniştir.
@@ -240,6 +241,7 @@ Checking the Windows change journal. You can keep using the current results.	Win
 Checking where files will go	Dosyaların nereye gideceği kontrol ediliyor
 Checking...	Kontrol ediliyor...
 Checking…	Kontrol ediliyor…
+Checks can run with the window closed. The low space warning is set to {0}% free.	Pencere kapalıyken de denetimler sürer. Boş alan %{0} olduğunda uyarı verilir.
 Chomper	Chomper.
 Choose Add next to the typed paths to put them among the items to add.	Yazılmış yolların yanındaki Ekle'yi seçerek onları eklenecek öğeler arasına koyun.
 Choose Both to show the share of the location in front and the share of the parent folder behind it.	Öndeki konum paylaşımını ve arkasındaki ana dizinin paylaşımını göstermek için Her İkisini de seçin.
@@ -1106,7 +1108,7 @@ Only matching items are included. Enter words or a pattern, or turn on .* for a 
 Open	Aç
 Open Optimize Drives	Aç Optimize Diskler
 Open SpaceTide	Aç SpaceTide
-Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	Aç SpaceTide
+Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	SpaceTide, Windows ile birlikte standart izinlerle başlar. Zamanlanmış taramalar pencereyi açmadan çalışabilir.
 Open a chart before exporting it.	İhraç etmeden önce bir grafik açın.
 Open calendar	Takvimi Aç
 Open current permissions and the option to copy the security descriptor	Mevcut izinleri ve güvenlik tanımlayıcısı kopyalama seçeneğini aç

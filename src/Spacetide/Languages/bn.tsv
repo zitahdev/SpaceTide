@@ -21,6 +21,7 @@
 12 hours	12 hours
 24 hours	24 hours
 3 months	3 months
+3D pie	ত্রিমাত্রিক পাই চার্ট
 6 hours	6 hours
 A balance between read speed and space saved.	পড়ার গতি এবং স্থান সংরক্ষণের মধ্যে ভারসাম্য।
 A band is as wide as what it leads to is large	একটি ব্যান্ড যতটা প্রশস্ত ততটাই বড়
@@ -240,6 +241,7 @@ Checking the Windows change journal. You can keep using the current results.	উ
 Checking where files will go	ফাইল কোথায় যাবে তা পরীক্ষা করা হচ্ছে
 Checking...	পরীক্ষা করা হচ্ছে...
 Checking…	পরীক্ষা করা হচ্ছে…
+Checks can run with the window closed. The low space warning is set to {0}% free.	উইন্ডো বন্ধ থাকলেও পরীক্ষা চলে। {0}% জায়গা খালি থাকলে সতর্কতা পাবেন।
 Chomper	চম্পার
 Choose Add next to the typed paths to put them among the items to add.	টাইপ করা পাথ- এর পাশে যোগ করো বেছে নিন তাদের মধ্যে যোগ করো বস্তুর মধ্যে ।
 Choose Both to show the share of the location in front and the share of the parent folder behind it.	পূর্বে অবস্থানের শেয়ার এবং এর পেছনে প্যারেন্ট ফোল্ডারের শেয়ার দেখানোর জন্য উভয়ই বেছে নিন ।
@@ -1106,7 +1108,7 @@ Only matching items are included. Enter words or a pattern, or turn on .* for a 
 Open	খোলো
 Open Optimize Drives	Optimize ড্রাইভ খোলো
 Open SpaceTide	খোলো SpaceTide
-Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	খোলো SpaceTide
+Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	SpaceTide সাধারণ অনুমতি নিয়ে Windows-এর সঙ্গে চালু হয়। উইন্ডো খোলার আগেই নির্ধারিত স্ক্যান চলতে পারে।
 Open a chart before exporting it.	রপ্তানি করার পূর্বে একটি চার্ট খুলুন ।
 Open calendar	ক্যালেন্ডার খুলুন
 Open current permissions and the option to copy the security descriptor	বর্তমান অনুমতি এবং নিরাপত্তা বর্ণনাকারী অনুলিপি করার অপশন খোলো

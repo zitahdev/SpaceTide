@@ -238,6 +238,8 @@ namespace Spacetide.Cli
             var oldSets = Settings.Current.ScanSets.ToList();
             var oldSchedule = Settings.Current.Schedule;
             var oldSince = Settings.Current.ScheduleSince;
+            bool oldSelected = Settings.Current.ScheduleSelected;
+            var oldVolumes = Settings.Current.ScheduleVolumes.ToArray();
             string oldLast = Settings.Current.LastScan;
             var oldWith = Settings.Current.ScanWith;
             bool oldEnabled = Snapshots.Enabled;
@@ -246,6 +248,8 @@ namespace Spacetide.Cli
                 ScanCache.DeleteAll();
                 Settings.Current.ScanSets.Clear();
                 Settings.Current.ScanSets.Add(ab);
+                Settings.Current.ScheduleSelected = false;
+                Settings.Current.ScheduleVolumes.Clear();
                 Settings.Current.CheckEveryHours = 1;
                 Settings.Current.LastScan = "";
                 Snapshots.Enabled = true;
@@ -265,7 +269,10 @@ namespace Spacetide.Cli
                 Settings.Current.ScanSets.Add(ab);
 
                 int historyBefore = Snapshots.List(ab).Count;
-                var r = BackgroundTasks.CheckWithoutWindow(due[0], CancellationToken.None, lowPriority: false);
+                var r = BackgroundTasks.CheckWithoutWindow(due[0], CancellationToken.None, lowPriority: false, scheduled: true);
+                var run = ScanHistory.Read(0, 1, scheduledOnly: true).Single();
+                check(run.Target == ab && run.Kind == ScanHistory.Scheduled && run.Status == "Completed" && run.Duration.HasValue,
+                    "an automatic check is visible in scheduled history with a duration and outcome");
                 var checkedInfo = ScanCache.Find(ab);
                 check(r != null && r.IsSet && !r.Incomplete && r.UsedBefore == stale.Alloc[stale.Root] && checkedInfo.ScannedAt > stale.ScannedAt &&
                       Snapshots.List(ab).Count == historyBefore + 1 && BackgroundTasks.DueNow(DateTime.Now).Count == 0,
@@ -281,7 +288,10 @@ namespace Spacetide.Cli
 
                 var stop = new CancellationTokenSource();
                 stop.Cancel();
-                var stopped = BackgroundTasks.CheckWithoutWindow(checkedInfo, stop.Token, lowPriority: false);
+                var stopped = BackgroundTasks.CheckWithoutWindow(checkedInfo, stop.Token, lowPriority: false, scheduled: true);
+                check(ScanHistory.Read(0, 1, scheduledOnly: true).Single().Status == "Stopped" &&
+                    ScanHistory.Read(1, 1, scheduledOnly: true).Single().Start == run.Start,
+                    "stopped scheduled scans are recorded and paging includes the previous check");
                 check(stopped == null && ScanCache.Find(ab).ScannedAt == checkedInfo.ScannedAt && Snapshots.List(ab).Count == historyBefore + 1,
                     "a check that gives way to the user saves nothing (it is done at the next turn)");
 
@@ -299,6 +309,23 @@ namespace Spacetide.Cli
                 check(drives.Count > 0 && never.Count == drives.Count && drives.All(d => never.Any(i => !i.IsSet && string.Equals(i.Target, d.Root, StringComparison.OrdinalIgnoreCase))) &&
                       withDrives.Count == 2 + drives.Count && dueAtOnce == 0 && dueLater == withDrives.Count && BackgroundTasks.Watched().Count == 2,
                     $"a daily schedule of all drives watches this PC's {drives.Count} drives too; nothing is due the minute it is set, everything two days on ({dueAtOnce} and {dueLater} of {withDrives.Count})");
+                Settings.Current.ScheduleSelected = true;
+                check(BackgroundTasks.Watched().Count == 0, "an empty selection never scans the last folder");
+                var disk = drives.First(d => VolumeInfo.VolumeName(d.Letter) != null);
+                Settings.Current.ScheduleVolumes[disk.Letter] = "different-volume";
+                check(BackgroundTasks.Watched().Count == 0, "a replacement drive with the same letter is skipped");
+                Settings.Current.ScheduleVolumes[disk.Letter] = VolumeInfo.VolumeName(disk.Letter);
+                var selected = BackgroundTasks.Watched();
+                check(selected.Count == 1 && selected[0].Target == disk.Root &&
+                    BackgroundTasks.DueNow(DateTime.Now).Count == 0 && BackgroundTasks.DueNow(DateTime.Now.AddDays(2)).Count == 1,
+                    "only the selected drive is checked, on its own clock");
+                string selectionFile = Path.Combine(dir, "scheduled.ini");
+                File.WriteAllLines(selectionFile, Settings.Current.Entries().Select(k => k.Key + "=" + k.Value));
+                var read = Settings.Read(selectionFile);
+                check(read.ScheduleSelected && read.ScheduleVolumes.Count == 1 && read.WatchesDrive(disk.Letter),
+                    "the selected volume identity and exclusive schedule survive a restart");
+                Settings.Current.ScheduleVolumes.Clear();
+                Settings.Current.ScheduleSelected = false;
                 // what such a drive gets when its time comes: a first scan, saved and in the history, and no
                 // notification about growth (there is nothing to compare it with) - shown here on a folder, with Fast
                 // scan off: a folder stands in for a drive only in a standard scan.  As administrator (GitHub runs the
@@ -310,6 +337,12 @@ namespace Spacetide.Cli
                 check(ScanCache.Find(a) != null && firstScan != null && firstScan.Incomplete && firstScan.UsedNow > 0 && Snapshots.List(a).Count == firstBefore + 1,
                     $"what was never scanned is {firstScan?.How} when its time comes: saved, added to the history, and no growth is reported from it " +
                     $"(saved {ScanCache.Find(a) != null}, history {firstBefore} -> {Snapshots.List(a).Count}, incomplete {firstScan?.Incomplete}, used {firstScan?.UsedNow})");
+                var unchanged = BackgroundTasks.CheckWithoutWindow(ScanCache.Find(a), CancellationToken.None,
+                    lowPriority: false, scheduled: true);
+                var recorded = Snapshots.List(a).OrderByDescending(s => s.Taken).Take(2).ToArray();
+                check(unchanged != null && recorded.Length == 2 && recorded[0].Taken > recorded[1].Taken &&
+                    recorded[0].TotalAlloc == recorded[1].TotalAlloc && recorded[0].Files == recorded[1].Files,
+                    "an unchanged automatic scan adds a second point without inventing a change");
                 DriveDisconnectFixtures.Run(dir, check);
             }
             finally
@@ -319,6 +352,9 @@ namespace Spacetide.Cli
                 Settings.Current.Schedule = oldSchedule;
                 Settings.Current.ScheduleAllDrives = false;
                 Settings.Current.ScheduleSince = oldSince;
+                Settings.Current.ScheduleSelected = oldSelected;
+                Settings.Current.ScheduleVolumes.Clear();
+                foreach (var pair in oldVolumes) Settings.Current.ScheduleVolumes.Add(pair.Key, pair.Value);
                 Settings.Current.LastScan = oldLast;
                 Settings.Current.ScanWith = oldWith;
                 Snapshots.Enabled = oldEnabled;

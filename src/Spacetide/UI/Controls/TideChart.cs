@@ -5,6 +5,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using Spacetide.Core;
 
 namespace Spacetide.UI.Controls
@@ -37,7 +38,8 @@ namespace Spacetide.UI.Controls
         DrawingGroup _dayTicks;
         (Rect Plot, Brush Ink, CultureInfo Culture, double Dpi) _dayTickStyle;
         Rect _fromLabel, _toLabel;
-        bool _activeTo;
+        bool _activeTo, _sweep;
+        TranslateTransform _crest;
         bool _dragTo;
         Point _pressOrigin;
         int _pressedPoint = -1;
@@ -58,6 +60,12 @@ namespace Spacetide.UI.Controls
             Cursor = Cursors.Arrow;
             MinHeight = 150;
             ClipToBounds = true;
+            IsVisibleChanged += (s, e) =>
+            {
+                _sweep = IsVisible;
+                if (!IsVisible) StopSweep();
+                else InvalidateVisual();
+            };
         }
 
         public IReadOnlyList<Pt> Points => _all;
@@ -66,6 +74,7 @@ namespace Spacetide.UI.Controls
         {
             if (IsMouseCaptured) ReleaseMouseCapture();
             _pressedPoint = -1;
+            _sweep = true;
             _all = pts ?? new List<Pt>();
             From = from;
             To = to;
@@ -107,6 +116,7 @@ namespace Spacetide.UI.Controls
             _hover = -1;
             _shown.Clear();
             _xy.Clear();
+            _sweep = true;
             _span = span;
             InvalidateVisual();
         }
@@ -130,6 +140,7 @@ namespace Spacetide.UI.Controls
 
         protected override void OnRender(DrawingContext dc)
         {
+            StopSweep();
             double w = ActualWidth, h = ActualHeight;
             dc.DrawRectangle(Brushes.Transparent, null, new Rect(0, 0, w, h)); // takes the mouse everywhere
             _shown.Clear();
@@ -315,6 +326,33 @@ namespace Spacetide.UI.Controls
             var pen = new Pen(Theme.Accent, 2) { LineJoin = PenLineJoin.Round };
             pen.Freeze();
             dc.DrawGeometry(null, pen, line);
+
+            // One passing highlight on the actual observations. The chart itself never
+            // moves. WPF animates only a brush, so long histories need no per-frame work.
+            if (!_sweep || !IsVisible || !Settings.Current.Animations || !SystemParameters.ClientAreaAnimation ||
+                App.Unattended || _xy.Count < 2) return;
+            _sweep = false;
+            var clear = Color.FromArgb(0, c.R, c.G, c.B);
+            var crest = new LinearGradientBrush(clear, clear, 0);
+            crest.GradientStops.Add(new GradientStop(Color.FromArgb(110, c.R, c.G, c.B), 0.46));
+            crest.GradientStops.Add(new GradientStop(Theme.IsLight ? Colors.Teal : Colors.White, 0.52));
+            crest.GradientStops.Add(new GradientStop(clear, 0.68));
+            _crest = new TranslateTransform();
+            crest.RelativeTransform = _crest;
+            _crest.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(-1, 1, TimeSpan.FromSeconds(2.4))
+                { EasingFunction = new SineEase { EasingMode = EasingMode.EaseInOut } });
+            dc.PushOpacity(0.16);
+            dc.DrawGeometry(crest, null, area);
+            dc.Pop();
+            dc.DrawGeometry(null, new Pen(crest, 2.5) { LineJoin = PenLineJoin.Round }, line);
+        }
+
+        void StopSweep()
+        {
+            if (_crest == null) return;
+            _crest.BeginAnimation(TranslateTransform.XProperty, null);
+            _crest.X = 1;
+            _crest = null;
         }
 
         /// <summary>Least room a scan gets on the chart.</summary>

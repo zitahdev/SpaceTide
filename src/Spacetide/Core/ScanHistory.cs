@@ -45,6 +45,8 @@ namespace Spacetide.Core
             public void Dispose() => _result.TrySetResult(default);
         }
 
+        internal const string Scheduled = "Scheduled scans";
+
         internal ScanHistory(string kind, string target)
         {
             if (App.Unattended && string.IsNullOrEmpty(Environment.GetEnvironmentVariable("SPACETIDE_DATA"))) return;
@@ -54,7 +56,8 @@ namespace Spacetide.Core
             {
                 IncludeSavedScans();
                 var start = DateTime.UtcNow;
-                string name = start.ToString("yyyyMMddHHmmssfffffff", CultureInfo.InvariantCulture) + "-" + Guid.NewGuid().ToString("N") + ".run";
+                string name = start.ToString("yyyyMMddHHmmssfffffff", CultureInfo.InvariantCulture) + "-" + Guid.NewGuid().ToString("N") +
+                    (kind == Scheduled ? "-scheduled.run" : ".run");
                 _writer = new BinaryWriter(new FileStream(Path.Combine(Folder, name), FileMode.CreateNew, FileAccess.Write, FileShare.Read));
                 _writer.Write(start.Ticks);
                 _writer.Write(kind);
@@ -149,11 +152,11 @@ namespace Spacetide.Core
             public string Kind, Target, Status, Detail;
         }
 
-        internal static List<Entry> Read(int skip, int take)
+        internal static List<Entry> Read(int skip, int take, bool scheduledOnly = false)
         {
             var rows = new List<Entry>();
             IncludeSavedScans();
-            foreach (string path in Directory.EnumerateFiles(Folder, "*.run").OrderByDescending(s => s, StringComparer.Ordinal).Skip(skip).Take(take))
+            foreach (string path in Directory.EnumerateFiles(Folder, scheduledOnly ? "*-scheduled.run" : "*.run").OrderByDescending(s => s, StringComparer.Ordinal).Skip(skip).Take(take))
             {
                 bool running = false;
                 FileStream Open()
