@@ -4,9 +4,9 @@
 
 # SpaceTide
 
-[**Fastest of four apps on our test PC**](docs/benchmarks.md#desktop-scan-times) · SpaceTide Free 1.3.3 reached results in **1.41 s** on a 3.3 TB drive and **0.50 s** on a folder of 250,000 files. It also had the lowest median peak working set in both tests.
+[**Fastest of four apps on our test PC**](docs/benchmarks.md#desktop-scan-times) · SpaceTide Free 1.4.0 reached results in **1.41 s** on a 3.3 TB drive and **0.52 s** on a folder of 250,000 files. It also had the lowest median peak working set in both tests.
 
-[**50,000 files scanned and exported to CSV in 152 ms vs. 389 ms for WizTree**](docs/benchmarks.md#scan-and-export) · Median of eight runs without elevation. Results vary by system and workload.
+[**50,000 files scanned and exported to CSV in 155.5 ms vs. 392 ms for WizTree**](docs/benchmarks.md#scan-and-export) · Median of eight runs without elevation. Results vary by system and workload.
 
 Explore a drive in **15 linked views**. Search as you type, track what grew, find duplicates,
 rename batches with undo and copy with read-back verification, all in one offline Windows app.
@@ -200,15 +200,17 @@ line and respects reduced motion. Manual scans and the new 3D pie are also avail
 
 | Median time and peak working set | 3.3 TB drive (admin) | 250,000 files (standard user) |
 | --- | ---: | ---: |
-| SpaceTide Free 1.3.3 | 1.41 s · 394.9 MiB | 0.50 s · 120.5 MiB |
-| WizTree 4.34 | 6.60 s · 2,282.2 MiB | 1.02 s · 161.2 MiB |
-| WinDirStat 2.9.3 | 7.50 s · 2,062.9 MiB | 0.59 s · 124.1 MiB |
-| TreeSize Free 4.8.1 | 23.75 s · 428.4 MiB | 1.81 s · 133.8 MiB |
+| SpaceTide Free 1.4.0 | 1.41 s · 365.7 MiB | 0.52 s · 101.6 MiB |
+| WizTree 4.34 | 6.56 s · 2,282.3 MiB | 1.03 s · 161.4 MiB |
+| WinDirStat 2.9.3 | 7.29 s · 2,062.8 MiB | 0.56 s · 124.2 MiB |
+| TreeSize Free 4.8.1 | 23.72 s · 428.9 MiB | 1.81 s · 133.4 MiB |
 
 Medians from launch to results on one Windows 11 PC, with four drive runs and eight folder runs
 per app. Windows tracked the peak working set through five seconds after results. This includes
-shared and mapped pages. SpaceTide also had the lowest peak private commit on the drive and
-the highest on the folder. Detection delays can affect small time differences.
+shared and mapped pages. On the folder, SpaceTide Free’s peak private commit fell from 155.2 MiB
+in 1.3.3 to **86.5 MiB**. SpaceTide had the lowest median peak private commit in both tests.
+On the folder the peak was only 0.4 MiB below TreeSize Free. Five seconds after results,
+WinDirStat held less private memory than SpaceTide (72.7 vs. 82.2 MiB). Detection delays can affect small time differences.
 [Method and measurements](docs/benchmarks.md#desktop-scan-times) · [Comparison charts](https://www.spacetide.app/#scan-times)
 
 [WizTree](https://diskanalyzer.com/) is free for personal use. Both tools can read the NTFS Master File Table
@@ -240,7 +242,7 @@ each tool is the better choice. Corrections are welcome.
 | [WizTree](https://www.spacetide.app/wiztree-alternative) | Compare two scans, verify duplicates by content and switch among fifteen chart views. |
 | [WinDirStat](https://www.spacetide.app/windirstat-alternative) | Size changes between any two scans, ranked by growth, then a previewed batch move or rename of what you find |
 | [TreeSize](https://www.spacetide.app/treesize-alternative) | Scan history, duplicates, permissions, scheduled scans and the command line in one $10 app, at home and at work |
-| [SpaceSniffer](https://www.spacetide.app/spacesniffer-alternative) | Thirteen more charts beside the treemap, a sorted list that stays in step, and every scan kept for comparison |
+| [SpaceSniffer](https://www.spacetide.app/spacesniffer-alternative) | Fourteen more charts beside the treemap, a sorted list that stays in step, and every scan kept for comparison |
 | [Everything](https://www.spacetide.app/everything-search-alternative) | Sizes beside every result, a chart one click away, and rename, move or sort of all results at once, with undo |
 | [Bulk Rename Utility](https://www.spacetide.app/bulk-rename-utility-alternative) | Ordered rules with a live preview of each step, renaming search results from anywhere on the drive, and undo later |
 | [Recuva](https://www.spacetide.app/recuva-alternative) | Each file checked by the rules of its type before it is called complete, with Windows restore points as another source |
