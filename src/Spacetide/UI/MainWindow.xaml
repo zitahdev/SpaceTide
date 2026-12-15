@@ -54,7 +54,7 @@
                             <TextBlock Text="Updating" Margin="7,0,0,0" FontSize="12" Foreground="{DynamicResource Text2}" VerticalAlignment="Center" />
                         </StackPanel>
                     </Button>
-                    <Popup x:Name="UpdatingPopup" PlacementTarget="{Binding ElementName=UpdatingChip}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True" HorizontalOffset="-150">
+                    <c:MenuPopup x:Name="UpdatingPopup" PlacementTarget="{Binding ElementName=UpdatingChip}" StaysOpen="False" AllowsTransparency="True" HorizontalOffset="-150">
                         <!-- the gap to the chip as room inside the popup (ButtonMenu.Gap): WPF puts the popup's content
                              at the chip by its own box, a margin on it left out -->
                         <Border Padding="0,6,0,6">
@@ -75,7 +75,15 @@
                                 </StackPanel>
                             </Border>
                         </Border>
-                    </Popup>
+                    </c:MenuPopup>
+                    <Button x:Name="ArrangePage" Style="{StaticResource Quiet}" Padding="12,6" Visibility="Collapsed" Margin="0,0,12,0"
+                            VerticalAlignment="Center" Click="ArrangePage_Click" AutomationProperties.Name="Arrange layout">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="M1,1H17V13H1Z M2.5,2.5V6.5H11V2.5Z M12.5,2.5V6.5H15.5V2.5Z M2.5,8V11.5H15.5V8Z"
+                                  Width="15" Height="12" Stretch="Uniform" Fill="{Binding Foreground, ElementName=ArrangePage}" VerticalAlignment="Center" />
+                            <TextBlock Text="Arrange layout" Margin="7,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
                     <!-- how much memory SpaceTide uses, as Task Manager counts it, once a second; pointing at it shows more (Settings: Memory use) -->
                     <c:MemoryReadout x:Name="MemoryUse" VerticalAlignment="Center" Margin="0,0,16,0" />
                     <Button Style="{StaticResource IconButton}" Width="46" Height="Auto" Click="Min_Click" ToolTip="Minimize">
@@ -95,27 +103,27 @@
             <Border x:Name="NavRail" Grid.Row="1" Grid.RowSpan="2" Background="{DynamicResource Panel}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0">
                 <DockPanel Margin="0,10,0,12">
                     <StackPanel DockPanel.Dock="Bottom">
-                        <RadioButton x:Name="NavSettings" Style="{StaticResource NavItem}" GroupName="nav" Tag="{StaticResource IcCog}" Content="Settings" Checked="Nav_Checked" />
-                        <RadioButton x:Name="NavAbout" Style="{StaticResource NavItem}" GroupName="nav" Tag="{StaticResource IcInfo}" Content="About" Checked="Nav_Checked" />
+                        <RadioButton x:Name="NavSettings" Style="{StaticResource NavItem}" GroupName="nav" Tag="{DynamicResource IcCog}" Content="Settings" Checked="Nav_Checked" />
+                        <RadioButton x:Name="NavAbout" Style="{StaticResource NavItem}" GroupName="nav" Tag="{DynamicResource IcInfo}" Content="About" Checked="Nav_Checked" />
                     </StackPanel>
                     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
                         <StackPanel>
                             <TextBlock Text="Browse scans" Style="{StaticResource Label}" Margin="{DynamicResource NavLabelMargin}" />
-                            <RadioButton x:Name="NavHome" Style="{StaticResource NavItem}" GroupName="nav" Tag="{StaticResource IcHome}" Content="Overview" IsChecked="True" Checked="Nav_Checked" />
-                            <RadioButton x:Name="NavExplore" Style="{StaticResource NavItem}" GroupName="nav" Tag="{StaticResource IcPie}" Content="Explore" Checked="Nav_Checked" />
-                            <RadioButton x:Name="NavSearch" Style="{StaticResource NavItem}" GroupName="nav" Tag="{StaticResource IcSearch}" Content="Search" Checked="Nav_Checked" ToolTip="Search scanned files and folders by name (Ctrl+F)" />
-                            <RadioButton x:Name="NavFiles" Style="{StaticResource NavItem}" GroupName="nav" Tag="{StaticResource IcFile}" Content="Largest files" Checked="Nav_Checked" />
-                            <RadioButton x:Name="NavTypes" Style="{StaticResource NavItem}" GroupName="nav" Tag="{StaticResource IcTreemap}" Content="File types" Checked="Nav_Checked" />
-                            <RadioButton x:Name="NavChanges" Style="{StaticResource NavItem}" GroupName="nav" Tag="{StaticResource IcHistory}" Content="Changes" Checked="Nav_Checked" />
+                            <RadioButton x:Name="NavHome" Style="{StaticResource NavItem}" GroupName="nav" Tag="{DynamicResource IcHome}" Content="Overview" IsChecked="True" Checked="Nav_Checked" />
+                            <RadioButton x:Name="NavExplore" Style="{StaticResource NavItem}" GroupName="nav" Tag="{DynamicResource IcPie}" Content="Explore" Checked="Nav_Checked" />
+                            <RadioButton x:Name="NavSearch" Style="{StaticResource NavItem}" GroupName="nav" Tag="{DynamicResource IcSearch}" Content="Search" Checked="Nav_Checked" ToolTip="Search scanned files and folders by name (Ctrl+F)" />
+                            <RadioButton x:Name="NavFiles" Style="{StaticResource NavItem}" GroupName="nav" Tag="{DynamicResource IcFile}" Content="Largest files" Checked="Nav_Checked" />
+                            <RadioButton x:Name="NavTypes" Style="{StaticResource NavItem}" GroupName="nav" Tag="{DynamicResource IcTreemap}" Content="File types" Checked="Nav_Checked" />
+                            <RadioButton x:Name="NavChanges" Style="{StaticResource NavItem}" GroupName="nav" Tag="{DynamicResource IcHistory}" Content="Changes" Checked="Nav_Checked" />
                             <TextBlock Text="Tools" Style="{StaticResource Label}" Margin="{DynamicResource NavLabelMargin}" />
-                            <RadioButton x:Name="NavRename" Style="{StaticResource NavItem}" GroupName="nav" Tag="{StaticResource IcLabel}" Content="Rename" Checked="Nav_Checked" ToolTip="Preview and rename multiple files" />
-                            <RadioButton x:Name="NavCopy" Style="{StaticResource NavItem}" GroupName="nav" Tag="{StaticResource IcCopy}" Content="Copy / Move" Checked="Nav_Checked" ToolTip="Copy or move files fast, each copy read back and compared" />
-                            <RadioButton x:Name="NavDelete" Style="{StaticResource NavItem}" GroupName="nav" Tag="{StaticResource IcTrash}" Content="Delete" Checked="Nav_Checked" ToolTip="Review, recycle or overwrite files in bulk" />
-                            <RadioButton x:Name="NavDupes" Style="{StaticResource NavItem}" GroupName="nav" Tag="{StaticResource IcFiles}" Content="Duplicates" Checked="Nav_Checked" />
-                            <RadioButton x:Name="NavClean" Style="{StaticResource NavItem}" GroupName="nav" Tag="{StaticResource IcBroom}" Content="Cleanup" Checked="Nav_Checked" />
-                            <RadioButton x:Name="NavRecover" Style="{StaticResource NavItem}" GroupName="nav" Tag="{StaticResource IcUndo}" Content="Recover" Checked="Nav_Checked" ToolTip="Restore items from the Recycle Bin or look for deleted files" />
-                            <RadioButton x:Name="NavApps" Style="{StaticResource NavItem}" GroupName="nav" Tag="{StaticResource IcApps}" Content="Apps &amp; games" Checked="Nav_Checked" />
-                            <RadioButton x:Name="NavDrives" Style="{StaticResource NavItem}" GroupName="nav" Tag="{StaticResource IcPulse}" Content="Drive health" Checked="Nav_Checked" ToolTip="Check drive health and test read and write speeds" />
+                            <RadioButton x:Name="NavRename" Style="{StaticResource NavItem}" GroupName="nav" Tag="{DynamicResource IcLabel}" Content="Rename" Checked="Nav_Checked" ToolTip="Preview and rename multiple files" />
+                            <RadioButton x:Name="NavCopy" Style="{StaticResource NavItem}" GroupName="nav" Tag="{DynamicResource IcCopy}" Content="Copy / Move" Checked="Nav_Checked" ToolTip="Copy or move files fast, each copy read back and compared" />
+                            <RadioButton x:Name="NavDelete" Style="{StaticResource NavItem}" GroupName="nav" Tag="{DynamicResource IcTrash}" Content="Delete" Checked="Nav_Checked" ToolTip="Review, recycle or overwrite files in bulk" />
+                            <RadioButton x:Name="NavDupes" Style="{StaticResource NavItem}" GroupName="nav" Tag="{DynamicResource IcFiles}" Content="Duplicates" Checked="Nav_Checked" />
+                            <RadioButton x:Name="NavClean" Style="{StaticResource NavItem}" GroupName="nav" Tag="{DynamicResource IcBroom}" Content="Cleanup" Checked="Nav_Checked" />
+                            <RadioButton x:Name="NavRecover" Style="{StaticResource NavItem}" GroupName="nav" Tag="{DynamicResource IcUndo}" Content="Recover" Checked="Nav_Checked" ToolTip="Restore items from the Recycle Bin or look for deleted files" />
+                            <RadioButton x:Name="NavApps" Style="{StaticResource NavItem}" GroupName="nav" Tag="{DynamicResource IcApps}" Content="Apps &amp; games" Checked="Nav_Checked" />
+                            <RadioButton x:Name="NavDrives" Style="{StaticResource NavItem}" GroupName="nav" Tag="{DynamicResource IcPulse}" Content="Drive health" Checked="Nav_Checked" ToolTip="Check drive health and test read and write speeds" />
                             <!-- not a page: the switch between the short list of a first start and every tool (ApplySimple) -->
                             <RadioButton x:Name="NavMore" Style="{StaticResource NavItem}" GroupName="more" Tag="{StaticResource IcChevronDown}" Content="More tools" Checked="More_Checked" Opacity="0.75" />
                         </StackPanel>
@@ -181,7 +189,30 @@
                 </Control>
             </Border>
             <DockPanel Grid.Row="2" Grid.Column="1">
-                <DockPanel x:Name="PaneHeader" DockPanel.Dock="Top" Margin="{DynamicResource LocationMargin}" Visibility="Collapsed">
+                <Border x:Name="ArrangeBar" DockPanel.Dock="Top" Visibility="Collapsed" Background="{DynamicResource AccentSoft}"
+                        BorderBrush="{DynamicResource Accent}" BorderThickness="0,0,0,1" Padding="20,8">
+                    <DockPanel>
+                        <Button x:Name="FinishArrangement" DockPanel.Dock="Right" Style="{StaticResource Primary}" MinWidth="112" Padding="18,8"
+                                Click="ArrangePage_Click" ToolTip="Finish arranging (Esc). SpaceTide saves changes automatically." AutomationProperties.Name="Done">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IcCheck}" Width="15" Height="15" Stretch="Uniform" Fill="{Binding Foreground, ElementName=FinishArrangement}" />
+                                <TextBlock Text="Done" FontSize="14" FontWeight="SemiBold" Margin="8,0,0,0" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="ResetArrangement" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Margin="0,0,12,0" Padding="14,8"
+                                Click="ResetArrangement_Click" ToolTip="Restore this page’s original section order and sizes" AutomationProperties.Name="Reset layout">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{DynamicResource IcUndo}" Width="15" Height="14" Stretch="Uniform" Fill="{Binding Foreground, ElementName=ResetArrangement}" />
+                                <TextBlock Text="Reset layout" Margin="8,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <TextBlock Text="Arrange layout" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,18,0" />
+                        <TextBlock x:Name="ArrangeHint" Foreground="{DynamicResource Text2}" VerticalAlignment="Center" Margin="0,0,10,0"
+                                   AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" />
+                    </DockPanel>
+                </Border>
+                <Grid x:Name="NavigationBand" DockPanel.Dock="Top">
+                <DockPanel x:Name="PaneHeader" Margin="{DynamicResource LocationMargin}" Visibility="Collapsed">
                     <ContentControl x:Name="LocationNav" DockPanel.Dock="Left" MinHeight="38" VerticalContentAlignment="Center" Focusable="False">
                         <StackPanel x:Name="NavTools" Orientation="Horizontal" Margin="0,0,8,0" VerticalAlignment="Center">
                             <Button x:Name="BackBtn" Style="{StaticResource IconButton}" AutomationProperties.Name="Back"
@@ -195,7 +226,7 @@
                             <Button x:Name="RefreshBtn" Style="{StaticResource IconButton}" AutomationProperties.Name="Refresh"
                                     ToolTip="Refresh scan results (F5). During a scan, choose whether to stop or restart. Ctrl+F5 runs a full scan."
                                     Click="Refresh_Click" ToolTipService.ShowOnDisabled="True">
-                                <Path Data="{StaticResource IcRefresh}" Style="{StaticResource Icon}" />
+                                <Path Data="{DynamicResource IcRefresh}" Style="{StaticResource Icon}" />
                             </Button>
                         </StackPanel>
                     </ContentControl>
@@ -206,7 +237,7 @@
                             <ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <Path Data="{StaticResource IcDrive}" Fill="{DynamicResource Accent}" Width="18" Height="18" Stretch="Uniform"
+                        <Path Data="{DynamicResource IcDrive}" Fill="{DynamicResource Accent}" Width="18" Height="18" Stretch="Uniform"
                               VerticalAlignment="Center" Margin="0,0,9,0" />
                         <ContentControl x:Name="PageLocation" Grid.Column="1" Focusable="False" FontWeight="SemiBold" FontSize="15"
                                         VerticalAlignment="Center" HorizontalContentAlignment="Left" />
@@ -218,6 +249,7 @@
                     </Grid>
                 </Border>
                 </DockPanel>
+                </Grid>
                 <ContentControl x:Name="ViewHost" Focusable="False" />
             </DockPanel>
             <ProgressBar x:Name="PageLoadingBar" Grid.Row="2" Grid.Column="1" VerticalAlignment="Top" Style="{DynamicResource LoadingBar}"
@@ -352,7 +384,7 @@
                                                       Fill="{DynamicResource Text2}" Stretch="Uniform" VerticalAlignment="Center" />
                                                 <!-- the gap to the button as room inside the popup, above and below, as
                                                      ButtonMenu.Open gives a menu: the same when there is no room above -->
-                                                <Popup x:Name="PART_Popup" Placement="Top" PlacementTarget="{Binding ElementName=Face}"
+                                                <c:MenuPopup x:Name="PART_Popup" PlacementTarget="{Binding ElementName=Face}"
                                                        IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}"
                                                        AllowsTransparency="True" Focusable="False">
                                                     <Border Padding="0,6,0,6">
@@ -360,7 +392,7 @@
                                                             <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle" />
                                                         </Border>
                                                     </Border>
-                                                </Popup>
+                                                </c:MenuPopup>
                                             </StackPanel>
                                         </Border>
                                         <ControlTemplate.Triggers>

@@ -18,7 +18,9 @@
                     <Run Text="Largest files&#x2002;"/><Run x:Name="Subtitle" FontSize="13" FontWeight="Normal" Foreground="{DynamicResource Text2}" />
                 </TextBlock>
             </DockPanel>
-            <Grid Grid.Row="1" Margin="0,8,0,8">
+            <c:SectionGrid Grid.Row="1" Grid.RowSpan="3" Section="files" Labels="Filters|Largest files" FillIndex="1" Margin="0,8,0,0">
+            <StackPanel>
+            <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
@@ -41,8 +43,9 @@
                     <RadioButton GroupName="age" Content="Older than 3 years" Tag="&lt;3years" Checked="Filter_Changed" />
                 </c:Picker>
             </Grid>
-            <c:ActiveFilterBar x:Name="ActiveFilters" Grid.Row="2" Margin="0,0,0,8" />
-            <Border Grid.Row="3" Style="{StaticResource Card}" Padding="0">
+            <c:ActiveFilterBar x:Name="ActiveFilters" Margin="0,6,0,0" />
+            </StackPanel>
+            <Border Style="{StaticResource Card}" Padding="0">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*" />
@@ -114,8 +117,12 @@
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <Button x:Name="PageActions" Grid.Column="1" Content="This page" ContentTemplate="{StaticResource DropdownLabel}" Click="PageActions_Click" Margin="0,0,8,0"
-                                    Visibility="Collapsed" VerticalAlignment="Center" ToolTip="Rename, move or export every file on this page." />
+                            <StackPanel x:Name="BulkActions" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Visibility="Collapsed">
+                                <Button x:Name="PageActions" Content="This page" ContentTemplate="{StaticResource DropdownLabel}" Click="PageActions_Click" Margin="0,0,8,0"
+                                        ToolTip="Rename or move every file on this page." />
+                                <Button x:Name="MatchActions" Content="All matches" ContentTemplate="{StaticResource DropdownLabel}" Click="PageActions_Click" Margin="0,0,8,0"
+                                        ToolTip="Rename, move or export all matching files across every page." />
+                            </StackPanel>
                             <c:ResultPager x:Name="Pages" Grid.Column="2" VerticalAlignment="Center"
                                            KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="0" />
                             <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
@@ -127,21 +134,22 @@
                     </Border>
                 </Grid>
             </Border>
+            </c:SectionGrid>
             <StackPanel x:Name="ResultActions" Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right"
                         VerticalAlignment="Center" Margin="0,12,0,0" MinHeight="32" Visibility="Hidden"
                         KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="1">
                 <StackPanel Orientation="Horizontal" Margin="0,0,8,0">
-                    <Button x:Name="CopyBtn" Style="{StaticResource ResultAction}" Tag="{StaticResource IcCopy}" Content="Copy path"
+                    <Button x:Name="CopyBtn" Style="{StaticResource ResultAction}" Tag="{DynamicResource IcCopy}" Content="Copy path"
                             Click="CopyPath_Click" ToolTip="{Binding Content, RelativeSource={RelativeSource Self}}" />
-                    <Button x:Name="OpenFolderBtn" Style="{StaticResource ResultAction}" Tag="{StaticResource IcFolderOpen}" Content="Open folder"
+                    <Button x:Name="OpenFolderBtn" Style="{StaticResource ResultAction}" Tag="{DynamicResource IcFolderOpen}" Content="Open folder"
                             Click="OpenExplorer_Click" Margin="4,0,0,0" ToolTip="Select this item in File Explorer" />
-                    <Button x:Name="ExploreBtn" Style="{StaticResource ResultAction}" Tag="{StaticResource IcTreemap}" Content="Show in Explore"
+                    <Button x:Name="ExploreBtn" Style="{StaticResource ResultAction}" Tag="{DynamicResource IcTreemap}" Content="Show in Explore"
                             Click="ShowInExplore_Click" Margin="4,0,0,0" ToolTip="Show this item in Explore. You can also double-click it." />
-                    <Button x:Name="DeleteBtn" Style="{StaticResource ResultDeleteAction}" Tag="{StaticResource IcTrash}" Content="Delete..."
+                    <Button x:Name="DeleteBtn" Style="{StaticResource ResultDeleteAction}" Tag="{DynamicResource IcTrash}" Content="Delete..."
                             Click="Delete_Click" Margin="4,0,0,0" ToolTip="Review the selected files before recycling them (Del) or deleting them permanently (Shift+Del)." />
                 </StackPanel>
                 <Button x:Name="RenameBtn" Content="Open in Rename" Click="Rename_Click" Margin="0,0,8,0" ToolTip="Preview new names for the selected files." />
-                <Button x:Name="MoveBtn" Content="Move…" Click="Move_Click" ToolTip="Preview a move for the selected files, or sort them into subfolders." />
+                <Button x:Name="MoveBtn" Content="Move…" Click="Move_Click" ToolTip="Open the selected files in Copy / Move to move or sort them." />
             </StackPanel>
         </Grid>
     </Grid>

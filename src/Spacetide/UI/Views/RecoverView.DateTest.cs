@@ -78,8 +78,8 @@ namespace Spacetide.UI.Views
                 var columns = ((GridView)List.View).Columns;
                 WhenColumn.Width += 12;
                 var widths = columns.Select(column => column.Width).ToArray();
-                Page_Click(NextPage, null);
-                bool pages = _pageStarts.Count == 1 && _shown.Count == 2 && !NextPage.IsEnabled &&
+                Pages.Next.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                bool pages = _pageStarts.Count == 1 && _shown.Count == 2 && !Pages.Next.IsEnabled &&
                     columns.Select(column => column.Width).SequenceEqual(widths);
                 StateWhole.IsChecked = true;
                 pages &= _pageStarts.Count == 0 && _shown.Single().Found == 0;

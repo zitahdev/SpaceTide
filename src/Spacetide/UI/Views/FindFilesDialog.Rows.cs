@@ -137,7 +137,7 @@ namespace Spacetide.UI.Views
         Row NewRow(DiskItem item) => new Row(this, item, DiskRestriction(item.Path, item.Folder));
 
         string DiskRestriction(string path, bool folder) => !folder || _copy ? null : _rename ? _renameFolderRestriction(path) :
-            ScanSet.IsDriveRoot(path) ? "A whole drive can't be deleted. Open it to choose the items inside." : null;
+            ScanSet.IsDriveRoot(path) ? "A whole drive can't be deleted. Open it to choose the items inside." : IgnoredPaths.Current.Block(path, true);
 
         void SetRows(List<Row> rows)
         {

@@ -6,7 +6,7 @@ namespace Spacetide.UI.Views
     {
         Settings _builtSettings;
         int _revision;
-        bool _shellShortcut;
+        bool _shellShortcut, _transferShortcuts;
         bool CurrentControls => ReferenceEquals(S, _builtSettings) && _revision == S.Revision;
 
         void Build()
@@ -19,7 +19,8 @@ namespace Spacetide.UI.Views
             (c.Key != "scanning" || _workersShown == ScanWorkers()) &&
             (c.Key != "schedule" || S.Schedule.IsOff) &&
             (c.Key != "charts" || EditorKind() == _shownEditor) &&
-            (c.Key != "general" || _shellShortcut == Core.ShellIntegration.IsEnabled);
+            (c.Key != "general" || _shellShortcut == Core.ShellIntegration.IsEnabled &&
+                _transferShortcuts == Core.ShellIntegration.TransfersEnabled);
 
         void Discard(Category c)
         {

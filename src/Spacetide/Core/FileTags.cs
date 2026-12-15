@@ -18,6 +18,8 @@ namespace Spacetide.Core
     {
         /// <summary>When a photo was taken or a film recorded (UTC file time); 0 when the file does not say.</summary>
         public long Taken;
+        internal enum DateSource : byte { Original, Digitized, Video }
+        internal DateSource TakenFrom;
         /// <summary>Fit to stand in a name (<see cref="FoundMeta.Clean"/>), or null when the file does not say.</summary>
         public string Camera, Artist, Title, Album;
         /// <summary>The track of a song; 0 when it does not say.</summary>
@@ -36,7 +38,7 @@ namespace Spacetide.Core
         static readonly long MinFileTime = new DateTime(1980, 1, 1, 0, 0, 0, DateTimeKind.Utc).ToFileTimeUtc();
 
         const int HeadBytes = 64 << 10;
-        const int JpegInitialRead = 4096;
+        const int PhotoInitialRead = 4096;
         const int STATUS_END_OF_FILE = unchecked((int)0xC0000011);
         const uint FILE_NON_DIRECTORY_FILE = 0x00000040;
 
@@ -52,7 +54,7 @@ namespace Spacetide.Core
 
         /// <summary>The reader's name for the kind of file, by its extension; null for a kind that keeps no such notes.
         /// (HEIC and Canon's CR3 photos are not read yet: they keep their EXIF in a structure of their own.)</summary>
-        static string TypeOf(string name)
+        internal static string TypeOf(string name)
         {
             if (string.IsNullOrEmpty(name)) return null;
             int dot = name.LastIndexOf('.');
@@ -106,6 +108,18 @@ namespace Spacetide.Core
 
         /// <summary>A file of this name may say something of itself (by its extension alone).</summary>
         public static bool MayHave(string name) => TypeOf(name) != null;
+
+        [Flags]
+        internal enum Sources : byte { None = 0, Photo = 1, Video = 2, Audio = 4, Document = 8, All = 15 }
+
+        internal static Sources SourceOf(string name)
+        {
+            string type = TypeOf(name);
+            if (type == null) return Sources.None;
+            if (type == "jpg" || FoundMeta.IsTiff(type)) return Sources.Photo;
+            if (FoundMeta.IsFilm(type)) return Sources.Video;
+            return type == "pdf" || type == "png" ? Sources.Document : Sources.Audio;
+        }
 
         static bool TryOpenFast(string path, bool needAttributes, out IntPtr handle)
         {
@@ -180,19 +194,35 @@ namespace Spacetide.Core
             }
         }
 
-        static FileTags ReadHandle(IntPtr h, string type)
+        static FileTags ReadHandle(IntPtr h, string type, long size, out bool completePhoto)
         {
+            completePhoto = false;
             byte[] head = FoundMeta.RentHeadBuffer();
             if (type == "jpg")
             {
                 // Most JPEGs carry APP1 EXIF in the first 4 KB; read only 4 KB first and top up to 64 KB only if needed.
-                int got = ReadOnce(h, head, 0, JpegInitialRead);
-                if (got == JpegInitialRead && FoundMeta.JpegNeedsMore(head, got))
+                int got = ReadOnce(h, head, 0, PhotoInitialRead);
+                bool more = got == PhotoInitialRead && FoundMeta.JpegNeedsMore(head, got);
+                if (more)
                     got += ReadOnce(h, head, got, HeadBytes - got);
+                completePhoto = got > 0 && got == Math.Min(size, more ? HeadBytes : PhotoInitialRead);
                 return FoundMeta.TagsFromHead(head, got, type);
             }
-            if (type == "tif" || type == "cr2" || type == "nef" || type == "arw" || type == "dng" || type == "orf" || type == "rw2" ||
-                type == "png" || type == "ogg" || type == "opus")
+            if (FoundMeta.IsTiff(type))
+            {
+                // The directory tells us whether any relevant field needs more of the header.
+                int got = ReadOnce(h, head, 0, PhotoInitialRead);
+                var tags = new FileTags();
+                if (!FoundMeta.Tiff(head, 0, got, tags) || got < PhotoInitialRead)
+                {
+                    completePhoto = got > 0 && got == Math.Min(size, PhotoInitialRead);
+                    return tags;
+                }
+                got += ReadOnce(h, head, got, HeadBytes - got);
+                completePhoto = got > 0 && got == Math.Min(size, HeadBytes);
+                return FoundMeta.TagsFromHead(head, got, type);
+            }
+            if (type == "png" || type == "ogg" || type == "opus")
             {
                 int got = ReadOnce(h, head, 0, HeadBytes);
                 return FoundMeta.TagsFromHead(head, got, type);
@@ -237,8 +267,12 @@ namespace Spacetide.Core
         /// What the file at <paramref name="path"/> says of itself.  Never throws: a file that cannot be opened or read,
         /// or whose notes make no sense, says nothing (<see cref="None"/>).
         /// </summary>
-        public static FileTags Read(string path)
+        public static FileTags Read(string path) => Read(path, -1, out _);
+
+        internal static FileTags Read(string path, long size, out bool emptyPhoto)
         {
+            emptyPhoto = false;
+            bool completePhoto;
             string type = TypeOf(path);
             if (type == null) return None;
             FileTags f;
@@ -247,7 +281,7 @@ namespace Spacetide.Core
             {
                 if (TryOpenFast(path, needAttributes, out IntPtr h))
                 {
-                    try { f = ReadHandle(h, type); }
+                    try { f = ReadHandle(h, type, size, out completePhoto); }
                     finally { Native.NtClose(h); }
                 }
                 else
@@ -256,7 +290,7 @@ namespace Spacetide.Core
                         Native.FILE_SHARE_ALL, IntPtr.Zero, Native.OPEN_EXISTING, 0, IntPtr.Zero))
                     {
                         if (safe.IsInvalid) return None;
-                        f = ReadHandle(safe.DangerousGetHandle(), type);
+                        f = ReadHandle(safe.DangerousGetHandle(), type, size, out completePhoto);
                     }
                 }
             }
@@ -265,10 +299,14 @@ namespace Spacetide.Core
                 return None;
             }
             if (f == null) return None;
+            if (FoundMeta.IsFilm(type)) f.TakenFrom = DateSource.Video;
             f.Camera = FoundMeta.Clean(f.Camera);
             f.Artist = FoundMeta.Clean(f.Artist);
             f.Title = FoundMeta.Clean(f.Title);
             f.Album = FoundMeta.Clean(f.Album);
+            // Record absence only after a complete read, before rejecting dates the clock may yet reach.
+            emptyPhoto = completePhoto && f.Taken == 0 && f.Camera == null && f.Artist == null &&
+                f.Title == null && f.Album == null && f.Track == 0;
             // a date the PC's clock could not have had: no date (as Recover has it)
             if (f.Taken != 0 && (f.Taken < MinFileTime || f.Taken > DateTime.UtcNow.ToFileTimeUtc() + 2 * TimeSpan.TicksPerDay)) f.Taken = 0;
             return f.Taken == 0 && f.Camera == null && f.Artist == null && f.Title == null && f.Album == null && f.Track == 0 ? None : f;

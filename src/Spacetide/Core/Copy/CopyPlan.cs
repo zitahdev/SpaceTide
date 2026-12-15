@@ -92,6 +92,7 @@ namespace Spacetide.Core.Copy
         internal readonly List<string> Unread = new List<string>();   // folders and picked items that could not be read
         internal int UnreadCount;
         internal string Target;
+        internal readonly IgnoredPaths Rules = IgnoredPaths.Current;
         internal CopyClash Clash;
         internal bool Move;
 
@@ -138,7 +139,11 @@ namespace Spacetide.Core.Copy
         internal static CopyPlan Make(IList<string> sources, string target, CopyClash clash, int threads, CancellationToken ct,
             Action<long, long> progress = null, bool move = false)
         {
-            var plan = new CopyPlan { Target = target = Trim(Path.GetFullPath(target)), Clash = clash, Move = move };
+            // GetFullPath alone resolves "\folder" or "D:folder" against the working directory.
+            target = IgnoredPaths.Normalize(target) ?? throw new IOException("Choose a whole folder path for the destination.");
+            var plan = new CopyPlan { Target = target, Clash = clash, Move = move };
+            var ignored = plan.Rules;
+            if (ignored.Hides(target)) throw new IOException(IgnoredPaths.Reason);
             string targetDrive = move ? VolumeInfo.GetVolumeRoot(target) : null;
             bool SameDrive(string path) =>
 #if TESTS
@@ -152,8 +157,10 @@ namespace Spacetide.Core.Copy
             var roots = new List<int>();
             foreach (string picked in sources)
             {
+                ct.ThrowIfCancellationRequested();
                 string path = Trim(Path.GetFullPath(picked));
                 if (!seen.Add(path)) continue;
+                if (ignored.Hides(path)) continue;
                 FileAttributes attributes;
                 try { attributes = File.GetAttributes(Organize.Organizer.Long(path)); }
                 catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { plan.Missed(path, ex.Message); continue; }
@@ -170,6 +177,7 @@ namespace Spacetide.Core.Copy
                         throw new IOException("The destination is inside a folder being copied:\n" + path);
                     string name = path.Length <= 3 ? path.Substring(0, 1) : Path.GetFileName(path);
                     string to = Join(target, Free(name, taken));
+                    if (ignored.Hides(to)) { plan.Missed(path, IgnoredPaths.Reason); continue; }
                     if (string.Equals(to, path, StringComparison.OrdinalIgnoreCase))
                         throw new IOException("This folder is already there. Choose another destination:\n" + path);
                     var info = new DirectoryInfo(Organize.Organizer.Long(path));
@@ -247,6 +255,7 @@ namespace Spacetide.Core.Copy
 
         static string WhyNotMoved(string path, bool folder)
         {
+            if (IgnoredPaths.Current.Block(path, folder) is string ignored) return ignored;
             string why = Safety.CannotOrganize(path);
             if (why != null) return "It is " + why + ".";
             return Safety.WhyKept(path, folder) == null ? null
@@ -291,14 +300,14 @@ namespace Spacetide.Core.Copy
                 there = new Dictionary<string, (long, long)>(StringComparer.OrdinalIgnoreCase);
                 try
                 {
-                    Each(target, buffer, null, (name, chars, size, created, modified, attributes, tag) =>
+                    Each(target, to, buffer, null, (name, chars, size, created, modified, attributes, tag) =>
                     {
                         if ((attributes & Native.FILE_ATTRIBUTE_DIRECTORY) == 0) there[new string(name, 0, chars)] = (modified, size);
                     });
                 }
                 finally { Native.NtClose(target); }
             }
-            else if (same && !loose)
+            else if (same && !loose && !Rules.Below(to) && !Rules.Below(from))
             {
                 // nothing of its name is where it goes: the whole folder changes places in one step
                 lock (this) { FolderFlags[d] |= FolderWhole; PartOf[d] = partIndex; First[d] = part.Count; Count[d] = 0; }
@@ -306,6 +315,8 @@ namespace Spacetide.Core.Copy
                 return;
             }
 
+            var rules = Rules;
+            bool checkFrom = rules.Below(from), checkTo = rules.Below(to);
             int first = part.Count;
             long foundFiles = 0, foundBytes = 0;
             int status = OpenFolder(from, out IntPtr source);
@@ -320,6 +331,17 @@ namespace Spacetide.Core.Copy
                 {
                     void Take(char* name, int chars, long size, long created, long modified, uint attributes, uint tag)
                     {
+                        if (checkFrom || checkTo)
+                        {
+                            string leaf = new string(name, 0, chars);
+                            string path = Join(from, leaf);
+                            if (checkFrom && rules.Hides(path)) return;
+                            if (checkTo && rules.Hides(Join(to, loose && newNames.TryGetValue(path, out string given) ? given : leaf)))
+                            {
+                                Missed(path, IgnoredPaths.Reason);
+                                return;
+                            }
+                        }
                         bool link = (attributes & Native.FILE_ATTRIBUTE_REPARSE_POINT) != 0 &&
                                     (tag & Native.IO_REPARSE_TAG_NAME_SURROGATE_BIT) != 0;
                         if ((attributes & Native.FILE_ATTRIBUTE_DIRECTORY) != 0)
@@ -356,10 +378,10 @@ namespace Spacetide.Core.Copy
                         foundFiles++;
                         foundBytes += size;
                     }
-                    if (only == null) Each(source, buffer, null, Take);
+                    if (only == null) Each(source, from, buffer, null, Take);
                     else
                         foreach (string name in only)
-                            if (!Each(source, buffer, name, Take)) Missed(Join(from, name), "It is no longer there.");
+                            if (!Each(source, from, buffer, name, Take)) Missed(Join(from, name), "It is no longer there.");
                 }
                 finally { Native.NtClose(source); }
             }
@@ -372,7 +394,7 @@ namespace Spacetide.Core.Copy
 
         /// <summary>Every entry of an open folder, or the one of the name <paramref name="only"/>.  False when nothing
         /// was listed.</summary>
-        static bool Each(IntPtr folder, byte* buffer, string only, Entry entry)
+        static bool Each(IntPtr folder, string path, byte* buffer, string only, Entry entry)
         {
             bool any = false, first = true;
             fixed (char* pattern = only)
@@ -386,7 +408,9 @@ namespace Spacetide.Core.Copy
                     int status = Native.NtQueryDirectoryFile(folder, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, out var io, buffer, ListBuffer,
                         Native.FileFullDirectoryInformation, 0, only == null ? IntPtr.Zero : (IntPtr)(&text), (byte)(first ? 1 : 0));
                     first = false;
-                    if (status != 0 || (long)io.Information == 0) return any;     // (no more files, or the folder went away)
+                    if (status == Native.STATUS_NO_MORE_FILES || status == Native.STATUS_NO_SUCH_FILE) return any;
+                    if (status != 0) throw new IOException("This folder could not be listed: " + Message(status) + "\n" + path);
+                    if ((long)io.Information == 0) return any;
                     for (byte* e = buffer; ;)
                     {
                         uint next = *(uint*)e;

@@ -183,6 +183,7 @@ namespace Spacetide.Core.Cleanup
             if (string.IsNullOrEmpty(folder)) return r;
             ct.ThrowIfCancellationRequested();
             folder = Path.GetFullPath(folder);
+            if (IgnoredPaths.Current.Hides(folder)) return r;
             if (delete && string.Equals(folder.TrimEnd('\\'), Path.GetPathRoot(folder).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase))
             { r.Failed++; r.Errors.Add("A drive root cannot be cleaned."); return r; }
             if (folder.Length > Path.GetPathRoot(folder).Length) folder = folder.TrimEnd('\\');
@@ -202,7 +203,8 @@ namespace Spacetide.Core.Cleanup
             }
             if (!Directory.Exists(folder)) return r;
             long cutoff = cutoffUtc.ToFileTimeUtc();
-            if (!delete)
+            // Only the collector tracks full paths. Keep the handle-only fast path everywhere else.
+            if (!delete && !IgnoredPaths.Current.Below(folder))
             {
                 MeasureTree(folder, pattern, cutoff, excludeDirs, r, ct);
                 return r;
@@ -210,7 +212,13 @@ namespace Spacetide.Core.Cleanup
 
             var files = new List<Candidate>();
             var dirs = new List<OldDir>();
-            Collect(folder, pattern, cutoff, excludeDirs, r, ct, files, dirs);
+            Collect(folder, pattern, cutoff, excludeDirs, r, ct, files, delete ? dirs : null);
+            if (!delete)
+            {
+                r.Files = files.Count;
+                foreach (var file in files) r.Bytes += file.Size;
+                return r;
+            }
 
             using var drive = Anchor(folder, out int rootLength);
             if (drive.IsInvalid) { r.Failed += files.Count; return r; }
@@ -365,6 +373,7 @@ namespace Spacetide.Core.Cleanup
         /// </summary>
         static void MeasureTree(string root, string pattern, long cutoff, string[] exclude, Result r, CancellationToken ct)
         {
+            if (IgnoredPaths.Current.Hides(root)) return;
             IntPtr rootHandle = OpenDirPath(root);
             if (rootHandle == IntPtr.Zero)
             {
@@ -744,6 +753,7 @@ namespace Spacetide.Core.Cleanup
         static void Collect(string root, string pattern, long cutoff, string[] exclude, Result r, CancellationToken ct,
             List<Candidate> files, List<OldDir> dirs)
         {
+            if (IgnoredPaths.Current.Hides(root)) return;
             IntPtr rootHandle = OpenDirPath(root);
             if (rootHandle == IntPtr.Zero)
             {
@@ -1044,6 +1054,7 @@ namespace Spacetide.Core.Cleanup
                         {
                             string name = new string(namePtr, 0, chars);
                             string full = dir + "\\" + name;
+                            if (IgnoredPaths.Current.Hides(full)) { localSkipped++; goto NextEntry; }
                             long created = *(long*)(p + 8);
                             long modified = *(long*)(p + 24);
                             long newest = created > modified ? created : modified;
@@ -1064,6 +1075,7 @@ namespace Spacetide.Core.Cleanup
                         long modified = *(long*)(p + 24);
                         if ((created > modified ? created : modified) > cutoff) { localSkipped++; goto NextEntry; }
                         string full = dir + "\\" + new string(namePtr, 0, chars);
+                        if (IgnoredPaths.Current.Hides(full)) { localSkipped++; goto NextEntry; }
                         localFiles.Add(new Candidate
                         {
                             Path = full,

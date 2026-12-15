@@ -5,6 +5,21 @@ Start on **Overview** and choose a drive or folder. Open **Explore** to see whic
 Click the sidebar button to the left of the SpaceTide logo or press **Ctrl+B** to give the current page the full window width.
 Use the same button or shortcut to bring the sidebar back. SpaceTide remembers its width and whether you left it open.
 
+Drag a divider to give a pane more room, or focus it and use the arrow keys. Double-click to restore automatic
+sizing. For a wider target, open **Settings → Appearance → Divider size**.
+
+In **Rename**, the divider appears when you have multiple rules open. In **Recover**, expand the drive details
+during a multi-drive search to divide space between the drives and the results. A divider disappears when there
+is no room to move it. Toolbars, filters and action buttons fit their contents. **Overview** and **Drive health**
+scroll as whole pages. You can still rearrange their sections.
+
+Choose **Arrange layout** in the title bar. Arrows on each section show where it can move. Drag **Rename rules**
+onto **File list**, for example, to put the rules at the top. Hold the mouse button down to see both sections
+slide into place. For an instant preview, turn off **Settings → Appearance → Animations**.
+Release to swap them or press **Esc** during the drag to cancel. You can also focus a section and use the arrow keys.
+SpaceTide saves each page's layout as you change it. Use **Reset layout** in the bar above the page to restore
+its original positions and sizes. Choose **Done** or press **Esc** to finish arranging.
+
 ## What it does
 
 - **Scans fast.** A whole drive with millions of files in seconds - about three on the test PC, with
@@ -178,16 +193,29 @@ as many folders as it turned. The mouse's back button goes back, as **Alt+Left**
 **Hide folder list and navigation** gives all the charts more room. Choose **Full screen** on a chart to see
 just that chart. F11 opens the first chart full screen. Esc restores the previous layout.
 
-Choose **Add chart** on the first chart, even in simple view. On a narrow pane, look for the chart with
-a plus sign. Every chart’s **…** menu also offers **Add chart**. You can compare up to four charts.
+Choose **Add chart** at the top right of the chart area, even in simple view. It stays there when you rearrange
+the charts. On a narrow pane, look for the chart with a plus sign. Every chart’s **…** menu also offers
+**Add chart**. You can compare up to four charts.
 SpaceTide picks the next unused shortcut. Use the dropdown above any chart to change it. For example,
 compare two Sunbursts with one colored by file type and the other by activity.
 
 ![Three charts of the same folder with Sunburst above Treemap and Folder map](screenshots/explore-charts.png)
 
-The charts rearrange when you drag the divider or resize the window. The footer legend belongs to the first chart.
+Drag between charts to give one more room. The charts also adapt to the shape of the pane when you resize the
+window. In **Arrange layout**, drag one chart onto another to exchange their positions. The footer legend belongs to chart 1.
 Choose **Export** and select a chart by number and name to save a PNG or copy the image. In simple view,
-choose **Tree options → Export current view**.
+choose **Tree options → Export**.
+
+To save results as a CSV, choose the scope you need.
+
+- **Search** and **Largest files** have **All matches → Export current view to CSV…**. It includes every result
+  on every page with the current filters applied, even if you have selected just a few rows.
+- **Explore → Export → Export current view to CSV…** saves the open folder and all its contents at every depth.
+  It respects Explore filters and the **Hide empty folders** setting. Collapsing folders does not exclude their contents.
+- **Export full scan to CSV…** on **Overview** or in **Explore → Export** includes every scanned location,
+  file and folder, including empty folders, regardless of view filters.
+
+Choose a file name and where to save it. Sizes are in bytes. If you stop the export, any existing CSV stays intact.
 
 Choose **Full screen** in a chart's **…** menu to
 show that chart by itself. The menu sits to the right of the type picker. Use **Show labels**
@@ -205,8 +233,9 @@ Open **Layout** and pick **Left of tree**, **Right of tree**, **Above tree** or 
 To put the treemap across the bottom, choose **Below tree**.
 The chart stays in that position when you switch visualizations or reopen SpaceTide.
 
-You can also drag the dotted handle in the chart or tree footer to an edge. Release when the placement
-preview appears. Esc cancels the drag. Drag a divider to resize the panes.
+You can also choose **Arrange layout** and drag the tree or chart to an edge. With several charts open,
+drag **All charts** in the center of the chart area to move them together. The highlighted outline shows where
+the group will land. The other outline shows the new position and size of the tree.
 Right-click an item for what you can do with it: open it, copy its path, find its largest files, kinds of files
 and duplicates, uninstall the app it belongs to, or move it to the Recycle Bin. Rest the mouse on a name for
 what the columns do not say, such as a drive's free space. **Columns** under the tree adds figures to the list.
@@ -236,12 +265,23 @@ Under **Settings → Explore → Folder list**, try the controls on the example 
 - **Bar color** uses the accent color by default. Choose **By folder level**, then select a swatch to change
   a level's color. Apps & games and the Cleanup preview use the first level's color.
 
-To leave things out of Explore, open **Tree options → Filters → Edit filters…** or **Settings → Explore → Filters**.
+**Ignore a file or folder throughout SpaceTide.** Right-click one or more items and choose **Add to ignore list**.
+In **Settings → Ignore list**, browse for files or folders, or paste a full path and press Enter. Ignoring
+`C:\Projects\Build` covers its contents and leaves a folder named **Build** elsewhere visible. Select paths
+and choose **Remove selected** or press Delete to include them again. **Clear list** asks for confirmation.
+
+Explore, Search, Largest files and exports use the filtered results. SpaceTide still reads and saves the
+complete scan, so removing an exclusion can show items again without a rescan. History keeps its original
+totals. Ignoring a path never deletes it. Copy skips ignored contents. To move, rename or delete items in a
+folder containing ignored paths, select the other items inside it individually. Removing an exclusion does
+not add items back to a file tool's queue.
+
+To leave things out of Explore alone, open **Tree options → Filters → Edit filters…** or **Settings → Explore → Filters**.
 Hide folders by name, such as `node_modules`, or one folder by its full path. Hide files by name (`*.tmp`), size
 or age, hide hidden or system items, or show only files with certain names. Separate patterns with semicolons.
 The `.*` switch in any of the three pattern fields turns regular expressions on or off for all three.
 The list, the totals and the charts leave out what the filters hide as soon
-as you change them, without scanning again. Every other page and the saved scan keep every file. While filters
+as you change them, without scanning again. These filters have no effect on other pages or saved scans. While filters
 are set, the footer of the folder list says how much they hide and has a menu to pause or clear them. A scan
 that is still running is shown whole until it finishes.
 
@@ -337,13 +377,16 @@ made since the scan.
 - **Pick several** with Ctrl+click, Shift+click or Ctrl+A, and **right-click** them for everything you can do at once.
 - The list footer shows the match count on the left and **Previous** and **Next** on the right when results span multiple pages.
 - Select results to reveal **Rename** and **Move** below the list. **All matches** in the footer applies to the full search,
-  including results on other pages. Rename and Move both open a preview. To rename or sort a folder from Explore, use its right-click menu.
+  including results on other pages. **Export current view to CSV…** in that menu saves all matching files and
+  folders. **Rename** opens the name preview. **Move** sends the matching files to
+  **Copy / Move**, where you choose the destination and review the move. To rename or sort a folder from Explore,
+  use its right-click menu.
 
 The same search works on **Largest files**. Check several entries under **Kind** to include files of any selected kind.
 Use **Last changed** for recent or older files. For a specific date range, type a filter such as
 `date:2024-01..2024-06` in the search field. Active filters appear above the list. The footer shows the match count, total size,
-and paging controls when needed. Select files to reveal the same actions as in Search. **This page** lets you
-rename, move or export the files on the current page, including rows you haven't selected.
+and paging controls when needed. Select individual files or choose **All matches** to rename or move every file
+that passes your filters. On a list with several pages, **This page** includes every file on the current page.
 Use **×** on a **Filtered by** chip to remove that filter, or **Clear filters** to restore the defaults.
 When the chips no longer fit, open the **active filters** menu to see or remove individual filters.
 Search, Apps & games, Recover, Changes, Explore, **Add files or folders…** and Permission report show active filters the same way.
@@ -387,25 +430,56 @@ what is in them. **Folders inside** skips protected folders and folders already 
 **Include subfolders** it also finds eligible folders deeper inside.
 
 - **Start with the list or the rules.** Rename opens with an empty list. Choose **+ Add a rule** or **Presets…**
-  below the list to start a sequence. Long sequences scroll separately so the buttons stay within reach.
+  below the list to start a sequence. **Guide to rules and variables** shows a worked example, each rule's
+  purpose and what you can insert. Long sequences scroll separately so the buttons stay within reach.
 - **Follow one name.** Each rule uses the result of the previous step. If you choose a rule before adding files,
   the preview uses a sample name. With files listed, the example follows the first item on the current page that will change.
-  Select any item to follow it instead. Selection only changes the example. The **New name** column shows
-  the final names after SpaceTide handles conflicts.
+  Select another file to preview its name. Selection leaves the batch unchanged. If a row says **Select to preview**,
+  choose **Preview all names** to read the remaining details and check for conflicts before renaming.
 - **Arrange rules.** Select a rule to edit it. The arrows or **Alt+Up** and **Alt+Down** move it one place.
   Hold **Ctrl** while clicking an arrow to move it to the top or bottom. **Duplicate rule** inserts an editable
-  copy just below it. Switch a rule off to compare the results without losing its settings. The chevron beside
-  the example folds the rules away to give the preview more room. The rules still apply.
+  copy just below it. Switch a rule off to compare the results without losing its settings. The chevron on
+  the bottom row folds the rules away to give the preview more room. The rules still apply.
 - **Add a rule.** Replace text (or a regular expression), add text, remove characters, number the files,
   add the date they were last changed, made or - a photo or a film - taken, change the letter case or the extension,
-  tidy up (`Copy of`, ` (2)`, dots and underscores), or build a whole new name from parts (`{date} {folder} {n}`, and
-  from what the file says of itself `{taken} {camera} {artist} {title} {album} {track}`). **+ Add a rule** lists them
+  tidy up (`Copy of`, ` (2)`, dots and underscores), or build a whole new name from parts such as
+  `{date modified} {folder} {number}`. **+ Add a rule** lists them
   with what each does. **Options** includes settings such as matching capitals or padding a number.
   Its label shows how many are in use when closed. On a **New name** rule,
-  **Insert variable…** adds the chosen field at the cursor or replaces selected text.
+  **Insert variable…** adds the chosen field at the cursor or replaces selected text. A variable stands for a
+  value that changes with each item. Type spaces, dashes and any words you want to keep between variables.
+  Type `{` to see choices with examples. Try `{dat` to compare dates, or `{number:` to pick how many digits
+  to use. Pick a suggestion with the mouse or use ↑ and ↓, then Tab or Enter. Esc closes the list.
+  The line below the editor explains each one and shows its value for the example. File extensions stay.
   **Presets…** groups editable recipes under **Dates and numbering**, **Photos and videos**, **Music tags**,
   **Name cleanup**, and **Extensions**. Pick one to add its rules after the rules you have already filled in.
   The first new rule opens for editing.
+- **Choose a date.** Use **Presets… → Dates and numbering → Date modified and number** for the Windows
+  date and a running number. Use **Photos and videos → Date taken and number** for a date recorded inside
+  each file. On a scan, the recorded date might be the day someone scanned the photo. Select a row to see
+  which date supplied its name. An unavailable date leaves that item unchanged.
+
+  | Variable | Where the value comes from | Example |
+  | --- | --- | --- |
+  | `{date modified}` or `{date}` | Windows date modified, shown under **Last change** | `2024-07-15` |
+  | `{date created}` or `{created}` | Windows date created on this drive, which can change when copying | `2024-07-16` |
+  | `{date taken}` or `{taken}` | Photo EXIF original date, then digitization date if needed. Videos use the creation date in the movie header. | `2024-07-12` |
+  | `{date taken or modified}` | Prefer the photo or video date. If it's missing, use Windows date modified. Select an item to see which date was used. | `2024-07-15` |
+  | `{number}` or `{n}` | Position in list order, padded to fit the last number | `001` |
+  | `{folder number:3}` | Number in list order starting at 1 in each folder. The optional `:3` gives at least three digits. | `001` |
+  | `{name}` | Name after earlier rules, without its extension | `IMG_1234` |
+  | `{original name}` | Name before any rules, without its extension | `IMG_1234` |
+  | `{size bytes}` | File size in bytes from the folder listing. Folders have no file size. | `245760` |
+  | `{folder}` | Containing folder | `Holiday` |
+  | `{file type}` or `{kind}` | File type group | `Images` |
+  | `{extension}` or `{ext}` | Extension as extra text without the dot. The file still keeps its extension. | `JPG` |
+  | `{camera model}` or `{camera}` | Camera model recorded in the photo | `Canon EOS 5D` |
+  | `{artist}`, `{album}`, `{track number}` (also `{track}`) | Artist, album and track number from media tags | `03` for track 3 |
+  | `{title}` | Title embedded in a media file, PNG or PDF | `Blue Skies` |
+
+  **Insert variable… → Date, time and number formats** offers ready-made formats. For example,
+  `{date taken:yyyy-MM-dd HH.mm.ss} {number:3}` gives a name like `2024-07-12 14.32.07 001.tif`. To add a date
+  to the existing name without using a template, choose **+ Add a rule → Date** and pick the source.
 - **Save your own rules.** Use **New name** to build a custom template, or configure any rule. Choose
   **Save preset…**, enter a name and save the selected rule or all rules in order, including their switches.
   Find them under **Presets… → My presets**. Individual rules also appear under **+ Add a rule → My rules**.
@@ -414,11 +488,23 @@ what is in them. **Folders inside** skips protected folders and folders already 
 - **If a rule fails**, choose **Fix rule** beside the explanation. Correct it or turn it off. A broken
   pattern pauses the preview for the whole batch. A missing detail such as a track number stops later
   steps for that item only. Select the item to see where the sequence stopped.
-- **What a file says of itself.** When a photo was taken and with what camera (EXIF, in JPEG and in the camera raws
+- **Reading file details.** Listing files, using Windows dates and numbering the list do not open files.
+  When an enabled rule needs a detail inside a file, SpaceTide automatically samples up to eight eligible
+  files starting on the current page. Select another file for an example. The status below the list shows how
+  many files still need checking. **Rename** stays disabled until **Preview all names** finishes checking
+  the remaining files and their proposed names. **Stop preview** keeps the details already
+  read. The text below the list identifies the rule and the details it needs. The progress count covers
+  files that need opening for this preview. Already checked items, folders and unrelated file types do
+  not count toward that total. The full preview checks for name conflicts before you can confirm a rename.
+  SpaceTide reads when a photo was taken and with what camera (EXIF, in JPEG, TIFF and the camera raws
   built on TIFF: CR2, NEF, ARW, DNG, ORF, RW2, PEF, SRW, NRW), when a film was recorded (MP4, MOV, M4V, 3GP), a song's
   artist, title, album and track (MP3 with ID3 2 or 1.1, FLAC, Ogg and Opus, M4A), a PDF's or a PNG's title. It is read
-  the first time a rule asks for it - the first 64 KB of each file, and more only where a kind keeps its notes further
-  on - up to eight files at a time, with how far it has got under the list, and kept while a file stays the same. A
+  the first time a rule asks for it and kept while the file stays the same.
+  Large full previews on local fixed NTFS drives remember photos with no usable tags across launches.
+  SpaceTide stores up to 1 MiB of fingerprints in `rename-empty-photos-v1.bin` in its data folder.
+  The file contains no names, paths, dates, tags or photo contents. You can delete it with SpaceTide
+  closed to force a fresh read. Photos with tags and files that have changed are read again.
+  The photo reader checks up to the first 64 KB and accepts dates from 1980 through two days ahead. A
   file only in the cloud (OneDrive and the like) is never opened, as that would download it. A file that does not say
   what a rule asks keeps its name. The list shows the reason, such as “Missing date taken”. HEIC photos and Canon's
   CR3 are not read yet.
@@ -464,6 +550,13 @@ to another folder or drive, and checks every copy.
   right-click and choose **Remove from list**; **Clear list** empties it. A folder whose size has not been measured
   shows **Unknown**. Choose **Any size** to include those folders.
 - **To** is the folder they go into. It is made if it is not there.
+- With **Move**, choose **Sort into** to group files by kind, year last changed, or year and month. **Custom**
+  accepts a folder pattern such as `{kind}\{date:yyyy}`. Choose **Sort in current folders** to make subfolders
+  beside each file, or **Keep folder structure** to recreate the paths below the common parent at the destination.
+  Sorting a folder moves its files, including those in subfolders, and leaves the original directories in place.
+- For sorted moves and moves sent from results, **Review move…** shows the destinations and files that will stay
+  in place. Choose **Skip it** or **Keep both** for name conflicts. For more than 65,536 files, the preview shows
+  the first group. Confirming includes every group. Each is checked before it moves.
 - **Copy** leaves the originals where they are. **Move** takes them away. Within one drive nothing is copied and it
   is done at once. To another drive, an original is removed only after its copy has been read back from the drive:
   a move that fails or is stopped half-way loses nothing, and every file is whole in one of the two places.
@@ -477,6 +570,18 @@ to another folder or drive, and checks every copy.
 - Windows, Program Files and folders an installed program needs cannot be moved. They can be copied.
 
 How it is this fast is in [How it works](how-it-works.md#copying-and-moving-fast).
+
+### Copy or move from File Explorer
+
+Turn on **Settings → General → Copy and move in File Explorer**. Right-click one file or folder and
+choose **Copy with SpaceTide…** or **Move with SpaceTide…**. On Windows 11, look under **Show more options**.
+
+Choose the destination in the compact window. Review both paths, then select **Copy** or **Move**.
+SpaceTide skips files that are already there. Read-back verification starts on for copies and is required
+before removing an original on a cross-drive move. You can pause, resume or stop the transfer.
+
+Use **Copy / Move** in the main window for several selections or to decide how to handle existing files.
+To remove the two shortcuts, turn off the same setting before moving or deleting a portable copy.
 
 ## Recover deleted files
 
@@ -708,8 +813,8 @@ SpaceTide.exe --drives                  every drive's health, temperature and co
 SpaceTide.exe --speed-test D:           how fast a drive reads and writes (a test file of its own, removed after)
 ```
 
-`--find` and `--export` scan first, the same way the window does, then answer from that scan; the CSV files are the
-ones Explore's and Largest files' Export buttons write (UTF-8, sizes in bytes). `--largest` gives the same answer as
+`--find` and `--export` scan first, the same way the window does, then answer from that scan. Command-line
+CSV reports use UTF-8 and give sizes in bytes. `--largest` gives the same answer as
 `Get-ChildItem C:\ -Recurse -File | Sort-Object Length -Descending`, many
 times faster (3 seconds instead of 75 on `C:\Windows`). Add `--on-disk` to rank by space actually used, or
 `--skip-hidden` to leave out hidden files. Pipe the output (`| more`) so the prompt waits for it.

@@ -22,6 +22,7 @@ namespace Spacetide.Core.Copy
             for (int d = 0; d < _plan.Folders; d++)
             {
                 if ((_plan.FolderFlags[d] & CopyPlan.FolderWhole) == 0) continue;
+                _o.Pause?.Wait(_ct);
                 if (_ct.IsCancellationRequested) { _made[d] = 3; continue; }
                 int parent = _plan.Parent[d];
                 string into = parent >= 0 ? _plan.To[parent] : _plan.Target, why = null;
@@ -60,22 +61,15 @@ namespace Spacetide.Core.Copy
             try
             {
                 string final = NameThere(part, i) ?? new string(name, 0, chars);
-                // (the plan saw a file of this name there, and it gives way)
-                bool known = (part.Flags[i] & CopyPlan.There) != 0 && _plan.Clash != CopyClash.KeepBoth;
-                status = MoveTo(file, targetFolder, final, replace: known);
-                if (status == STATUS_OBJECT_NAME_COLLISION)
+                var clash = ClashFor(part, i);
+                long modified = part.Modified[i];
+                if (clash == CopyClash.ReplaceOlder)
                 {
-                    var clash = _plan.Clash;
-                    if (clash == CopyClash.ReplaceOlder) clash = Older(targetFolder, final, part.Modified[i]) ? CopyClash.Replace : CopyClash.Skip;
-                    if (clash == CopyClash.Skip) { part.Result[i] = CopyPlan.Skipped; w.Skipped++; return; }
-                    if (clash == CopyClash.Replace) status = MoveTo(file, targetFolder, final, replace: true);
-                    else
-                    {
-                        Organize.Organizer.Split(final, out string stem, out string ext);
-                        for (int n = 2; status == STATUS_OBJECT_NAME_COLLISION; n++)
-                            status = MoveTo(file, targetFolder, stem + " (" + n + ")" + ext, replace: false);
-                    }
+                    if (!Query(file, out var current)) { Fail(w, d, part, i, "Its date could not be read."); return; }
+                    modified = current.Modified;
                 }
+                status = Publish(d, file, targetFolder, final, modified, clash, out bool skip);
+                if (skip) { part.Result[i] = CopyPlan.Skipped; w.Skipped++; return; }
                 if (status != 0) { Fail(w, d, part, i, "It could not be moved: " + Message(status) + ". It is where it was."); return; }
                 part.Result[i] = CopyPlan.Moved;
                 w.Moved++;

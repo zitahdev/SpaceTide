@@ -3,6 +3,7 @@ using System.Collections;
 using System.ComponentModel;
 using System.Windows.Media;
 using Spacetide.Core;
+using Spacetide.Core.Organize;
 using Spacetide.Core.Rename;
 using Spacetide.UI.Controls;
 
@@ -11,6 +12,8 @@ namespace Spacetide.UI.Views
     // The Rename page: the rows of its list.
     public partial class RenameView
     {
+        static string ModifiedText(long time) => Organizer.HasFileDate(time) ? Settings.Current.LastChange(time) : "Unavailable";
+
         /// <summary>
         /// The current page's rows, made as WPF asks for them. Their indices still point into the full rename plan.
         /// </summary>
@@ -115,11 +118,12 @@ namespace Spacetide.UI.Views
                 var state = plan?.State[i] ?? FileState.Unchanged;
                 var folder = list.Folders[list.Folder[i]];
                 _folder = _page._result ? _page._list.Folders[_page._list.Folder[i]].Path : folder.Path;
-                _changed = Settings.Current.LastChange(list.Modified[i]);
+                _changed = ModifiedText(list.Modified[i]);
                 Brush text = V.Res("Text"), muted = V.Res("Muted");
                 string note = null, icon = null;
                 switch (state)
                 {
+                    case FileState.Pending: _brush = muted; note = "Select to preview"; break;
                     case FileState.Ready: icon = "IcArrowRight"; _brush = V.Res("Accent2"); break;
                     case FileState.Numbered: icon = "IcArrowRight"; _brush = V.Res("Warning"); note = "a number added: the name was taken"; break;
                     case FileState.Taken: icon = "IcAlert"; _brush = V.Res("Warning"); note = "this name is taken"; break;

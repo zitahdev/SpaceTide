@@ -21,6 +21,21 @@ namespace Spacetide.UI.Views
             public string Kind => Array.Find(Kinds, k => k.Kind == Rule.Kind).Name;
             public string SwitchName => $"Enable {Kind} rule {Number}";
             public string Description => Describe(Rule);
+            string _templateText;
+            Organizer.CompiledTemplate _template;
+            public Organizer.CompiledTemplate Template
+            {
+                get
+                {
+                    string text = Rule.Text ?? "";
+                    if (_templateText != text)
+                    {
+                        _templateText = text;
+                        _template = Organizer.CompiledTemplate.Compile(text, true);
+                    }
+                    return _template;
+                }
+            }
             public bool Problem { get; private set; }
             public string Explanation => _after == null ? _tip : $"{_before}\n→ {_after}";
             public Visibility Arrow => _after != null ? Visibility.Visible : Visibility.Collapsed;
@@ -66,7 +81,7 @@ namespace Spacetide.UI.Views
                 }
             }
 
-            static string Describe(Rule r)
+            string Describe(Rule r)
             {
                 string Quote(string text) => text == " " ? "a space" : $"“{text}”";
                 string position = r.AtEnd ? "after" : "before";
@@ -99,16 +114,24 @@ namespace Spacetide.UI.Views
                     case RuleKind.Tidy:
                         return "Clean up spaces, dots, underscores and copy markers";
                     default:
-                        return string.IsNullOrWhiteSpace(r.Text) ? "Enter a name or insert a variable" : r.Text;
+                        return string.IsNullOrWhiteSpace(r.Text) ? "Enter a name or insert a variable" : DescribeTemplate(this);
                 }
             }
         }
 
         int _exampleVersion, _problemRule = -1;
 
+        void ResetExample()
+        {
+            foreach (RuleItem item in RuleList.Items)
+                item.Show(null, null, item.Enabled ? "…" : "Off", null, false);
+            ShowVariables(null, null);
+        }
+
         static string RuleError(string reason) => reason switch
         {
             "it does not say its track" => "Missing track number",
+            "it does not say its file size" => "File size unavailable",
             "it does not say its title" => "Missing title",
             "it does not say its album" => "Missing album",
             "it does not say its artist" => "Missing artist",
@@ -133,7 +156,9 @@ namespace Spacetide.UI.Views
 
         void Example_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (!_running && !_planning && !_filtering && _shown != null) ShowExample();
+            if (_running || _planning || _filtering || _shown == null) return;
+            if (List.SelectedItem is Row row && _shown.State[row.Index] == FileState.Pending) Replan();
+            else ShowExample();
         }
 
         // A mixed folder often starts with an unrelated file. Prefer a change on this page until
@@ -159,6 +184,7 @@ namespace Spacetide.UI.Views
             bool sample = _list.Count == 0;
             int index = -1;
             string name = null, reason = null;
+            FileTags tags = null;
             RuleSet.Example example = null;
             if (count == 0) reason = "";
             else if (plan?.Problem != null) reason = plan.Problem;
@@ -169,6 +195,7 @@ namespace Spacetide.UI.Views
             {
                 index = ExampleIndex(plan);
                 name = plan.List.Name[index];
+                tags = plan.List.Tags[index];
                 if (plan.State[index] == FileState.Protected) reason = "Protected item";
                 else if (plan.State[index] == FileState.Gone) reason = "Item no longer available";
             }
@@ -179,8 +206,9 @@ namespace Spacetide.UI.Views
                 if (sample)
                 {
                     long time = new DateTime(2024, 7, 15, 14, 32, 7).ToFileTime();
-                    plan.Rules.Apply(name, time, time, new FileTags { Taken = time, Camera = "Camera" }, "Photos",
-                        0, 1, 0, 1, out example.Error, false, example);
+                    tags = new FileTags { Taken = time, Camera = "Camera" };
+                    plan.Rules.Apply(name, time, time, tags, "Photos",
+                        0, 1, 0, 1, out example.Error, false, example, 245760);
                 }
                 else if (plan.Numbers && MatchCount > 4000)
                 {
@@ -190,13 +218,19 @@ namespace Spacetide.UI.Views
                 }
                 else plan.ShowSteps(index, _included, example);
             }
+            DisplayExample(name, tags, example, reason, problem, sample);
+        }
+
+        void DisplayExample(string name, FileTags tags, RuleSet.Example example, string reason, int problem, bool sample)
+        {
             int failed = example?.FailedAt ?? -1;
-            ShowRuleProblem(problem >= 0 ? problem : failed, plan?.Problem ?? example?.Error, failed >= 0);
+            ShowRuleProblem(problem >= 0 ? problem : failed, problem >= 0 ? reason : example?.Error, failed >= 0);
+            ShowVariables(example, tags);
             ExampleLabel.Text = reason != null ? "" : sample ? "Sample" : "Example";
             ExampleName.Text = problem >= 0 ? "Preview paused" : reason ?? name;
             ExampleName.ToolTip = reason ?? $"{name}\nEach step uses the previous result. Select an item above to follow its name before conflicts are resolved.";
             string before = name;
-            for (int i = 0; i < count; i++)
+            for (int i = 0; i < Rules.Count; i++)
             {
                 var item = (RuleItem)RuleList.Items[i];
                 string after = example?.After[i];

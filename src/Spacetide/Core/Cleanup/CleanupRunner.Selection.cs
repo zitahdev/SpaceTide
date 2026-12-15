@@ -147,6 +147,7 @@ namespace Spacetide.Core.Cleanup
         // same handle, which denies writers and renames. A failed check never falls back to path deletion.
         static unsafe bool RemovePreviewedFile(IntPtr drive, int rootLength, Candidate file, long cutoff, bool directory = false)
         {
+            if (IgnoredPaths.Current.Block(file.Path, directory) != null) return false;
             int chars = file.Path.Length - rootLength;
             if (chars <= 0 || chars > ushort.MaxValue / 2) return false;
             IntPtr handle;

@@ -86,6 +86,14 @@ namespace Spacetide.UI.Views
         }
 #endif
 
+        internal void ExclusionsChanged()
+        {
+            if (_stop != null) return;
+            var rules = IgnoredPaths.Current;
+            foreach (string path in _queue.Keys.Where(rules.Below).ToList()) _queue.Remove(path);
+            Refilter();
+        }
+
         void Refilter() => Picked.Refresh();
 
         bool TryPasses(out int passes)

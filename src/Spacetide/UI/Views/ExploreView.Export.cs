@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -26,7 +28,7 @@ namespace Spacetide.UI.Views
         void AddExportSubmenu(ItemCollection items)
         {
             items.Add(new Separator());
-            var export = new MenuItem { Header = "Export current view" };
+            var export = new MenuItem { Header = "Export" };
             AddExportItems(export.Items);
             items.Add(export);
         }
@@ -57,13 +59,15 @@ namespace Spacetide.UI.Views
                 Images(items, 0);
             }
             items.Add(new Separator());
-            MenuHeading(items, "Folder data (CSV in bytes)");
-            var empty = new MenuItem { Header = "Include empty folders", IsCheckable = true,
-                IsChecked = !Settings.Current.HideEmptyFolders, StaysOpenOnClick = true };
-            items.Add(empty);
-            Choice(items, "Immediate contents…", () => _ = SaveReport(CsvScope.DirectChildren, empty.IsChecked));
-            Choice(items, "Folder totals, all levels…", () => _ = SaveReport(CsvScope.Folders, empty.IsChecked));
-            Choice(items, "Files and folders, all levels…", () => _ = SaveReport(CsvScope.FilesAndFolders, empty.IsChecked));
+            var view = Choice(items, "Export current view to CSV…", SaveView);
+            var scan = Choice(items, "Export full scan to CSV…", () => _ = SaveScan((MainWindow)Owner));
+            view.IsEnabled = scan.IsEnabled = S.Tree.LiveSession == null;
+            ToolTipService.SetShowOnDisabled(view, true);
+            ToolTipService.SetShowOnDisabled(scan, true);
+            view.ToolTip = view.IsEnabled ? "The current folder and everything under it that passes the Explore filters." :
+                "Wait for the scan to finish.";
+            scan.ToolTip = scan.IsEnabled ? "All scanned locations, files and folders, including entries hidden by view filters." :
+                "Wait for the scan to finish.";
         }
 
         static string Destination(Window owner, string name, string extension)
@@ -99,26 +103,52 @@ namespace Spacetide.UI.Views
             }
         }
 
-        async Task SaveReport(CsvScope scope, bool includeEmpty)
+        void SaveView()
         {
-            var tree = S.Tree;
-            if (tree == null || S.Folder < 0) return;
+            var view = S.Tree;
             int folder = S.Folder;
-            var owner = Owner;
+            if (view == null || folder < 0) return;
+            bool includeEmpty = !Settings.Current.HideEmptyFolders;
+            _ = SaveCsv((MainWindow)Owner, view, "current view",
+                (version, path, stop) => Export.WriteView(view, version, folder, includeEmpty, path, stop));
+        }
+
+        internal static Task SaveScan(MainWindow owner)
+        {
+            var tree = AppState.I.Tree;
+            return SaveCsv(owner, tree, "full scan", (version, path, stop) => Export.WriteScan(tree, version, path, stop));
+        }
+
+        internal static Task SaveMatches(MainWindow owner, FileTree tree, int total, Func<CancellationToken, List<int>> readAll)
+            => SaveCsv(owner, tree, "all matches",
+                (version, path, stop) => Export.WriteMatches(tree, version, readAll, total, path, stop));
+
+#if TESTS
+        internal static string CsvPathForTest;
+#endif
+        static async Task SaveCsv(MainWindow owner, FileTree tree, string name, Func<int, string, CancellationToken, int> write)
+        {
+            if (tree == null || tree.LiveSession != null) return;
+            int version = tree.Version, sourceVersion = tree.Source.Version;
             try
             {
-                string path = Destination(owner, tree.GetName(folder) + " folder data", "csv");
+#if TESTS
+                string path = CsvPathForTest ?? Destination(owner, name, "csv");
+#else
+                string path = Destination(owner, name, "csv");
+#endif
                 if (path == null) return;
-                int version = tree.Version, count = 0;
-                using var activity = Loading.Begin(this, "Exporting folder data");
-                await Task.Run(() => WriteExport(path, temp =>
-                {
-                    count = Export.WriteReport(tree, folder, temp, scope, includeEmpty);
-                    if (tree.Version != version) throw new IOException("The scan changed during export. Try again with the updated results.");
-                }));
-                (owner as MainWindow)?.Toast($"Saved {count:N0} rows to {Path.GetFileName(path)}");
+                if (tree.Source != AppState.I.Tree || version != tree.Version || sourceVersion != tree.Source.Version)
+                    throw new IOException("The scan changed. Export the updated results again.");
+                if (AppData.IsHeld(path)) throw new IOException("Recover is searching that drive. Choose a different drive for the CSV.");
+                using var stop = new CancellationTokenSource();
+                var pause = new WorkPause();
+                using var activity = owner.ShowBusy(owner.CurrentPage, "Exporting " + name + " to CSV", stop.Cancel, "Stop", pause: pause);
+                int count = await Task.Run(() => WorkPause.Run(pause, () => write(version, path, stop.Token)));
+                owner.Toast($"Saved {count:N0} rows to {Path.GetFileName(path)}");
             }
-            catch (Exception ex) { Dialogs.Info(owner, "Could not export folder data", ex.Message); }
+            catch (OperationCanceledException) { if (!owner.IsClosed) owner.Toast("CSV export stopped."); }
+            catch (Exception ex) { if (!owner.IsClosed) Dialogs.Info(owner, "Could not export to CSV", ex.Message); }
         }
 
         IFolderChart ExportChart(int pane) => pane == 0 ? VisibleChart : _panels[pane - 1].Chart;

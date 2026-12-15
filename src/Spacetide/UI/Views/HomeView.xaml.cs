@@ -231,6 +231,7 @@ namespace Spacetide.UI.Views
         {
             var t = AppState.I.Tree;
             int scope = AppState.I.Folder;
+            ExportScan.Visibility = t != null && t.LiveSession == null ? Visibility.Visible : Visibility.Collapsed;
             bool results = t != null && scope >= 0 && t.MetricOf(scope) > 0;
             Hero.SetResourceReference(Border.PaddingProperty, results ? "SummaryPadding" : "HeroPadding");
             HeroTitle.FontSize = results ? 21 : 26;
@@ -263,7 +264,18 @@ namespace Spacetide.UI.Views
             }
             if (total - shownBytes > 0) parts.Add(("Everything else", total - shownBytes, V.Res("Muted"), null));
             V.Composition(UsageBar, UsageLegend, parts);
+            for (int i = 0; i < parts.Count && parts[i].Click != null; i++)
+            {
+                int node = t.ChildList[start + i];
+                if (t.Has(node, NodeFlags.Metadata)) continue;
+                var menu = new ContextMenu();
+                PathCopy.AddIgnore(menu, () => new[] { t.GetPath(node) });
+                ((FrameworkElement)UsageBar.Children[i]).ContextMenu = menu;
+                ((FrameworkElement)UsageLegend.Children[i]).ContextMenu = menu;
+            }
         }
+
+        async void ExportScan_Click(object sender, RoutedEventArgs e) => await ExploreView.SaveScan(_main);
 
         void OpenExplore_Click(object sender, RoutedEventArgs e) => _main.ShowView("explore");
 

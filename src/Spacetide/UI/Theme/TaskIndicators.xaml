@@ -20,23 +20,52 @@
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
+    <!-- Both jaws share the same center and shading. The face stays still as the bite closes. -->
+    <RadialGradientBrush x:Key="ChomperGold" MappingMode="Absolute" Center="10.25,12" GradientOrigin="10.25,12" RadiusX="9.75" RadiusY="9.75">
+        <GradientStop Offset="0" Color="#FFDB53" />
+        <GradientStop Offset="0.78" Color="#FFCA32" />
+        <GradientStop Offset="1" Color="#E78912" />
+    </RadialGradientBrush>
     <ControlTemplate x:Key="TaskChomper" TargetType="Control">
         <Viewbox>
-            <Canvas Width="20" Height="20">
-                <Ellipse Canvas.Left="17" Canvas.Top="8.8" Width="2.4" Height="2.4" Fill="{DynamicResource Text2}" />
-                <Path Fill="{DynamicResource Warning}" Data="M1,10 A8,8 0 0 1 17,10 Z M8,5 A1,1 0 1 0 10,5 A1,1 0 1 0 8,5 Z">
-                    <Path.RenderTransform><RotateTransform x:Name="UpperJaw" CenterX="9" CenterY="10" Angle="-24" /></Path.RenderTransform>
+            <Canvas Width="24" Height="24">
+                <Ellipse x:Name="Bite" Canvas.Left="20.5" Canvas.Top="10.4" Width="3.2" Height="3.2" Fill="{DynamicResource AccentHover}">
+                    <Ellipse.RenderTransform><TranslateTransform x:Name="BiteTravel" /></Ellipse.RenderTransform>
+                </Ellipse>
+                <!-- Cover the seam down the back when the jaws meet at small sizes. -->
+                <Path Fill="{StaticResource ChomperGold}" Data="M10.25 12L3.2 7A8.64 8.64 0 0 0 3.2 17Z" />
+                <Path Fill="{StaticResource ChomperGold}" Data="M0.5 12A9.75 9.75 0 0 1 20 12Z">
+                    <Path.RenderTransform><RotateTransform x:Name="UpperJaw" CenterX="10.25" CenterY="12" Angle="-32" /></Path.RenderTransform>
                 </Path>
-                <Path Fill="{DynamicResource Warning}" Data="M1,10 A8,8 0 0 0 17,10 Z">
-                    <Path.RenderTransform><RotateTransform x:Name="LowerJaw" CenterX="9" CenterY="10" Angle="24" /></Path.RenderTransform>
+                <Path Fill="{StaticResource ChomperGold}" Data="M0.5 12A9.75 9.75 0 0 0 20 12Z">
+                    <Path.RenderTransform><RotateTransform x:Name="LowerJaw" CenterX="10.25" CenterY="12" Angle="32" /></Path.RenderTransform>
                 </Path>
+                <Path Data="M3.4 8.6Q5.2 4.9 9 4.5" Stroke="#FFF5B4" StrokeThickness="1.25" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                <Ellipse Canvas.Left="10.4" Canvas.Top="5.3" Width="3.8" Height="4.6" Fill="#282134" />
+                <Ellipse Canvas.Left="12" Canvas.Top="5.9" Width="1.5" Height="1.5" Fill="White" />
+                <Ellipse Canvas.Left="5.6" Canvas.Top="10.4" Width="3.8" Height="2.1" Fill="#F28A3B" />
             </Canvas>
         </Viewbox>
         <ControlTemplate.Triggers>
             <Trigger Property="IsVisible" Value="True">
-                <Trigger.EnterActions><BeginStoryboard Name="Chomp"><Storyboard AutoReverse="True" RepeatBehavior="Forever">
-                    <DoubleAnimation Storyboard.TargetName="UpperJaw" Storyboard.TargetProperty="Angle" From="-31" To="-2" Duration="0:0:0.32" />
-                    <DoubleAnimation Storyboard.TargetName="LowerJaw" Storyboard.TargetProperty="Angle" From="31" To="2" Duration="0:0:0.32" />
+                <Trigger.EnterActions><BeginStoryboard Name="Chomp"><Storyboard Duration="0:0:0.6" RepeatBehavior="Forever">
+                    <DoubleAnimation Storyboard.TargetName="UpperJaw" Storyboard.TargetProperty="Angle" From="-32" To="-1" Duration="0:0:0.3" AutoReverse="True">
+                        <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut" /></DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="LowerJaw" Storyboard.TargetProperty="Angle" From="32" To="1" Duration="0:0:0.3" AutoReverse="True">
+                        <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut" /></DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimationUsingKeyFrames Storyboard.TargetName="BiteTravel" Storyboard.TargetProperty="X">
+                        <LinearDoubleKeyFrame KeyTime="0:0:0" Value="0" />
+                        <LinearDoubleKeyFrame KeyTime="0:0:0.28" Value="-9" />
+                        <DiscreteDoubleKeyFrame KeyTime="0:0:0.42" Value="0" />
+                    </DoubleAnimationUsingKeyFrames>
+                    <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Bite" Storyboard.TargetProperty="Opacity">
+                        <LinearDoubleKeyFrame KeyTime="0:0:0.2" Value="1" />
+                        <LinearDoubleKeyFrame KeyTime="0:0:0.28" Value="0" />
+                        <LinearDoubleKeyFrame KeyTime="0:0:0.44" Value="0" />
+                        <LinearDoubleKeyFrame KeyTime="0:0:0.58" Value="1" />
+                    </DoubleAnimationUsingKeyFrames>
                 </Storyboard></BeginStoryboard></Trigger.EnterActions>
                 <Trigger.ExitActions><RemoveStoryboard BeginStoryboardName="Chomp" /></Trigger.ExitActions>
             </Trigger>

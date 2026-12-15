@@ -31,14 +31,18 @@ namespace Spacetide.UI
         public string Name { get; private set; } = "";
         internal void RefreshWeight() => Raise(nameof(NameWeight));
         public FontWeight NameWeight => CanOpen && !Waiting ? Settings.Current.FolderWeight(TotalFraction) : FontWeights.Normal;
-        public Controls.ItemSymbol Icon => Controls.ItemSymbol.For(_tree, Node, Name);
+        public Controls.ItemSymbol Icon => _symbol ?? Controls.ItemSymbol.For(_tree, Node, Name);
+        Controls.ItemSymbol _symbol;
+        internal bool IsDetail => Node < 0;
+        internal int ShortcutTarget { get; private set; } = -1;
         public Thickness Indent => new Thickness(Depth * 16, 0, 0, 0);
         public double ChevronAngle => _expanded ? 90 : 0;
-        public Visibility ChevronVisibility => HasChildren ? Visibility.Visible : Visibility.Collapsed;
+        // Reserve the same indentation and arrow space for folders with no children.
+        public Visibility ChevronVisibility => HasChildren ? Visibility.Visible : Visibility.Hidden;
         public string SizeText { get; private set; } = "";
         public string PercentText { get; private set; } = "";
-        public string TotalPercent => SizeText == "—" ? "—" : TotalFraction.ToString("0.00%");
-        public string PercentTip => SizeText == "—" ? null :
+        public string TotalPercent => SizeText == "" || ShortcutTarget >= 0 ? "" : SizeText == "—" ? "—" : TotalFraction.ToString("0.00%");
+        public string PercentTip => SizeText == "" || SizeText == "—" || ShortcutTarget >= 0 ? null :
             (Depth == 0 ? "" : Fraction.ToString("0.00%") + " of parent, ") + TotalPercent + " of this location";
         public double Fraction { get; private set; }
         public double TotalFraction { get; private set; }
@@ -51,7 +55,8 @@ namespace Spacetide.UI
         FileTree _tree;
         Core.Programs.InstalledApp _app;
         bool Waiting => SizeText == "—";
-        public string DiskText => _tree == null ? "" : Waiting ? "—" : Format.Bytes(_tree.Alloc[Node]);
+        public string DiskText => Waiting ? "—" : IsDetail && CanOpen ? "" : Format.Bytes(_diskBytes);
+        long _diskBytes;
         public string LogicalText => _tree == null ? "" : Waiting ? "—" : Format.Bytes(_tree.Size[Node]);
         public string FoldersText => _tree != null && _tree.IsDir(Node) ? _tree.Dirs[Node].ToString("N0") : "";
         public string TypeText => _tree == null || _tree.IsDir(Node) ? "" : FileTypes.Name(FileTypes.Of(_tree, Node)).Split(',')[0];
@@ -102,8 +107,16 @@ namespace Spacetide.UI
         static Brush Normal => Theme.Live("Text");
         static Brush Dim => Theme.Live("Text2");
 
-        public void Refresh(FileTree t, int scope = -1)
+        public void Refresh(FileTree t, int scope = -1) => Refresh(t, scope, null);
+
+        internal void Refresh(FileTree t, int scope, TreeDetails details)
         {
+            if (IsDetail)
+            {
+                RefreshDetail(t, scope, details);
+                Raise("");
+                return;
+            }
             ScanStatus = null;
             _checkedProtection = false;
             _deleteRestriction = null;
@@ -122,25 +135,26 @@ namespace Spacetide.UI
                     waiting = part.Ready == null && part.Previous == null && t.ChildCount[id] == 0;
                 }
             }
-            HasChildren = dir && t.ChildCount[id] > 0;
+            HasChildren = dir && (t.ChildCount[id] > 0 || details?.HasDetails(id) == true);
             if (dir && !HasChildren && t.LiveSession != null && !t.Has(id, NodeFlags.Junction | NodeFlags.Denied) && !(id == t.Root && t.IsSet))
             {
                 string path = t.GetPath(id);
                 var part = t.LiveSession.For(path);
                 HasChildren = part != null && !part.Unavailable && part.Ready == null && !part.Listings.Complete.Contains(path);
             }
-            long m = t.MetricOf(id);
+            long m = details?.Bytes(id) ?? t.MetricOf(id);
+            _diskBytes = t.Metric == SizeMetric.OnDisk ? m : t.Alloc[id];
             int parent = Depth == 0 ? -1 : t.Parent[id];
             var measure = Settings.Current.ExploreMeasure;
             long files = dir ? t.Files[id] : 1;
-            long total = parent < 0 ? 0 : measure == TreeMeasure.Files ? t.Files[parent] : t.MetricOf(parent);
+            long total = parent < 0 ? 0 : measure == TreeMeasure.Files ? t.Files[parent] : details?.Bytes(parent) ?? t.MetricOf(parent);
             double frac = parent < 0 ? 1 : total == 0 ? 0 : (measure == TreeMeasure.Files ? files : m) / (double)total;
             SizeText = waiting ? "—" : measure == TreeMeasure.Files ? Format.Count(files) :
                 measure == TreeMeasure.Percentage ? Format.Percent(frac) : Format.Bytes(m);
             PercentText = waiting ? "—" : parent >= 0 ? frac.ToString("0.00%") : "";
             Fraction = Math.Max(0, Math.Min(1, frac));
             int root = scope >= 0 ? scope : t.Root;
-            long scopeTotal = measure == TreeMeasure.Files ? t.Files[root] : t.MetricOf(root);
+            long scopeTotal = measure == TreeMeasure.Files ? t.Files[root] : details?.Bytes(root) ?? t.MetricOf(root);
             TotalFraction = id == root ? 1 : scopeTotal > 0 ? Math.Min(1, (measure == TreeMeasure.Files ? files : m) / (double)scopeTotal) : 0;
             FilesText = dir ? t.Files[id].ToString("N0") : "";
             ModifiedText = Settings.Current.LastChange(t.Modified[id]);
@@ -149,6 +163,8 @@ namespace Spacetide.UI
             _app = AppState.I.Apps.ForNode(id);
             AppName = _app != null ? _app.Name : "";
             NameBrush = (f & (NodeFlags.Metadata | NodeFlags.LinkDuplicate | NodeFlags.Junction)) != 0 ? Dim : Normal;
+            _symbol = Settings.Current.TreeHardLinks && (f & (NodeFlags.HardLink | NodeFlags.LinkDuplicate)) != 0
+                ? (f & NodeFlags.LinkDuplicate) != 0 ? Controls.ItemSymbol.SharedName : Controls.ItemSymbol.HardLink : null;
 
             // what the item details said of it, now on the name: a line for each thing worth knowing
             string tip = null;
@@ -163,11 +179,52 @@ namespace Spacetide.UI
                 Note("Cloud-only or compressed files here use much less space on disk than their size.");
             string drive = DriveNote(t, id);
             if (drive != null) Note(drive);
+            if (_diskBytes != t.Alloc[id])
+                Note("The tree includes " + Format.Bytes(t.Alloc[id]) + " of scanned files plus the drive space shown in Tree options.");
             var apps = AppState.I.Apps;
             var owner = _app == null && apps.AttachedTo(t) ? apps.Containing(id) : null;
             if (owner != null) Note("Part of the installed app " + owner.Name + ".");
             Tip = tip;
             Raise("");
+        }
+
+        void RefreshDetail(FileTree t, int scope, TreeDetails details)
+        {
+            var entry = details.Get(Node);
+            if (entry == null)
+            {
+                int source = ShortcutTarget = ~Node;
+                bool shared = t.Has(source, NodeFlags.LinkDuplicate);
+                Name = t.GetName(source) + "   ·   " + t.GetPath(t.Parent[source]);
+                NameBrush = shared ? Dim : Normal;
+                _symbol = shared ? Controls.ItemSymbol.SharedName : Controls.ItemSymbol.HardLink;
+                _diskBytes = t.Alloc[source];
+                SizeText = Settings.Current.ExploreMeasure != TreeMeasure.Bytes ? "" : shared ? "Shared" : Format.Bytes(t.MetricOf(source));
+                Tip = t.GetPath(source) + Environment.NewLine + (shared ? "Space counted at another name." : "Space counted here.") +
+                    " Double-click to show this name in its folder.";
+                return;
+            }
+            Name = entry.Name;
+            if (entry.Type == TreeDetails.Kind.Links)
+            {
+                CanOpen = HasChildren = true;
+                NameBrush = Theme.Live("Accent");
+                _symbol = Controls.ItemSymbol.HardLink;
+                int names = details.LinkNames(Node).Length;
+                FilesText = Format.Count(names);
+                Tip = FilesText + (names == 1 ? " name" : " names") + " for hard-linked files. The folders already include their space. Expand to browse the paths.";
+                return;
+            }
+            bool free = entry.Type == TreeDetails.Kind.Free;
+            NameBrush = Theme.Live(free ? "Success" : "Warning");
+            _symbol = free ? Controls.ItemSymbol.FreeSpace : Controls.ItemSymbol.Unaccounted;
+            _diskBytes = entry.Bytes;
+            Fraction = entry.Bytes / (double)details.Bytes(entry.Parent);
+            TotalFraction = entry.Bytes / (double)details.Bytes(scope);
+            PercentText = Fraction.ToString("0.00%");
+            SizeText = Settings.Current.ExploreMeasure == TreeMeasure.Percentage ? Format.Percent(Fraction) : Format.Bytes(entry.Bytes);
+            Tip = free ? "Space available on this drive at scan time." :
+                "Used space outside the scanned files, such as restore points, protected files and file system reserves.";
         }
 
         /// <summary>For a drive, or the scanned folder: its share of the drive, the drive's free space, and the space in
@@ -208,6 +265,9 @@ namespace Spacetide.UI
         internal void CancelDepth() { _revision++; _pendingDepth = null; }
         FileTree _t;
         internal FileTree Tree => _t;
+        TreeDetails _details;
+        internal bool HasDetails => _details != null;
+        internal TreeDetails SortDetails { get; private set; }
         int _version;
         internal int Root { get; private set; } = -1;
         readonly Dictionary<int, TreeRow> _locationRows = new Dictionary<int, TreeRow>();
@@ -228,20 +288,35 @@ namespace Spacetide.UI
         readonly Dictionary<int, (int SourceCount, int[] Children)> _sorted = new Dictionary<int, (int, int[])>();
 
         /// <summary>The scan's own order (null), or the sorted or filtered copy for this folder.</summary>
-        int[] SortedCopy(int parent)
+        int[] SortedCopy(int parent, TreeDetails details, bool cache)
         {
-            if (Order == null && !Settings.Current.HideEmptyFolders) return null;
-            int count = _t.ChildCount[parent];
-            if (!_sorted.TryGetValue(parent, out var sorted) || sorted.SourceCount != count)
+            if (parent < 0)
             {
-                var a = new int[count];
-                _t.ChildList.CopyTo(_t.ChildStart[parent], a, 0, a.Length);
-                if (Settings.Current.HideEmptyFolders)
-                    a = Array.FindAll(a, Visible);
-                Order?.Invoke(_t, a);
-                _sorted[parent] = sorted = (count, a);
+                if (cache && _sorted.TryGetValue(parent, out var group)) return group.Children;
+                var names = (int[])details.LinkNames(parent).Clone();
+                if (Order != null) Order(_t, names);
+                else ParallelSort.Sort(names, (a, b) => _t.MetricOf(b).CompareTo(_t.MetricOf(a)));
+                for (int i = 0; i < names.Length; i++) names[i] = ~names[i];
+                if (cache) _sorted[parent] = (names.Length, names);
+                return names;
             }
-            return sorted.Children;
+            bool extra = details?.NeedsOrder(parent) == true;
+            if (Order == null && !Settings.Current.HideEmptyFolders && !extra) return null;
+            int count = _t.ChildCount[parent];
+            if (cache && _sorted.TryGetValue(parent, out var sorted) && sorted.SourceCount == count) return sorted.Children;
+            var a = new int[count];
+            _t.ChildList.CopyTo(_t.ChildStart[parent], a, 0, a.Length);
+            if (Settings.Current.HideEmptyFolders) a = Array.FindAll(a, Visible);
+            if (extra) a = details.Include(parent, a, Order == null);
+            if (extra && Order != null)
+            {
+                SortDetails = details;
+                try { Order(_t, a); }
+                finally { SortDetails = null; }
+            }
+            else Order?.Invoke(_t, a);
+            if (cache) _sorted[parent] = (count, a);
+            return a;
         }
 
         // A directory with no entries is empty. An unreadable, linked or still-scanning directory has unknown contents.
@@ -253,7 +328,7 @@ namespace Spacetide.UI
         // Drawing a collapsed folder only needs to know whether one child can be shown. Sorting belongs to Expand.
         void UpdateChevron(TreeRow row)
         {
-            if (!row.HasChildren || !Settings.Current.HideEmptyFolders || _t.ChildCount[row.Node] == 0) return;
+            if (!row.HasChildren || row.IsDetail || !Settings.Current.HideEmptyFolders || _details?.HasDetails(row.Node) == true || _t.ChildCount[row.Node] == 0) return;
             int start = _t.ChildStart[row.Node], end = start + _t.ChildCount[row.Node];
             for (int i = start; i < end; i++)
                 if (Visible(_t.ChildList[i])) return;
@@ -275,7 +350,7 @@ namespace Spacetide.UI
                 {
                     var row = entry.Row;
                     if (row?.IsExpanded != true) continue;
-                    if (row.Node != Root) expanded.Add(_t.GetPath(row.Node));
+                    if (!row.IsDetail && row.Node != Root) expanded.Add(_t.GetPath(row.Node));
                 }
             Bulk = false;
             bool keepRootFolded = _t?.LiveSession != null && t?.Target == _t.Target && Rows.Count > 0 &&
@@ -284,6 +359,7 @@ namespace Spacetide.UI
             _locationRows.Clear();
             _otherFolds = null;
             _t = t;
+            _details = TreeDetails.Create(t, _details);
             _version = t?.Version ?? -1;
             Root = rootNode >= 0 ? rootNode : t?.Root ?? -1;
             _sorted.Clear();
@@ -313,7 +389,7 @@ namespace Spacetide.UI
             var folds = _otherFolds != null && _otherFoldsVersion == _t.Version ? _otherFolds : new HashSet<int>();
             foreach (var entry in Rows.Entries)
                 if (entry.Row?.IsExpanded ?? entry.Expanded) folds.Add(entry.Node);
-                else if (folds.Count > 0 && _t.IsDir(entry.Node)) folds.Remove(entry.Node);
+                else if (folds.Count > 0 && (entry.Node < 0 || _t.IsDir(entry.Node))) folds.Remove(entry.Node);
             // the folders already put in order (a sorted column, empty folders hidden) need not be sorted again
             var sorted = current ? new List<KeyValuePair<int, (int, int[])>>(_sorted) : null;
             Reset(_t, rootNode);
@@ -326,7 +402,7 @@ namespace Spacetide.UI
         TreeRow MakeRow(int node, int depth)
         {
             var r = new TreeRow { Node = node, Depth = depth };
-            r.Refresh(_t, Root);
+            r.Refresh(_t, Root, _details);
             if (r.ScanStatus != null)
                 _locationRows[node] = r;
             UpdateChevron(r);
@@ -344,10 +420,14 @@ namespace Spacetide.UI
 
         public void Expand(TreeRow row)
         {
-            if (_t == null || row.IsExpanded || !row.HasChildren || _t.ChildCount[row.Node] == 0) return;
-            var sorted = SortedCopy(row.Node);
+            if (_t == null || row.IsExpanded || !row.HasChildren) return;
+            var sorted = SortedCopy(row.Node, _details, cache: true);
             int count = sorted?.Length ?? _t.ChildCount[row.Node];
-            if (count == 0) return;
+            if (count == 0)
+            {
+                if (row.IsDetail) row.HideChevron();
+                return;
+            }
             row.ExpandedChildren = count;
             row.IsExpanded = true;
             int at = Rows.IndexOf(row) + 1, depth = row.Depth + 1;
@@ -402,7 +482,7 @@ namespace Spacetide.UI
             {
                 var row = Rows.Entries[i].Row;
                 if (row == null) continue;
-                row.Refresh(_t, Root);
+                row.Refresh(_t, Root, _details);
                 UpdateChevron(row);
             }
         }
@@ -411,6 +491,7 @@ namespace Spacetide.UI
         public void Rebuild()
         {
             if (_t == null) return;
+            _details = TreeDetails.Create(_t, _details);
             _version = _t.Version;
             var expanded = new HashSet<int>();
             foreach (var entry in Rows.Entries)
@@ -462,21 +543,23 @@ namespace Spacetide.UI
             if (!levels.HasValue)
                 foreach (var entry in Rows.Entries)
                     if (entry.Row?.IsExpanded ?? entry.Expanded) expanded.Add(entry.Node);
-            _sorted.Clear();
             var result = new List<TreeRowCollection.Entry>();
+            // The old rows can still be realized while the replacement yields to input.
+            var details = TreeDetails.Create(_t, _details);
             var parents = new Stack<(int Start, int Count, int Next, int[] Order)>();
             int node = Root;
             var slice = System.Diagnostics.Stopwatch.StartNew();
             while (true)
             {
                 int depth = parents.Count;
-                bool open = _t.ChildCount[node] > 0 && (folds != null && folds.TryGetValue(node, out bool manual)
+                bool hasChildren = node < 0 ? details.IsGroup(node) : _t.ChildCount[node] > 0 || depth <= 1 && details?.HasDetails(node) == true;
+                bool open = hasChildren && (folds != null && folds.TryGetValue(node, out bool manual)
                     ? manual : levels.HasValue ? depth < levels.Value : expanded.Contains(node));
                 if (open)
                 {
-                    var order = SortedCopy(node);
+                    var order = SortedCopy(node, details, cache: false);
                     int count = order?.Length ?? _t.ChildCount[node];
-                    if (count != 0) parents.Push((_t.ChildStart[node], count, 0, order));
+                    if (count != 0) parents.Push((order == null ? _t.ChildStart[node] : 0, count, 0, order));
                     else open = false;
                 }
                 result.Add(new TreeRowCollection.Entry { Node = node, Depth = depth, Expanded = open });
@@ -501,6 +584,8 @@ namespace Spacetide.UI
             LiveDepth = _t.LiveSession == null ? null : levels ?? LiveDepth;
             Bulk = true;
             _version = version;
+            _sorted.Clear();
+            _details = details;
             Rows.Replace(result);
             return true;
         }

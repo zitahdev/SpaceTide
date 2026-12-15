@@ -213,6 +213,14 @@ namespace Spacetide.UI
             Width = 1040;
         }
 
+        static bool CompactCommand(MenuItem item)
+        {
+            if (item == null || item.ActualHeight < 19 || item.ActualHeight > 22) return false;
+            var label = Descendants<TextBlock>(item).FirstOrDefault(t => Equals(t.Text, item.Header));
+            return label != null && label.FontSize == 12 && label.ActualHeight <= item.ActualHeight &&
+                item.InputHitTest(new Point(5, .5)) != null && item.InputHitTest(new Point(5, item.ActualHeight - .5)) != null;
+        }
+
         /// <summary>
         /// A right-click on a row of the file list opens its menu and leaves the row picked and the chart where they
         /// were; "Show in chart" in that menu then moves them.  A left press through the same path must still
@@ -266,6 +274,7 @@ namespace Spacetide.UI
             check(menu != null && menu.IsOpen && Picked(folder) && !item.IsSelected && show != null && show.IsEnabled &&
                 shade.Background is SolidColorBrush b && b.Color == hover.Color,
                 "A right-click on another row opens its menu, shades that row and leaves the picked row and the chart as they were.");
+            check(CompactCommand(show), "The tree menu uses compact labels and the whole row receives clicks.");
             if (menu != null) menu.IsOpen = false;
             await Settle();
             check(shade.ReadLocalValue(Border.BackgroundProperty) == DependencyProperty.UnsetValue, "Closing the menu takes the shade off the row.");
@@ -278,6 +287,15 @@ namespace Spacetide.UI
             check(ShowInChart(menu)?.IsEnabled == false && shade.ReadLocalValue(Border.BackgroundProperty) == DependencyProperty.UnsetValue,
                 "On the picked folder the chart already shows, Show in chart is greyed out and the row keeps its picked colour.");
             if (menu != null) menu.IsOpen = false;
+            page.TreeList.SelectedItems.Add(row(folder));
+            menu = RightClick(folder);
+            await Settle();
+            check(page.TreeList.SelectionMode == SelectionMode.Extended && page.TreeList.SelectedItems.Count == 2 &&
+                state.Selected == nested && menu != null && ShowInChart(menu) == null &&
+                menu.Items.OfType<MenuItem>().Any(i => Equals(i.Header, "Compress") && i.HasItems),
+                "Right-clicking a multi-selection offers compression for the batch without navigating the chart.");
+            if (menu != null) menu.IsOpen = false;
+            page.TreeList.SelectedItems.Remove(row(folder));
         }
 
         async Task CheckPaneLayouts(ExploreView page, int node, Action<bool, string> check)
@@ -423,6 +441,13 @@ namespace Spacetide.UI
                 }), DispatcherPriority.ApplicationIdle);
                 recycle.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
                 check(reviewed && AppState.I.Tree.IsAlive(node), "Move to Recycle Bin opens an owned confirmation showing the target path. Cancel keeps the item.");
+                check(ArrangePage.IsVisible && !page.TreeGrip.IsVisible && !page.ChartGrip.IsVisible, "Explore reserves dragging for Arrange layout.");
+                ArrangePage.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                await Draw();
+                check(FinishArrangement.IsVisible && ResetArrangement.IsVisible && !ArrangePage.IsVisible &&
+                    FinishArrangement.ActualWidth >= 100 && FinishArrangement.ActualHeight >= 32,
+                    "Arrange layout replaces the title action with Done and Reset on the page.");
+                check(page.TreeGrip.IsVisible && page.ChartGrip.IsVisible && page.Splitter.IsVisible, "Arrange layout exposes both panes and keeps the divider available.");
                 bool Drag(Thumb grip, Point at, bool cancel = false)
                 {
                     var start = new Point(grip.ActualWidth / 2, grip.ActualHeight / 2);
@@ -439,6 +464,23 @@ namespace Spacetide.UI
                 bool canceled = Drag(page.ChartGrip, bottom, cancel: true) && s.ExploreChartPosition == ChartPosition.Right;
                 bool outside = !Drag(page.ChartGrip, new Point(-10, -10)) && s.ExploreChartPosition == ChartPosition.Right;
                 check(canceled && outside, "Canceling a chart drag or dropping outside leaves its position intact.");
+                var gripStart = new Point(page.ChartGrip.ActualWidth / 2, page.ChartGrip.ActualHeight / 2);
+                var origin = page.ChartGrip.TranslatePoint(gripStart, page.Body);
+                page.ChartGrip.RaiseEvent(new DragStartedEventArgs(gripStart.X, gripStart.Y));
+                await Draw();
+                var leftGuide = Descendants<TextBlock>(page.DockGuides).Single(t => t.Text == "←  Left");
+                var leftDelta = leftGuide.TranslatePoint(new Point(leftGuide.ActualWidth / 2, leftGuide.ActualHeight / 2), page.Body) - origin;
+                page.ChartGrip.RaiseEvent(new DragDeltaEventArgs(leftDelta.X, leftDelta.Y));
+                await Draw();
+                var previews = Descendants<Border>(page.DockPreview).Where(b => b.Background is VisualBrush).ToArray();
+                bool swap = ArrangeHint.Text.Contains("swap");
+                page.ChartGrip.RaiseEvent(new DragDeltaEventArgs(top.X - origin.X, top.Y - origin.Y));
+                await Draw();
+                check(swap && previews.Length == 2 && previews.All(b => b.IsVisible && page.DockPreview.IsAncestorOf(b)) &&
+                    ArrangeHint.Text.Contains("top"), "Dragging from the Left guide to the top reuses both live panels before release.");
+                page.ChartGrip.RaiseEvent(new DragCompletedEventArgs(0, 0, true));
+                check(page.DockPreview.Children.Count == 0 && s.ExploreChartPosition == ChartPosition.Right,
+                    "Canceling a retargeted drag releases both previews and preserves the layout.");
                 bool dropped = Drag(page.ChartGrip, bottom);
                 await Draw();
                 Rect bottomCard = Box(page.ChartCard);
@@ -447,6 +489,35 @@ namespace Spacetide.UI
                 await Draw();
                 check(dropped && Box(page.ChartCard) == bottomCard && bottomCard.Top >= Box(page.ListCard).Bottom &&
                     Math.Abs(bottomCard.Width - page.Body.ActualWidth) <= 1, "Dropping the chart at the bottom spans the full width and survives chart switches.");
+                // The space between the two cards and the sidebar belongs to the left edge too.
+                double w = page.Body.ActualWidth, h = page.Body.ActualHeight;
+                var margin = page.Body.Margin;
+                var leftGutter = new Point(1 - margin.Left, bottomCard.Top);
+                var rightGutter = new Point(w + margin.Right - 1, h / 2);
+                var bottomGutter = new Point(w / 2, h + margin.Bottom - 1);
+                var topGutter = new Point(w / 2, 1 - page.Toolbar.Margin.Bottom);
+                bool nearLeft = Drag(page.ChartGrip, leftGutter);
+                await Draw();
+                check(nearLeft && s.ExploreChartPosition == ChartPosition.Left && Box(page.ChartCard).Right <= Box(page.ListCard).Left,
+                    "Dragging a lower chart to the left margin previews and docks it beside the tree.");
+                bool corner = Drag(page.ChartGrip, new Point(22, 20));
+                await Draw();
+                check(corner && s.ExploreChartPosition == ChartPosition.Top,
+                    "Overlapping drop zones use the nearest edge in screen units.");
+                bool nearRight = Drag(page.ChartGrip, rightGutter);
+                await Draw();
+                check(nearRight && s.ExploreChartPosition == ChartPosition.Right && Box(page.ChartCard).Left >= Box(page.ListCard).Right,
+                    "The right margin docks the chart on the right.");
+                bool nearTop = Drag(page.ChartGrip, topGutter);
+                await Draw();
+                check(nearTop && s.ExploreChartPosition == ChartPosition.Top && Box(page.ChartCard).Bottom <= Box(page.ListCard).Top,
+                    "The gap under the toolbar docks the chart above the tree.");
+                bool nearBottom = Drag(page.ChartGrip, bottomGutter);
+                await Draw();
+                check(nearBottom && s.ExploreChartPosition == ChartPosition.Bottom && Box(page.ChartCard) == bottomCard,
+                    "The bottom margin restores the lower chart with its original height.");
+                check(!Drag(page.ChartGrip, new Point(-100, h / 2)) && s.ExploreChartPosition == ChartPosition.Bottom,
+                    "A drop well past the margin does not move a pane.");
                 bool treeMoved = Drag(page.TreeGrip, right);
                 await Draw();
                 check(treeMoved && s.ExploreChartPosition == ChartPosition.Left && Box(page.ChartCard).Right <= Box(page.ListCard).Left,
@@ -460,7 +531,9 @@ namespace Spacetide.UI
                 check(s.ExploreTreeWidth > initialRatio && Math.Abs(s.ExploreTreeWidth / 100.0 - treeShare) < .01,
                     "Moving the divider with a left-hand chart saves the tree's share on the right.");
                 bool upTop = Drag(page.ChartGrip, top);
+                FinishArrangement.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 await Draw();
+                check(!ArrangeBar.IsVisible && ArrangePage.IsVisible && !page.ChartGrip.IsVisible, "Done restores the normal toolbar and chart input.");
                 check(upTop && s.ExploreChartPosition == ChartPosition.Top && Box(page.ChartCard).Bottom <= Box(page.ListCard).Top &&
                     Math.Abs(Box(page.ListCard).Width - page.Body.ActualWidth) <= 1, "Dropping the chart at the top puts it above the tree, both the page's width.");
                 check(stable, "All four chart edges stay directly selectable, with one chart position checked after every choice.");
@@ -571,6 +644,110 @@ namespace Spacetide.UI
                 menu.ContextMenu.IsOpen = false;
                 choice.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
             }
+            async Task CheckDriveDetails()
+            {
+                var b = new TreeBuilder(16, 512, false);
+                int drive = b.AddNode(-1, @"T:\", NodeFlags.Directory);
+                int media = b.AddNode(drive, "Media", NodeFlags.Directory);
+                int assets = b.AddNode(drive, "Assets", NodeFlags.Directory);
+                int primary = b.AddNode(media, "Footage.mov", NodeFlags.HardLink);
+                int alias = b.AddNode(assets, "Source.mov", NodeFlags.LinkDuplicate);
+                int video = b.AddNode(media, "Editing.mp4", NodeFlags.None);
+                int photos = b.AddNode(assets, "Photos.zip", NodeFlags.None);
+                const long gb = 1L << 30;
+                b.Size[primary] = b.Alloc[primary] = 10 * gb;
+                b.Size[video] = b.Alloc[video] = 32 * gb;
+                b.Size[photos] = b.Alloc[photos] = 8 * gb;
+                var scan = FileTree.Build(b, drive, @"T:\");
+                scan.VolumeRoot = scan.RootPath;
+                scan.VolumeTotalBytes = 100 * gb;
+                scan.VolumeFreeBytes = 40 * gb;
+                state.SetTree(scan);
+                IEnumerable<TreeRow> Rows() => page.TreeList.Items.Cast<TreeRow>();
+                TreeRow Detail(string name) => Rows().SingleOrDefault(r => r.IsDetail && r.Name == name);
+                Check(!Rows().Any(r => r.IsDetail) && Row(drive).SizeText == Format.Bytes(50 * gb),
+                    "By default the tree lists only scanned entries and counts each hard-linked file once.");
+                Pick(page.TreeOptions, "Show free space");
+                Check(Detail("Free space")?.Fraction == 0.4 && Row(drive).SizeText == Format.Bytes(100 * gb) &&
+                    Row(media).Fraction == 0.42 && Detail("Unaccounted space") == null,
+                    "Free space uses drive capacity even when the unaccounted row is hidden.");
+                Pick(page.TreeOptions, "Show unaccounted space");
+                Pick(page.TreeOptions, "Show hard links");
+                Check(Rows().Skip(1).Select(r => r.Name).SequenceEqual(new[] { "Media", "Free space", "Unaccounted space", "Assets", "Hard links" }) &&
+                    Detail("Unaccounted space")?.Fraction == 0.1 && scan.Alloc[drive] == 50 * gb,
+                    "Drive entries are ordered with siblings by size and leave the scan unchanged.");
+                Activate(Detail("Hard links").Node);
+                await Dispatcher.InvokeAsync(UpdateLayout, DispatcherPriority.ApplicationIdle);
+                Check(Row(~primary)?.Tip.Contains(scan.GetPath(primary)) == true && Row(~alias)?.SizeText == "Shared",
+                    "The hard links group distinguishes the counted name from other names.");
+                page.TreeList.SelectedItem = Detail("Free space");
+                var key = new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(page.TreeList), 0, Key.Delete)
+                    { RoutedEvent = Keyboard.KeyDownEvent };
+                page.TreeList.RaiseEvent(key);
+                Check(key.Handled && state.Selected < 0 && page.TreeList.SelectedItem == Detail("Free space"),
+                    "A selected drive summary cannot delete a file.");
+                await Capture(output + ".space.png");
+                Activate(~alias);
+                Check(state.Selected == alias && Row(alias)?.Icon == ItemSymbol.SharedName && page.TreeList.SelectedItem == Row(alias),
+                    "Opening a hard link shortcut reveals its original row.");
+                void Sort(GridViewColumn column)
+                {
+                    var header = Find<GridViewColumnHeader>(page.TreeList, h => h.Column == column);
+                    header.RaiseEvent(new RoutedEventArgs(GridViewColumnHeader.ClickEvent));
+                }
+                Sort(page.NameColumn);
+                Check(Rows().Skip(1).First().Name == "Assets" && Row(~alias) != null,
+                    "Name sorting includes the summary rows and preserves the expanded hard links group.");
+                Sort(page.SizeColumn);
+                Sort(page.SizeColumn);
+                Check(Rows().Skip(1).First().Name == "Hard links" && Row(~alias) != null,
+                    "Ascending size sorts drive summaries and linked names without reading virtual node IDs as files.");
+                Sort(page.SizeColumn);
+                page.MetricSize.IsChecked = true;
+                Check(Detail("Free space") == null && Detail("Unaccounted space") == null && Row(~primary) != null,
+                    "Logical sizes keep link shortcuts but exclude drive capacity.");
+                page.MetricDisk.IsChecked = true;
+                page.MetricFiles.IsChecked = true;
+                Check(Detail("Free space") == null && Detail("Unaccounted space") == null,
+                    "File counts do not include summary rows.");
+                page.MetricDisk.IsChecked = true;
+                await page.ChangeDepth(int.MaxValue);
+                Check(Rows().Count(r => r.IsDetail) == 5 && Row(primary)?.Icon == ItemSymbol.HardLink &&
+                    Row(alias)?.Icon == ItemSymbol.SharedName && Row(drive).SizeText == Format.Bytes(100 * gb),
+                    "Expand all keeps both names and their markers without adding the bytes twice.");
+                var hidden = new bool[scan.Count];
+                hidden[video] = true;
+                var rows = new TreeRowList();
+                rows.Reset(scan.WithHidden(hidden));
+                Check(!rows.Rows.Any(r => r.IsDetail), "Filtered files never appear as unexplained drive usage.");
+                var set = new TreeBuilder(8, 128, false);
+                int top = set.AddNode(-1, "Drives", NodeFlags.Directory);
+                int first = set.AddNode(top, @"T:\", NodeFlags.Directory);
+                int second = set.AddNode(top, @"U:\", NodeFlags.Directory);
+                int shared = set.AddNode(first, "Media", NodeFlags.Directory);
+                int link = set.AddNode(shared, "Media.mov", NodeFlags.HardLink);
+                set.AddNode(first, "Video.mov", NodeFlags.LinkDuplicate);
+                set.Size[link] = set.Alloc[link] = gb;
+                var drives = FileTree.Build(set, top, "Drives");
+                drives.Parts = new[] { @"T:\", @"U:\" };
+                drives.DriveSpace = new Dictionary<int, (long, long)> { [first] = (2 * gb, gb), [second] = (8 * gb, 8 * gb) };
+                rows.Reset(drives);
+                rows.Expand(rows.Find(first));
+                rows.Expand(rows.Find(second));
+                Check(rows.Rows[1].Node == second && rows.Find(second).Fraction == 0.8 &&
+                    rows.Rows.Count(r => r.Name == "Free space") == 2 && rows.Rows.Single(r => r.CanOpen && r.IsDetail).Node == ~first,
+                    "A set orders whole drives by capacity, includes empty drives and lists hard links only on their drive.");
+                rows.Reroot(first);
+                Check(rows.Rows.Single(r => r.Name == "Free space").TotalFraction == 0.5,
+                    "Moving into a drive makes its capacity the denominator for the whole location.");
+                rows.Reroot(shared);
+                Check(!rows.Rows.Any(r => r.IsDetail), "A subfolder cannot acquire the entire drive's free space.");
+                page.SetTreeDetails(false, false, false);
+                Check(!Rows().Any(r => r.IsDetail) && Row(drive).SizeText == Format.Bytes(50 * gb),
+                    "Disabling drive details restores the original totals in an expanded tree.");
+                state.SetTree(t);
+            }
+            await CheckDriveDetails();
             double oldWidth = Width;
             foreach (int width in new[] { 1040, 1800 })
             {
@@ -688,17 +865,17 @@ namespace Spacetide.UI
             Settings.Current.Simple = true;
             page.ApplySimple();
             Click(page.TreeOptions);
-            var simpleExport = page.TreeOptions.ContextMenu.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Export current view"));
-            Check(!page.ExportBtn.IsVisible && simpleExport.Items.OfType<MenuItem>().Count(item => item.IsEnabled && !item.IsCheckable) == 6,
-                "Simple view keeps export available inside Tree options.");
+            bool FullExport(ItemCollection choices) => choices.OfType<MenuItem>().Where(item => item.IsEnabled)
+                .Select(i => i.Header).SequenceEqual(new[] { "Save PNG…", "Save high-resolution PNG (2×)…", "Copy chart image", "Export current view to CSV…", "Export full scan to CSV…" });
+            var simpleExport = page.TreeOptions.ContextMenu.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Export"));
+            Check(!page.ExportBtn.IsVisible && FullExport(simpleExport.Items),
+                "Simple view keeps chart images and both CSV scopes in Tree options.");
             Click(page.TreeOptions);
             Settings.Current.Simple = false;
             page.ApplySimple();
             Click(page.ExportBtn);
-            Check(page.ExportBtn.IsVisible && page.ExportBtn.ContextMenu.IsOpen &&
-                page.ExportBtn.ContextMenu.Items.OfType<MenuItem>().Count(item => item.IsEnabled && !item.IsCheckable) == 6 &&
-                page.ExportBtn.ContextMenu.Items.OfType<MenuItem>().Single(item => item.IsCheckable).IsChecked == !Settings.Current.HideEmptyFolders,
-                "The chart footer offers two PNG resolutions, clipboard and three CSV scopes with the current empty-folder setting.");
+            Check(page.ExportBtn.IsVisible && page.ExportBtn.ContextMenu.IsOpen && FullExport(page.ExportBtn.ContextMenu.Items),
+                "The chart footer offers two PNG resolutions, clipboard and current view and full scan CSV exports.");
             Click(page.ExportBtn);
             string png = Path.ChangeExtension(output, ".chart.png");
             var one = page.ChartImage(1);
@@ -802,6 +979,26 @@ namespace Spacetide.UI
             Check(page.TreeList.Items.Count == 1, "Collapse all returns to a single root row.");
 
             state.Navigate(folder);
+            var rules = Settings.Current.ExploreFilter;
+            string oldFiles = rules.HideFiles;
+            try
+            {
+                rules.HideFiles = "zero.txt";
+                ExploreScope.I.FiltersChanged();
+                page.SetHideEmptyFolders(true);
+                var current = await ExportPaths(page.ExportBtn);
+                Check(current.Length == 4 && new HashSet<string>(current).SetEquals(new[] { folder, nested, file, denied }.Select(t.GetPath)),
+                    "Explore current view CSV keeps nested entries and applies the folder scope, filters and empty-folder setting.");
+                var full = await ExportPaths(page.ExportBtn, "Export full scan to CSV…");
+                Check(full.Length == t.Count && new HashSet<string>(full).SetEquals(Enumerable.Range(0, t.Count).Select(t.GetPath)),
+                    "Full scan CSV still includes other locations, filtered files and hidden empty folders.");
+            }
+            finally
+            {
+                page.SetHideEmptyFolders(false);
+                rules.HideFiles = oldFiles;
+                ExploreScope.I.FiltersChanged();
+            }
             ShowView("types");
             string ScopeName() => AutomationProperties.GetName((DependencyObject)PageLocation.Content);
             Check(ScopeName().EndsWith(t.GetPath(folder)) && state.Folder == folder && state.ExploreRoot == root,
@@ -833,6 +1030,22 @@ namespace Spacetide.UI
             ShowView("apps");
             UpdateLayout();
             var apps = GetView<AppsView>("apps");
+            await Dispatcher.InvokeAsync(UpdateLayout, DispatcherPriority.ApplicationIdle);
+            var appHeaders = Descendants<GridViewColumnHeader>(apps.List).Where(h => h.Focusable)
+                .OrderBy(h => h.TabIndex).Select(h => h.Column);
+            Check(appHeaders.SequenceEqual(((GridView)apps.List.View).Columns.Where(c => c != apps.ActionsColumn)),
+                "Only sortable Apps headers take keyboard focus, in column order.");
+            var installed = Find<GridViewColumnHeader>(apps.List, h => h.Column == apps.InstalledColumn);
+            IEnumerable<DateTime?> InstallDates() => apps.List.Items.Cast<AppRow>().Select(r => r.App.InstallDate);
+            void SortInstalled(Key key) => installed.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice,
+                PresentationSource.FromVisual(installed), 0, key) { RoutedEvent = Keyboard.PreviewKeyDownEvent });
+            SortInstalled(Key.Space);
+            Check(apps.InstalledColumn.Header.ToString().EndsWith("▼") && InstallDates().SequenceEqual(InstallDates().OrderByDescending(d => d)),
+                "Space sorts Apps by newest installation first, with missing dates last.");
+            SortInstalled(Key.Enter);
+            Check(apps.InstalledColumn.Header.ToString().EndsWith("▲") && InstallDates().SequenceEqual(InstallDates().OrderBy(d => d ?? DateTime.MaxValue)),
+                "Enter reverses the sort and keeps missing dates last.");
+            ClickHeader(apps.List, apps.SizeColumn);
             Button ShowAllApps() => Find<Button>(apps.Locations, b => Equals(b.Content, "Show all") && b.IsVisible);
             Check(PageLocation.Content == null && apps.Locations.IsVisible && apps.Locations.Target == null,
                 "Apps initially includes the full Windows installation even while browsing a folder.");
@@ -1101,6 +1314,22 @@ namespace Spacetide.UI
             return pixels;
         }
 
+        static bool AddAtTopRight(ExploreView page)
+        {
+            var add = page.PanelAddForTest;
+            if (!add.IsVisible || !add.IsEnabled || page.ChartTools.IsVisible || page.ChartSplit.IsAncestorOf(add)) return false;
+            Rect Box(FrameworkElement item) => new Rect(item.TranslatePoint(new Point(), page.ChartSplit), item.RenderSize);
+            var box = Box(add);
+            if (Math.Abs(box.Right - page.ChartSplit.ActualWidth) > 1 || Math.Abs(box.Top) > 1) return false;
+            for (int i = -1; i < page.PanelCountForTest; i++)
+            {
+                var close = i == -1 ? page.MainCloseForTest : page.PanelCloseForTest(i);
+                if (box.IntersectsWith(Box(close)) || box.IntersectsWith(Box(page.PanelSettingsButtonForTest(i))) ||
+                    box.IntersectsWith(Box(page.PanelTypeButtonForTest(i)))) return false;
+            }
+            return true;
+        }
+
         async Task CheckChartGrid(ExploreView page, Action<bool, string> check)
         {
             var s = Settings.Current;
@@ -1140,6 +1369,7 @@ namespace Spacetide.UI
                         add.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                         await Draw();
                         fits &= page.PanelCountForTest == count - 1 && page.PanelAddForTest.IsVisible == (count < 4);
+                        if (count < 4) fits &= AddAtTopRight(page);
                         var plots = new List<Rect>();
                         for (int i = -1; i < page.PanelCountForTest; i++)
                         {
@@ -1158,7 +1388,55 @@ namespace Spacetide.UI
                             plots.Add(plot);
                         }
                         if (s.ChartStacked) fits &= page.ChartSplit.RowDefinitions.Count == 1;
-                        if (count == 3 && !s.ChartStacked) fits &= Grid.GetColumnSpan(page.MainCell) == 2;
+                        if (count == 2 && width == 1366)
+                        {
+                            SetArranging(true);
+                            await Draw();
+                            var grips = page.ChartSplit.Children.OfType<SectionHandle>().ToArray();
+                            var origin = grips.Single(t => Grid.GetRow(t) == 0 && Grid.GetColumn(t) == 0);
+                            var other = grips.Single(t => t != origin);
+                            var change = other.TranslatePoint(new Point(), origin);
+                            origin.RaiseEvent(new DragStartedEventArgs(15, 15));
+                            origin.RaiseEvent(new DragDeltaEventArgs(change.X, change.Y));
+                            await Draw();
+                            bool pinned = AddAtTopRight(page);
+                            origin.RaiseEvent(new DragCompletedEventArgs(change.X, change.Y, false));
+                            SetArranging(false);
+                            await Draw();
+                            check(pinned && AddAtTopRight(page) && Reachable(page.PanelAddForTest) &&
+                                (Grid.GetRow(page.MainCell) != 0 || Grid.GetColumn(page.MainCell) != 0),
+                                "Add chart stays at the upper right during and after swapping the first chart.");
+                            SetArranging(true);
+                            ResetArrangement.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                            SetArranging(false);
+                            await Draw();
+                        }
+                        if (count == 3 && !s.ChartStacked)
+                            fits &= Grid.GetColumnSpan(page.MainCell) == 3 && page.ChartSplit.ColumnDefinitions.Count == 3 &&
+                                page.ChartSplit.Children.OfType<GridSplitter>().Any(d => Grid.GetColumn(d) == 1 && Grid.GetRow(d) == 2 && d.IsVisible);
+                        if (count == 3 && width == 1366)
+                        {
+                            // Widen the charts until one plot spans both rows beside the other two.
+                            s.ExploreTreeWidth = 30;
+                            page.ApplyPaneLayout();
+                            SetArranging(true);
+                            await Draw();
+                            var handles = page.ChartSplit.Children.OfType<SectionHandle>().ToArray();
+                            var tall = handles.Single(t => Grid.GetRowSpan(t) == 3);
+                            var lower = handles.Single(t => Grid.GetRow(t) == 2);
+                            var offset = tall.TranslatePoint(new Point(), lower);
+                            lower.RaiseEvent(new DragStartedEventArgs(20, 20));
+                            lower.RaiseEvent(new DragDeltaEventArgs(offset.X, offset.Y));
+                            await Draw();
+                            check(lower.Directions.Contains("←") && Descendants<TextBlock>(page.ChartSplit)
+                                .Any(t => t.IsVisible && t.Text.StartsWith("←") && t.Text.EndsWith((string)lower.Tag)),
+                                "Swapping the lower plot with a full-height neighbour previews a move to the left.");
+                            lower.RaiseEvent(new DragCompletedEventArgs(offset.X, offset.Y, true));
+                            SetArranging(false);
+                            s.ExploreTreeWidth = tree;
+                            page.ApplyPaneLayout();
+                            await Draw();
+                        }
                     }
                     if (width == 1366)
                     {
@@ -1169,6 +1447,42 @@ namespace Spacetide.UI
                         check(Bounds(neighbour) == before, "Changing the first chart's legend keeps neighbouring plots in place.");
                         page.ShowChart(ChartKind.Sunburst);
                         await Draw();
+                        var split = page.ChartSplit.Children.OfType<GridSplitter>().Single(d => d.ResizeDirection == GridResizeDirection.Columns);
+                        double initial = page.MainCell.ActualWidth;
+                        split.RaiseEvent(new DragStartedEventArgs(0, 0));
+                        split.RaiseEvent(new DragDeltaEventArgs(26, 0));
+                        await Draw();
+                        split.RaiseEvent(new DragCompletedEventArgs(26, 0, false));
+                        check(Math.Abs(page.MainCell.ActualWidth - initial - 26) < 2, "A divider resizes adjacent charts outside Arrange layout.");
+                        SetArranging(true);
+                        await Draw();
+                        var grips = page.ChartSplit.Children.OfType<Thumb>().Where(t => !(t is GridSplitter)).ToArray();
+                        var first = grips.Single(t => Grid.GetColumn(t) == 0 && Grid.GetRow(t) == 0);
+                        var next = grips.Single(t => Grid.GetColumn(t) == 2 && Grid.GetRow(t) == 0);
+                        bool Hit(Thumb grip)
+                        {
+                            var center = grip.TranslatePoint(new Point(grip.ActualWidth / 2, grip.ActualHeight / 2), page.Body);
+                            return page.Body.InputHitTest(center) is DependencyObject hit && (hit == grip || grip.IsAncestorOf(hit));
+                        }
+                        check(page.ChartGrip.ActualHeight == page.ChartCard.ActualHeight && Hit(page.ChartGrip) && grips.All(Hit),
+                            "The centered All charts handle and every individual plot have independent drag targets.");
+                        var delta = next.TranslatePoint(new Point(), first);
+                        first.RaiseEvent(new DragStartedEventArgs(20, 20));
+                        first.RaiseEvent(new DragDeltaEventArgs(delta.X, delta.Y));
+                        await Draw();
+                        check(page.ChartGrip.Opacity == 0 && ArrangeHint.Text.Contains("swap") &&
+                            Descendants<TextBlock>(page.ChartSplit).Any(t => t.IsVisible && t.Text.Contains("Right")) &&
+                            Descendants<TextBlock>(page.ChartSplit).Any(t => t.IsVisible && t.Text.Contains("Down")),
+                            "A chart swap shows the legal directions and hides the group label while dragging.");
+                        first.RaiseEvent(new DragCompletedEventArgs(delta.X, delta.Y, false));
+                        await Draw();
+                        check(grips.Length == 4 && Grid.GetColumn(page.MainCell) == 2 && Bounds(neighbour).Left < Bounds(page.MainCell).Left,
+                            "Arrange layout swaps two individual charts without closing either.");
+                        ResetArrangement.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                        SetArranging(false);
+                        await Draw();
+                        check(Grid.GetColumn(page.MainCell) == 0 && Math.Abs(page.MainCell.ActualWidth - initial) < 2,
+                            "Reset layout restores the original charts and their split.");
                     }
                     var wheel = new MouseWheelEventArgs(Mouse.PrimaryDevice, Environment.TickCount, -120)
                         { RoutedEvent = UIElement.PreviewMouseWheelEvent };
@@ -1247,15 +1561,15 @@ namespace Spacetide.UI
             bool InHeading(Button button) => button.IsVisible && page.MainHeading.IsAncestorOf(button) &&
                 button.TranslatePoint(new Point(button.ActualWidth, 0), page.MainCloseForTest).X <= 0;
             check(!page.ChartTools.IsVisible && page.MainHeading.TranslatePoint(new Point(), page.ChartSplit).Y == 0 &&
-                InHeading(add) && !resize.IsVisible && !page.PanelResizeForTest(0).IsVisible,
-                "The chart header has Add and no expand button on either chart.");
+                AddAtTopRight(page) && !resize.IsVisible && !page.PanelResizeForTest(0).IsVisible,
+                "The chart area has Add at the upper right and no expand button on either chart.");
             Pick(-1, "Hide folder list and navigation");
             await Draw();
             check(!page.ListCard.IsVisible && primary.IsVisible && extra.IsVisible && InHeading(resize) && !page.ChartTools.IsVisible,
                 "Hiding the folder list keeps both charts and the return button in the same layout.");
             resize.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             await Draw();
-            check(page.ListCard.IsVisible && InHeading(add), "The inline return button restores the folder list.");
+            check(page.ListCard.IsVisible && AddAtTopRight(page), "The inline return button restores the folder list with Add at the upper right.");
             page.ExportBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             var exports = page.ExportBtn.ContextMenu.Items.OfType<MenuItem>().Where(item => item.HasItems).ToArray();
             page.ExportBtn.ContextMenu.IsOpen = false;
@@ -1382,7 +1696,7 @@ namespace Spacetide.UI
                 "The first chart can add charts too, and every menu disables adding at four charts.");
             page.RemovePanelForTest(2);
             await Draw();
-            check(InHeading(add), "Closing the fourth chart brings back the inline Add button.");
+            check(AddAtTopRight(page), "Closing the fourth chart brings back the upper-right Add button.");
             add.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             await Draw();
             check(page.PanelCountForTest == 3 && !add.IsVisible && !page.ChartTools.IsVisible,
@@ -1666,6 +1980,12 @@ namespace Spacetide.UI
             var menu = page.TreemapMenu(clip, at);
             check(half && state.Selected == nested && Equals(((MenuItem)menu.Items[0]).Header, "Clips") && Command(menu, "Reselect child").IsEnabled,
                 "Two half-wheel steps select the enclosing folder and its context menu applies to that folder.");
+            menu.PlacementTarget = page;
+            menu.IsOpen = true;
+            await Draw();
+            check(CompactCommand(Command(menu, "Treemap options")) && menu.Items.OfType<Separator>().All(s => s.ActualHeight <= 6),
+                "The treemap uses the same compact commands and narrow separators.");
+            menu.IsOpen = false;
             page.WheelAt(120, at);
             page.WheelAt(-240, at);
             check(state.Selected == clip && state.Folder == root, "Two backward wheel steps restore the exact child path.");

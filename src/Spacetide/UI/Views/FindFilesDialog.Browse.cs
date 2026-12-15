@@ -389,6 +389,16 @@ namespace Spacetide.UI.Views
         static DiskItem[] ReadDisk(string folder, string source, NameSearch.Query query, NameSearch.Kind kind, long min, long max, CancellationToken token)
         {
             var items = new List<DiskItem>();
+            var rules = IgnoredPaths.Current;
+            if (rules.Hides(folder)) return Array.Empty<DiskItem>();
+            bool sized = min != 0 || max != long.MaxValue;
+            bool Matches(string name, bool directory, long size, long modified)
+            {
+                token.ThrowIfCancellationRequested();
+                return (kind == NameSearch.Kind.All || directory == (kind == NameSearch.Kind.Folders)) &&
+                    (!sized || !directory && size >= min && size <= max) &&
+                    (query == null || NameSearch.Matches(name, query, size, modified, folder, directory));
+            }
             if (folder == null && source.Length == 0)
             {
 #if TESTS
@@ -409,6 +419,10 @@ namespace Spacetide.UI.Views
                 var files = FolderListing.List(folder);
                 if (files == null) throw new IOException("Couldn’t open this folder. Choose a different location.");
                 token.ThrowIfCancellationRequested();
+                // Use the listing's metadata before sorting. A name alone cannot answer file:,
+                // folder:, size:, date: or path:, and no second disk read is needed.
+                if (query != null || kind != NameSearch.Kind.All || sized)
+                    files.RemoveAll(f => !Matches(f.Name, f.IsFolder, f.Size, f.Modified));
                 var order = Enumerable.Range(0, files.Count).ToArray();
                 var logical = Organizer.LogicalComparer.Instance;
                 ParallelSort.Sort(order, (a, b) =>
@@ -423,14 +437,16 @@ namespace Spacetide.UI.Views
                     items.Add(new DiskItem { Name = file.Name, Path = System.IO.Path.Combine(folder, file.Name), Bytes = file.IsFolder ? -1 : file.Size, Folder = file.IsFolder });
                 }
             }
-            bool sized = min != 0 || max != long.MaxValue;
-            if (query == null && kind == NameSearch.Kind.All && !sized) return items.ToArray();
-            // A folder's size is not known without a scan, so a size filter keeps files only.
-            return items.Where(item =>
-                (kind == NameSearch.Kind.All || item.Folder == (kind == NameSearch.Kind.Folders)) &&
-                (!sized || !item.Folder && item.Bytes >= min && item.Bytes <= max) &&
-                (query == null || NameSearch.Matches(item.Name.ToCharArray(), 0, item.Name.Length, query))).ToArray();
+            if (rules.Active) items.RemoveAll(item => rules.Hides(item.Path));
+            if (folder == null) items.RemoveAll(item => !Matches(item.Name, true, -1, 0));
+            return items.ToArray();
         }
+
+#if TESTS
+        internal static string[] ListedNames(string folder, string query) =>
+            ReadDisk(folder, folder, new NameSearch.Query(query), NameSearch.Kind.All, 0, long.MaxValue, default)
+                .Select(item => item.Name).ToArray();
+#endif
 
         void ClearFilters()
         {

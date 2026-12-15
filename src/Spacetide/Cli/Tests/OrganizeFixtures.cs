@@ -147,6 +147,15 @@ namespace Spacetide.Cli
 
             // the names stay: one that is taken where the file goes gets a number, or the file is left out
             var same = new[] { S(@"C:\A\f.txt"), S(@"C:\B\f.txt"), S(@"C:\B\g.txt") };
+            var previous = IgnoredPaths.Current;
+            try
+            {
+                IgnoredPaths.Current = new IgnoredPaths(new[] { @"C:\Dest\f (2).txt" });
+                p = Organizer.Move(same, new MoveRule { Destination = @"C:\Dest" }, ClashMode.AddNumber, Fake());
+                check(p.Ready == 3 && p.Steps[1].To == @"C:\Dest\f (3).txt",
+                    "organize: the preview skips an ignored numbered name");
+            }
+            finally { IgnoredPaths.Current = previous; }
             p = Organizer.Move(same, new MoveRule { Destination = @"C:\Dest" }, ClashMode.AddNumber, Fake(@"C:\Dest\g.txt"));
             check(p.Ready == 3 && p.Steps[0].To == @"C:\Dest\f.txt" && p.Steps[1].To == @"C:\Dest\f (2).txt" && p.Steps[1].Numbered && p.Steps[2].To == @"C:\Dest\g (2).txt",
                 "organize: a name taken where the files go - by a file already there, or by another of the files - gets \" (2)\" (" + p.Steps[1].To + ", " + p.Steps[2].To + ")");

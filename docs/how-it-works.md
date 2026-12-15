@@ -333,11 +333,37 @@ data in the usual place.
 - **The background helper** (off unless you switch it on) keeps one small file per drive with the folders that
   changed since your last scan - see below.
 
+### Ignore list
+
+Settings stores full paths in `IgnoredPaths` in `settings.ini`. Matches ignore case and stop at path
+separators. The scan resolves exclusions through its folder indexes. With no matching paths, the same
+tree is used. Otherwise `FileTree.WithHidden` rebuilds counts, totals and child lists while sharing names
+and file IDs with the complete index. Explore can filter that result further. Clearing the list restores
+the index, including file changes made since the scan. The cache, journal and size history retain complete
+data so changing the ignore list does not look like a change on disk.
+
+On 14 December 2026, two developer builds ran in turn on the same 30,000 files in 150 folders. With
+an empty list, the median of 11 `--bench --method enum` scans was 14 ms before and 15 ms after.
+Repeating with 41 scans per build gave a median of 16 ms in both. Across nine `--bench-cache` runs
+each, median save and load times were 22 ms and 16 ms in both builds.
+All 30,151 entries matched on each reload. With one 200-file folder and one other file excluded,
+`--find`, `--largest` and `--export --files` each reported 29,799 files. The CSV contained neither
+excluded path nor any files under the excluded folder.
+
 ## Installed games and shared folders
 
 Apps & games opens the Windows inventory independently of the folder open in Explore. Choosing **This PC** in the
 install-location picker clears the filter and includes apps with unknown install paths. **Show all** appears when a
 drive or folder filter is active.
+
+The list starts with the largest app first. Click **Installed** for the newest installations or **App**
+for alphabetical order. Click again to reverse the order. Dates that Windows does not report stay last.
+Tab through the headings and press Space or Enter to sort from the keyboard.
+
+Removing the duplicate Sort picker gave the search box 183 more units at a window width of 1,040.
+With 80 generated apps, a sequence of three header clicks (**App**, **Installed**, **Size**) including
+layout took a median 42.0 ms before and 42.3 ms after (60 sequences per build, alternating builds).
+With the gallery checks running alongside, the medians were 43.4 and 44.0 ms over 120 sequences per build.
 
 In one `--render-all` run per build on the same 263,722-entry Windows folder scan, Apps & games opened in 272 ms
 before and 76 ms after the whole-PC filter fix. Reopening it took 46 ms before and 21 ms after. These timings measure
@@ -1157,20 +1183,103 @@ themselves rather than their folders, so it is done once and only when asked:
 
 - **The same reader as Recover's.** `FoundMeta` already read a found file's EXIF, ID3, FLAC and Ogg comments, MP4
   header and PDF information to name it; it now keeps each part apart (`FileTags`), and Recover's name and date are
-  put together from them as before (the fixtures that check Recover's names pass unchanged). It reads the first 64 KB
+  put together from them as before (the fixtures that check Recover's names pass unchanged). It reads up to the first 64 KB
   of a file, and further on only where a kind keeps its notes there: an MP3's last 128 bytes, a PDF's last 64 KB, a
-  FLAC's blocks, an MP4's movie box (up to 2 MB). Nothing is written.
-- **Taken means taken.** A photo's date is EXIF's DateTimeOriginal, else DateTimeDigitized - not the plain DateTime,
-  which is when software last changed the file (Recover still falls back to it, as a found file has no other date).
-  A film's is the creation time in its movie header (UTC). A song's or a PDF's date is no date taken.
+  FLAC's blocks, an MP4's movie box (up to 2 MB). The reader never writes to the source files.
+- **Date sources.** `{date}` and `{created}` use Windows last-write and creation times from the directory listing.
+  The Rename page treats the first UTC day of FILETIME (1 January 1601), negative values and out-of-range
+  values as unavailable. It preserves the raw timestamps for identity checks. For `{taken}`, the example names
+  the source. Photos use EXIF DateTimeOriginal, then DateTimeDigitized, which may be a scan date. Only Recover
+  falls back to EXIF DateTime. Videos use the creation time in the movie header (UTC), displayed in local time.
+  The explicit `{date taken or modified}` variable uses the Windows last-write time if the embedded date is
+  missing. Selecting an item shows which source supplied its date.
 - **Read once, kept with the list.** The list of the page has a slot per file, empty until a rule first asks; it is
-  then filled on up to eight threads, with how far it has got under the list. A list made from it - files added,
+  then filled on up to eight threads for most reads. With at least 512 files waiting, a date-taken preview
+  checks whether they share a fixed rotational drive. If at least 256 still need opening after cache hits, it
+  can queue up to 32 reads to give that drive more choices for its next seek.
+  The page shows progress below the list. A list made from it - files added,
   sorted, the disk read again after a run - keeps what was read of every file whose size and last change are the
   same, so typing in the rule reads nothing again. A plan without such a rule reads nothing at all.
 - **Nothing downloaded.** A file only in the cloud (offline, or fetched when it is opened or read: the attributes
   OneDrive and its kin set) is never opened - the listing says so - and the list says why it keeps its name.
 - **No name with a gap.** A file that does not say what a rule asks - a screenshot has no date taken, a song may have
   no track - keeps its name, and the list says why ("it does not say when it was taken"), rather than get " - Title".
+
+The live preview checks the rules and item eligibility before requesting metadata. It skips unrelated file types
+and rows outside the name filter. It samples up to eight eligible files starting at the page in view, plus a
+selected example if needed. Cached entries count toward the eight so typing does not read another batch.
+The status identifies the rule and source, distinguishes automatic sampling from a full preview and shows
+how many files still need checking.
+**Preview all names** reads the remaining files in adjacent groups. The first file can supply the editor example
+while the other examples are being read. A partial plan has no run order and cannot be applied. The full plan
+checks all matching items and resolves name conflicts. A TIFF read starts with 4 KiB. If a directory or relevant
+field needs more bytes within the 64 KiB limit, the reader fills the rest of the header.
+
+On a full preview, Rename can reuse a successful read of a photo without usable tags across launches.
+On fixed NTFS drives it hashes the volume serial, file ID, length, creation, last-write and change times, and
+the reader kind. The change time usually advances even if an editor restores the last-write time. Each entry
+is the first 16 bytes of SHA-256. The data folder holds up to 65,536 entries in `rename-empty-photos-v1.bin`.
+SpaceTide checks this cache when at least 2,048 files are waiting, or 512 on a single fixed rotational drive.
+The version changes when the reader learns to recognize more tags. Links, incomplete reads and missing
+identity fields never populate the cache. The cache saves no names, paths, tag values or photo contents.
+The next full preview still checks every proposed name for conflicts.
+
+**Full photo previews on a hard disk, 14 December 2026.** Three runs of each developer build in turn on the
+same large mixed tree timed the offscreen Rename page from requesting the full preview to the completed
+layout. Both builds had already listed the folder and sampled eight files. For this comparison only, the
+test copies used aligned, unbuffered header reads to bypass the Windows file-data cache. Drive and directory
+caches could still be warm. With no saved fingerprints the median fell from 11.09 s with eight workers to
+8.47 s with up to 32. Including the first fingerprint save in a separate run took 8.55 s. Two subsequent
+launches took 227 ms and 54 ms for the full preview. The proposed names matched. Savings depend on the
+proportion of unchanged photos without usable tags.
+
+The cache has a setup cost. With 384 generated JPEGs on an SSD, always checking the cache took 14.34 ms
+on repeat previews. Skipping both the device query and fingerprint lookup took 8.61 ms versus 8.54 ms
+before these changes (three runs per build, same unbuffered test). With 2,304 generated JPEGs the first
+full preview took 48.07 ms including the save. Subsequent runs opened 708 files including the sample and
+took a median 22.57 ms after the sample, versus 2,304 opens and 23.72 ms previously.
+
+The standard `--bench-rename --files 2000 --folders 20` uses generated photos with EXIF and a warm
+Windows cache. Three alternating runs per build gave these medians. All six verified both rename methods
+and restored the generated files. These tests do not exercise reuse across launches.
+
+| Operation | Before | After |
+| --- | ---: | ---: |
+| List 20 folders | 14.1 ms | 14.1 ms |
+| Plan 2,000 names | 15.2 ms | 15.2 ms |
+| Read 2,000 JPEG headers | 13.3 ms | 14.5 ms |
+| Plan names from the Windows date | 1.1 ms | 1.1 ms |
+| Plan pattern, date and new name for 500,000 items | 176.7 ms | 185.8 ms |
+| Folder selection through rename of 2,000 files | 180 ms | 177 ms |
+
+On 14 December 2026 two developer builds ran in turn on 15,035 generated 64 KiB TIFFs in 35 folders with
+the original EXIF date in the first block. Each call to `RenamePlan.Make` used a fresh list with empty tag slots,
+`{taken:yyyy-MM-dd HH.mm.ss} {n}` and either all files or indices 0–249. The table gives medians of 15 warm
+calls per case per build. Windows process I/O counters measure logical bytes read. The filesystem cache was warm,
+so these timings do not measure a cold drive. Both builds returned the expected counts and dates.
+
+| Preview | Before | After | Read before | Read after |
+| --- | ---: | ---: | ---: | ---: |
+| All 15,035 TIFFs | 44.20 ms | 37.30 ms | 939.69 MiB | 58.73 MiB |
+| 250 matching TIFFs | 41.32 ms | 1.20 ms | 939.69 MiB | 0.98 MiB |
+
+In a separate comparison of the initial preview on that same dataset, the previous build opened 15,035 files
+(939.69 MiB, 42.10 ms). The new preview opened eight (32 KiB, 0.33 ms). These are medians of 15 warm plans
+per build with an empty tag cache, excluding folder enumeration, screen rendering and the subsequent full
+preview. Neither build needed to open files for the Windows dates.
+
+The common `yyyy-MM-dd HH.mm.ss` format writes directly into the name buffer. Templates reuse the other
+rule buffer and extract an extension only for `{ext}`. Three runs per developer build in alternating pairs
+of `--bench-rename --files 2000 --folders 20` gave the following medians. Both methods renamed and restored
+every file on every run. The JPEG read and full rename timings overlapped and showed no improvement.
+
+| Operation | Before | After |
+| --- | ---: | ---: |
+| Read 2,000 cached JPEG headers | 11.6 ms | 12.0 ms |
+| Make names from date taken and camera | 1.5 ms | 1.1 ms |
+| Make names from date modified and folder | 1.4 ms | 1.0 ms |
+| Plan pattern, date and new name for 500,000 items | 147.0 ms | 142.9 ms |
+| Folder selection through rename of 2,000 files | 171 ms | 182 ms |
 
 Measured with `--bench-rename` on 1 December 2026 (the desktop PC of the other figures, NVMe SSD; six runs of the
 build before and of this one, in turn, while other programs were building on the same PC):
@@ -1735,8 +1844,8 @@ apart and asks each entry; nothing here is a regular expression, and no string i
 - **Asked without a scan** - the filter of "Move and sort" on a folder just listed - the size, the date and the
   folder come from the listing; asked of a name alone, a filter about them is taken to hold.
 
-`--find` and `--export` scan first, as the window does, and answer from that scan; `--export` writes the CSV file
-available as **Folder totals, all levels** in Explore. `--find --csv` writes the same columns as Largest files.
+`--find` and `--export` scan first, as the window does, and answer from that scan. The command line supports
+CSV reports of folder totals, files or search results. The window offers full-scan and filtered CSV reports.
 
 **Measured** with `--bench-search` (3 million made-up names, on all 32 threads of the desktop PC of the other
 figures; the best of 5 each time), the build before the filters and this one in turn, three runs each, on 1 December
@@ -1879,7 +1988,9 @@ file before that. The work is in `Core\Copy`: `CopyPlan` reads what there is to 
 - **The plan first.** All cores list the picked folders - one call a folder gives names, sizes, dates and
   attributes, kept in arrays - and each folder already at the destination, for the names that are taken. Before
   anything is written the page knows how many files and bytes there are, whether they fit, and how many files a
-  "Replace" would replace, which it asks about first with the count and the size.
+  "Replace" would replace, which it asks about first with the count and the size. If the ignore list changes
+  before the run starts, the items need another review. Recover also keeps the destination drive free of writes
+  and prevents moves from a drive it is searching.
 - **Small files, many at once.** Sixteen threads on an SSD (fewer on a hard disk, a USB stick or a network share)
   each take 128 files of a folder. A file is opened by its name inside the folder that is already open, read in one
   piece, written in one piece past Windows' cache, read back through the same handle and compared. Nothing waits in
@@ -1891,8 +2002,8 @@ file before that. The work is in `Core\Copy`: `CopyPlan` reads what there is to 
 - **Large files (32 MB and up) are read, written and read back at the same time.** One thread reads the original in
   pieces of 4 MB, one writes them, one reads each written piece back from the drive and a fourth compares it, byte
   for byte, with the buffer it was written from. The copy is checked by the time it is written, and the original is
-  read once. It is written under a name ending in `.spacetide-part` and gets its own name once it is whole: a copy
-  cut short by a crash or a pulled cable is never taken for the file.
+  read once. Each copy gets a new temporary name ending in `.spacetide-part`, leaving any earlier partial copy
+  untouched. Only the finished copy gets its final name.
 - **No checksum.** The check holds the bytes read back against the bytes read from the original. On one thread the
   C runtime's compare does 58 GB/s here, a checksum (xxHash64) 24 GB/s for each side and Windows' own
   `RtlCompareMemory` 12 GB/s, so the compare is what is used and the check costs what the drive takes to give the
@@ -1900,7 +2011,9 @@ file before that. The work is in `Core\Copy`: `CopyPlan` reads what there is to 
   written, against checksums taken as they were read.
 - **A name that is taken**: the file is left, replaced, replaced if it is older, or kept beside a copy that gets a
   number. A replacement is written under a temporary name, checked, and given the name in one step - the file that
-  was there is never gone before its replacement is whole. Two picked items of one name get " (2)".
+  was there is never gone before its replacement is whole. Only names counted for replacement can be replaced.
+  **Replace older** checks the date again when the copy is ready. If two picked items have the same name,
+  the second gets " (2)". **Keep both** skips ignored names when numbering copies.
 - **Moving within a drive copies nothing.** A folder with nothing of its name where it goes changes places in one
   step, however much is in it (what it holds is not even listed); otherwise its files change folders one by one.
 - **Moving to another drive never loses the original.** Everything is copied and read back first. Then the drive
@@ -1914,11 +2027,47 @@ file before that. The work is in `Core\Copy`: `CopyPlan` reads what there is to 
   Copying from them is fine.
 - **What is stored in a way of its own** - compressed or encrypted by Windows, sparse, a cloud file, a link, a file
   with extended attributes - is handed to Windows' own copy and compared after. Data stored beside a file (named
-  streams, such as the mark of a download) goes with it and is read back too; a drive that cannot keep it (FAT32,
-  exFAT) is named in the summary. Dates and attributes are kept. Read-only is given last, so that a copy that
-  cannot be finished can always be removed.
+  streams, such as the mark of a download) goes with it and is read back too. If the drive cannot keep named
+  data, a copy reports the loss and a move keeps the original. Windows download marks are the exception.
+  A failed write from the cache also leaves the original in place. Copies keep dates and attributes,
+  with read-only applied after writing.
 - **Scans are reused.** A picked folder that a scan holds shows its size and counts from there. No folder is read
   just to fill the list: the run lists everything once.
+
+### Transfer and filter checks, 14 December 2026
+
+The developer builds before and after the transfer and filter fixes ran in turn on the same PC without
+administrator rights. These are medians of seven runs per build on generated data. The last two columns
+show the peak working set of the whole test process, including input generation and checks.
+
+| Work | Before | After | Before (MiB) | After (MiB) |
+|---|---:|---:|---:|---:|
+| Reopen 20,000 saved files in 100 folders, process start to idle | 634 ms | 637 ms | 225.2 | 225.2 |
+| Verified copy, 5,001 files on NTFS | 270 ms | 280 ms | 112.8 | 113.0 |
+| Move 3,001 files between two NTFS volumes | 380 ms | 390 ms | 98.8 | 99.2 |
+| Search `size:>3mb` in one million names | 1.1 ms | 1.0 ms | 258.1 | 258.3 |
+| Plan 3,000 moves into one folder with numbering | 13.9 ms | 13.6 ms | 60.8 | 60.9 |
+
+`--reopen-test --memory` showed the saved scan 247 and 248 ms into reopening. After a full collection,
+the private working set was 43.3 and 43.4 MiB and the live managed heap was 10.9 MiB both times.
+`--bench-search` and `--bench-organize` report the best of five trials per run. The search returned
+221,717 matches in both builds and all four move plans had matching checksums.
+
+In the Add picker, filtering before sorting also avoids building paths for excluded rows. In a listing of
+10,000 files and 100 folders, `photo-` kept 1,000 names. Median time fell from 16.07 to 2.81 ms and managed
+allocation from 5.66 to 2.63 MiB per listing. Without a filter the same listing took 15.99 and 16.12 ms,
+allocating 5.17 MiB in both builds. These measurements cover `FindFilesDialog.ReadDisk` without drawing
+the window, with seven timed calls after three warm-ups in each of seven processes per build.
+
+The `--bench-copy` sets had one 64 MiB file and the rest were 50 bytes each. Copies used `--warm --check`.
+The smaller runs above
+differed by one 10 ms reporting step, so we also timed 10,001 files in 40 folders, reversing which build ran
+first between pairs. From the reported files per second, median verified copy time over 12 runs per build
+was 472 and 463 ms. Every `--check` comparison passed. For moves between volumes, the first four pairs took
+1.186 and 1.239 seconds at the median. Eight more pairs with `--times` took 1.212 and 1.202 seconds.
+Across all 12 pairs the medians were 1.200 and 1.212 seconds, the means 1.202 and 1.240 seconds. Two runs
+of the second build exceeded 1.35 seconds. The slowest instrumented run spent the extra time reading,
+writing and checking data. These timings vary with drive activity.
 
 ### What it measures
 
@@ -2800,6 +2949,62 @@ same conditions. The fixtures' short test (64 MB, 0.15 s a step) on the same dri
 
 ## The program itself
 
+### Compress and Sparsify
+
+In **Explore**, **Search** and **Largest files**, use Ctrl+click to pick separate rows or Shift+click
+to pick a range. Right-click the selection and choose **Compress** or **Sparsify**. The review counts
+files and bytes from the current scan, respects Explore filters and counts overlapping selections once.
+Turn off **Include subfolders** to limit each selected folder to its immediate files. New files added
+after the scan stay out of the batch. These operations leave folder defaults unchanged.
+
+**Everyday files** uses NTFS compression (LZNT1) for files you edit. **Fast access** (XPRESS4K),
+**Balanced** (XPRESS8K), **More space** (XPRESS16K) and **Maximum** (LZX) use Windows Overlay Filter
+compression for files that rarely change. Opening these files for writing can expand them. To change
+methods, use **Remove compression** first and allow space for the full file.
+
+After confirmation, SpaceTide checks the local NTFS path, size, last write time, file ID when available,
+link count and storage attributes before requesting write access. It skips protected files, hard links
+and placeholders. **Sparsify** uses one reusable 1 MiB buffer and an exclusive handle to read and
+release only aligned 64 KiB blocks containing entirely zero bytes. The file keeps its length and contents.
+Stop leaves completed changes in place. Close the results to refresh the scan.
+
+**Windows Explorer menu** loads shell commands only on request, in a separate process running with
+desktop privileges. When the selection spans folders, choose the containing folder to see its commands.
+
+The scanner and scan cache are unchanged. On the same two-million-record in-memory NTFS index,
+three runs of `--bench-mft` per developer build gave nine timed samples each after warm-up.
+The median was 159 ms before (154–162 ms) and 157 ms after (151–161 ms). This measures the
+Fast scan with the index already in memory. Physical drive reads and file compression are separate.
+
+### Drive details in Explore
+
+**Tree options** and **Settings → Explore** share three switches, all off by default. On a completed,
+unfiltered drive scan using **Size on disk**, **Show free space** makes the drive's capacity the basis
+for percentages. **Show unaccounted space** lists any positive gap between the drive's used space
+and the allocation in the scan. Without free space, this uses the occupied part of the drive as the
+total. A folder scan cannot establish that gap. Charts keep their own display options.
+
+**Show hard links** marks names in their folders and adds a browsable group to each scanned location
+with links. Double-clicking a name in the group reveals its original row. These are shortcuts to
+existing scan entries. Only the counted name contributes bytes. The group uses the scan's packed
+flags, keeps one integer per matching name and builds paths as rows come into view. No extra file
+opens or changes to the scan cache are needed.
+
+The developer builds before and after used the same two-million-record synthetic NTFS index with
+50,476 extra hard-link names. Five runs of `--bench-mft` per build, two also using `--file` on an SSD,
+gave the following medians after each warm-up. Every file-backed scan matched the in-memory scan
+entry for entry. The scanner code was unchanged.
+
+| Fast scan | Samples per build | Before | After |
+|---|---:|---:|---:|
+| From memory | 15 | 152 ms | 153 ms |
+| Unbuffered from the SSD | 6 | 347 ms | 351.5 ms |
+
+In a separate measurement on the completed scan, building the optional drive details from scratch
+took a median 1.65 ms over nine warm runs. The 100,952 name IDs occupied 403,808 bytes. Sorting
+those IDs by size on first expansion took 13 ms median over nine warm runs. These timings exclude
+window layout and painting.
+
 ### Controls in narrow panes
 
 Explore, Recover, Duplicates and the permission report measure each group of controls at its natural
@@ -2812,6 +3017,26 @@ Explore's tree footer also fit on one line. Three alternating runs of each devel
 `--render out.png --demo --view explore --size 1040x640 --scale 1 --chart-times` used the same
 298,073 entries. Across 13 charts and 39 measurements per pass, both builds took a median 17 ms
 from selection to first draw and 5 ms on repeat. This measures chart switching only.
+
+### Icon presets
+
+**Settings → Appearance → Icon theme** changes the symbols in the sidebar, tools, chart shortcuts
+and file lists together. **Sidebar icon colors** is independent. Multicolor uses the same inks that
+the palette adjusts for file icons. The logo, window controls, warning marks and protection shields
+stay recognizable across all presets.
+
+SpaceTide uses the original vector drawings by default. Outline and Pixel use a shared 16-unit grid.
+Each drawing is built once when needed, then frozen. XAML controls follow the active resource dictionary.
+Code that draws a file row or chart keeps a shared geometry for that symbol, so switching presets
+changes the picture without walking the scan or creating an icon for every file.
+
+On the 298,073-entry demo scan, 30 changes between the three presets in Appearance took a median
+1.8 ms from selection through layout at dispatcher idle (95th percentile 15.9 ms, first switch
+36.6 ms). This measures UI work, not the time until the monitor displays the frame.
+In three alternating developer runs per build at 1308 × 900, `--chart-times` across all 14 charts
+gave median first draws of 9.5 ms before and 10 ms after, then 3 ms in both builds on repeat.
+Median totals for a full pass rose from 199 to 202 ms on first draw and 41 to 49 ms on repeat.
+Median peak working set rose from 140.7 to 141.1 MiB and the release executable grew by 23 KiB.
 
 ### Classic and Classic dark
 
@@ -3523,6 +3748,16 @@ cache format, rejection of repeated child entries, and repeated Search results a
 replace the visible rows. Scrolling moves within the current page. SpaceTide saves only sizes that differ from
 the defaults, so a change to the defaults leaves saved choices in place.
 
+The page range, **Previous** and **Next** stay together on the right. **Changes** and **Rename and move history**
+put them above the rows because the page scrolls as a whole. Other lists scroll inside a fixed pane
+and keep the controls below the rows. Recover can show a page number while the full count is unknown.
+
+With 4,635 generated folder changes, the median time per page turn went from 36.76 to 35.80 ms with
+the shared controls. UI thread allocations were 7.87 MB per turn in both builds. Five developer runs
+per build alternated on one PC. After warming up, each run timed three batches of 12 turns between
+pages five and six, with 50 rows per page at 1040 × 720. Timing started at the button click and ended
+when WPF finished layout and the dispatcher reached idle. This excludes scanning and history reads.
+
 | List | Rows per page by default | What fits on a page |
 |---|---:|---|
 | Search | 500 | A broad set of matches to browse before refining the search |
@@ -3537,7 +3772,17 @@ the defaults, so a change to the defaults leaves saved choices in place.
 | Rename and move history | 10 | Entire runs with details to review before undoing one |
 
 Search and Largest files use the Explore scan. The buttons below the list act on selected rows.
-**All matches** in Search reaches across pages. **This page** in Largest files acts on the displayed page.
+**All matches** reaches across pages in both views. **This page** in Largest files acts on the displayed page.
+The Copy / Move list keeps the matching scan node numbers and resolves paths as rows come into view.
+Reviewed moves plan up to 65,536 files at a time. All groups share a common parent when keeping folder
+structure, a numbering sequence for custom patterns and one undo journal.
+
+In three alternating runs per build on the same synthetic data, median whole-scan search times before and
+after the handoff change were 1.9 and 1.8 ms for all files, 3.6 and 3.5 ms for videos, and 3.1 and 3.1 ms
+for “report” (3 million entries). For 2,000 files in 20 folders, median move planning took 10.9 and 10.9 ms
+by kind, 16.9 and 16.3 ms by year and month, 13.3 and 12.5 ms keeping relative paths, and 17.2 and 16.9 ms
+for a single destination. All four plan checksums matched. The verified copy took 0.14 and 0.13 seconds,
+and the same-drive folder move took 0.01 seconds in both builds. These measure the engines, excluding UI time.
 
 Rename, Delete, Duplicates and Recover each keep their own locations. The shared picker can combine folders
 and drives. In Rename and Delete, choosing where to search leaves the work list unchanged. Only the Add button
@@ -4173,6 +4418,10 @@ automatically.
 Pulse mark each running job and active scan location. Still uses a steady dot and stops progress bars from
 sweeping or pulsing. Queued jobs keep their clock. Changing the setting applies to work already in progress
 and carries over to the next session.
+
+Chomper and the moving progress bar share one template. The eye stays in place while two jaws rotate
+around the same center. Each bite lasts 600 ms. The dot moves into the mouth and fades out before the
+next bite. Hiding the control removes the animation clocks.
 
 With the default Spinner, an offscreen scan of 6,400 files in 64 folders took a median of 264 ms from click
 to painted results, compared with 266 ms before the animation choices. The scan engine took 15 ms and
@@ -4840,7 +5089,44 @@ The Action log builds copy commands for the row where the menu opens. With the s
 the developer builds run in turn, opening and laying out the log took a warm median of 69.6 ms before and
 68.2 ms after in the dark theme, and 67.9 ms before and 67.8 ms after in the light theme (20 opens each).
 
-### Submenu pointer input
+### Menu placement and submenu pointer input
+
+Explore uses compact right-click menus for the tree and charts. In a 1600 × 1050 window at 100%,
+the demo Camera Roll treemap menu went from 253 × 801 to 235 × 517 pixels. It kept all 24 rows
+and five separators in order. Standard rows went from 31 to 20 pixels, including the full pointer
+target. Toolbar dropdowns keep their usual spacing and layout previews still have room for the diagrams.
+
+The developer builds opened that menu on isolated desktops, timed from construction to dispatcher idle.
+With 220 ms between openings, the first open took 40.2 ms before and 39.5 ms after. The next 14
+opens had medians of 31.0 and 26.4 ms. Back-to-back reopening was more variable and slower with
+the compact menu. Across three alternating processes per build and 90 repeat opens each, the medians
+were 17.1 and 25.0 ms. These timings include native popup creation and do not establish a speedup.
+
+Each time a dropdown opens, SpaceTide measures the space between its control and the edges of the
+window. It opens below the control if it fits, otherwise on the side with more space. Right-click menus
+use the click as their starting point. Submenus open to the right when possible and switch to the left
+near the window edge. Long menus scroll. Windows can still flip a popup when the window is partly offscreen.
+
+Recover and Changes share a calendar. Choose a month directly, or choose or type a year and then
+pick a month. Browsing leaves the filter alone until a day is chosen. Changes indexes the days with
+saved scans when the calendar first opens, skips empty months and keeps the time choices for each day.
+All three views reuse the same buttons. On opening, the selected day receives keyboard focus directly.
+
+Two developer builds opened Recover's **From** calendar on isolated Windows desktops in a 1366 × 870
+demo window at 100%. The test timed the calendar button click through dispatcher idle, with 350 ms
+between openings. In old, new, new, old order, the first opens took 44.7, 34.1, 35.8 and 47.4 ms.
+Across 30 repeat opens per build, the median went from 11.5 to 8.3 ms and the slowest from 117.3
+to 73.3 ms. These times include Windows creating the popup.
+
+The developer copies opened **Add a rule** at 1366 × 870 on isolated Windows desktops, alternating
+three fresh processes per build. After a six-second settling period, the median time from pressing the
+button to WPF becoming idle was 195.65 ms before and 191.55 ms after on the first open. Across 30 more
+opens per process, the medians were 10.08 ms and 9.67 ms. These timings include WPF menu creation.
+Starting the same test immediately, with the builds in reverse order and no other tests running, gave
+208.37 ms and 209.47 ms for the first open. Both builds spent about 200 ms per open early in startup.
+The timing differences are too small and variable to claim a speedup.
+The placement check also moves the rules above the list and verifies both directions, scrolling to the
+last variable and opening submenus at the right edge.
 
 The shared submenu style gives the six-point gap enough opacity for Windows to route the mouse through it
 to the submenu. The `menu-gaps` diagnostic checks that both Windows and WPF see the submenu under the
@@ -5153,12 +5439,27 @@ In the earlier five-arrangement menu, keeping details below the tree took one se
 Across three alternating developer-build runs, the median time to build and lay out the menus and apply that
 choice was 3.60–3.85 ms before and 2.44–2.59 ms after (31 warm trials per run, empty Explore view, no disk writes).
 
-Explore’s **Export** button sits below the chart. In simple view, open **Tree options → Export current view**.
+Explore’s **Export** button sits below the chart. In simple view, open **Tree options → Export**.
 The chart’s right-click menu also offers export. PNG and clipboard images include the chart title, folder path
-and visible colour key. PNG can be saved at standard or double resolution. CSV can list the current folder’s
-immediate contents, all folder totals, or all files and folders. The empty-folder checkbox starts with the tree’s
-setting. CSV sizes are raw bytes. The writer extends the current path as it descends and publishes the file when
-the export finishes. On 48,001 synthetic folders and 24,000 files, the median folder report took 16.31 ms before
+and visible colour key. PNG can be saved at standard or double resolution. **Export full scan to CSV** in
+Explore and Overview traverses the scan from its original root, including empty folders across all scanned
+locations. View filters, the open folder and paging have no effect on the full scan report.
+**Export current view to CSV** in Explore starts at the open folder on the filtered tree, includes all
+levels and honours the empty-folder setting. Search and Largest files use the same query and ranking
+as the pager, including matching folders in Search. Selecting rows or turning pages does not change the
+export scope. Sizes are raw bytes. The writer checks for cancellation and changes to the scan or filtered
+tree before publishing the finished file.
+
+The new all-pages export wrote the same bytes as the previous list writer given the same 500,000 matches
+from one million synthetic files across 25,000 folders. Median write time including file replacement was
+34 ms before and 33 ms after (three alternating runs per build, seven warm writes each, query time excluded).
+On the separate 3-million-entry search benchmark, best of five before and after was 1.9 and 1.7 ms for
+all files, 3.3 and 3.2 ms for videos and 3.0 and 2.8 ms for “report”. These short runs vary with system load.
+
+For one million synthetic files in 25,000 folders, the full scan CSV matched the previous files-and-folders
+report byte for byte (1,025,001 data rows including the root). Median time including file replacement was
+96 ms before and 90 ms after, over three alternating runs per build with seven warm writes each.
+On 48,001 synthetic folders and 24,000 files, the median folder report took 16.31 ms before
 and 9.31 ms after, across five alternating runs per build with three warm writes per run.
 
 **Long sorts run on all cores** (`Core/ParallelSort.cs`). File Explorer's order of names is Windows' own comparison
@@ -5400,8 +5701,67 @@ Each process discarded one warm-up run and reported the median of six timed runs
 | Size proportion | 250 ms | 241 ms |
 | Last 30 days | 248 ms | 222 ms |
 
-Explore and Live scan resize their panes during the drag. **Settings → Appearance → Divider size** sets the
-grab area for all sections and lets each section override it.
+Independent panes resize during a drag. **Settings → Appearance → Divider size** sets the
+grab area for columns and panes and lets each page override it. **Arrange layout** adds drag targets only while
+you arrange the page. The live controls stay in their grid and change rows or columns, keeping selections
+and previews. The settings file stores section order and sizes by page. Explore remembers chart proportions
+separately for each arrangement of rows and columns.
+
+Section order and resizing are independent. Overview, Changes, Drive health and other pages of cards ignore
+saved card heights and scroll as a whole. The history chart and both tables on Changes fit their contents.
+When the next card is offscreen, dragging to the top or bottom of the page previews a swap with it.
+On pages with a file list, fixed controls take their measured height and the list fills the remaining room.
+Expanded Rename rules and multi-drive recovery details can take more of that room up to the actual content
+height. Filters, status lines and the recovery damage summary follow their content. Short windows keep a
+minimum space for the list and let long controls scroll. The horizontal pane handle has four extra layout
+units of clearance on each side, all of it draggable. In Settings, the vertical divider follows the visible
+height of the category list, keeping its handle beside the categories even for a short set of search results.
+
+Removing the two nested dividers and three scroll viewers on Changes reduced the median time to create
+and lay out the empty page at 1040 × 640 from 13.93 to 11.44 ms. The UI thread allocated 2,231,319 bytes
+per page before and 1,969,335 after. Five runs per release build alternated on one PC. Each warmed up
+five times, then measured three batches of 12 pages with Stopwatch and GC.GetAllocatedBytesForCurrentThread.
+This measures WPF creation, measurement and arrangement without loading scan history or drawing a window.
+
+Five alternating developer runs per build used the same 384 generated files and a 1240 × 880 Explore
+window. The median sum of click-to-draw times for 14 charts was 161 ms before and 160 ms with the layout
+controls. A second pass took 37 ms and 40 ms respectively. The same comparison for Rename with 50 generated
+TIFFs, a date-taken rule and a counter took 1,284 ms and 1,289 ms. That measures the whole offscreen run,
+including app startup, sampling, the full preview, a fixed 500 ms render delay and PNG output. It does
+not measure drive speed or the time to read a large photo library.
+
+During a drag, WPF visual brushes show the contents of each section without rebuilding its list or chart.
+With **Settings → Appearance → Animations** on, both previews move into place over 300 ms. The front panel
+becomes translucent as they cross. If you switch targets during the motion, the next move starts from the
+current preview positions. SpaceTide reuses each preview while the pointer stays over the same destination.
+With animations off, both previews appear immediately. Releasing the pointer moves the live sections.
+In Explore, the margins around the panes also accept drops. Where two edge targets overlap, the closer
+edge wins. Dragging beyond the page cancels the preview.
+
+Explore places **Add chart** outside the individual charts. Only the header at the top right reserves space
+for the button. Moving a chart or changing the layout updates which header leaves that space.
+
+Five alternating runs per developer build compared the previous layout controls with the new guide and
+swap preview. At 1240 × 880 with 384 generated files, the median total for the 14 Explore charts went from
+163 to 167 ms on the first draw and from 39 to 40 ms on the second. Rendering Rename in **Arrange layout**
+at 1150 × 730 with 12 generated files went from 1,472 to 1,483 ms. This includes startup, a date-modified
+and number preview, a fixed 450 ms wait and PNG output. These measurements cover opening the views.
+They do not measure animation frame times.
+
+A separate test measured the UI thread during Explore drags. Two developer builds alternated on the same
+1366 × 870 demo with Treemap and Sunburst. After a warm-up, each of three processes per build ran four
+batches. Each batch sent 6,000 moves within a target, 160 switches between left and bottom, and 80 complete
+drags ending in cancellation. The latter two included WPF layout. The medians below include routed events.
+Timing used Stopwatch and allocation used GC.GetAllocatedBytesForCurrentThread.
+
+| Operation | Previous preview | Animated preview with reuse | Allocated bytes before → after |
+| --- | ---: | ---: | ---: |
+| Move within the same target | 10.37 µs | 1.42 µs | 1,368 → 104 |
+| Change target | 617 µs | 411 µs | 125,821 → 87,300 |
+| Start, move and cancel | 1,826 µs | 1,335 µs | 343,041 → 260,600 |
+
+Median managed memory after collection was 10.65 MiB before and 10.66 MiB after. These timings cover
+input and layout work. The display compositor runs separately.
 
 Explore uses the divider's measured size for the pane minimums, including when the divider sizes itself.
 Seven alternating warm developer renders of Explore on the same demo at 1240 × 880 took a median of
@@ -5579,3 +5939,11 @@ SpaceTide.exe --check-files <folder> [--damage] [--only mp3,flac,...] --out resu
 ```
 
 The result files name folders and programs on your PC, so look through them before sharing one.
+
+### 1.3 file operations and scan cache
+
+On 14 December 2026, six alternating runs of `--bench-cache` compared 1.2.0 with the file
+and layout changes for 1.3 on the same 30,000 small files in 120 folders. Median scan time
+was 53.5 ms before and 47 ms after. Median save time was 23 ms for both builds. Median
+load time was 16 ms before and 16.5 ms after. All 30,121 entries and names matched on
+each reload. These short runs measure a generated directory tree on one PC.

@@ -21,6 +21,7 @@ namespace Spacetide.UI.Views
         /// listed twice.</summary>
         internal sealed class Item
         {
+            internal int Node = -1;
             public string Path { get; }
             public string Name { get; }
             public bool IsFolder { get; }
@@ -75,9 +76,34 @@ namespace Spacetide.UI.Views
                         VerticalAlignment = VerticalAlignment.Top
                     });
             foreach (var choice in ClashPicker.Choices) choice.Checked += (s, e) => UpdateBar();
+            foreach (var choice in SortInto.Choices) choice.Checked += (s, e) =>
+            {
+                if (SortBy == "none") InPlace.IsChecked = false;
+                UpdateBar();
+            };
+            InPlace.Checked += (s, e) =>
+            {
+                if (SortBy == "none") SortInto.Choices[1].IsChecked = true;
+                UpdateBar();
+            };
+            InPlace.Unchecked += (s, e) => UpdateBar();
+            KeepFolders.Checked += (s, e) => UpdateBar();
+            KeepFolders.Unchecked += (s, e) => UpdateBar();
+            Pattern.TextChanged += (s, e) => UpdateBar();
             CopyMode.Checked += (s, e) => UpdateBar();
             MoveMode.Checked += (s, e) => UpdateBar();
             To.TextChanged += (s, e) => UpdateBar();
+            Picked.Refresh();
+        }
+
+        internal void ExclusionsChanged()
+        {
+            if (_stop != null) return;
+            if (Picked.Results is ScanFiles files)
+            {
+                files.ExcludeIgnored();
+                if (files.Count == 0) Picked.Results = null;
+            }
             Picked.Refresh();
         }
 
@@ -110,6 +136,10 @@ namespace Spacetide.UI.Views
         }
 #endif
 
+        string SortBy => (string)SortInto.Choices.First(c => c.IsChecked == true).Tag;
+        bool Here => Moving && InPlace.IsChecked == true;
+        bool ReviewMove => Moving && (Picked.Results != null || SortBy != "none" || KeepFolders.IsChecked == true);
+
         void UpdateBar()
         {
             if (_main == null || _stop != null) return;
@@ -120,10 +150,21 @@ namespace Spacetide.UI.Views
             int shown = (move ? Explained.Length : 0) + (int)Clash;
             for (int i = 0; i < Descriptions.Children.Count; i++)
                 Descriptions.Children[i].Visibility = i == shown ? Visibility.Visible : Visibility.Hidden;
-            Go.Content = (move ? "Move " : "Copy ") + Picked.BatchLabel;
-            Go.IsEnabled = count > 0 && To.Text.Trim().Length > 0;
+            bool review = ReviewMove;
+            Sorting.Visibility = move ? Visibility.Visible : Visibility.Collapsed;
+            Pattern.Visibility = SortBy == "custom" ? Visibility.Visible : Visibility.Collapsed;
+            To.IsEnabled = ToLabel.IsEnabled = Browse.IsEnabled = KeepFolders.IsEnabled = !Here;
+            Descriptions.Visibility = ClashPicker.Visibility = review ? Visibility.Collapsed : Visibility.Visible;
+            MoveHint.Visibility = MoveClash.Visibility = review ? Visibility.Visible : Visibility.Collapsed;
+            MoveHint.Text = Picked.BatchFolders > 0
+                ? "Review files inside the listed folders and their subfolders. The folders themselves stay in place."
+                : "Review destinations before moving. Protected files stay in place. Undo is available in Settings.";
+            string missing = !Here && string.IsNullOrWhiteSpace(To.Text) ? "Choose where they go." :
+                move && SortBy == "custom" && string.IsNullOrWhiteSpace(Pattern.Text) ? "Enter a subfolder pattern." : null;
+            Go.Content = review ? "Review move…" : (move ? "Move " : "Copy ") + Picked.BatchLabel;
+            Go.IsEnabled = count > 0 && missing == null;
             ListSelection.ShowActions(Go, count > 0);
-            Picked.Note = count > 0 && To.Text.Trim().Length == 0 ? "Choose where they go." : null;
+            Picked.Note = count > 0 ? missing : null;
         }
 
         void Browse_Click(object sender, RoutedEventArgs e)
@@ -136,7 +177,7 @@ namespace Spacetide.UI.Views
         {
             if (_adding || _stop != null) return;
             if (Go.IsEnabled && Go.IsVisible) Go_Click(null, null);
-            else if (!typing && _queue.Count == 0) Add_Click(null, null);
+            else if (!typing && Picked.Total == 0) Add_Click(null, null);
         }
 
         // ------------------------------------------------------------------ adding
@@ -172,7 +213,9 @@ namespace Spacetide.UI.Views
 
         void Add(Item item)
         {
-            if (!string.IsNullOrEmpty(item.Path)) _queue[item.Path] = item;
+            if (string.IsNullOrEmpty(item.Path)) return;
+            if (Picked.Results is ScanFiles files && files.ContainsPath(item.Path)) return;
+            _queue[item.Path] = item;
         }
 
         internal bool OnKey(Key key, ModifierKeys mods, bool typing) => Picked.OnKey(key, mods, typing);

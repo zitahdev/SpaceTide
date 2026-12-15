@@ -414,9 +414,13 @@ namespace Spacetide.Core
         {
             CheckVersion();
             var result = new MatchesView(filter);
+            var rules = IgnoredPaths.Current;
+            if (rules.Hides(Tree.RootPath)) return result;
+            var visible = rules.Active ? rules.Apply(Tree) : Tree;
             for (int i = 0; i < Items.Length; i++)
             {
                 token.ThrowIfCancellationRequested();
+                if (rules.Active && !visible.Has(Items[i].Node, NodeFlags.Exists)) continue;
                 var p = Items[i].Profile;
                 if (!result.Summaries.TryGetValue(p, out var summary))
                     result.Summaries.Add(p, summary = Describe(p, filter));

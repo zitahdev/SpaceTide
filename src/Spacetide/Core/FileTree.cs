@@ -151,11 +151,12 @@ namespace Spacetide.Core
         /// </summary>
         internal void TrimWorkingSet()
         {
+            _fullIndex?.TrimWorkingSet();
             _arena?.TrimWorkingSet();
             var recentOwner = _dirRecent?.LoBuf?.Owner;
             if (recentOwner != null && recentOwner != _arena) recentOwner.TrimWorkingSet();
-            Mft?.TrimWorkingSet();
-            if (RefreshDrives != null)
+            if (_fullIndex == null) Mft?.TrimWorkingSet();
+            if (_fullIndex == null && RefreshDrives != null)
                 foreach (var d in RefreshDrives.Values) d?.TrimWorkingSet();
             _reachable = null;
             _reachableVersion = -1;
@@ -1619,6 +1620,7 @@ namespace Spacetide.Core
         {
             int* parent = Parent.Ptr;
             ushort* flagsLo = Flags.Lo;
+            if ((uint)id >= Count || (flagsLo[id] & (ushort)NodeFlags.Exists) == 0) return false;
             for (int v = id; v >= 0; v = parent[v])
             {
                 if ((flagsLo[v] & (ushort)NodeFlags.Deleted) != 0) return false;
@@ -1974,8 +1976,9 @@ namespace Spacetide.Core
         /// <summary>Removes a node (after it was deleted from disk) and subtracts its totals from all ancestors.</summary>
         public void Remove(int id)
         {
+            _fullIndex?.Remove(id);
             if (id == Root || id < 0 || (Flags.Lo[id] & (ushort)NodeFlags.Deleted) != 0) return;
-            LiveSession?.Edited(GetPath(id), true);
+            if (_fullIndex == null) LiveSession?.Edited(GetPath(id), true);
             int p = Parent[id];
             if (p < 0) return;
             if (Mft != null) (Touched ??= new List<int>()).Add(id);
@@ -2054,13 +2057,14 @@ namespace Spacetide.Core
         /// </summary>
         public void RemoveMany(IList<int> ids)
         {
+            _fullIndex?.RemoveMany(ids);
             if (ids.Count == 0) return;
             var gone = new HashSet<int>();
             var totals = new Dictionary<int, Totals>();     // per folder: what its removed children held
             foreach (int id in ids)
             {
                 if (id == Root || id < 0 || (Flags.Lo[id] & (ushort)NodeFlags.Deleted) != 0) continue;
-                LiveSession?.Edited(GetPath(id), true);
+                if (_fullIndex == null) LiveSession?.Edited(GetPath(id), true);
                 int p = Parent[id];
                 if (p < 0) continue;
                 if (Mft != null) (Touched ??= new List<int>()).Add(id);
@@ -2142,7 +2146,8 @@ namespace Spacetide.Core
         /// <summary>Applies a size change to a file (e.g. after compressing or hard-linking it).</summary>
         public void AdjustFile(int id, long newSize, long newAlloc)
         {
-            LiveSession?.Edited(GetPath(id), false, newSize, newAlloc);
+            _fullIndex?.AdjustFile(id, newSize, newAlloc);
+            if (_fullIndex == null) LiveSession?.Edited(GetPath(id), false, newSize, newAlloc);
             if (Mft != null) (Touched ??= new List<int>()).Add(id);
             long dS = newSize - Size[id], dA = newAlloc - Alloc[id];
             long dR = Modified[id] >= RecentCutoff ? dA : 0;

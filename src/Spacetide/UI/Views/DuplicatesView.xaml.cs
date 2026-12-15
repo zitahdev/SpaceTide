@@ -155,6 +155,26 @@ namespace Spacetide.UI.Views
             ClearResults();
         }
 
+        internal void ExclusionsChanged(IgnoredPaths previous)
+        {
+            var rules = IgnoredPaths.Current;
+            if (_cts != null)
+            {
+                var roots = ScanSet.Parts(_target);
+                if (!rules.Paths.Any(p => !previous.Hides(p) &&
+                    roots.Any(root => ScanSet.Contains(root, p) || ScanSet.Contains(p, root)))) return;
+                _cts.Cancel();
+                ClearResults();
+                ShowState(false, "Ignore list changed", "Choose Find duplicates to search again with the new exclusions.");
+                return;
+            }
+            if (_groups.Count == 0) return;
+            foreach (var group in _groups) group.Files.RemoveAll(file => rules.Hides(file.Path));
+            _groups.RemoveAll(group => group.Files.Count < 2);
+            if (_groups.Count == 0) ClearResults();
+            else ShowResults(TimeSpan.Zero);
+        }
+
         void ClearResults()
         {
             _groups = new List<DuplicateGroup>();
@@ -234,7 +254,13 @@ namespace Spacetide.UI.Views
 
         async Task<(string Status, string Detail)> SearchLocations(string target, long min)
         {
-            string[] paths = ScanSet.Parts(target);
+            string[] paths = ScanSet.Parts(target).Where(path => !IgnoredPaths.Current.Hides(path)).ToArray();
+            if (paths.Length == 0)
+            {
+                _main.Toast(IgnoredPaths.Reason);
+                return ("Stopped", IgnoredPaths.Reason);
+            }
+            target = string.Join("|", paths);
             var scan = Settings.Current.ScanOptionsFor(target);
             bool useSaved = Settings.Current.ReopenLastScan;
             scan.UseSavedDriveIndex = useSaved;

@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -64,7 +65,7 @@ namespace Spacetide.UI
             }
 
             // the room between what was pressed and the card that opened, in the units of the page, and on which side
-            void Measure(string name, FrameworkElement from, FrameworkElement card, string side, bool sideways = false)
+            void Measure(string name, FrameworkElement from, FrameworkElement card, string side, bool sideways = false, bool monitorEdge = false)
             {
                 if (from == null || card == null || !card.IsVisible)
                 {
@@ -73,14 +74,18 @@ namespace Spacetide.UI
                         $"what opens: {(card == null ? "not found" : "hidden")})");
                     return;
                 }
-                var scale = VisualTreeHelper.GetDpi(card);
-                double unit = sideways ? scale.DpiScaleX : scale.DpiScaleY;
                 Rect a = Screen(from), b = Screen(card);
+                // Inline popups inherit the page's zoom as well as display DPI. ContextMenu has its own root.
+                double unit = sideways ? b.Width / card.ActualWidth : b.Height / card.ActualHeight;
                 bool after = sideways ? b.Left + b.Right > a.Left + a.Right : b.Top + b.Bottom > a.Top + a.Bottom;
                 double px = sideways ? (after ? b.Left - a.Right : a.Left - b.Right) : (after ? b.Top - a.Bottom : a.Top - b.Bottom);
                 string where = sideways ? (after ? "right of" : "left of") : (after ? "under" : "over");
                 double gap = px / unit;
-                bool ok = where == side && Math.Abs(gap - ButtonMenu.Gap) <= 1 / unit + 0.01;   // within a pixel: layout rounds to them
+                var window = Screen(this);
+                window.Inflate(1, 1);
+                bool inside = window.Contains(b);
+                bool ok = (inside || monitorEdge) && where == side && Math.Abs(gap - ButtonMenu.Gap) <= 1 / unit + 0.01;
+                if (!inside && !monitorEdge) report.Add($"FAIL {name} extends outside the window: {b} in {window}");
                 passed &= ok;
                 report.Add($"{(ok ? "PASS" : "FAIL")} {name}: {where} it, {gap:0.##} apart ({px:0} px; wanted {side} it, {ButtonMenu.Gap} apart)");
                 Picture(name, from, card);
@@ -148,7 +153,7 @@ namespace Spacetide.UI
                 {
                     if (!button.IsVisible) { report.Add($"---- {name}: not on the page"); continue; }
                     var menu = await Press(button);
-                    Measure(name, button, CardIn(menu), "under");
+                    Measure(name, button, CardIn(menu), button == page.ExportBtn ? "over" : "under");
                     if (name == "Tree options" && menu != null)
                     {
                         var units = menu.Items.OfType<MenuItem>().Single(i => Equals(i.Header, "Units"));
@@ -177,6 +182,37 @@ namespace Spacetide.UI
                     if (menu != null) menu.IsOpen = false;
                     await Settle();
                 }
+                var edge = new ContextMenu { PlacementTarget = page.ExportBtn };
+                var row = new MenuItem { Header = "Formats" };
+                row.Items.Add(new MenuItem { Header = "Image" });
+                edge.Items.Add(row);
+                ButtonMenu.Open(edge);
+                await Settle();
+                row.IsSubmenuOpen = true;
+                await Settle();
+                Measure("Right edge submenu", CardIn(edge), CardIn((Popup)row.Template.FindName("PART_Popup", row)), "left of", sideways: true);
+                row.IsSubmenuOpen = false;
+                edge.IsOpen = false;
+                await Settle();
+
+                var context = new ContextMenu { PlacementTarget = this, Placement = PlacementMode.MousePoint };
+                context.Items.Add(new MenuItem { Header = "Open" });
+                foreach (double y in new[] { ActualHeight - 4, 4 })
+                {
+                    var point = new Point(ActualWidth - 4, y);
+                    MenuPopup.FromPointer(context, point);
+                    context.IsOpen = true;
+                    await Settle();
+                    var bounds = Screen(CardIn(context));
+                    var anchor = PointToScreen(point);
+                    bool correct = Screen(this).Contains(bounds) && (y == 4 ? bounds.Top >= anchor.Y - 1 : bounds.Bottom <= anchor.Y + 1);
+                    context.IsOpen = false;
+                    await Settle();
+                    correct &= context.Placement == PlacementMode.MousePoint && double.IsPositiveInfinity(context.MaxHeight);
+                    passed &= correct;
+                    report.Add($"{(correct ? "PASS" : "FAIL")} Right-click at {anchor} opens inside the window ({bounds}) and resets on close");
+                }
+
                 var measure = Descendants<Picker>(page).First(p => p.Choices.Contains(page.MetricFiles));
                 var face = Find<Button>(measure, _ => true);
                 var list = Find<Popup>(measure, _ => true);
@@ -190,7 +226,7 @@ namespace Spacetide.UI
                 double fromTop = page.DepthButton.TranslatePoint(new Point(0, page.DepthButton.ActualHeight), this).Y;
                 await PlaceWindow(screenLeft + 40, info.rcMonitor.Bottom / scale.DpiScaleY - fromTop - 4);
                 var flipped = await Press(page.DepthButton);
-                Measure("Expand, no room under it", page.DepthButton, CardIn(flipped), "over");
+                Measure("Expand, no room under it", page.DepthButton, CardIn(flipped), "over", monitorEdge: true);
                 if (flipped != null) flipped.IsOpen = false;
                 await PlaceWindow(screenLeft + 40, screenTop + 40);
 
@@ -247,6 +283,43 @@ namespace Spacetide.UI
                     await Settle();
                 }
 
+                // Move the same controls to the top without rebuilding the view.
+                await PlaceWindow(screenLeft + 40, screenTop + 40);
+                SetArranging(true);
+                await Settle();
+                rename.DragRulesToList(false);
+                SetArranging(false);
+                await Settle();
+                foreach (var button in new[] { rename.AddStep, rename.Presets })
+                {
+                    var menu = await Press(button);
+                    Measure("Rename above list, " + button.Content, button, CardIn(menu), "under");
+                    menu.IsOpen = false;
+                    await Settle();
+                }
+                var rule = rename.AddStep.ContextMenu.Items.OfType<MenuItem>().Single(m => Equals(m.Header, "New name"));
+                rule.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+                await Settle();
+                var insert = Find<Button>(rename, b => Equals(b.Content, "Insert variable…"));
+                var variables = await Press(insert);
+                Measure("Insert variable", insert, CardIn(variables), "under");
+                var scroller = Find<ScrollViewer>(variables, _ => true);
+                scroller.ScrollToEnd();
+                await Settle();
+                var formats = variables.Items.OfType<MenuItem>().Last();
+                bool reachable = Screen(CardIn(variables)).Contains(Screen(formats));
+                passed &= reachable;
+                report.Add($"{(reachable ? "PASS" : "FAIL")} Last variable row is reachable");
+                formats.IsSubmenuOpen = true;
+                await Settle();
+                var formatPopup = (Popup)formats.Template.FindName("PART_Popup", formats);
+                var formatCard = CardIn(formatPopup);
+                bool fits = formatCard != null && Screen(this).Contains(Screen(formatCard));
+                passed &= fits;
+                report.Add($"{(fits ? "PASS" : "FAIL")} Date formats submenu stays inside the window");
+                formats.IsSubmenuOpen = false;
+                variables.IsOpen = false;
+
                 // Recover's calendar
                 await PlaceWindow(screenLeft + 40, screenTop + 40);
                 ShowView("recover");
@@ -258,7 +331,52 @@ namespace Spacetide.UI
                 await Settle();
                 var calendar = (recover.DateFrom.Template.FindName("PART_Popup", recover.DateFrom) as Popup)?.Child as Calendar;
                 Measure("Recover, calendar", recover.DateFrom, calendar == null ? null : CardIn(calendar), "under");
-                recover.DateFrom.IsDropDownOpen = false;
+                var dates = Find<DateNavigator>(calendar, _ => true);
+                void Click(Button button) => button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                void KeyPress(UIElement element, Key key) => element.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice,
+                    PresentationSource.FromVisual(element), 0, key) { RoutedEvent = Keyboard.PreviewKeyDownEvent });
+                Button Tile(DateTime date) => dates.Tiles.Children.OfType<Button>().Single(b => b.IsVisible && Equals(b.Tag, date));
+                Click(dates.Year);
+                await Settle();
+                Measure("Calendar years", recover.DateFrom, CardIn(calendar), "under");
+                dates.YearNumber.Text = "0000";
+                bool invalid = !dates.Go.IsEnabled;
+                dates.YearNumber.Text = "2024";
+                KeyPress(dates.YearNumber, Key.Enter);
+                await Settle();
+                Measure("Calendar months", recover.DateFrom, CardIn(calendar), "under");
+                Click(Tile(new DateTime(2024, 2, 1)));
+                await Settle();
+                var leapDay = new DateTime(2024, 2, 29);
+                bool browsed = recover.DateFrom.SelectedDate == null && recover.DateFrom.IsDropDownOpen && Tile(leapDay).IsEnabled;
+                Click(Tile(leapDay));
+                bool picked = recover.DateFrom.SelectedDate == leapDay && !recover.DateFrom.IsDropDownOpen;
+                await Settle();
+                recover.DateFrom.IsDropDownOpen = true;
+                await Settle();
+                Measure("Calendar selection", recover.DateFrom, CardIn(calendar), "under");
+                var chosen = Tile(leapDay);
+                bool arrows = chosen.IsKeyboardFocused;
+                KeyPress(chosen, Key.Right);
+                arrows &= Tile(new DateTime(2024, 3, 1)).IsKeyboardFocused && recover.DateFrom.SelectedDate == leapDay;
+                Click(dates.Month);
+                Click(dates.Next);
+                KeyPress(dates.Month, Key.Escape);
+                bool cancelled = recover.DateFrom.SelectedDate == leapDay && !recover.DateFrom.IsDropDownOpen;
+                await Settle();
+                recover.DateFrom.IsDropDownOpen = true;
+                await Settle();
+                Click(dates.Today);
+                bool today = recover.DateFrom.SelectedDate == DateTime.Today && !recover.DateFrom.IsDropDownOpen;
+                await Settle();
+                recover.DateFrom.IsDropDownOpen = true;
+                await Settle();
+                Click(dates.Clear);
+                bool cleared = recover.DateFrom.SelectedDate == null && !recover.DateFrom.IsDropDownOpen;
+                bool datesOk = invalid && browsed && picked && arrows && cancelled && today && cleared;
+                passed &= datesOk;
+                report.Add($"{(datesOk ? "PASS" : "FAIL")} Calendar browsing {browsed}, invalid year {invalid}, leap day {picked}, " +
+                    $"arrow across months {arrows}, Escape {cancelled}, Today {today}, Clear {cleared}");
                 recover.DateFilter.PickForTest("Any time");
                 ShowView("explore");
             }

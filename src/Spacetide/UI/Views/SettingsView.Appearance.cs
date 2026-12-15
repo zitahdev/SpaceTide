@@ -30,7 +30,14 @@ namespace Spacetide.UI.Views
                 S.Theme == ThemeMode.Light || S.WindowsTheme ? null : Row("Dark palette", $"For high-contrast text in the dark theme, choose {Looks(false)[0].Name}.",
                     LookPicker(false)),
                 S.Theme == ThemeMode.Dark || S.WindowsTheme ? null : Row("Light palette", $"For high-contrast text in the light theme, choose {Looks(true)[0].Name}.",
-                    LookPicker(true))));
+                    LookPicker(true)),
+                Row("Icon theme", "Use the same style for tools, charts, files and folders.", IconPicker()),
+                Row("Sidebar icon colors", "Match the text, use the accent color or give tools distinct colors.",
+                    Choice("sidebaricons", S.SidebarIcons, v =>
+                    {
+                        S.SidebarIcons = v;
+                        _main.ApplySidebarColors();
+                    }, ("Neutral", SidebarColors.Neutral), ("Accent", SidebarColors.Accent), ("Multicolor", SidebarColors.Multicolor)))));
 
             page.Children.Add(Section("IcExpand", "Size and layout",
                 Row("Simple view", "Show Overview, Explore, Search and Rename. Select More tools for the full sidebar and chart controls.",
@@ -65,7 +72,7 @@ namespace Spacetide.UI.Views
             };
             AutomationProperties.SetName(example, "Progress bar preview");
             page.Children.Add(Section("IcPulse", "Motion and status",
-                Row("Animations", "Fade pages in and slide notifications into view. Turn this off to show every change at once.",
+                Row("Animations", "Animate section swaps, page changes and notifications. Turn this off to show changes immediately.",
                     Toggle(S.Animations, v => S.Animations = v)),
                 Row("Task animation", "Choose the small icon beside a running task or drive.",
                     Pair(new Control { Style = V.StyleOf("TaskIndicator"), Width = 20, Height = 20, VerticalAlignment = VerticalAlignment.Center },
@@ -87,6 +94,43 @@ namespace Spacetide.UI.Views
                         S.ShowMemory = v;
                         _main.ApplyMemoryUse();
                     }))));
+        }
+
+        static Border IconPicker()
+        {
+            var strip = new WrapPanel();
+            foreach (IconTheme style in Enum.GetValues(typeof(IconTheme)))
+            {
+                var sample = new StackPanel { Orientation = Orientation.Horizontal };
+                var button = new RadioButton
+                {
+                    Style = V.StyleOf("Segment"), GroupName = "settings-icons", Content = sample,
+                    IsChecked = S.Icons == style, Padding = V.Space(8, 8, 11, 8)
+                };
+                AutomationProperties.SetName(button, style.ToString());
+                var ink = new System.Windows.Data.Binding("Foreground") { Source = button };
+                foreach (var key in new[] { "IcHome", "ItemFolder", "IcTrash" })
+                {
+                    var icon = new System.Windows.Shapes.Path
+                    {
+                        Data = IconThemes.Sample(style, key), Width = 16, Height = 16, Stretch = Stretch.Uniform,
+                        Margin = V.Space(3, 0, 3, 0), VerticalAlignment = VerticalAlignment.Center
+                    };
+                    icon.SetBinding(System.Windows.Shapes.Shape.FillProperty, ink);
+                    sample.Children.Add(icon);
+                }
+                var label = new TextBlock { Text = style.ToString(), VerticalAlignment = VerticalAlignment.Center, Margin = V.Space(left: 6, bottom: 2) };
+                label.SetBinding(TextBlock.ForegroundProperty, ink);
+                sample.Children.Add(label);
+                button.Checked += (s, e) =>
+                {
+                    S.Icons = style;
+                    IconThemes.Apply(style);
+                    S.Save();
+                };
+                strip.Children.Add(button);
+            }
+            return new Border { Style = V.StyleOf("SegmentHost"), Child = strip };
         }
 
         /// <summary>The zoom in tenths, a step down and up on either side of it, and a way back to 100%.</summary>
@@ -128,6 +172,8 @@ namespace Spacetide.UI.Views
                 var menu = new ContextMenu { PlacementTarget = button, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
                 foreach (var section in DividerSizes.Sections)
                 {
+                    // Preserve older preferences without offering adjustments for pages with no dividers.
+                    if (section.Key == "home" || section.Key == "drives" || section.Key == "about" || section.Key == "clean") continue;
                     var item = new MenuItem { Header = section.Label };
                     bool all = section.Key == "default";
                     int current = S.DividerWidths.TryGetValue(section.Key, out int value) ? value : all ? DividerSizes.Sizes[0].Width : 0;

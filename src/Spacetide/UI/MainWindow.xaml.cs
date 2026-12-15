@@ -126,6 +126,7 @@ namespace Spacetide.UI
             ShowAccessStatus(Elevation.IsAdministrator);
             UpdateStatus();
             ApplySimple();
+            ApplySidebarColors();
             ApplyWorkMode();
             ApplyTaskAnimation();
             // When reopening a saved scan, skip building HomeView upfront because OnLoaded immediately shows ExploreView.
@@ -214,6 +215,17 @@ namespace Spacetide.UI
             var key = e.Key == System.Windows.Input.Key.System ? e.SystemKey : e.Key;
             var s = AppState.I;
             if (BusyOverlay.IsVisible && !(key == System.Windows.Input.Key.F && mods == System.Windows.Input.ModifierKeys.Control)) return;
+            if (Arranging)
+            {
+                if (key == System.Windows.Input.Key.Escape)
+                {
+                    if (System.Windows.Input.Mouse.Captured is System.Windows.Controls.Primitives.Thumb thumb && thumb.IsDragging)
+                        thumb.CancelDrag();
+                    else SetArranging(false);
+                    e.Handled = true;
+                }
+                return;
+            }
             if (key == System.Windows.Input.Key.Enter && mods == 0 && ViewHost.Content is RenameView or DeleteFilesView or CopyView or DuplicatesView &&
                 (e.IsRepeat || System.Windows.Input.Keyboard.FocusedElement is not
                     (System.Windows.Controls.Primitives.ButtonBase or System.Windows.Controls.Primitives.Selector or MenuItem or TextBox { AcceptsReturn: true })))
@@ -335,6 +347,31 @@ namespace Spacetide.UI
             _navMap["settings"] = NavSettings;
         }
 
+        internal void ApplySidebarColors()
+        {
+            // Use the palette's contrast-adjusted inks, including when Windows changes the theme.
+            foreach (var entry in _navMap)
+            {
+                if (Settings.Current.SidebarIcons == SidebarColors.Neutral)
+                {
+                    entry.Value.ClearValue(Control.BackgroundProperty);
+                    continue;
+                }
+                string ink = Settings.Current.SidebarIcons == SidebarColors.Accent ? "AccentHover" : entry.Key switch
+                {
+                    "home" or "rename" or "about" => "ItemInkDocuments",
+                    "explore" or "copy" or "drives" => "ItemInkCode",
+                    "search" or "clean" => "ItemInkArchives",
+                    "files" or "dupes" => "ItemInkAudio",
+                    "types" or "apps" => "ItemInkImages",
+                    "changes" or "recover" => "ItemInkData",
+                    "delete" => "ItemInkVideo",
+                    _ => "ItemInkSystem"
+                };
+                entry.Value.SetResourceReference(Control.BackgroundProperty, ink);
+            }
+        }
+
         void Nav_Checked(object sender, RoutedEventArgs e)
         {
             if (_navSuppress || ViewHost == null) return; // fires during InitializeComponent for IsChecked="True"
@@ -409,6 +446,7 @@ namespace Spacetide.UI
             var view = GetView(key);
             if (!ReferenceEquals(ViewHost.Content, view))
             {
+                if (Arranging) SetArranging(false);
                 ViewHost.Content = view;
                 if (Settings.Current.Animations)
                 {
@@ -521,6 +559,13 @@ namespace Spacetide.UI
             if (!ReferenceEquals(tree, AppState.I.Tree)) { Toast("The scan changed. Select the files again."); return; }
             ShowView("copy");
             GetView<CopyView>("copy").AddSelection(tree, nodes);
+        }
+
+        internal void MoveFiles(FileTree tree, IList<int> nodes)
+        {
+            tree = tree?.Source;
+            if (tree == null || tree != AppState.I.Tree) { Toast("The scan changed. Select the files again."); return; }
+            if (nodes.Count > 0 && GetView<CopyView>("copy").OpenMove(tree, nodes)) ShowView("copy");
         }
 
         /// <summary>Opens the Rename page on these files added to the preview from Search, Largest files or Explore.</summary>

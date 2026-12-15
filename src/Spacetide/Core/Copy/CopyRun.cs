@@ -23,6 +23,9 @@ namespace Spacetide.Core.Copy
         internal bool Cached { get; set; }
         /// <summary>From what size a file that is not read back is written past the cache (0: as usual).</summary>
         internal long DirectFrom { get; set; }
+#if TESTS
+        internal bool NoDestinationStreams, FailFlush;
+#endif
     }
 
     /// <summary>What a run is doing, for the window: read at any time from another thread.</summary>
@@ -142,6 +145,15 @@ namespace Spacetide.Core.Copy
         internal static CopyResult Run(CopyPlan plan, CopyOptions options, CancellationToken ct, CopyProgress progress = null)
         {
             if (options.Move != plan.Move) throw new ArgumentException("The plan was made for the other of copy and move.");
+            ct.ThrowIfCancellationRequested();
+            if (plan.Rules != IgnoredPaths.Current)
+                throw new IOException("The ignore list changed. Review the items and try again.");
+            if (AppData.IsHeld(plan.Target))
+                throw new IOException("Recover is searching that drive. Choose a different destination or finish recovery first.");
+            if (options.Move)
+                for (int d = 0; d < plan.Folders; d++)
+                    if (plan.Parent[d] < 0 && (plan.FolderFlags[d] & CopyPlan.FolderSame) == 0 && AppData.IsHeld(plan.From[d]))
+                        throw new IOException("Recover is searching a drive these items are on. Finish recovery before moving them.");
             var run = new CopyRun(plan, options, ct);
             var result = new CopyResult { Move = options.Move, Verified = run._verify, LinksLeft = plan.LinksLeft };
             var watch = Stopwatch.StartNew();
@@ -224,6 +236,9 @@ namespace Spacetide.Core.Copy
             bool journal = local && (target.IsNtfs || string.Equals(target.FileSystem, "ReFS", StringComparison.OrdinalIgnoreCase));
             _flushEach = _o.Move && !journal;
             _streamsTo = HoldsStreams(target.Root);
+#if TESTS
+            if (_o.NoDestinationStreams) _streamsTo = false;
+#endif
             _direct = !_o.Cached && local && target.Kind != DriveKind.Optical;
             if (target.ClusterSize >= 512) _cluster = target.ClusterSize;
             // what fits beside a record's own fields and a name of ordinary length
@@ -288,7 +303,8 @@ namespace Spacetide.Core.Copy
         static bool HoldsStreams(string root)
         {
             const uint FILE_NAMED_STREAMS = 0x00040000;
-            return Native.GetVolumeInformationW(root, null, 0, out _, out _, out uint flags, null, 0) && (flags & FILE_NAMED_STREAMS) != 0;
+            // If the capability check failed, require the actual stream operations to succeed.
+            return !Native.GetVolumeInformationW(root, null, 0, out _, out _, out uint flags, null, 0) || (flags & FILE_NAMED_STREAMS) != 0;
         }
 
         /// <summary>The size of a record in an NTFS drive's index: a file small enough is kept inside its record, with
@@ -486,6 +502,44 @@ namespace Spacetide.Core.Copy
         string NameThere(CopyPlan.Part part, int i) =>
             (part.Flags[i] & CopyPlan.Renamed) != 0 ? _plan.NewNames[CopyPlan.Key(Array.IndexOf(_plan.Parts, part), i)] : null;
 
+        // Only names counted in the replacement question may give way. Another program can create
+        // a file while the question is on screen, or while a large copy is still being written.
+        CopyClash ClashFor(CopyPlan.Part part, int i) =>
+            (part.Flags[i] & CopyPlan.There) != 0 || _plan.Clash == CopyClash.KeepBoth ? _plan.Clash : CopyClash.Skip;
+
+        IEnumerable<string> Numbered(int d, string name)
+        {
+            Organize.Organizer.Split(name, out string stem, out string ext);
+            var rules = _plan.Rules;
+            bool check = rules.Below(_plan.To[d]);
+            for (int n = 2; ; n++)
+            {
+                string next = stem + " (" + n + ")" + ext;
+                if (!check || !rules.Hides(CopyPlan.Join(_plan.To[d], next))) yield return next;
+            }
+        }
+
+        // Used for both a same-drive move and a completed temporary copy. Recheck the date
+        // at the last step, including when the destination was older at planning time.
+        int Publish(int d, IntPtr file, IntPtr folder, string name, long modified, CopyClash clash, out bool skip)
+        {
+            skip = false;
+            int status = MoveTo(file, folder, name, replace: clash == CopyClash.Replace);
+            if (status != STATUS_OBJECT_NAME_COLLISION) return status;
+            if (clash == CopyClash.ReplaceOlder && Older(folder, name, modified))
+                return MoveTo(file, folder, name, replace: true);
+            if (clash == CopyClash.KeepBoth)
+            {
+                foreach (string next in Numbered(d, name))
+                {
+                    status = MoveTo(file, folder, next, replace: false);
+                    if (status != STATUS_OBJECT_NAME_COLLISION) break;
+                }
+            }
+            else if (clash != CopyClash.Replace) skip = true;
+            return status;
+        }
+
         // ------------------------------------------------------------------ the end
 
         /// <summary>The folders with no file in them, the folders' own dates, and for a move the originals.</summary>
@@ -494,7 +548,10 @@ namespace Spacetide.Core.Copy
             if (!_ct.IsCancellationRequested)
                 for (int d = 0; d < _plan.Folders; d++)
                     if (!EnsureFolder(d) && _plan.Count[d] == 0 && (_plan.FolderFlags[d] & CopyPlan.FolderWhole) == 0)
+                    {
+                        result.Failed++;
                         Problem(_plan.From[d], "This folder could not be made: " + _plan.Problem[d]);
+                    }
             // a folder made by this run gets the dates of the one it was copied from, once nothing more is put in it
             int next = -1;
             long made = 0;

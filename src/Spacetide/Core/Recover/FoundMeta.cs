@@ -65,7 +65,7 @@ namespace Spacetide.Core.Recover
             if (when != 0 && (when < MinFileTime || when > DateTime.UtcNow.ToFileTimeUtc() + 2 * TimeSpan.TicksPerDay)) when = 0;
         }
 
-        static bool IsTiff(string type) => type == "tif" || type == "cr2" || type == "nef" || type == "arw" || type == "dng" || type == "orf" || type == "rw2";
+        internal static bool IsTiff(string type) => type == "tif" || type == "cr2" || type == "nef" || type == "arw" || type == "dng" || type == "orf" || type == "rw2";
 
         internal static bool JpegNeedsMore(byte[] b, int len)
         {
@@ -340,11 +340,19 @@ namespace Spacetide.Core.Recover
 
         /// <summary>The TIFF structure of EXIF (and of TIFF and the raw files of cameras built on it) at
         /// <paramref name="at"/>: the camera, and when the picture was taken.</summary>
-        static void Tiff(byte[] b, int at, int end, FileTags f)
+        internal static bool Tiff(byte[] b, int at, int end, FileTags f)
         {
-            if (end - at < 8) return;
+            if (end - at < 8) return false;
             bool le = b[at] == 'I' && b[at + 1] == 'I', be = b[at] == 'M' && b[at + 1] == 'M';
-            if (!le && !be) return;
+            if (!le && !be) return false;
+            // Rename starts with a short read. Only ask for more if it could complete a field we use.
+            bool more = false;
+            bool Fits(long limit)
+            {
+                if (limit <= end) return true;
+                if (limit <= Head) more = true;
+                return false;
+            }
             uint U16(int i) => le ? (uint)(b[i] | b[i + 1] << 8) : (uint)(b[i] << 8 | b[i + 1]);
             uint U32(int i) => le ? (uint)(b[i] | b[i + 1] << 8 | b[i + 2] << 16 | b[i + 3] << 24) : (uint)(b[i] << 24 | b[i + 1] << 16 | b[i + 2] << 8 | b[i + 3]);
             string model = null, make = null;
@@ -352,12 +360,12 @@ namespace Spacetide.Core.Recover
             uint exif = 0;
             void Ifd(uint ofs, bool first)
             {
-                if (ofs < 8 || at + ofs + 2 > end) return;
+                if (ofs < 8 || !Fits(at + ofs + 2)) return;
                 int p = at + (int)ofs, count = (int)U16(p);
                 for (int i = 0; i < count && i < 512; i++)
                 {
                     int e = p + 2 + 12 * i;
-                    if (e + 12 > end) return;
+                    if (!Fits(e + 12)) return;
                     uint tag = U16(e);
                     if (tag == 0x8769 && first) { exif = U32(e + 8); continue; }
                     // Filter by wanted tag before decoding any ASCII string.
@@ -369,8 +377,9 @@ namespace Spacetide.Core.Recover
                     if (!wantModel && !wantMake && !wantChanged && !wantTaken && !wantDigitized) continue;
                     uint type = U16(e + 2), cnt = U32(e + 4);
                     if (type != 2 || cnt == 0 || cnt > 256) continue;       // (text: ASCII)
-                    int from = cnt <= 4 ? e + 8 : at + (int)U32(e + 8);
-                    if (from < 0 || from + cnt > end) continue;
+                    long offset = cnt <= 4 ? e + 8 : at + U32(e + 8);
+                    if (!Fits(offset + cnt)) continue;
+                    int from = (int)offset;
                     int trimmed = (int)cnt;
                     while (trimmed > 0 && (b[from + trimmed - 1] == 0 || b[from + trimmed - 1] == ' ')) trimmed--;
                     if (wantTaken) taken = ExifTime(b, from, trimmed);
@@ -384,6 +393,7 @@ namespace Spacetide.Core.Recover
             if (exif != 0) Ifd(exif, false);
             // taken: when the picture was taken, else when it was turned into a file; edited: when software last changed it
             f.Taken = taken ?? digitized ?? 0;
+            if (taken == null && digitized != null) f.TakenFrom = FileTags.DateSource.Digitized;
             f.Edited = changed ?? 0;
             // the camera: its model names its maker as a rule ("Canon EOS 5D", "iPhone 13"); where it does not, both
             if (!string.IsNullOrWhiteSpace(model))
@@ -398,6 +408,7 @@ namespace Spacetide.Core.Recover
                 }
                 f.Camera = includeMake ? make.Trim() + " " + model : model;
             }
+            return more;
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]

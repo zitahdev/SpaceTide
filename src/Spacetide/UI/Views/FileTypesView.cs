@@ -91,26 +91,12 @@ namespace Spacetide.UI.Views
             head.Children.Add(where);
             page.Children.Add(head);
 
-            var body = new Grid();
-            var chartColumn = new ColumnDefinition { Width = new GridLength(380) };
-            body.ColumnDefinitions.Add(chartColumn);
-            // on a small window the chart gives the table some of its room
-            body.SizeChanged += (s, e) =>
-            {
-                double w = Math.Max(300, Math.Min(380, Math.Floor(body.ActualWidth * 0.34)));
-                if (Math.Abs(chartColumn.Width.Value - w) < 1) return;
-                chartColumn.Width = new GridLength(w);
-                _donut.Width = _donut.Height = w - 80;
-            };
-            body.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(16) });
-            body.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-            Grid.SetRow(body, 1);
             var left = new Border { Style = V.StyleOf("Card") };
+            left.SizeChanged += (s, e) => _donut.Width = _donut.Height = Math.Max(80, Math.Min(460, left.ActualWidth - 80));
             var ls = new StackPanel();
             ls.Children.Add(_donut);
             ls.Children.Add(_legend);
             left.Child = new ScrollViewer { Content = ls, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
-            body.Children.Add(left);
             var right = new Border { Style = V.StyleOf("Card"), Padding = new Thickness(0) };
             var view = (GridView)Application.LoadComponent(new Uri("/SpaceTide;component/UI/Views/FileTypeRow.xaml", UriKind.Relative));
             _table.View = view;
@@ -155,8 +141,8 @@ namespace Spacetide.UI.Views
                 if (ListSelection.ItemAt(_table, e)?.Content is ExtRow row && row.ExtKey != null) OpenExtension(row.ExtKey);
             };
             right.Child = _table;
-            Grid.SetColumn(right, 2);
-            body.Children.Add(right);
+            var body = SectionGrid.Create("types", "Chart|File types", 34, left, right);
+            Grid.SetRow(body, 1);
             page.Children.Add(body);
             _root.Children.Add(page);
             _root.Children.Add(_empty);

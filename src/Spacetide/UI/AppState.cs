@@ -145,12 +145,13 @@ namespace Spacetide.UI
         public void SetTree(FileTree tree, string folder = null, string selection = null, string exploreLocation = null)
         {
             var sw = System.Diagnostics.Stopwatch.StartNew();
+            tree = IgnoredPaths.Current.Apply(tree);
             var previous = Tree;
             string scope = previous != null && ExploreRoot >= 0 && ExploreRoot != previous.Root &&
                 tree != null && string.Equals(previous.Target, tree.Target, StringComparison.OrdinalIgnoreCase)
                 ? previous.GetPath(ExploreRoot) : null;
-            var back = previous?.LiveSession != null && tree != null &&
-                (tree.LiveSession == previous.LiveSession || tree.Target == previous.Target)
+            var back = previous != null && tree != null && (previous.FullIndex == tree.FullIndex ||
+                previous.LiveSession != null && (tree.LiveSession == previous.LiveSession || tree.Target == previous.Target))
                 ? _back.Reverse().Select(previous.GetPath).ToArray() : null;
             Tree = tree;
             _back.Clear();
@@ -197,8 +198,24 @@ namespace Spacetide.UI
             LastSetTreeInfo = $"apps {tApps} ms, tree handlers {tTree - tApps} ms, folder handlers {tFolder - tTree} ms, selection handlers {sw.ElapsedMilliseconds - tFolder} ms";
         }
 
+        internal void ApplyExclusions()
+        {
+            var rules = IgnoredPaths.Current;
+            var tree = Tree;
+            foreach (var key in Trees.Keys.ToArray())
+                if (Trees[key] != tree) Trees[key] = rules.Apply(Trees[key]);
+            if (tree == null) { TreeChanged?.Invoke(); return; }
+            string Nearest(int id)
+            {
+                while (id >= 0 && id != tree.Root && rules.Hides(tree.GetPath(id))) id = tree.Parent[id];
+                return id < 0 ? null : tree.GetPath(id);
+            }
+            SetTree(tree, Nearest(Folder), Nearest(Selected), Nearest(ExploreRoot));
+        }
+
         internal void Remember(FileTree tree)
         {
+            tree = IgnoredPaths.Current.Apply(tree);
             Trees[tree.IsSet ? tree.Target : tree.VolumeRoot.Length > 0 ? tree.VolumeRoot : tree.RootPath] = tree;
             if (tree != Tree) tree.TrimWorkingSet();
         }

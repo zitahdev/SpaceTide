@@ -49,7 +49,7 @@ search as you type, compare scans over time and copy files with read-back verifi
   as rename targets. Tick **Files inside** or **Folders inside** to add eligible items inside them.
   This includes ordinary files and subfolders on the Desktop and inside installation folders. Hover over the icon to see why.
 - **Private.** No account, no ads and no telemetry. Scans and saved results stay on your PC.
-- **Small.** One executable under 3 MB for Windows 7 SP1 through Windows 11. Install it, or run it portable from any folder.
+- **Small.** One executable for Windows 7 SP1 through Windows 11. Install it, or run it portable from any folder.
 - **Home and work.** Build the full app from this source for free or buy the signed downloads once.
 
 </details>
@@ -60,7 +60,7 @@ search as you type, compare scans over time and copy files with read-back verifi
 <tr>
   <td width="50%" valign="top">
     <img src="docs/screenshots/copy-move.png" alt="Copy queue and verification options" width="100%"><br>
-    <strong>Copy / Move.</strong> Queue files and folders together. Pause, resume and verify each copy before removing an original.
+    <strong>Copy / Move.</strong> Queue files and folders together. Sort moved files into subfolders by kind, year, year and month, or a custom pattern. Pause, resume and verify each copy before removing an original.
   </td>
   <td width="50%" valign="top">
     <img src="docs/screenshots/explore-sunburst-light.png" alt="Modern light theme with a sunburst" width="100%"><br>
@@ -76,11 +76,11 @@ search as you type, compare scans over time and copy files with read-back verifi
 <tr>
   <td width="50%" valign="top">
     <img src="docs/screenshots/explore-treemap.png" alt="Treemap of a made-up drive" width="100%"><br>
-    <strong>Explore.</strong> Choose from fourteen views of the same folder, including sunburst, pie, treemap, folder map, icicle, bars, bubbles, flow, squares, scatter, name cloud, timeline, file sizes and kinds. Use <strong>Add chart</strong> to compare up to four views beside, above or below the folder tree. The charts fit the available space as you resize the window. Each has its own labels, colour mode and depth where supported. Open any chart full screen or export its image. Hide folders and files by name, size or age without scanning again, zoom with the mouse wheel, or close the charts to see the folder tree on its own.
+    <strong>Explore.</strong> Choose from fourteen views of the same folder, including sunburst, pie, treemap, folder map, icicle, bars, bubbles, flow, squares, scatter, name cloud, timeline, file sizes and kinds. Choose <strong>Add chart</strong> at the top right of the chart area to compare up to four views beside, above or below the folder tree. The charts fit the available space as you resize the window. Each has its own labels, colour mode and depth where supported. Open any chart full screen or export its image. Export the full scan to CSV from Overview or Explore, or export the current folder with Explore filters applied. Hide folders and files by name, size or age without scanning again, zoom with the mouse wheel, or close the charts to see the folder tree on its own. In <strong>Tree options</strong>, show free and unaccounted space on whole drives or browse hard links and see which name counts toward the total.
   </td>
   <td width="50%" valign="top">
     <img src="docs/screenshots/search.png" alt="Search results across a drive" width="100%"><br>
-    <strong>Search.</strong> Search the Explore scan as you type. Use words in any order, <code>*.mp4</code>, regular expressions and filters such as <code>size:&gt;1gb</code>, <code>date:7days</code>, <code>ext:mp4;mkv</code> and <code>path:</code>. Remove filters from the <strong>Filtered by</strong> bar or its compact menu when space is tight. Ctrl+F opens Search from any page.
+    <strong>Search.</strong> Search the Explore scan as you type. Use words in any order, <code>*.mp4</code>, regular expressions and filters such as <code>size:&gt;1gb</code>, <code>date:7days</code>, <code>ext:mp4;mkv</code> and <code>path:</code>. Remove filters from the <strong>Filtered by</strong> bar or its compact menu when space is tight. Choose <strong>All matches</strong> to export filtered results across all pages to CSV. Ctrl+F opens Search from any page.
   </td>
 </tr>
 <tr>
@@ -90,7 +90,7 @@ search as you type, compare scans over time and copy files with read-back verifi
   </td>
   <td width="50%" valign="top">
     <img src="docs/screenshots/rename.png" alt="The Rename page" width="100%"><br>
-    <strong>Rename.</strong> Combine rules, preview each step on a selected item and save your own presets. Use dates, sequence numbers, photo metadata or song tags. Rename folders and their contents separately. Fix or disable a failed rule before continuing. Undo checks the items and the availability of their original names.
+    <strong>Rename.</strong> Combine rules, preview each step on a selected item and save your own presets. Type <code>{</code> in a new name for suggestions with examples. The in-app guide explains Windows dates, sequence numbers, photo or video dates and song tags. Rules that need details inside files automatically sample a few examples. Choose <strong>Preview all names</strong> to check the rest before renaming. Rename folders and their contents separately. Fix or disable a failed rule before continuing. Undo checks the items and the availability of their original names.
   </td>
 </tr>
 <tr>
@@ -116,7 +116,7 @@ search as you type, compare scans over time and copy files with read-back verifi
 <tr>
   <td width="50%" valign="top">
     <img src="docs/screenshots/largest-files.png" alt="Largest files filtered to old videos" width="100%"><br>
-    <strong>Largest files.</strong> See the biggest files in the Explore scan. Filter by kind, last change, name or size. Select files to delete, rename or move. Use <strong>This page</strong> to rename, move or export a whole page of results.
+    <strong>Largest files.</strong> See the biggest files in the Explore scan. Filter by kind, last change, name or size. Select files to delete, rename or move. Send <strong>All matches</strong> or just <strong>This page</strong> to Rename or Copy / Move. Export all matching files to CSV across every page.
   </td>
   <td width="50%" valign="top">
     <img src="docs/screenshots/overview.png" alt="Overview of three drives" width="100%"><br>
@@ -127,6 +127,12 @@ search as you type, compare scans over time and copy files with read-back verifi
 
 **Also in the app:**
 
+- **Page layouts** are saved separately. Drag a divider to give an independent pane more space.
+  Toolbars and filters fit their contents automatically. Choose **Arrange layout**
+  in the title bar to move sections, for example to put Rename rules above the file list. As you drag,
+  both sections slide into their proposed positions. In Explore, drag the tree or charts to a page edge,
+  including the margin. Release to place them and choose **Done** above the page. The cards on Changes
+  fit their contents and scroll together, even after you reorder them.
 - **Table columns** resize independently, including the rightmost column. Drag a divider to set its width, or
   double-click to restore its automatic width. Click **Size Proportion** to sort by the bars.
 - In **Delete**, choose **Add files or folders…** to tick files and folders in one list, search it by name and size, and review the **Items to add** before adding them. Each folder includes its contents. Search reuses completed scans and asks before scanning missing locations.
@@ -134,14 +140,22 @@ search as you type, compare scans over time and copy files with read-back verifi
   Recycle or permanently delete the selected items, with optional file overwriting and verification.
 - **Themes** include seven dark and seven light palettes plus **Classic** and **Classic dark** for square corners,
   thin borders and compact lists. SpaceTide can also follow Windows. Ctrl with + or − resizes all text.
-  Set the task icon and progress bar separately in **Settings → Appearance**.
+  In **Settings → Appearance**, preview SpaceTide, Outline and Pixel icons, choose sidebar icon colors,
+  and set the task animation and progress bar separately.
 - **Copy paths** from file lists with Ctrl+C or use Ctrl+Shift+C to quote each path. Right-click for names or containing folders.
+- In **Explore**, **Search** and **Largest files**, right-click files or folders and choose **Compress** to
+  review five in-place compression presets or remove compression. **Sparsify** frees blocks filled with
+  zeros. Both work on local NTFS files. **Windows Explorer menu** opens the commands provided by Windows
+  and installed apps for the selection.
+- Right-click files or folders and choose **Add to ignore list** to exclude them from results and file tools.
+  Manage full paths in **Settings → Ignore list**. A folder covers everything inside it. Saved scans keep the full index.
 - **Classic treemap** in Settings → Charts puts shaded tiles below the tree, with colors for file extensions.
 - **Live previews** in Settings show folder bars, bold folder names, file sizes and dates as you adjust them.
 - **Scheduled scans** show the next three daily, weekly or monthly checks. From the notification area,
   SpaceTide can warn you about rapid growth or low free space. The warning threshold defaults to 10%.
 - SpaceTide can scan **Linux (WSL) distros**, and as administrator it reads **exFAT and FAT** drives directly.
 - **Analyze with SpaceTide** can be added to File Explorer's right-click menu, and charts can be saved as PNG images.
+- Under **Settings → General**, enable **Copy and move in File Explorer** to transfer a file or folder in a separate window.
 - Opening SpaceTide again brings its existing window forward, even from the tray. Folders opened from File Explorer are scanned in that window.
 - A **command line** finds, ranks and exports from scripts, and checks drive health:
 
@@ -204,7 +218,7 @@ each tool is the better choice. Corrections are welcome.
 peak private working set was 85.1–88.5 MiB. Including shared and mapped pages, the median peak was 216.2 MiB
 in three measured runs. Fresh scans and large file operations can use more. [See the measurements](docs/how-it-works.md#memory-while-browsing-a-large-scan).
 
-Results depend on the drive, workload and PC. More than 1,400
+Results depend on the drive, workload and PC. More than 1,500
 automated checks cover scanning, search, file changes and recovery. [Run them locally](CONTRIBUTING.md#testing-a-change).
 
 ## Get SpaceTide

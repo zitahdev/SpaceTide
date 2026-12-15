@@ -28,7 +28,7 @@
                 <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="10,0,0,0">
                     <Button x:Name="FilterButton" Content="Filters" Click="Filters_Click" AutomationProperties.Name="Show or hide permission filters" />
                     <Button x:Name="Refresh" Width="36" Margin="6,0,0,0" Padding="8" Click="Refresh_Click" ToolTip="Refresh permissions" AutomationProperties.Name="Refresh permissions">
-                        <Path Data="{StaticResource IcRefresh}" Width="15" Height="15" Stretch="Uniform" Fill="{DynamicResource Text2}" />
+                        <Path Data="{DynamicResource IcRefresh}" Width="15" Height="15" Stretch="Uniform" Fill="{DynamicResource Text2}" />
                     </Button>
                     <Button x:Name="Stop" Content="Stop" Click="Stop_Click" Margin="6,0,0,0" Visibility="Collapsed" />
                     <Button x:Name="Save" Content="Export report…" Click="Save_Click" Style="{StaticResource Primary}" Margin="10,0,0,0" />
@@ -59,10 +59,7 @@
             <c:ActiveFilterBar x:Name="ActiveFilters" Margin="0,0,0,10" />
         </StackPanel>
         <DockPanel DockPanel.Dock="Bottom" MinHeight="32" Margin="0,9,0,0">
-            <StackPanel x:Name="Pages" DockPanel.Dock="Right" Orientation="Horizontal" Visibility="Collapsed">
-                <Button x:Name="Previous" Content="Previous" Click="Previous_Click" Margin="0,0,6,0" />
-                <Button x:Name="Next" Content="Next" Click="Next_Click" />
-            </StackPanel>
+            <c:ResultPager x:Name="Pages" DockPanel.Dock="Right" />
             <TextBlock x:Name="LookupStatus" DockPanel.Dock="Right" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,0,8,0" Visibility="Collapsed" Text="Looking up account names…" />
             <TextBlock x:Name="Status" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,0,8,0"
                        TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
@@ -87,7 +84,7 @@
                                 <DataTemplate>
                                     <Grid Margin="8,7" ToolTip="{Binding Detail}">
                                         <Grid.ColumnDefinitions><ColumnDefinition Width="25" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
-                                        <Path x:Name="Icon" Data="{StaticResource IcFile}" Width="15" Height="15" HorizontalAlignment="Left" VerticalAlignment="Top"
+                                        <Path x:Name="Icon" Data="{DynamicResource IcFile}" Width="15" Height="15" HorizontalAlignment="Left" VerticalAlignment="Top"
                                               Margin="0,2,0,0" Stretch="Uniform" Fill="{DynamicResource Muted}" />
                                         <StackPanel Grid.Column="1">
                                             <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
@@ -96,7 +93,7 @@
                                     </Grid>
                                     <DataTemplate.Triggers>
                                         <DataTrigger Binding="{Binding Folder}" Value="True">
-                                            <Setter TargetName="Icon" Property="Data" Value="{StaticResource IcFolder}" />
+                                            <Setter TargetName="Icon" Property="Data" Value="{DynamicResource IcFolder}" />
                                             <Setter TargetName="Icon" Property="Fill" Value="{DynamicResource Accent}" />
                                         </DataTrigger>
                                         <DataTrigger Binding="{Binding Problem}" Value="True">

@@ -81,9 +81,9 @@ namespace Spacetide.UI.Views
             tools.Children.Add(Locations);
             tools.Children.Add(optimize);
             tools.Children.Add(_again);
-            tools.Margin = V.Space(top: 8);
-            page.Children.Add(tools);
-            page.Children.Add(_cards);
+            var sections = SectionGrid.Create("drives", "Drive filters|Drive health", 0, tools, _cards);
+            sections.Margin = V.Space(top: 8);
+            page.Children.Add(sections);
             Content = V.Page(page, V.WidePage);
         }
 
@@ -169,7 +169,7 @@ namespace Spacetide.UI.Views
             foreach (var d in _drives)
             {
                 if (_volumeRoots != null && !d.Volumes.Any(v => _volumeRoots.Contains(v.Info.Root))) continue;
-                var card = new Border { Style = V.StyleOf("Card"), Margin = V.Space(top: 16) };
+                var card = new Border { Style = V.StyleOf("Card"), Margin = V.Space(top: _cards.Children.Count == 0 ? 0 : 16) };
                 _cardOf[d.Number] = card;
                 Fill(card, d);
                 _cards.Children.Add(card);

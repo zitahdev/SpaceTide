@@ -8,41 +8,52 @@ namespace Spacetide.UI.Controls
 {
     public sealed class ResultPager : Grid
     {
-        readonly Button _previous, _next;
-        readonly TextBlock _range;
+        internal readonly Button Previous, Next;
+        internal readonly TextBlock Range;
         internal event Action<int> Turn;
 
         public ResultPager()
         {
             Visibility = Visibility.Collapsed;
+            HorizontalAlignment = HorizontalAlignment.Right;
+            VerticalAlignment = VerticalAlignment.Center;
             ColumnDefinitions.Add(new ColumnDefinition());
             ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            _previous = V.Button("Previous", (s, e) => Turn?.Invoke(-1));
-            _next = V.Button("Next", (s, e) => Turn?.Invoke(1));
-            _next.Margin = V.Space(left: 4);
-            _range = V.Text("", "Caption");
-            _range.Margin = V.Space(right: 10);
-            _range.VerticalAlignment = VerticalAlignment.Center;
-            _range.TextTrimming = TextTrimming.CharacterEllipsis;
-            _range.SetBinding(ToolTipProperty, new System.Windows.Data.Binding(nameof(TextBlock.Text)) { Source = _range });
-            SetColumn(_previous, 1);
-            SetColumn(_next, 2);
-            Children.Add(_range);
-            Children.Add(_previous);
-            Children.Add(_next);
+            Previous = V.Button("Previous", (s, e) => Turn?.Invoke(-1));
+            Next = V.Button("Next", (s, e) => Turn?.Invoke(1));
+            Previous.Margin = V.Space(left: 10);
+            Next.Margin = V.Space(left: 4);
+            Range = V.Text("", "Caption");
+            Range.VerticalAlignment = VerticalAlignment.Center;
+            SetColumn(Previous, 1);
+            SetColumn(Next, 2);
+            Children.Add(Range);
+            Children.Add(Previous);
+            Children.Add(Next);
         }
 
-        internal void Update(int offset, int size, int total)
+        internal int Update(int offset, int size, int total)
         {
-            Visibility = total > size ? Visibility.Visible : Visibility.Collapsed;
             int end = offset + Math.Min(size, total - offset);
-            bool fromPrevious = _previous.IsKeyboardFocused, fromNext = _next.IsKeyboardFocused;
-            _previous.IsEnabled = offset > 0;
-            _next.IsEnabled = end < total;
-            if (fromPrevious && !_previous.IsEnabled) _next.Focus();
-            if (fromNext && !_next.IsEnabled) _previous.Focus();
-            if (total > size) _range.Text = $"{offset + 1:N0}–{end:N0} of {total:N0}";
+            Update(total > size ? $"{offset + 1:N0}–{end:N0} of {total:N0}" : null, offset > 0, end < total);
+            return end;
+        }
+
+        // History and recovery can tell whether another page exists without reading every record.
+        internal void Update(string label, bool previous, bool next)
+        {
+            // A short history can keep its count without showing two disabled buttons.
+            bool paged = previous || next;
+            Visibility = paged || !string.IsNullOrEmpty(label) ? Visibility.Visible : Visibility.Collapsed;
+            if (paged != (Previous.Visibility == Visibility.Visible))
+                Previous.Visibility = Next.Visibility = paged ? Visibility.Visible : Visibility.Collapsed;
+            bool fromPrevious = Previous.IsKeyboardFocused, fromNext = Next.IsKeyboardFocused;
+            Previous.IsEnabled = previous;
+            Next.IsEnabled = next;
+            if (fromPrevious && !previous && next) Next.Focus();
+            if (fromNext && !next && previous) Previous.Focus();
+            Range.ToolTip = Range.Text = label ?? "";
         }
 
         // The bounded first search can choose a different order for ties. Keep its rows

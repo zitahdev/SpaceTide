@@ -25,6 +25,15 @@ namespace Spacetide.Cli
             Make(System.IO.Path.Combine(inner, "IMG_0001.jpg"), 200000);
             Make(System.IO.Path.Combine(inner, "IMG_0002.jpg"), 300000);
             Make(System.IO.Path.Combine(inner, "clip.mp4"), 500000);
+            System.IO.File.SetLastWriteTime(System.IO.Path.Combine(inner, "clip.mp4"), new DateTime(2018, 3, 5));
+            bool Listed(string folder, string query, params string[] names) =>
+                FindFilesDialog.ListedNames(folder, query).SequenceEqual(names);
+            check(Listed(dir, "folder:", "Trip") && Listed(dir, "file:", "notes.txt") && Listed(dir, "size:empty") &&
+                Listed(inner, "date:2018", "clip.mp4") && Listed(inner, @"path:Trip\DayX") &&
+                Listed(inner, "size:>250kb /^IMG/", "IMG_0002.jpg"),
+                "the Add picker checks kind, size, modified date and path before a scan, including size with a pattern");
+            check(Listed(dir, "/^Trip$/", "Trip") && Listed(dir, "size:>=0 /^Trip$/") && Listed(dir, "size:>=0 /^notes/", "notes.txt"),
+                "a folder of unknown size matches its name alone, but cannot satisfy a size test");
             string[] Lines(string file) => System.IO.File.ReadAllLines(file);
 
             var said = new StringBuilder();
@@ -180,6 +189,10 @@ namespace Spacetide.Cli
                   Bytes("10mb..50mb", 10 * MB, 50 * MB) && Bytes("1,5g", 3 * GB / 2, long.MaxValue) && Bytes("2048", 2048, long.MaxValue) && Bytes("empty", 0, 0) && Bytes("2t", 2L << 40, long.MaxValue),
                 "sizes as written: >1gb, >=1gb, <500kb, <=500 KB, 10mb..50mb, 1,5g, 2048 (bytes), empty, 2t - 1 KB is 1,024 bytes");
             bool NoSize(string v) => !NameSearch.SizeRange(v, out _, out _);
+            check(Bytes("1.1kb", 1127, long.MaxValue) && Bytes(">=1.1kb", 1127, long.MaxValue) &&
+                Bytes("<1.1kb", 0, 1126) && Bytes("<0.1", 0, 0) && Bytes("1.1kb..1.2kb", 1127, 1228) &&
+                NoSize("=1.1kb") && NoSize("1.1..1.9") && NoSize(">9223372036854775807"),
+                "fractional byte limits agree with the custom size picker and exclude impossible ranges");
             check(NoSize("") && NoSize("big") && NoSize("10xb") && NoSize("50mb..10mb") && NoSize(">") && NoSize("<0") && NoSize("99999999999tb"),
                 "what is no size is not read as one (big, 10xb, 50mb..10mb, <0)");
 

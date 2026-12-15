@@ -3,64 +3,37 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:c="clr-namespace:Spacetide.UI.Controls" xmlns:views="clr-namespace:Spacetide.UI.Views">
     <UserControl.Resources>
-        <!-- a pane's handle: a button that says what it does - the four-way arrow and "Move" - so nobody has to guess what
-             a row of dots is for; dragged it moves its pane to a side, clicked it opens the Layout menu -->
-        <Style x:Key="PaneGrip" TargetType="Thumb">
-            <Setter Property="MinWidth" Value="28" />
-            <Setter Property="Height" Value="28" />
-            <Setter Property="Padding" Value="8,0,10,0" />
-            <Setter Property="Cursor" Value="SizeAll" />
-            <Setter Property="Focusable" Value="True" />
-            <Setter Property="IsTabStop" Value="False" />
+        <Style x:Key="PaneGrip" TargetType="c:SectionHandle" BasedOn="{StaticResource SectionGrip}">
+            <Setter Property="ToolTip" Value="Drag to a side of Explore or press an arrow key to dock here." />
             <EventSetter Event="DragStarted" Handler="PaneGrip_Started" />
             <EventSetter Event="DragDelta" Handler="PaneGrip_Moved" />
             <EventSetter Event="DragCompleted" Handler="PaneGrip_Ended" />
             <EventSetter Event="PreviewKeyDown" Handler="PaneGrip_KeyDown" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Thumb">
-                        <Border x:Name="Face" Background="{DynamicResource SegmentHostBg}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
-                                CornerRadius="{DynamicResource Radius7}" Padding="{TemplateBinding Padding}">
-                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                                <Path x:Name="Arrows" Fill="{DynamicResource Text2}" Width="13" Height="13" Stretch="Uniform" VerticalAlignment="Center"
-                                      Data="M7,0 L10,3 H8 V6 H11 V4 L14,7 L11,10 V8 H8 V11 H10 L7,14 L4,11 H6 V8 H3 V10 L0,7 L3,4 V6 H6 V3 H4 Z" />
-                                <TextBlock x:Name="Caption" Text="Move" Margin="6,0,0,1" VerticalAlignment="Center" Foreground="{DynamicResource Text}" />
-                            </StackPanel>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Face" Property="BorderBrush" Value="{DynamicResource Accent}" />
-                                <Setter TargetName="Arrows" Property="Fill" Value="{DynamicResource Accent}" />
-                                <Setter TargetName="Caption" Property="Foreground" Value="{DynamicResource Accent}" />
-                            </Trigger>
-                            <Trigger Property="IsDragging" Value="True">
-                                <Setter TargetName="Face" Property="Background" Value="{DynamicResource AccentSoft}" />
-                                <Setter TargetName="Face" Property="BorderBrush" Value="{DynamicResource Accent}" />
-                                <Setter TargetName="Arrows" Property="Fill" Value="{DynamicResource Accent}" />
-                                <Setter TargetName="Caption" Property="Foreground" Value="{DynamicResource Accent}" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
         </Style>
         <views:ZoomFolderMatch x:Key="ZoomFolderMatch" />
         <DataTemplate x:Key="TreeName">
-            <Grid Margin="{Binding Indent}" HorizontalAlignment="Left" ToolTip="{Binding Tip}" Background="Transparent">
+            <Grid HorizontalAlignment="Left" ToolTip="{Binding Tip}" Background="Transparent">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="18" />
+                    <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="22" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <Button Visibility="{Binding ChevronVisibility}" Click="Chevron_Click" Focusable="False"
+                <!-- Indentation belongs to the button so the blank space before the arrow works too. -->
+                <Button Visibility="{Binding ChevronVisibility}" Click="Chevron_Click" Focusable="False" Padding="{Binding Indent}"
                         Cursor="Hand" ToolTip="Expand or collapse folder" AutomationProperties.Name="{Binding Name, StringFormat='Expand or collapse {0}'}">
                     <Button.Template>
                         <ControlTemplate TargetType="Button">
-                            <Grid Background="Transparent">
-                                <Path Data="{StaticResource IcChevronRight}" Width="11" Height="11" Stretch="Uniform" Fill="{DynamicResource Text2}" RenderTransformOrigin="0.5,0.5">
+                            <Border x:Name="HitArea" Background="Transparent" Padding="{TemplateBinding Padding}">
+                                <Path x:Name="Arrow" Data="{StaticResource IcChevronRight}" Width="12" Height="12" Margin="6,0" Stretch="Uniform" Fill="{DynamicResource Text2}" RenderTransformOrigin="0.5,0.5">
                                     <Path.RenderTransform><RotateTransform Angle="{Binding ChevronAngle}" /></Path.RenderTransform>
                                 </Path>
-                            </Grid>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="HitArea" Property="Background" Value="{DynamicResource HoverOverlay}" />
+                                    <Setter TargetName="Arrow" Property="Fill" Value="{DynamicResource Accent2}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
                         </ControlTemplate>
                     </Button.Template>
                 </Button>
@@ -88,7 +61,7 @@
         </DataTemplate>
         <DataTemplate x:Key="FileName">
             <DockPanel Margin="{Binding Indent}" HorizontalAlignment="Left" ToolTip="{Binding Tip}" Background="Transparent">
-                <c:ItemIcon DockPanel.Dock="Left" Symbol="{Binding Icon}" ProtectionReason="{Binding ProtectionReason}" Margin="18,0,4,0" />
+                <c:ItemIcon DockPanel.Dock="Left" Symbol="{Binding Icon}" ProtectionReason="{Binding ProtectionReason}" Margin="24,0,4,0" />
                 <TextBlock Text="{Binding Name}" Margin="{DynamicResource TreeOutline}" VerticalAlignment="Center" Foreground="{Binding NameBrush}" TextTrimming="CharacterEllipsis" />
             </DockPanel>
         </DataTemplate>
@@ -130,7 +103,7 @@
                 <Setter.Value>
                     <DataTemplate>
                         <StackPanel Orientation="Horizontal">
-                            <Path Data="{StaticResource IcAddChart}" Style="{StaticResource Icon}" Width="16" Height="16" />
+                            <Path Data="{DynamicResource IcAddChart}" Style="{StaticResource Icon}" Width="16" Height="16" />
                             <TextBlock x:Name="Label" Text="{Binding}" Margin="6,0,0,1" VerticalAlignment="Center" />
                         </StackPanel>
                         <DataTemplate.Triggers>
@@ -204,7 +177,7 @@
                         <RadioButton x:Name="MetricFiles" GroupName="metric" Checked="Metric_Checked" Content="File count" ToolTip="Count files in this folder and its subfolders" />
                         <RadioButton x:Name="MetricPercent" GroupName="metric" Checked="Metric_Checked" Content="Percentage" ToolTip="Percentage of the parent folder, using the last selected size measure" />
                     </c:Picker>
-                    <Button x:Name="TreeOptions" ClickMode="Press" Content="Tree options" ContentTemplate="{StaticResource DropdownLabel}" Padding="9,4" Margin="6,0,0,0" Click="TreeOptions_Click" ToolTip="Choose columns, hide empty folders, filter what Explore shows, change units or decimal places" />
+                    <Button x:Name="TreeOptions" ClickMode="Press" Content="Tree options" ContentTemplate="{StaticResource DropdownLabel}" Padding="9,4" Margin="6,0,0,0" Click="TreeOptions_Click" ToolTip="Choose columns, free space, unaccounted space, hard links, empty folders, filters and units" />
                     <Button x:Name="LayoutButton" ClickMode="Press" Padding="9,4" Margin="6,0,0,0" Click="Layout_Click" ToolTip="Arrange the folder tree and the chart">
                         <StackPanel Orientation="Horizontal">
                             <Path Data="M1,1H17V13H1Z M2.5,2.5V6.5H11V2.5Z M12.5,2.5V6.5H15.5V2.5Z M2.5,8V11.5H15.5V8Z" Width="15" Height="12"
@@ -242,12 +215,10 @@
                     <Border DockPanel.Dock="Bottom" Padding="{DynamicResource TreeFooterPadding}" CornerRadius="{DynamicResource FooterCorners}" Background="{DynamicResource Panel}"
                             BorderThickness="0,1,0,0" BorderBrush="{DynamicResource Line}">
                         <DockPanel VerticalAlignment="Center" HorizontalAlignment="Left" KeyboardNavigation.TabNavigation="Local">
-                            <Thumb x:Name="TreeGrip" Style="{StaticResource PaneGrip}" Margin="0,0,8,0"
-                                   ToolTip="Move the folder tree: drag it to any side, or click for every layout" AutomationProperties.Name="Move folder tree" />
                             <c:ToggleSwitch x:Name="ShowEmptyFolders" DockPanel.Dock="Right" Content="Show empty folders" MinHeight="28" Padding="0,0,0,2"
                                             VerticalAlignment="Center" KeyboardNavigation.TabIndex="1"
                                             Checked="ShowEmptyFolders_Changed" Unchecked="ShowEmptyFolders_Changed" />
-                            <c:OverflowGroup x:Name="TreeDisplay" Label="View" KeyboardNavigation.TabIndex="0">
+                            <c:OverflowGroup x:Name="TreeDisplay" ReserveWidth="64" Label="View" KeyboardNavigation.TabIndex="0">
                                 <Button x:Name="UnitsButton" ClickMode="Press" Click="Units_Click" Padding="9,0,9,2" MinHeight="28" Margin="0,2,16,2"
                                         ToolTip="Choose size units and decimal places"
                                         AutomationProperties.Name="{Binding Text, ElementName=UnitsSummary, StringFormat='Size units: {0}'}">
@@ -269,7 +240,8 @@
                             </c:OverflowGroup>
                         </DockPanel>
                     </Border>
-                    <ListView x:Name="TreeList" SelectionMode="Single" SelectionChanged="TreeList_SelectionChanged" VirtualizingPanel.CacheLength="0"
+                    <ListView x:Name="TreeList" SelectionMode="Extended" SelectionChanged="TreeList_SelectionChanged" VirtualizingPanel.CacheLength="0"
+                              PreviewKeyDown="TreeList_PreviewKeyDown"
                               MouseDoubleClick="TreeList_MouseDoubleClick" KeyDown="TreeList_KeyDown" ContextMenuOpening="TreeList_ContextMenuOpening"
                               PreviewMouseRightButtonDown="TreeList_PreviewMouseRightButtonDown">
                         <ListView.ItemContainerStyle>
@@ -382,12 +354,14 @@
 
             <GridSplitter x:Name="Splitter" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                           Width="{DynamicResource Divider.explore}" ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" Cursor="SizeWE"
-                          DragCompleted="Splitter_DragCompleted" KeyUp="Splitter_KeyUp" ToolTip="Resize panes"
+                          DragCompleted="Splitter_DragCompleted" KeyUp="Splitter_KeyUp" MouseDoubleClick="ResetSplit"
+                          ToolTip="Drag to resize the tree and charts. Double-click to restore the split."
                           AutomationProperties.Name="Resize panes horizontally" />
             <GridSplitter x:Name="HeightSplitter" Grid.Row="1" Grid.ColumnSpan="3" Visibility="Collapsed" Height="{DynamicResource Divider.explore}"
                           HorizontalAlignment="Stretch" VerticalAlignment="Center" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext"
                           Cursor="SizeNS" DragCompleted="HeightSplitter_DragCompleted" KeyUp="HeightSplitter_KeyUp"
-                          ToolTip="Resize panes vertically" AutomationProperties.Name="Resize panes vertically" />
+                          MouseDoubleClick="ResetSplit" ToolTip="Drag to resize the tree and charts. Double-click to restore the split."
+                          AutomationProperties.Name="Resize panes vertically" />
 
             <Border x:Name="ChartCard" Grid.Column="2" Style="{StaticResource Card}" Padding="{DynamicResource ChartPadding}" PreviewMouseWheel="Chart_Wheel">
                 <Grid>
@@ -399,15 +373,15 @@
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
                     <DockPanel x:Name="ChartTools" Grid.Row="0" Margin="{DynamicResource ChartToolsMargin}" LastChildFill="True" VerticalAlignment="Center">
+                        <Button x:Name="AddChartBtn" Style="{StaticResource AddChartButton}" DockPanel.Dock="Right" Margin="6,0,0,0" Click="AddChart_Click" />
                         <!-- only while the chart has the whole window or screen: the way back, also where the switches are left out -->
                         <Button x:Name="LeaveFullBtn" Style="{StaticResource IconButton}" DockPanel.Dock="Right" Margin="6,0,0,0" Visibility="Collapsed" Click="LeaveFull_Click" ToolTip="Return to the folder list (Esc)">
                             <Path Data="{StaticResource IcFullscreenExit}" Style="{StaticResource Icon}" />
                         </Button>
                         <Button x:Name="CloseChartBtn" Style="{StaticResource IconButton}" DockPanel.Dock="Right" Width="26" Height="26"
-                                Padding="7" Margin="6,0,0,0" Click="CloseChart_Click" ToolTip="Close this chart" AutomationProperties.Name="Close chart">
+                                Padding="7" Click="CloseChart_Click" ToolTip="Close this chart" AutomationProperties.Name="Close chart">
                             <Path Data="{StaticResource IcClose}" Style="{StaticResource Icon}" Width="10" Height="10" />
                         </Button>
-                        <Button x:Name="AddChartBtn" Style="{StaticResource AddChartButton}" DockPanel.Dock="Right" Click="AddChart_Click" />
                         <WrapPanel x:Name="Switches" Orientation="Horizontal" VerticalAlignment="Center">
                             <!-- pictures of the same folder: pick the one that reads best to you.  The first four have a button
                                  each; the others are in the menu of the fifth, which then shows the one that is on -->
@@ -479,6 +453,9 @@
                             </Grid>
                         </DockPanel>
                     </Grid>
+                    <!-- A shared action stays in the corner even while individual chart headers move. -->
+                    <Button x:Name="PanelAddBtn" Grid.Row="2" Style="{StaticResource AddChartButton}" Click="AddChart_Click"
+                            HorizontalAlignment="Right" VerticalAlignment="Top" Visibility="Collapsed" />
                     <Grid x:Name="ChartFooter" Grid.Row="3" Margin="{DynamicResource ChartFooterMargin}" VerticalAlignment="Center">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -489,15 +466,13 @@
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
-                        <Thumb x:Name="ChartGrip" Grid.Row="1" Style="{StaticResource PaneGrip}" VerticalAlignment="Center" Margin="0,0,8,0"
-                               ToolTip="Move the chart: drag it to any side, or click for every layout" AutomationProperties.Name="Move chart" />
                         <StackPanel x:Name="ChartActions" Grid.Row="1" Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                             <Button x:Name="FileTypesButton" Visibility="Collapsed" Click="FileTypes_Click" Padding="9,4" Margin="8,0,0,0"
                                     Content="File types" ToolTip="See all extensions and sizes in this folder" />
                             <Button x:Name="ExportBtn" VerticalAlignment="Center" ClickMode="Press" Click="Export_Click"
-                                    Padding="9,4" Margin="12,0,0,0" ToolTip="Export the current chart or folder data" AutomationProperties.Name="Export chart or CSV">
+                                    Padding="9,4" Margin="12,0,0,0" ToolTip="Save a chart image or export the current view or full scan to CSV" AutomationProperties.Name="Export chart, current view or full scan">
                                 <StackPanel Orientation="Horizontal">
-                                    <Path Data="{StaticResource IcDownload}" Style="{StaticResource Icon}" Width="13" Height="13" />
+                                    <Path Data="{DynamicResource IcDownload}" Style="{StaticResource Icon}" Width="13" Height="13" />
                                     <TextBlock Text="Export" Margin="6,0,0,0" VerticalAlignment="Center" />
                                     <Path Style="{StaticResource DropdownChevron}" />
                                 </StackPanel>
@@ -512,16 +487,10 @@
                                TextTrimming="CharacterEllipsis" Visibility="Collapsed" />
                 </Grid>
             </Border>
-            <Canvas x:Name="DockPreview" Grid.RowSpan="3" Grid.ColumnSpan="3" IsHitTestVisible="False" Visibility="Collapsed">
-                <Border x:Name="DockOutline" BorderBrush="{DynamicResource Accent}" BorderThickness="2" CornerRadius="{DynamicResource Radius9}"
-                        Background="{DynamicResource AccentSoft}">
-                    <Border Background="{DynamicResource Elevated}" CornerRadius="{DynamicResource Radius6}" Padding="9,4" HorizontalAlignment="Center" VerticalAlignment="Center">
-                        <TextBlock x:Name="DockLabel" FontWeight="SemiBold" />
-                    </Border>
-                </Border>
-            </Canvas>
-            <!-- while the tree or the chart is dragged: the four sides it can go to, the one under the pointer lit (over the preview of where it goes) -->
-            <Grid x:Name="DockGuides" Grid.RowSpan="3" Grid.ColumnSpan="3" IsHitTestVisible="False" Visibility="Collapsed" />
+            <c:SectionHandle x:Name="TreeGrip" Tag="Folder tree" Style="{StaticResource PaneGrip}" Visibility="Collapsed" AutomationProperties.Name="Arrange folder tree" />
+            <c:SectionHandle x:Name="ChartGrip" Tag="Charts" Style="{StaticResource PaneGrip}" Visibility="Collapsed" AutomationProperties.Name="Arrange charts" />
+            <Canvas x:Name="DockPreview" Grid.RowSpan="3" Grid.ColumnSpan="3" IsHitTestVisible="False" Visibility="Collapsed" />
+            <Canvas x:Name="DockGuides" Grid.RowSpan="3" Grid.ColumnSpan="3" IsHitTestVisible="False" Visibility="Collapsed" />
         </Grid>
     </Grid>
 </UserControl>

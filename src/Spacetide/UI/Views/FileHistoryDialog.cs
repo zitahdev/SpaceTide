@@ -45,12 +45,9 @@ namespace Spacetide.UI.Views
             Dock(filters, System.Windows.Controls.Dock.Top);
             Dock(Loading.BarFor(window), System.Windows.Controls.Dock.Top);
             var footer = new DockPanel { Margin = V.Space(top: 8), Visibility = Visibility.Hidden };
-            var newer = new Button { Content = "Previous" };
-            var older = new Button { Content = "Next", Margin = V.Space(left: 8) };
-            DockPanel.SetDock(older, System.Windows.Controls.Dock.Right);
-            DockPanel.SetDock(newer, System.Windows.Controls.Dock.Right);
-            footer.Children.Add(older);
-            footer.Children.Add(newer);
+            var pages = new ResultPager();
+            DockPanel.SetDock(pages, System.Windows.Controls.Dock.Right);
+            footer.Children.Add(pages);
             var status = V.Text("", "Caption");
             status.VerticalAlignment = VerticalAlignment.Center;
             footer.Children.Add(status);
@@ -80,6 +77,9 @@ namespace Spacetide.UI.Views
                 bool hasOther = !string.IsNullOrEmpty(entry.Other);
                 AddCopy(hasOther ? "Copy original path" : "Copy path", entry.Path);
                 if (hasOther) AddCopy(entry.OtherIsKeptCopy ? "Copy kept file path" : "Copy destination path", entry.Other);
+                PathCopy.AddIgnore(menu, () => new[] { entry.Path }, title: hasOther ? "Add original path to ignore list" : "Add to ignore list");
+                if (hasOther) PathCopy.AddIgnore(menu, () => new[] { entry.Other },
+                    title: entry.OtherIsKeptCopy ? "Add kept file to ignore list" : "Add destination to ignore list");
             };
             var message = V.Text("", "Sub");
             message.HorizontalAlignment = HorizontalAlignment.Center;
@@ -102,7 +102,7 @@ namespace Spacetide.UI.Views
                 string query = find.Text.Trim();
                 var filter = find.ReadFilter();
                 bool only = removed.IsChecked == true;
-                newer.IsEnabled = older.IsEnabled = false;
+                pages.IsEnabled = false;
                 var progressText = footer.Visibility == Visibility.Visible ? status : message;
                 progressText.Text = "Loading file changes…";
                 try
@@ -139,18 +139,17 @@ namespace Spacetide.UI.Views
                         if (hasOther) PathLine(otherLabel + ": ", entry.Other);
                         list.Items.Add(row);
                     }
-                    older.IsEnabled = rows.Count > page;
-                    newer.IsEnabled = start > 0;
+                    pages.Update(count > 0 ? $"Showing {start + 1:N0}–{start + count:N0}" : null, start > 0, rows.Count > page);
+                    pages.IsEnabled = true;
+                    status.Text = "";
                     footer.Visibility = count > 0 || start > 0 ? Visibility.Visible : Visibility.Hidden;
                     if (count > 0)
                     {
                         message.Text = "";
-                        status.Text = $"Showing {start + 1:N0}–{start + count:N0}";
                         list.ScrollIntoView(list.Items[0]);
                     }
                     else
                     {
-                        status.Text = "";
                         message.Text = filter.Problem != null ? filter.Problem : query.Length > 0 || only ? "No file changes match these filters."
                             : "No changes yet.\nFiles you move, rename, or remove with SpaceTide will appear here.";
                     }
@@ -170,8 +169,7 @@ namespace Spacetide.UI.Views
             find.FilterChanged += async (s, e) => await Load(true, true);
             removed.Checked += async (s, e) => await Load(true);
             removed.Unchecked += async (s, e) => await Load(true);
-            newer.Click += async (s, e) => { start -= page; await Load(false); };
-            older.Click += async (s, e) => { start += page; await Load(false); };
+            pages.Turn += async direction => { start += direction * page; await Load(false); };
             return window;
         }
     }

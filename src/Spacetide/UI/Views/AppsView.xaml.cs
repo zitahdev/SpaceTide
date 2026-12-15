@@ -144,7 +144,7 @@ namespace Spacetide.UI.Views
 
         readonly MainWindow _main;
         List<AppRow> _all = new List<AppRow>();
-        bool _ready;
+        readonly HeaderSort _sort;
         int _version = -1, _format;
         string _bars = ShareBars.Key;
         string _inventorySummary = "";
@@ -161,7 +161,6 @@ namespace Spacetide.UI.Views
             _main = main;
             InitializeComponent();
             PathCopy.Attach<AppRow>(List, row => row.App.Node >= 0 ? _tree?.GetPath(row.App.Node) : row.App.DiskFolder);
-            _ready = true;
             _columns = new GridColumns(List, "apps")
                 .Add(AppColumn, "app", min: 190)
                 .Add(BarColumn, "bar")
@@ -170,16 +169,7 @@ namespace Spacetide.UI.Views
                 .Add(InstalledColumn, "installed", min: 80, max: 120, texts: () => _all.Select(r => r.Installed))
                 .Add(LocationColumn, "location", min: 140, max: 380, texts: () => _all.Select(r => r.Folder))
                 .Add(ActionsColumn, "actions");
-            // the column headers sort too, in step with the Largest / Name / Recently installed switch
-            _sort = new HeaderSort(List, (key, descending) =>
-            {
-                _syncing = true;
-                SortSize.IsChecked = (key == "size" || key == "share") && descending;
-                SortName.IsChecked = key == "app" && !descending;
-                SortDate.IsChecked = key == "installed" && descending;
-                _syncing = false;
-                ApplyFilter();
-            })
+            _sort = new HeaderSort(List, (key, descending) => ApplyFilter())
                 .Column(AppColumn, "app", descendingFirst: false)
                 .Column(BarColumn, "share", descendingFirst: true)
                 .Column(SizeColumn, "size", descendingFirst: true)
@@ -198,12 +188,14 @@ namespace Spacetide.UI.Views
                 _bars = bars;
                 foreach (var r in _all) r.Rebar();
             }
+            _measuredTree = IgnoredPaths.Current.Apply(_measuredTree);
             var t = _measuredTree ?? AppState.I.Tree;
             if (_format != Format.SizeFormatKey || _apps != AppState.I.Apps || t != _tree || (t != null && t.Version != _version)) Rebuild();
         }
 
         async void Rebuild()
         {
+            _measuredTree = IgnoredPaths.Current.Apply(_measuredTree);
             var t = _measuredTree ?? AppState.I.Tree;
             _tree = t;
             _version = t?.Version ?? -1;
@@ -226,6 +218,7 @@ namespace Spacetide.UI.Views
             }
             var inventory = t == AppState.I.Tree ? _apps : _apps.ForMeasurement(t);
             _all = AppRow.Measure(inventory, t, out long measured);
+            if (IgnoredPaths.Current.Active) _all.RemoveAll(r => IgnoredPaths.Current.Hides(r.App.DiskFolder));
             int matched = _all.Count(r => r.Measured);
             int games = _all.Count(r => r.App.IsGame);
             string counted = games > 0 ? $"{_all.Count - games:N0} apps and {games:N0} games" : $"{_all.Count:N0} apps";
@@ -233,26 +226,32 @@ namespace Spacetide.UI.Views
                 ? counted + " on this Windows installation. Scan the drive to measure sizes on disk."
                 : counted + $". Measured {Format.Bytes(measured)} across {matched:N0} on {t.RootPath}";
             // bars compare every app with the largest one
-            long largest = Math.Max(1, _all.Max(r => r.Bytes));
+            long largest = _all.Count == 0 ? 1 : Math.Max(1, _all.Max(r => r.Bytes));
             foreach (var r in _all) r.Proportion = r.Bytes / (double)largest;
             ApplyFilter();
             _columns.ContentChanged();
             LoadIcons(_all);
         }
 
-        HeaderSort _sort;
         bool _syncing;
 
-        void Filter_Changed(object sender, RoutedEventArgs e)
+        void SortHeader_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_syncing) return;
-            if (ReferenceEquals(sender, SortSize)) _sort?.Set("size", true);
-            else if (ReferenceEquals(sender, SortName)) _sort?.Set("app", false);
-            else if (ReferenceEquals(sender, SortDate)) _sort?.Set("installed", true);
-            if (_ready) ApplyFilter();
+            var header = (GridViewColumnHeader)sender;
+            if (header.Role != GridViewColumnHeaderRole.Normal || header.Column == null || header.Column == ActionsColumn) return;
+            // WPF creates these headers from right to left.
+            header.TabIndex = ((GridView)List.View).Columns.IndexOf(header.Column);
+            header.Focusable = true;
         }
 
-        void Search_TextChanged(object sender, EventArgs e) => ApplyFilter();
+        void SortHeader_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key is not (Key.Space or Key.Enter) || Keyboard.Modifiers != ModifierKeys.None) return;
+            e.Handled = true;
+            if (!e.IsRepeat) ((GridViewColumnHeader)sender).RaiseEvent(new RoutedEventArgs(GridViewColumnHeader.ClickEvent));
+        }
+
+        void Filter_Changed(object sender, EventArgs e) => ApplyFilter();
 
         void Locations_Changed(object sender, EventArgs e)
         {
@@ -282,7 +281,7 @@ namespace Spacetide.UI.Views
 
         void ApplyFilter()
         {
-            if (!_ready || _syncing) return;
+            if (_sort == null || _syncing) return;
             string q = Search.Text.Trim();
             string kind = KindApps.IsChecked == true ? "Apps" : KindGames.IsChecked == true ? "Games"
                 : KindStore.IsChecked == true ? "Apps from the Microsoft Store" : null;
@@ -301,8 +300,8 @@ namespace Spacetide.UI.Views
             else if (KindStore.IsChecked == true) rows = rows.Where(r => r.App.IsStore && !r.App.IsGame);
             var filter = Search.ReadFilter();
             if (q.Length > 0) rows = rows.Where(r => filter.Matches(r.Name) || filter.Matches(r.App.Publisher));
-            bool d = _sort?.Descending ?? true;
-            switch (_sort?.Key ?? "size")
+            bool d = _sort.Descending;
+            switch (_sort.Key)
             {
                 case "app": rows = d ? rows.OrderByDescending(r => r.Name, StringComparer.CurrentCultureIgnoreCase) : rows.OrderBy(r => r.Name, StringComparer.CurrentCultureIgnoreCase); break;
                 case "version": rows = d ? rows.OrderByDescending(r => VersionKey(r.Version)) : rows.OrderBy(r => VersionKey(r.Version)); break;

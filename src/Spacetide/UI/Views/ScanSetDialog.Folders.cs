@@ -97,6 +97,19 @@ namespace Spacetide.UI.Views
         ItemsControl CreateFolderList()
         {
             var list = new ItemsControl { Style = SelectedItemsStyle };
+            list.ContextMenu = new ContextMenu();
+            list.ContextMenuOpening += (s, e) =>
+            {
+                if (!(e.OriginalSource is FrameworkElement { DataContext: FolderItem row })) { e.Handled = true; return; }
+                var menu = new ContextMenu();
+                PathCopy.AddIgnore(menu, () => new[] { row.Path }, () =>
+                {
+                    _chosen.Remove(row.Path);
+                    _folders.Remove(row);
+                    ShowSelection();
+                });
+                list.ContextMenu = menu;
+            };
             list.AddHandler(Button.ClickEvent, new RoutedEventHandler(RemoveFolder));
             list.PreviewMouseWheel += FolderListWheel;
             _area.Children.Add(list);

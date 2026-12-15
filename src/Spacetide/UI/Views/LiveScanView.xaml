@@ -10,8 +10,7 @@
                     Margin="12,0,0,0" ToolTip="Use this completed location in Explore and the other tools" />
             <TextBlock x:Name="State" DockPanel.Dock="Right" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="12,0,0,0" />
         </DockPanel>
-        <Grid Grid.Row="1">
-            <Grid.ColumnDefinitions><ColumnDefinition x:Name="ListPane" MinWidth="125" /><ColumnDefinition Width="Auto" /><ColumnDefinition x:Name="MapPane" MinWidth="110" /></Grid.ColumnDefinitions>
+        <c:SectionGrid Grid.Row="1" x:Name="Sections" Columns="True" Section="live-scan" FirstPercent="52" Labels="File list|Chart">
             <Border Style="{StaticResource Card}" Padding="0">
                     <ListView x:Name="Entries" SelectionMode="Single" MouseDoubleClick="Open_Click" KeyDown="List_KeyDown" SelectionChanged="Selected_Changed">
                         <ListView.ItemContainerStyle>
@@ -35,10 +34,7 @@
                         </GridView></ListView.View>
                     </ListView>
             </Border>
-            <GridSplitter Grid.Column="1" Width="{DynamicResource Divider.live-scan}" HorizontalAlignment="Stretch"
-                          ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" DragCompleted="Divider_DragCompleted" KeyUp="Divider_KeyUp"
-                          ToolTip="Resize the file list and chart" AutomationProperties.Name="Resize the file list and chart" />
-            <Border Grid.Column="2" Style="{StaticResource Card}" Padding="{DynamicResource ChartPadding}"><c:TreemapChart x:Name="Map" /></Border>
-        </Grid>
+            <Border Style="{StaticResource Card}" Padding="{DynamicResource ChartPadding}"><c:TreemapChart x:Name="Map" /></Border>
+        </c:SectionGrid>
     </Grid>
 </UserControl>

@@ -178,27 +178,43 @@ namespace Spacetide.Cli
             string file = Path.Combine(dir, "settings.ini");
             File.WriteAllText(file, "Theme=Light\r\nThemeChosen=True\r\n");
             var before = Settings.Read(file);
+            check(before.Icons == IconTheme.SpaceTide && before.SidebarIcons == SidebarColors.Neutral,
+                "existing settings keep the SpaceTide icons and neutral sidebar");
+            File.AppendAllText(file, "IconTheme=Unknown\r\nSidebarIcons=42\r\n");
+            var unknown = Settings.Read(file);
+            check(unknown.Icons == IconTheme.SpaceTide && unknown.SidebarIcons == SidebarColors.Neutral,
+                "unknown icon presets and colors fall back to the default style");
             string oldData = Environment.GetEnvironmentVariable("SPACETIDE_DATA");
             var s = Settings.Current;
             string wasDark = s.DarkTheme, wasLight = s.LightTheme;
             bool wasClassic = s.ClassicLayout, wasChosen = s.ThemeChosen;
             var wasMode = s.Theme;
+            var wasIcons = s.Icons;
+            var wasSidebar = s.SidebarIcons;
             Environment.SetEnvironmentVariable("SPACETIDE_DATA", dir);
             try
             {
                 s.ThemeChosen = true;
                 s.Theme = ThemeMode.Classic;
                 s.ClassicLayout = false;
+                s.Icons = IconTheme.Outline;
+                s.SidebarIcons = SidebarColors.Multicolor;
                 s.Save();
                 var themed = Settings.Read(file);
+                check(themed.Icons == IconTheme.Outline && themed.SidebarIcons == SidebarColors.Multicolor,
+                    "the icon preset and sidebar colors are saved independently");
                 check(themed.Theme == ThemeMode.Classic && themed.UseClassicLayout && !themed.ClassicLayout,
                     "Classic is remembered without changing the layout choice for other themes");
                 s.Theme = ThemeMode.Light;
                 s.ClassicLayout = true;
                 s.DarkTheme = "Midnight";
                 s.LightTheme = "Sepia";
+                s.Icons = IconTheme.Pixel;
+                s.SidebarIcons = SidebarColors.Accent;
                 s.Save();
                 var back = Settings.Read(file);
+                check(back.Icons == IconTheme.Pixel && back.SidebarIcons == SidebarColors.Accent,
+                    "switching the icon preset and color survives reopening");
                 check(!before.ClassicLayout && back.ClassicLayout, "Classic layout is off for old settings and saved independently of the palettes");
                 check(before.DarkTheme == "" && before.LightTheme == "" && back.DarkTheme == "Midnight" && back.LightTheme == "Sepia" &&
                       Theme.DarkName == "Midnight" && Theme.LightName == "Sepia",
@@ -207,6 +223,8 @@ namespace Spacetide.Cli
             finally
             {
                 s.Theme = wasMode;
+                s.Icons = wasIcons;
+                s.SidebarIcons = wasSidebar;
                 s.ThemeChosen = wasChosen;
                 s.ClassicLayout = wasClassic;
                 s.DarkTheme = wasDark;

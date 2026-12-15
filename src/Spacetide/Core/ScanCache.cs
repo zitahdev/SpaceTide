@@ -473,6 +473,7 @@ namespace Spacetide.Core
         {
             // nothing of SpaceTide's own goes on a drive while its deleted files are looked for (AppData.HoldWrites)
             if (t.LiveSession != null || AppData.WritesHeld) return;
+            t = t.FullIndex;
             SaveFile(t, FileFor(t.Target));
             // Only persist a component's full namespace if the user selected that whole drive.
             if (t.RefreshDrives != null && t.Version == t.RefreshDrivesVersion)
@@ -747,7 +748,9 @@ namespace Spacetide.Core
             }
         }
 
-        public static FileTree Load(string file, int recentDays)
+        public static FileTree Load(string file, int recentDays) => IgnoredPaths.Current.Apply(LoadIndex(file, recentDays));
+
+        static FileTree LoadIndex(string file, int recentDays)
         {
             using (var input = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete, CopyBytes, FileOptions.SequentialScan))
             using (var fs = OpenCache(input))

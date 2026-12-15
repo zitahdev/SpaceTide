@@ -15,7 +15,7 @@ namespace Spacetide.Core.Copy
             FILE_WRITE_ATTRIBUTES = 0x100, DELETE = 0x10000, SYNCHRONIZE = 0x100000, FILE_LIST_DIRECTORY = 0x1,
             FILE_ADD_FILE = 0x2, FILE_ADD_SUBDIRECTORY = 0x4, FILE_TRAVERSE = 0x20;
         // ---- what to do when the name is taken ----
-        internal const uint FILE_OPEN = 1, FILE_CREATE = 2, FILE_OPEN_IF = 3, FILE_OVERWRITE_IF = 5;
+        internal const uint FILE_OPEN = 1, FILE_CREATE = 2, FILE_OPEN_IF = 3;
         // ---- options ----
         internal const uint FILE_DIRECTORY_FILE = 0x1, FILE_SEQUENTIAL_ONLY = 0x4, FILE_NO_INTERMEDIATE_BUFFERING = 0x8,
             FILE_SYNCHRONOUS_IO_NONALERT = 0x20, FILE_NON_DIRECTORY_FILE = 0x40, FILE_OPEN_FOR_BACKUP_INTENT = 0x4000,

@@ -58,7 +58,8 @@ namespace Spacetide.UI.Views
         {
             _window = window; _tree = tree; _nodes = nodes;
             InitializeComponent();
-            PathCopy.Attach<Row>(Results, row => row.Path);
+            Pages.Turn += direction => { _page += direction; ShowPage(); };
+            PathCopy.Attach<Row>(Results, row => row.Path, ignored: () => Apply(false));
             HeaderHost.Content = Dialogs.Header(window.Title, window.Close);
             Location.Text = nodes.Length == 1 ? tree.GetPath(nodes[0]) : $"{nodes.Length:N0} selected items";
             Location.ToolTip = Location.Text;
@@ -122,7 +123,7 @@ namespace Spacetide.UI.Views
             _matches = null; _report = null; Results.ItemsSource = null;
             Count.Text = ""; Pages.Visibility = Visibility.Collapsed; DetailPane.Visibility = Visibility.Hidden;
             Status.Text = "Reading permissions…"; Message.Text = "";
-            Save.IsEnabled = Inspect.IsEnabled = Previous.IsEnabled = Next.IsEnabled = false;
+            Save.IsEnabled = Inspect.IsEnabled = Pages.IsEnabled = false;
             Stop.Visibility = Visibility.Visible;
             timer.Start();
             try
@@ -181,7 +182,7 @@ namespace Spacetide.UI.Views
             _filter = current;
             int previousPage = preservePosition ? _page : 0;
             int selectedNode = preservePosition && Results.SelectedItem is Row selectedRow ? selectedRow.Node : -1;
-            _matches = null; Save.IsEnabled = Inspect.IsEnabled = Previous.IsEnabled = Next.IsEnabled = false;
+            _matches = null; Save.IsEnabled = Inspect.IsEnabled = Pages.IsEnabled = false;
             var f = new PermissionReport.Filter
             {
                 OwnerFilter = OwnerSearch.ReadFilter(), AccountFilter = Account.ReadFilter(),
@@ -259,15 +260,12 @@ namespace Spacetide.UI.Views
             Results.ItemsSource = rows;
             if (rows.Length > 0) { Results.SelectedIndex = 0; Results.ScrollIntoView(rows[0]); }
             Count.Text = total.ToString("N0");
-            Pages.Visibility = total > PageSize ? Visibility.Visible : Visibility.Collapsed;
-            Previous.IsEnabled = start > 0; Next.IsEnabled = start + rows.Length < total;
+            Pages.IsEnabled = true;
+            Pages.Update(start, PageSize, total);
             Save.IsEnabled = total > 0 && _export == null;
-            Status.Text = total > PageSize ? $"{start + 1:N0}–{start + rows.Length:N0} of {total:N0} matching items" :
-                total == _report.Items.Length ? $"Permissions read at {_readAt:t}" : $"{total:N0} of {_report.Items.Length:N0} items match";
+            Status.Text = total == _report.Items.Length ? $"Permissions read at {_readAt:t}" : $"{total:N0} of {_report.Items.Length:N0} items match";
             Message.Text = total == 0 ? "No items match these filters." : "";
         }
-        void Previous_Click(object sender, RoutedEventArgs e) { _page--; ShowPage(); }
-        void Next_Click(object sender, RoutedEventArgs e) { _page++; ShowPage(); }
         void Selection_Changed(object sender, SelectionChangedEventArgs e)
         {
             if (DetailPane == null) return;

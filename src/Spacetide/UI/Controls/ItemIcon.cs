@@ -24,6 +24,10 @@ namespace Spacetide.UI.Controls
         static readonly ItemSymbol Folder = new ItemSymbol("ItemFolder", "FolderIcon");
         static readonly ItemSymbol Metadata = new ItemSymbol("ItemFolder", "MetaIcon");
         static readonly ItemSymbol Link = new ItemSymbol("ItemLink", "Text2");
+        internal static readonly ItemSymbol HardLink = new ItemSymbol("ItemLink", "Accent");
+        internal static readonly ItemSymbol SharedName = Link;
+        internal static readonly ItemSymbol FreeSpace = new ItemSymbol("ItemDrive", "Success");
+        internal static readonly ItemSymbol Unaccounted = new ItemSymbol("ItemDrive", "Warning");
         static readonly ItemSymbol Denied = new ItemSymbol("ItemAlert", "Warning");
         /// <summary>Every match of a search, taken as one.</summary>
         internal static readonly ItemSymbol Results = new ItemSymbol("IcSearch", "Accent");

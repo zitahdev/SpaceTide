@@ -12,6 +12,31 @@ namespace Spacetide.Core
         /// <summary>The scan itself: this, or the scan this is a view of.</summary>
         public FileTree Source => FilteredFrom ?? this;
 
+        // The cache and journal always use the complete index. Explore may apply its own
+        // optional filters on top of the shared results without bringing ignored entries back.
+        internal IgnoredPaths AppliedIgnores { get; private set; }
+        FileTree _fullIndex;
+        internal FileTree FullIndex => _fullIndex ?? this;
+
+        internal FileTree WithoutIgnored(bool[] hide, IgnoredPaths rules)
+        {
+            var view = WithHidden(hide);
+            view.FilteredFrom = null;
+            view._fullIndex = this;
+            view.AppliedIgnores = rules;
+            view.LiveSession = LiveSession;
+            view.SavedInOlderFormat = SavedInOlderFormat;
+            view.Mft = Mft;
+            view.JournalId = JournalId;
+            view.JournalUsn = JournalUsn;
+            view.RefreshNote = RefreshNote;
+            view.RefreshFolders = RefreshFolders;
+            view.LastRefreshElapsed = LastRefreshElapsed;
+            view.RefreshDrives = RefreshDrives;
+            if (Version == RefreshDrivesVersion) view.RefreshDrivesVersion = view.Version;
+            return view;
+        }
+
         /// <summary>Files the filters hide in this view, and their size (0 for a scan itself).</summary>
         public int FilteredFiles { get; private set; }
         public long FilteredBytes { get; private set; }

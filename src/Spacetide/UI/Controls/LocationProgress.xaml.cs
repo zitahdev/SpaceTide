@@ -12,8 +12,9 @@ namespace Spacetide.UI.Controls
     // Leave space for results and navigation on the minimum-height window.
     public sealed class ProgressListHeight : IValueConverter
     {
+        internal static double ForHeight(double height) => Math.Max(74, Math.Min(176, (height - 420) * 0.36));
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture) =>
-            value is double height ? Math.Max(74, Math.Min(176, (height - 420) * 0.36)) : 100;
+            value is double height ? ForHeight(height) : 100;
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
     }
 

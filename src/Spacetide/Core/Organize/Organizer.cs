@@ -22,6 +22,15 @@ namespace Spacetide.Core.Organize
         public string Subfolders = "";
         /// <summary>Keep each file's folders below the files' common folder (archive to another drive).</summary>
         public bool KeepStructure;
+
+        internal static string Pattern(string sort, string custom) => sort switch
+        {
+            "kind" => "{kind}",
+            "year" => "{date:yyyy}",
+            "month" => @"{date:yyyy}\{date:MM}",
+            "custom" => custom,
+            _ => ""
+        };
     }
 
     /// <summary>A file to move, as the scan knows it.</summary>
@@ -36,6 +45,21 @@ namespace Spacetide.Core.Organize
         public int Node = -1;            // in the scan (for the screen only: nothing is done by node)
         public string Name => System.IO.Path.GetFileName(Path);
         public string Dir => System.IO.Path.GetDirectoryName(Path) ?? "";
+
+        /// <summary>A file of the scan, as the organize tools see it.</summary>
+        internal static Source FromNode(FileTree t, int n) => new Source
+        {
+            Path = t.GetPath(n),
+            Size = t.Size[n],
+            Modified = t.Modified[n],
+            FileId = t.IdentityOf(n),
+            Kind = FileTypes.Of(t, n),
+            CloudOnly = t.Has(n, NodeFlags.Offline),
+            Reparse = t.Has(n, NodeFlags.Reparse),
+            HiddenSystem = t.Has(n, NodeFlags.Hidden) && t.Has(n, NodeFlags.System),
+            Folder = t.IsDir(n),
+            Node = n,
+        };
     }
 
     public enum StepStatus { Ready, Unchanged, Clash, Invalid, Protected, Skipped, Done, Failed }
@@ -80,6 +104,12 @@ namespace Spacetide.Core.Organize
         /// <summary>The last moment a DateTime holds (the end of the year 9999), as a file's time.  A damaged time beyond
         /// it is no date, as one of zero is: converting it stopped the whole preview for every file.</summary>
         internal const long LastFileTime = 2650467743999999999;
+
+        // A near-zero FILETIME can fall on 31 December 1600 in local time. Don't turn
+        // Windows' epoch day into a new name. Keep the raw timestamps for identity checks.
+        internal static bool HasFileDate(long time) => time >= TimeSpan.TicksPerDay && time <= LastFileTime;
+        internal const string MissingModified = "Missing date modified";
+        internal const string MissingCreated = "Missing date created";
 
         /// <summary>The questions a plan asks of the disk.</summary>
         public sealed class World
@@ -288,20 +318,29 @@ namespace Spacetide.Core.Organize
         const string CloudNote = "it is only in the cloud: what it says of itself is not read, as that would download it";
 
         /// <summary>The reason is one <see cref="NotSaid"/> gives: the file does not say what a rule asks, or is only in the cloud.</summary>
-        internal static bool IsNotSaid(string note) => note != null && (note.StartsWith("it does not say ", StringComparison.Ordinal) || note == CloudNote);
+        internal static bool IsNotSaid(string note) => note != null && (note.StartsWith("it does not say ", StringComparison.Ordinal) ||
+            note == CloudNote || note == MissingModified || note == MissingCreated);
 
         /// <summary>Formats a local DateTime for common numeric formats directly into <paramref name="dst"/> with zero
         /// string allocations; returns -1 for any custom format that needs .NET's formatter.</summary>
         internal static int FormatDateFast(DateTime when, string format, char[] dst, int at)
         {
-            if (string.IsNullOrEmpty(format) || format == "yyyy-MM-dd")
+            bool withTime = format == "yyyy-MM-dd HH.mm.ss";
+            if (string.IsNullOrEmpty(format) || format == "yyyy-MM-dd" || withTime)
             {
                 WriteDigits(dst, at, when.Year, 4);
                 dst[at + 4] = '-';
                 WriteDigits(dst, at + 5, when.Month, 2);
                 dst[at + 7] = '-';
                 WriteDigits(dst, at + 8, when.Day, 2);
-                return 10;
+                if (!withTime) return 10;
+                dst[at + 10] = ' ';
+                WriteDigits(dst, at + 11, when.Hour, 2);
+                dst[at + 13] = '.';
+                WriteDigits(dst, at + 14, when.Minute, 2);
+                dst[at + 16] = '.';
+                WriteDigits(dst, at + 17, when.Second, 2);
+                return 19;
             }
             if (format == "yyyy") { WriteDigits(dst, at, when.Year, 4); return 4; }
             if (format == "MM") { WriteDigits(dst, at, when.Month, 2); return 2; }
@@ -334,15 +373,21 @@ namespace Spacetide.Core.Organize
 
         internal sealed class CompiledTemplate
         {
-            internal enum PartKind : byte { Literal, Name, Ext, Number, Date, Folder, Kind, Taken, Camera, Artist, Title, Album, Track }
+            internal enum PartKind : byte
+            {
+                Literal, Name, Original, Ext, Number, FolderNumber, Date, Created, Folder, Kind, Size,
+                Taken, TakenOrModified, Camera, Artist, Title, Album, Track
+            }
             internal struct Part
             {
                 public PartKind Kind;
                 public string Text; // literal text or date format
+                public string Token; // spelling in the editor, including short forms in older presets
                 public int Digits;  // explicit digits for Number/Track (0 = default)
             }
 
             readonly Part[] _parts;
+            internal IReadOnlyList<Part> Parts => _parts;
             public readonly string CompileError;
 
             CompiledTemplate(Part[] parts, string error)
@@ -375,24 +420,42 @@ namespace Spacetide.Core.Organize
                     int colon = token.IndexOf(':');
                     if (colon >= 0) { arg = token.Substring(colon + 1); token = token.Substring(0, colon); }
                     string key = token.Trim().ToLowerInvariant();
+                    // Rename's picker spells out the fields. Existing templates keep their short names.
+                    if (allowTags) key = key switch
+                    {
+                        "date modified" => "date", "date created" => "created", "date taken" => "taken",
+                        "number" => "n", "file type" => "kind", "extension" => "ext",
+                        "camera model" => "camera", "track number" => "track",
+                        _ => key
+                    };
                     if (!allowTags && Array.IndexOf(TagNames, key) >= 0)
                         return new CompiledTemplate(null, "{" + key + "} is for the Rename page, which reads what each file says of itself");
                     switch (key)
                     {
                         case "name": parts.Add(new Part { Kind = PartKind.Name }); break;
+                        case "original name" when allowTags: parts.Add(new Part { Kind = PartKind.Original }); break;
+                        case "size bytes" when allowTags: parts.Add(new Part { Kind = PartKind.Size }); break;
                         case "ext": parts.Add(new Part { Kind = PartKind.Ext }); break;
                         case "n":
+                        case "folder number" when allowTags:
                             int d = 0;
                             if (arg != null && (!int.TryParse(arg, out d) || d < 1 || d > 9))
-                                return new CompiledTemplate(null, "{n:...} takes a number of digits from 1 to 9");
-                            parts.Add(new Part { Kind = PartKind.Number, Digits = d });
+                                return new CompiledTemplate(null, "{" + token + ":...} takes a number of digits from 1 to 9");
+                            parts.Add(new Part { Kind = key == "n" ? PartKind.Number : PartKind.FolderNumber, Digits = d });
                             break;
                         case "date":
+                        case "created" when allowTags:
+                        case "date taken or modified" when allowTags:
                         case "taken":
                             string fmt = string.IsNullOrEmpty(arg) ? "yyyy-MM-dd" : arg;
                             try { DateTime.MinValue.ToString(fmt, CultureInfo.InvariantCulture); }
-                            catch (FormatException) { return new CompiledTemplate(null, "{" + key + ":...} has a date format .NET does not understand"); }
-                            parts.Add(new Part { Kind = key == "date" ? PartKind.Date : PartKind.Taken, Text = fmt });
+                            catch (FormatException) { return new CompiledTemplate(null, "{" + token + ":...} has a date format .NET does not understand"); }
+                            var date = key switch
+                            {
+                                "date" => PartKind.Date, "created" => PartKind.Created, "taken" => PartKind.Taken,
+                                _ => PartKind.TakenOrModified
+                            };
+                            parts.Add(new Part { Kind = date, Text = fmt });
                             break;
                         case "folder": parts.Add(new Part { Kind = PartKind.Folder }); break;
                         case "kind": parts.Add(new Part { Kind = PartKind.Kind }); break;
@@ -403,11 +466,18 @@ namespace Spacetide.Core.Organize
                         case "track":
                             int td = 2;
                             if (arg != null && (!int.TryParse(arg, out td) || td < 1 || td > 9))
-                                return new CompiledTemplate(null, "{track:...} takes a number of digits from 1 to 9");
+                                return new CompiledTemplate(null, "{" + token + ":...} takes a number of digits from 1 to 9");
                             parts.Add(new Part { Kind = PartKind.Track, Digits = td });
                             break;
                         default:
-                            return new CompiledTemplate(null, "{" + token + "} is not a placeholder (use {name} {n} {date} {folder} {kind} {ext}" + (allowTags ? " {taken} {camera} {artist} {title} {album} {track}" : "") + ")");
+                            return new CompiledTemplate(null, allowTags ? "unknown variable {" + token + "}. Try {name}, {number}, {date modified}, {folder} or {artist}. See Insert variable for all choices" :
+                                "{" + token + "} is not a placeholder (use {name} {n} {date} {folder} {kind} {ext})");
+                    }
+                    if (allowTags)
+                    {
+                        var part = parts[parts.Count - 1];
+                        part.Token = token;
+                        parts[parts.Count - 1] = part;
                     }
                     i = end;
                 }
@@ -453,15 +523,18 @@ namespace Spacetide.Core.Organize
                 for (int i = n - 1; i >= 0; i--) buf[len++] = tmp[i];
             }
 
-            public unsafe string Expand(char[] stemBuf, int stemLen, string ext, long modified, string folder, FileCategory kind, int number, int digits, FileTags tags, out string error)
+            // Rename can write straight into its other work buffer and keep applying rules.
+            internal int Write(ref char[] buf, char[] stemBuf, int stemLen, string ext, long modified, string folder, FileCategory kind, int number, int digits, FileTags tags, out string error,
+                long created = 0, Action<int, string> showPart = null, string original = null, int originalLength = 0,
+                int folderNumber = 0, int folderDigits = 0, long size = -1)
             {
-                if (CompileError != null) { error = CompileError; return null; }
+                if (CompileError != null) { error = CompileError; return 0; }
                 error = null;
-                var buf = _scratch ?? (_scratch = new char[256]);
                 int len = 0;
                 for (int i = 0; i < _parts.Length; i++)
                 {
                     var p = _parts[i];
+                    int start = len;
                     switch (p.Kind)
                     {
                         case PartKind.Literal:
@@ -471,6 +544,15 @@ namespace Spacetide.Core.Organize
                             break;
                         case PartKind.Name:
                             AppendSanitized(ref buf, ref len, stemBuf, 0, stemLen);
+                            break;
+                        case PartKind.Original:
+                            if (len + originalLength > buf.Length) Array.Resize(ref buf, Math.Max(buf.Length * 2, len + originalLength));
+                            original.CopyTo(0, buf, len, originalLength);
+                            len += originalLength;
+                            break;
+                        case PartKind.Size:
+                            if (size < 0) { error = "it does not say its file size"; return 0; }
+                            AppendSanitized(ref buf, ref len, size.ToString(CultureInfo.InvariantCulture));
                             break;
                         case PartKind.Ext:
                             if (!string.IsNullOrEmpty(ext))
@@ -483,9 +565,26 @@ namespace Spacetide.Core.Organize
                         case PartKind.Number:
                             AppendNumber(ref buf, ref len, number, p.Digits > 0 ? p.Digits : digits);
                             break;
+                        case PartKind.FolderNumber:
+                            AppendNumber(ref buf, ref len, folderNumber, p.Digits > 0 ? p.Digits : folderDigits);
+                            break;
                         case PartKind.Date:
+                        case PartKind.Created:
+                        case PartKind.TakenOrModified:
+                        case PartKind.Taken:
                         {
-                            var when = modified > 0 && modified <= LastFileTime ? DateTime.FromFileTimeUtc(modified).ToLocalTime() : DateTime.MinValue;
+                            long time = p.Kind == PartKind.Created ? created : modified;
+                            if (p.Kind == PartKind.Taken || p.Kind == PartKind.TakenOrModified)
+                            {
+                                if (tags.Taken != 0) time = tags.Taken;
+                                else if (p.Kind == PartKind.Taken) { error = NotSaid(tags, "when it was taken"); return 0; }
+                            }
+                            if (tags != null && !HasFileDate(time))
+                            {
+                                error = p.Kind == PartKind.Created ? MissingCreated : MissingModified;
+                                return 0;
+                            }
+                            var when = time > 0 && time <= LastFileTime ? DateTime.FromFileTimeUtc(time).ToLocalTime() : DateTime.MinValue;
                             if (len + 32 > buf.Length) Array.Resize(ref buf, Math.Max(buf.Length * 2, len + 32));
                             int wrote = FormatDateFast(when, p.Text, buf, len);
                             if (wrote >= 0) len += wrote;
@@ -498,40 +597,30 @@ namespace Spacetide.Core.Organize
                         case PartKind.Kind:
                             AppendSanitized(ref buf, ref len, FileTypes.ShortName(kind));
                             break;
-                        case PartKind.Taken:
-                        {
-                            if (tags.Taken == 0) { error = NotSaid(tags, "when it was taken"); return null; }
-                            var when = DateTime.FromFileTimeUtc(tags.Taken).ToLocalTime();
-                            if (len + 32 > buf.Length) Array.Resize(ref buf, Math.Max(buf.Length * 2, len + 32));
-                            int wrote = FormatDateFast(when, p.Text, buf, len);
-                            if (wrote >= 0) len += wrote;
-                            else AppendSanitized(ref buf, ref len, when.ToString(p.Text, CultureInfo.InvariantCulture));
-                            break;
-                        }
                         case PartKind.Camera:
-                            if (tags.Camera == null) { error = NotSaid(tags, "the camera it was taken with"); return null; }
+                            if (tags.Camera == null) { error = NotSaid(tags, "the camera it was taken with"); return 0; }
                             AppendSanitized(ref buf, ref len, tags.Camera);
                             break;
                         case PartKind.Artist:
-                            if (tags.Artist == null) { error = NotSaid(tags, "its artist"); return null; }
+                            if (tags.Artist == null) { error = NotSaid(tags, "its artist"); return 0; }
                             AppendSanitized(ref buf, ref len, tags.Artist);
                             break;
                         case PartKind.Title:
-                            if (tags.Title == null) { error = NotSaid(tags, "its title"); return null; }
+                            if (tags.Title == null) { error = NotSaid(tags, "its title"); return 0; }
                             AppendSanitized(ref buf, ref len, tags.Title);
                             break;
                         case PartKind.Album:
-                            if (tags.Album == null) { error = NotSaid(tags, "its album"); return null; }
+                            if (tags.Album == null) { error = NotSaid(tags, "its album"); return 0; }
                             AppendSanitized(ref buf, ref len, tags.Album);
                             break;
                         case PartKind.Track:
-                            if (tags.Track == 0) { error = NotSaid(tags, "its track"); return null; }
+                            if (tags.Track == 0) { error = NotSaid(tags, "its track"); return 0; }
                             AppendNumber(ref buf, ref len, tags.Track, p.Digits);
                             break;
                     }
+                    if (showPart != null && p.Kind != PartKind.Literal) showPart(i, new string(buf, start, len - start));
                 }
-                if (buf.Length <= 4096) _scratch = buf;
-                return new string(buf, 0, len);
+                return len;
             }
 
             public string Expand(Source s, int number, int digits, out string error)
@@ -547,7 +636,10 @@ namespace Spacetide.Core.Organize
                 while (dEnd > 0 && dir[dEnd - 1] == '\\') dEnd--;
                 int dSlash = dEnd > 0 ? dir.LastIndexOf('\\', dEnd - 1) : -1;
                 string folder = dEnd == 0 ? "" : dSlash < 0 ? dir.Substring(0, dEnd) : dir.Substring(dSlash + 1, dEnd - dSlash - 1);
-                return Expand(tmp, stemLen, ext, s.Modified, folder, s.Kind, number, digits, null, out error);
+                var buf = _scratch ?? (_scratch = new char[256]);
+                int len = Write(ref buf, tmp, stemLen, ext, s.Modified, folder, s.Kind, number, digits, null, out error);
+                if (buf.Length <= 4096) _scratch = buf;
+                return error == null ? new string(buf, 0, len) : null;
             }
 
             [ThreadStatic] static char[] _stemScratch;
@@ -622,6 +714,12 @@ namespace Spacetide.Core.Organize
 
         /// <summary>The same names, in new folders: another folder (or drive), sub folders made from a template, or both.</summary>
         public static Plan Move(IList<Source> sources, MoveRule move, ClashMode clash, World world)
+            => Move(sources, move, clash, world, 0, sources.Count,
+                move.KeepStructure ? CommonFolder(sources.Select(s => s.Dir)) : null);
+
+        // Subfolder numbering and the common parent belong to the whole queue, even when planned in groups.
+        internal static Plan Move(IList<Source> sources, MoveRule move, ClashMode clash, World world,
+            int offset, int total, string common)
         {
             var plan = new Plan();
             string dest = (move.Destination ?? "").Trim().Replace('/', '\\').TrimEnd('\\');
@@ -659,9 +757,8 @@ namespace Spacetide.Core.Organize
                     return plan;
                 }
             }
-            string common = move.KeepStructure ? CommonFolder(sources.Select(s => s.Dir)) : null;
             // {n} in the folders to sort into: the file's place in the list, with digits enough for all
-            int digits = Math.Max(1, sources.Count.ToString(CultureInfo.InvariantCulture).Length);
+            int digits = Math.Max(1, total.ToString(CultureInfo.InvariantCulture).Length);
             string subTemplate = string.IsNullOrWhiteSpace(move.Subfolders) ? null : move.Subfolders.Trim().Replace('/', '\\').Trim('\\');
             var compiledSub = subTemplate != null ? CompiledTemplate.Compile(subTemplate, allowTags: false) : null;
             var protectedDirs = new ConcurrentDictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -685,7 +782,7 @@ namespace Spacetide.Core.Organize
                 }
                 if (compiledSub != null)
                 {
-                    string sub = compiledSub.Expand(s, i + 1, digits, out string error);
+                    string sub = compiledSub.Expand(s, offset + i + 1, digits, out string error);
                     if (error != null)
                     {
                         errors[i] = error;
@@ -708,6 +805,7 @@ namespace Spacetide.Core.Organize
                     if (sub.Length > 0) dir = System.IO.Path.Combine(dir, sub);
                 }
                 step.To = System.IO.Path.Combine(dir, s.Name);
+                if (IgnoredPaths.Current.Hides(step.To)) { step.Status = StepStatus.Protected; step.Note = IgnoredPaths.Reason; return; }
 
                 if (!string.Equals(dir, sDir, StringComparison.OrdinalIgnoreCase))
                 {
@@ -996,7 +1094,7 @@ namespace Spacetide.Core.Organize
                 for (; k < 10000 && found == null; k++)
                 {
                     string candidate = System.IO.Path.Combine(dir, stem + " (" + k + ")" + ext);
-                    if (Free(candidate) && !leaving.Contains(candidate)) found = candidate;
+                    if (!IgnoredPaths.Current.Hides(candidate) && Free(candidate) && !leaving.Contains(candidate)) found = candidate;
                 }
                 nextNumber[st.To] = k;
                 if (found == null || BadName(System.IO.Path.GetFileName(found)) != null)
@@ -1052,6 +1150,7 @@ namespace Spacetide.Core.Organize
             {
                 ct.ThrowIfCancellationRequested();
                 string dir = stack.Pop();
+                if (IgnoredPaths.Current.Hides(dir)) continue;
                 var entries = Rename.FolderListing.List(dir.Length == 2 && dir[1] == ':' ? dir + "\\" : dir);
                 if (entries == null) continue;
                 try
@@ -1060,6 +1159,7 @@ namespace Spacetide.Core.Organize
                     {
                         var a = (FileAttributes)e.Attributes;
                         string path = dir + "\\" + e.Name;
+                        if (IgnoredPaths.Current.Hides(path)) continue;
                         if ((a & FileAttributes.Directory) != 0)
                         {
                             if (subfolders && (a & FileAttributes.ReparsePoint) == 0 && (a & hiddenSystem) != hiddenSystem) stack.Push(path);
@@ -1070,7 +1170,7 @@ namespace Spacetide.Core.Organize
                         {
                             if (q.Problem != null || (q.HasRegexSize && !q.SizeMatches(e.Size)) || !q.Regex.IsMatch(e.Name)) continue;
                         }
-                        else if (!q.IsEmpty && !NameSearch.Matches(e.Name.ToCharArray(), 0, e.Name.Length, q, e.Size, e.Modified, dir)) continue;
+                        else if (!q.IsEmpty && !NameSearch.Matches(e.Name, q, e.Size, e.Modified, dir, folder: false)) continue;
                         if (list.Count >= max)
                         {
                             more = true;

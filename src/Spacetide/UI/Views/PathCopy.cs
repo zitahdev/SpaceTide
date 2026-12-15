@@ -9,7 +9,7 @@ using System.Windows.Input;
 
 namespace Spacetide.UI.Views
 {
-    // Resolve only the selected rows, and only when a copy command runs.
+    // Resolve only the selected rows, and only when a path command runs.
     internal static class PathCopy
     {
         internal enum Form { Full, Quoted, Name, Parent }
@@ -65,7 +65,7 @@ namespace Spacetide.UI.Views
         }
 
         internal static MenuItem Add(ContextMenu menu, FrameworkElement owner, Func<IEnumerable<string>> paths,
-            string label = "Copy path", bool shortcuts = true)
+            string label = "Copy path", bool shortcuts = true, Action ignored = null, bool canIgnore = true)
         {
             var copy = new MenuItem { Header = label, Icon = V.Icon("IcCopy", 14, V.Res("Text2")) };
             if (shortcuts) copy.InputGestureText = "Ctrl+C";
@@ -83,16 +83,27 @@ namespace Spacetide.UI.Views
             AddForm("Names only", Form.Name);
             AddForm("Containing folders", Form.Parent);
             menu.Items.Add(formats);
+            if (canIgnore) AddIgnore(menu, paths, ignored);
             return copy;
         }
 
-        internal static void Attach<T>(ListBox list, Func<T, string> path, Action remove = null)
+        internal static void AddIgnore(ContextMenu menu, Func<IEnumerable<string>> paths, Action ignored = null, string title = "Add to ignore list")
+        {
+            var item = new MenuItem { Header = title, Icon = V.Icon("IcShield", 14, V.Res("Text2")) };
+            item.Click += (s, e) =>
+            {
+                if (Application.Current.MainWindow is MainWindow main && main.Ignore(paths())) ignored?.Invoke();
+            };
+            menu.Items.Add(item);
+        }
+
+        internal static void Attach<T>(ListBox list, Func<T, string> path, Action remove = null, Action ignored = null)
         {
             IEnumerable<string> Paths() => list.SelectedItems.OfType<T>().Select(path);
             Keys(list, Paths);
             var menu = list.ContextMenu = new ContextMenu();
             if (remove != null) menu.Items.Add(ToolList.RemoveItem(remove));
-            var copy = Add(menu, list, Paths);
+            var copy = Add(menu, list, Paths, ignored: ignored);
             list.ContextMenuOpening += (s, e) =>
             {
                 if (e.Handled || !ToolList.PickRowAt(list, e) || remove == null && !Paths().Any(p => !string.IsNullOrEmpty(p)))

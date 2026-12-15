@@ -77,9 +77,9 @@ namespace Spacetide.UI.Controls
             // the list opens over the button for want of room under it.  Room inside the popup's content, not a margin
             // on it: WPF puts that content's own box at the button, its margin left out.  (The 10 on the right is the
             // shadow's.)
-            _popup = new Popup
+            _popup = new MenuPopup
             {
-                PlacementTarget = _face, Placement = PlacementMode.Bottom, StaysOpen = false, AllowsTransparency = true,
+                PlacementTarget = _face, StaysOpen = false, AllowsTransparency = true,
                 Child = new Border { Padding = new Thickness(0, ButtonMenu.Gap, 10, ButtonMenu.Gap),
                     Child = new Grid { UseLayoutRounding = true, Children = { shadow, card } } },
             };

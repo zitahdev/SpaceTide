@@ -46,24 +46,20 @@ namespace Spacetide.Core.Copy
             bool replace = false;
             if (GetFileAttributesW(to) != uint.MaxValue)
             {
-                var clash = _plan.Clash;
-                if (clash == CopyClash.ReplaceOlder)
-                {
-                    long there;
-                    try { there = File.GetLastWriteTimeUtc(to).ToFileTimeUtc(); } catch (Exception) { there = long.MaxValue; }
-                    clash = there < part.Modified[i] ? CopyClash.Replace : CopyClash.Skip;
-                }
+                var clash = ClashFor(part, i);
                 if (clash == CopyClash.Skip) { part.Result[i] = CopyPlan.Skipped; w.Skipped++; w.Bytes += size; return; }
-                if (clash == CopyClash.Replace)
+                if (clash != CopyClash.KeepBoth)
                 {
                     write = Organize.Organizer.Long(CopyPlan.Join(_plan.To[d], TempName()));
                     replace = true;
                 }
                 else
                 {
-                    Organize.Organizer.Split(final, out string stem, out string ext);
-                    for (int n = 2; GetFileAttributesW(write) != uint.MaxValue; n++)
-                        write = Organize.Organizer.Long(CopyPlan.Join(_plan.To[d], stem + " (" + n + ")" + ext));
+                    foreach (string next in Numbered(d, final))
+                    {
+                        write = Organize.Organizer.Long(CopyPlan.Join(_plan.To[d], next));
+                        if (GetFileAttributesW(write) == uint.MaxValue) break;
+                    }
                 }
             }
 
@@ -82,9 +78,10 @@ namespace Spacetide.Core.Copy
                 if (!CopyFileExW(from, write, progress, IntPtr.Zero, ref cancel, FailIfExists))
                 {
                     int error = Marshal.GetLastWin32Error();
-                    if (_ct.IsCancellationRequested) { why = Stopped; made = true; return; }
+                    // A failed create does not establish ownership of the destination. CopyFileEx
+                    // removes its partial file on PROGRESS_CANCEL.
+                    if (_ct.IsCancellationRequested) { why = Stopped; return; }
                     why = "It could not be copied: " + new Win32Exception(error).Message;
-                    made = error != 80 && error != 183;      // (not "it exists": then the file there is not ours)
                     return;
                 }
                 made = true;
@@ -98,16 +95,33 @@ namespace Spacetide.Core.Copy
                     }
                     w.Checked += size;
                 }
-                // Windows' copy carries the date a file was changed, and makes the date it was created anew
-                if (Create(IntPtr.Zero, NtPath(write), FILE_WRITE_ATTRIBUTES | SYNCHRONIZE, Native.FILE_SHARE_ALL, FILE_OPEN,
-                        FILE_SYNCHRONOUS_IO_NONALERT | FILE_OPEN_REPARSE_POINT, 0, 0, out IntPtr h) == 0)
+                // Flushing needs write access to the data. Windows has already applied the
+                // read-only attribute, so lift it on the new copy just until the flush succeeds.
+                bool flush = _o.Move && _volume == IntPtr.Zero;
+                uint attrs = flush ? GetFileAttributesW(write) : 0;
+                bool restore = attrs != uint.MaxValue && (attrs & Native.FILE_ATTRIBUTE_READONLY) != 0;
+                if (restore && !SetFileAttributesW(write, attrs & ~Native.FILE_ATTRIBUTE_READONLY))
+                { why = new Win32Exception(Marshal.GetLastWin32Error()).Message; return; }
+                int status = Create(IntPtr.Zero, NtPath(write), FILE_WRITE_ATTRIBUTES | SYNCHRONIZE | (flush ? FILE_WRITE_DATA : 0),
+                    Native.FILE_SHARE_ALL, FILE_OPEN, FILE_SYNCHRONOUS_IO_NONALERT | FILE_OPEN_REPARSE_POINT, 0, 0, out IntPtr h);
+                if (status == 0)
                 {
                     if (SetBasic(h, part.Created[i], part.Modified[i], 0) != 0) w.DatesLeft++;
-                    if (_o.Move) Flush(h, dataOnly: false);
+                    if (flush) why = Flush(h, dataOnly: false);
                     Native.NtClose(h);
+                    if (why != null) return;
                 }
+                else if (flush) { why = "The copy could not be opened to finish writing it: " + Message(status); return; }
                 else w.DatesLeft++;
+                if (restore && !SetFileAttributesW(write, attrs))
+                { why = new Win32Exception(Marshal.GetLastWin32Error()).Message; return; }
                 const uint ReplaceExisting = 1;
+                if (replace && _plan.Clash == CopyClash.ReplaceOlder && File.GetLastWriteTimeUtc(to) >= File.GetLastWriteTimeUtc(from))
+                {
+                    part.Result[i] = CopyPlan.Skipped;
+                    w.Skipped++;
+                    return;
+                }
                 if (replace && !MoveFileExW(write, to, ReplaceExisting))
                 {
                     why = "It could not replace the file that is there: " + new Win32Exception(Marshal.GetLastWin32Error()).Message;
@@ -135,7 +149,7 @@ namespace Spacetide.Core.Copy
                         DeleteFileW(write);
                     }
                     w.Bytes = before + size;
-                    if (why != Stopped) Fail(w, d, part, i, why ?? "It was not copied.");
+                    if (why != Stopped && part.Result[i] != CopyPlan.Skipped) Fail(w, d, part, i, why ?? "It was not copied.");
                 }
             }
         }

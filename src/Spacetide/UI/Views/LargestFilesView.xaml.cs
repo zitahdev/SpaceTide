@@ -55,12 +55,12 @@ namespace Spacetide.UI.Views
                 "folder" => Order(_shown, r => r.Folder, d),
                 _ => Order(_shown, r => r.Bytes, d),
             };
-            _shown = sorted;
-            List.ItemsSource = sorted;
+            _shown = sorted.ToList();
+            List.ItemsSource = _shown;
         }
 
-        static List<FileRow> Order<TKey>(List<FileRow> rows, Func<FileRow, TKey> key, bool descending) =>
-            (descending ? rows.OrderByDescending(key) : rows.OrderBy(key)).ToList();
+        static IOrderedEnumerable<T> Order<T, TKey>(IEnumerable<T> rows, Func<T, TKey> key, bool descending) =>
+            descending ? rows.OrderByDescending(key) : rows.OrderBy(key);
 
         internal const int MaxRows = 1000;
         readonly MainWindow _main;
@@ -217,19 +217,23 @@ namespace Spacetide.UI.Views
         void PageActions_Click(object sender, RoutedEventArgs e)
         {
             var rows = _shown;
-            if (!CurrentPage || rows.Count == 0) return;
-            var menu = new ContextMenu { PlacementTarget = PageActions, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
-            void Item(string label, Action action)
+            if (!CanUseResults || rows.Count == 0) return;
+            bool all = sender == MatchActions;
+            async void Open(bool move)
             {
-                var option = new MenuItem { Header = label };
-                option.Click += (s, a) => { if (CurrentPage && rows == _shown) action(); };
-                menu.Items.Add(option);
+                if (!CanUseResults || rows != _shown) return;
+                if (all && !await ReadAll()) return;
+                if (!CanUseResults || rows != _shown || !IsVisible) return;
+                var nodes = all ? _ranked : rows.Select(r => r.Node).ToList();
+                if (move) _main.MoveFiles(_tree, nodes);
+                else _main.RenameFiles(_tree, nodes);
             }
-            Item("Rename files on this page…", () => _main.RenameFiles(_tree, rows.Select(r => r.Node).ToList()));
-            Item("Move files on this page…", () => Move(wholePage: true));
-            Item("Export this page to CSV…", () => Export.FilesToCsv(Window.GetWindow(this), _tree, rows.Select(r => r.Node).ToList(), "largest files"));
-            PageActions.ContextMenu = menu;
-            ButtonMenu.Open(menu);
+            void Save()
+            {
+                if (CanUseResults && rows == _shown)
+                    _ = ExploreView.SaveMatches(_main, _tree, _matched, AllMatches());
+            }
+            ListSelection.ResultMenu((Button)sender, () => Open(false), () => Open(true), all ? Save : null);
         }
 
         void Filter_Changed(object sender, RoutedEventArgs e)
@@ -241,7 +245,7 @@ namespace Spacetide.UI.Views
         {
             if (!_ready) return;
             _pageLoad?.Cancel();
-            if (Pages != null) Pages.IsEnabled = false;
+            if (Pages != null) BulkActions.IsEnabled = Pages.IsEnabled = false;
             _searchDelay.Stop();
             _cts?.Cancel();
             if (Search.InvalidQuery) Refresh(force: true);
@@ -266,6 +270,7 @@ namespace Spacetide.UI.Views
                 _cts?.Cancel();
                 _pageLoad?.Cancel();
                 _ranked = null;
+                _readAll = null;
                 _tree = null;
                 Main.Visibility = Visibility.Collapsed;
                 Empty.Visibility = Visibility.Visible;
@@ -292,16 +297,17 @@ namespace Spacetide.UI.Views
             }
             _pageSize = pageSize;
             _pageLoad?.Cancel();
-            Pages.IsEnabled = false;
+            BulkActions.IsEnabled = Pages.IsEnabled = false;
             if (_tree != t || _version != t.Version || _scope != scope)
             {
                 Locations.SetFolder(t, scope, SetFolder);
                 Subtitle.Text = ListSelection.ScanSummary(t, scope, includeFolders: false);
                 _ranked = null;
+                _readAll = null;
                 _shown = new List<FileRow>();
                 List.ItemsSource = _shown;
                 ResultActions.Visibility = Visibility.Hidden;
-                PageActions.Visibility = Hint.Visibility = Visibility.Collapsed;
+                BulkActions.Visibility = Hint.Visibility = Visibility.Collapsed;
             }
             _tree = t;
             _version = t.Version;
@@ -355,10 +361,10 @@ namespace Spacetide.UI.Views
             _ranked = top;
             _matched = matched;
             _pageOffset = 0;
-            _readAll = more => Collect(t, scope, kinds, dates, query, more, out _, out _, int.MaxValue);
+            _readAll = top.Count == matched ? null : more => Collect(t, scope, kinds, dates, query, more, out _, out _, int.MaxValue);
             ShowPage();
             _columns.ContentChanged();
-            Pages.IsEnabled = !_searchDelay.IsEnabled;
+            BulkActions.IsEnabled = Pages.IsEnabled = !_searchDelay.IsEnabled;
             Hint.Visibility = matched == 0 ? Visibility.Visible : Visibility.Collapsed;
             if (matched == 0)
             {
@@ -383,6 +389,50 @@ namespace Spacetide.UI.Views
         internal int ListsShown { get; private set; }
 #endif
 
+        static string TypeLabel(FileTree tree, int node, FileCategory kind)
+        {
+            if (kind != FileCategory.Other) return FileTypes.ShortName(kind);
+            string extension = tree.GetExtension(node);
+            return extension.Length > 0 ? "." + extension + " file" : "File";
+        }
+
+        // Largest files ranks by size first, then each page follows the clicked column.
+        Func<CancellationToken, List<int>> AllMatches()
+        {
+            var tree = _tree;
+            var ranked = _ranked;
+            var read = _readAll;
+            string key = _sort.Key;
+            bool descending = _sort.Descending;
+            if (descending && (key == "size" || key == "share")) return read ?? (_ => ranked);
+            int size = _pageSize, offset = _pageOffset;
+            var shown = _shown;
+            return stop =>
+            {
+                var files = read == null ? ranked : read(stop);
+                var ordered = new List<int>(files.Count);
+                for (int start = 0; start < files.Count; start += size)
+                {
+                    stop.ThrowIfCancellationRequested();
+                    if (start == offset)
+                    {
+                        ordered.AddRange(shown.Select(row => row.Node));
+                        continue;
+                    }
+                    var page = Enumerable.Range(start, Math.Min(size, files.Count - start)).Select(i => files[i]);
+                    ordered.AddRange(key switch
+                    {
+                        "name" => Order(page, tree.GetName, descending),
+                        "type" => Order(page, n => TypeLabel(tree, n, FileTypes.Of(tree, n)), descending),
+                        "age" => Order(page, n => tree.Modified[n], descending),
+                        "folder" => Order(page, n => FileTree.FolderOf(tree.GetPath(n)), descending),
+                        _ => Order(page, n => tree.MetricOf(n), descending)
+                    });
+                }
+                return ordered;
+            };
+        }
+
         void ShowPage()
         {
             var t = _tree;
@@ -401,7 +451,7 @@ namespace Spacetide.UI.Views
                     SizeText = Format.Bytes(t.MetricOf(n)),
                     Proportion = t.MetricOf(n) / (double)largest,
                     // the same short names as the filter above ("Archives", "Programs", ...)
-                    TypeText = c == FileCategory.Other ? (t.GetExtension(n).Length > 0 ? "." + t.GetExtension(n) + " file" : "File") : FileTypes.ShortName(c),
+                    TypeText = TypeLabel(t, n, c),
                     AgeText = Settings.Current.LastChange(t.Modified[n]),
                     Folder = FileTree.FolderOf(path),
                     Category = c,
@@ -413,7 +463,8 @@ namespace Spacetide.UI.Views
             if (!(_sort.Key == "size" && _sort.Descending)) ApplySort();   // the order the user clicked stays
             if (_shown == rows) List.ItemsSource = rows;
             Pages.Update(_pageOffset, _pageSize, _matched);
-            PageActions.Visibility = rows.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            BulkActions.Visibility = rows.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            PageActions.Visibility = _matched > _pageSize ? Visibility.Visible : Visibility.Collapsed;
             UpdateBar();
         }
 
@@ -598,16 +649,9 @@ namespace Spacetide.UI.Views
 
         void Move_Click(object sender, RoutedEventArgs e) => Move();
 
-        void Move() => Move(wholePage: false);
-
-        void Move(bool wholePage)
+        void Move()
         {
-            var t = _tree;
-            if (!CurrentPage || _shown.Count == 0 || !wholePage && List.SelectedItems.Count == 0) return;
-            var selected = wholePage ? null : PickedNodes().Select(n => OrganizeDialog.FromNode(t, n)).ToList();
-            var all = _shown.Select(r => OrganizeDialog.FromNode(t, r.Node)).ToList();
-            string where = _scope >= 0 && _scope < t.Count ? t.GetPath(_scope) : t.RootPath;
-            OrganizeDialog.Show(_main, OrganizeDialog.Intent.Move, selected, all, $"All {all.Count:N0} on this page", "the largest files in " + where);
+            if (CurrentPage && List.SelectedItems.Count > 0) _main.MoveFiles(_tree, PickedNodes());
         }
 
         /// <summary>To the Recycle Bin, or for good: the button offers both (Del and Shift+Del do the same).</summary>

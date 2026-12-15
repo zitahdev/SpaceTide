@@ -49,6 +49,12 @@ namespace Spacetide.Core.Organize
         public static string Apply(Plan plan, string title, Progress progress, CancellationToken ct)
         {
             if (plan.Problem != null || plan.Order.Count == 0 || ct.IsCancellationRequested) return null;
+            return ApplySteps(plan.Order, title, progress, ct);
+        }
+
+        // A large result set can feed the next checked group into the same undo journal.
+        internal static string ApplySteps(IEnumerable<Step> steps, string title, Progress progress, CancellationToken ct)
+        {
             Directory.CreateDirectory(LogFolder);
             string file = NewLogFile(DateTime.Now);
             int written = 0;
@@ -57,7 +63,7 @@ namespace Spacetide.Core.Organize
                                               new UTF8Encoding(false)) { AutoFlush = true })
             {
                 log.WriteLine("# " + title.Replace('\n', ' '));
-                foreach (var st in plan.Order)
+                foreach (var st in steps)
                 {
                     WorkPause.Point(ct);   // between files: the log is written up to here
                     if (ct.IsCancellationRequested) break;
@@ -132,6 +138,8 @@ namespace Spacetide.Core.Organize
         /// <summary>Why a step can no longer be done as previewed (null: it can).</summary>
         static string Check(Step st, bool copy)
         {
+            var rules = IgnoredPaths.Current;
+            if (rules.Hides(st.From.Path) || rules.Hides(st.To)) return IgnoredPaths.Reason;
             if (!copy)
             {
                 var fi = new FileInfo(Organizer.Long(st.From.Path));

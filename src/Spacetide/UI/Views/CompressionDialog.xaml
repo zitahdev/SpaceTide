@@ -1,0 +1,74 @@
+<UserControl x:Class="Spacetide.UI.Views.CompressionDialog" x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="Method" TargetType="RadioButton">
+            <Setter Property="Margin" Value="0,1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Box" Padding="11,7" BorderThickness="1" CornerRadius="{DynamicResource Radius6}"
+                                Background="Transparent" BorderBrush="Transparent">
+                            <DockPanel>
+                                <Grid Width="15" Height="15" Margin="0,0,11,0">
+                                    <Ellipse x:Name="Ring" Stroke="{DynamicResource Muted}" StrokeThickness="1.5"/>
+                                    <Ellipse x:Name="Dot" Margin="4" Fill="{DynamicResource Accent}" Visibility="Hidden"/>
+                                </Grid>
+                                <ContentPresenter/>
+                            </DockPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Box" Property="Background" Value="{DynamicResource HoverOverlay}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Box" Property="Background" Value="{DynamicResource AccentSoft}"/>
+                                <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                                <Setter TargetName="Ring" Property="Stroke" Value="{DynamicResource Accent}"/>
+                                <Setter TargetName="Dot" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Text}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+    <DockPanel>
+        <ContentControl DockPanel.Dock="Top" x:Name="Heading"/>
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,16,0,0">
+            <Button DockPanel.Dock="Right" x:Name="Apply" Content="Compress" Style="{StaticResource Primary}"
+                    Margin="8,0,0,0" MinWidth="108" Click="Apply_Click" IsEnabled="False"/>
+            <Button DockPanel.Dock="Right" x:Name="Cancel" Content="Cancel" MinWidth="80" Click="Cancel_Click"/>
+            <TextBlock x:Name="Count" Style="{StaticResource Sub}" Margin="0,0,12,0" VerticalAlignment="Center"/>
+        </DockPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel>
+                <Border Background="{DynamicResource Track}" CornerRadius="{DynamicResource Radius6}" Padding="12,10">
+                    <DockPanel>
+                        <Path x:Name="Symbol" Data="{DynamicResource IcCompress}" Fill="{DynamicResource Accent}" Width="19" Height="19"
+                              Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,11,0"/>
+                        <StackPanel>
+                            <TextBlock x:Name="Target" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock x:Name="Scope" Style="{StaticResource Sub}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+                <StackPanel x:Name="Options">
+                    <CheckBox x:Name="Nested" Content="Include subfolders" IsChecked="True" Margin="0,11,0,0"/>
+                    <StackPanel x:Name="Methods" Margin="0,12,0,0"/>
+                    <TextBlock x:Name="Explanation" Margin="0,12,0,0" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="Limits" Margin="0,6,0,0" Style="{StaticResource Sub}"/>
+                </StackPanel>
+                <StackPanel x:Name="Running" Margin="0,16,0,0" Visibility="Collapsed">
+                    <TextBlock x:Name="Status" Style="{StaticResource H3}" TextWrapping="Wrap"/>
+                    <ProgressBar x:Name="Progress" Height="6" Margin="0,10"/>
+                    <TextBlock x:Name="Current" Style="{StaticResource Sub}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock x:Name="Notes" Style="{StaticResource Sub}" Margin="0,10,0,0"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

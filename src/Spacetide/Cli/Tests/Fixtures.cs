@@ -40,9 +40,11 @@ namespace Spacetide.Cli
             sb.AppendLine("=== Fixture tests in " + root + " ===");
 
             XxHashVectors(sb);
+            CompressionFixture(sb, Path.Combine(root, "compression"));
             FilePermissionsFixtures.Run(sb, Path.Combine(root, "permissions"), (ok, what) => Check(sb, ok, what));
             LiveScanFixtures.Run(Path.Combine(root, "live-scan"), (ok, what) => Check(sb, ok, what));
             CleanupFixture(sb, Path.Combine(root, "cleanup"));
+            IgnoreFixture(sb, Path.Combine(root, "ignore"));
             DuplicateFixture(sb, Path.Combine(root, "dupes"));
             DuplicateProgressFixture(sb, Path.Combine(root, "dupe-progress"));
             DuplicateLiveFixtures.Run(Path.Combine(root, "dupe-live"), (pass, message) => Check(sb, pass, message));
@@ -1934,6 +1936,47 @@ namespace Spacetide.Cli
             }
             catch (IOException) { }
             Check(sb, File.ReadAllLines(file).SequenceEqual(report), "an interrupted export preserves the existing destination");
+
+            var other = new TreeBuilder(8, 128, false);
+            int second = other.AddNode(-1, @"Z:\", NodeFlags.Directory);
+            other.AddNode(second, "empty", NodeFlags.Directory);
+            other.AddNode(second, "another.txt", NodeFlags.None);
+            var drive = FileTree.Build(other, second, @"Z:\");
+            var combined = FileTree.Combine(new[] { (t, t.Root, t.RootPath), (drive, second, drive.RootPath) },
+                ScanSet.Canonical(new[] { t.RootPath, drive.RootPath }), SizeMetric.OnDisk, 30);
+            var hide = new bool[combined.Count];
+            hide[combined.FindByPath(Path.Combine(dir, "b"))] = true;
+            var filtered = combined.WithHidden(hide);
+            int full = Spacetide.UI.Export.WriteScan(filtered, combined.Version, file, CancellationToken.None);
+            var entire = File.ReadAllLines(file);
+            Check(sb, full == combined.Count && entire.Length == full + 1 && entire.Any(l => l.StartsWith(@"Z:\empty,")) &&
+                entire.Any(l => l.StartsWith(@"Z:\another.txt,")) && entire.Any(l => l.StartsWith(Path.Combine(dir, @"b\c\g.txt") + ",")),
+                "full CSV spans all scan locations and includes empty folders and files hidden in Explore");
+            bool stopped = false, changed = false;
+            try { Spacetide.UI.Export.WriteScan(combined, combined.Version, file, new CancellationToken(true)); }
+            catch (OperationCanceledException) { stopped = true; }
+            try { Spacetide.UI.Export.WriteScan(combined, combined.Version - 1, file, CancellationToken.None); }
+            catch (IOException) { changed = true; }
+            Check(sb, stopped && changed && File.ReadAllLines(file).SequenceEqual(entire),
+                "Stop and a changed scan both preserve a previous full CSV");
+
+            bool incomplete = false, cancelled = false;
+            try { Spacetide.UI.Export.WriteMatches(t, t.Version, _ => new List<int> { branch }, 2, file, CancellationToken.None); }
+            catch (IOException) { incomplete = true; }
+            using (var cancel = new CancellationTokenSource())
+            {
+                try
+                {
+                    Spacetide.UI.Export.WriteMatches(t, t.Version, _ =>
+                    {
+                        cancel.Cancel();
+                        return new List<int> { branch };
+                    }, 1, file, cancel.Token);
+                }
+                catch (OperationCanceledException) { cancelled = true; }
+            }
+            Check(sb, incomplete && cancelled && File.ReadAllLines(file).SequenceEqual(entire),
+                "An incomplete result set or Stop during match collection preserves the existing CSV");
 
             // Cross multiple worker batches. Long, quoted Unicode paths fill a worker's output buffer
             // before its siblings finish. Every byte must remain in the caller's order.

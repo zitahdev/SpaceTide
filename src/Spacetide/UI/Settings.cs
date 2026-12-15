@@ -12,6 +12,8 @@ using Spacetide.UI.Controls;
 namespace Spacetide.UI
 {
     public enum UiScaleMode { Auto, Compact, Normal, Large }
+    public enum IconTheme { SpaceTide, Outline, Pixel }
+    public enum SidebarColors { Neutral, Accent, Multicolor }
     internal enum FileDateStyle { Relative, Date, Time, Seconds }
     public enum TaskAnimation { Spinner, Chomper, Pulse, Still }
     public enum BarMotion { Automatic, Sweep, Blocks, Chomper, Still }
@@ -146,6 +148,7 @@ namespace Spacetide.UI
 
         // ---- scanning
         public ScanMethod ScanWith = ScanMethod.Auto;
+        internal IgnoredPaths Exclusions = IgnoredPaths.Empty;
         public int ScanThreads;                 // 0 = automatic
         public bool JournalRefresh = true;      // F5 lists only what changed
         public bool DuplicatesFromDrive = true; // Duplicates, as an administrator: read plain files straight from the drive (RawFiles)
@@ -161,6 +164,8 @@ namespace Spacetide.UI
         /// <summary>The look while the app is dark, and the look while it is light, by name (UI.Theme.Looks).  Empty:
         /// the first of each, which is the easiest to read.</summary>
         public string DarkTheme = "", LightTheme = "";
+        public IconTheme Icons = IconTheme.SpaceTide;
+        public SidebarColors SidebarIcons = SidebarColors.Neutral;
         public bool ThemeChosen;                    // the user picked the theme (earlier versions saved their default, Follow Windows)
         public bool ClassicLayout;
         internal bool WindowsTheme => Theme == ThemeMode.Classic || Theme == ThemeMode.ClassicDark;
@@ -208,8 +213,10 @@ namespace Spacetide.UI
         internal int SidebarWidth = MainWindow.SidebarStandard;
         internal bool SidebarHidden;
         internal readonly Dictionary<string, int> DividerWidths = new Dictionary<string, int>();
+        internal readonly Dictionary<string, string> SectionLayouts = new Dictionary<string, string>();
         public bool LogicalSize;
         public bool HideEmptyFolders;
+        public bool TreeFreeSpace, TreeUnaccounted, TreeHardLinks;
         public bool ResolvePermissionAccounts = true;
         public TreeMeasure ExploreMeasure;
         public int DisplayUnit;
@@ -297,6 +304,11 @@ namespace Spacetide.UI
 
         static string FilePath => Path.Combine(App.DataDir, "settings.ini");
 
+        internal static IgnoredPaths ReadExclusions() => ReadExclusions(OnDisk());
+
+        static IgnoredPaths ReadExclusions(Dictionary<string, string> map) =>
+            map != null && map.TryGetValue("IgnoredPaths", out var paths) ? new IgnoredPaths(ScanSet.Parts(paths)) : IgnoredPaths.Empty;
+
         public static void Load()
         {
             if (Disabled)
@@ -364,6 +376,7 @@ namespace Spacetide.UI
                         s.UpdateAtStart = mode;
                     s.FollowChanges = Bool(map, "FollowChanges", false);
                     if (map.TryGetValue("ScanWith", out var sw) && Enum.TryParse(sw, out ScanMethod sm)) s.ScanWith = sm;
+                    s.Exclusions = ReadExclusions(map);
                     s.ScanThreads = Int(map, "ScanThreads", 0);
                     if (s.ScanThreads < 0 || s.ScanThreads > 64) s.ScanThreads = 0;
                     s.JournalRefresh = Bool(map, "JournalRefresh", true);
@@ -374,6 +387,8 @@ namespace Spacetide.UI
                     if (s.ThemeChosen && map.TryGetValue("Theme", out var th) && Enum.TryParse(th, out ThemeMode tm)) s.Theme = tm;
                     s.DarkTheme = map.TryGetValue("DarkTheme", out var dark) ? dark : "";
                     s.LightTheme = map.TryGetValue("LightTheme", out var lightLook) ? lightLook : "";
+                    s.Icons = Choice(map, "IconTheme", IconTheme.SpaceTide);
+                    s.SidebarIcons = Choice(map, "SidebarIcons", SidebarColors.Neutral);
                     s.ClassicLayout = Bool(map, "ClassicLayout", false);
                     if (map.TryGetValue("UiScale", out var us) && Enum.TryParse(us, out UiScaleMode um)) s.UiScale = um;
                     if (map.TryGetValue("Zoom", out var zs) && double.TryParse(zs, NumberStyles.Float, CultureInfo.InvariantCulture, out double z)) s.Zoom = ClampZoom(z);
@@ -396,6 +411,9 @@ namespace Spacetide.UI
                     s.LiveScanTreeWidth = Math.Max(1, Math.Min(99, Int(map, "LiveScanTreeWidth", 52)));
                     s.SidebarWidth = MainWindow.ClampSidebar(Int(map, "SidebarWidth", MainWindow.SidebarStandard));
                     s.SidebarHidden = Bool(map, "SidebarHidden", false);
+                    foreach (var entry in map)
+                        if (entry.Key.StartsWith("PaneLayout.", StringComparison.Ordinal) && entry.Value.Length <= 512)
+                            s.SectionLayouts[entry.Key.Substring("PaneLayout.".Length)] = entry.Value;
                     foreach (var section in DividerSizes.Sections)
                     {
                         int width = Int(map, "Divider." + section.Key, 0);
@@ -414,6 +432,9 @@ namespace Spacetide.UI
                     s.DecimalUnits = Bool(map, "DecimalUnits", false);
                     s.FileDates = Choice(map, "FileDates", FileDateStyle.Relative);
                     s.HideEmptyFolders = Bool(map, "HideEmptyFolders", false);
+                    s.TreeFreeSpace = Bool(map, "TreeFreeSpace", false);
+                    s.TreeUnaccounted = Bool(map, "TreeUnaccounted", false);
+                    s.TreeHardLinks = Bool(map, "TreeHardLinks", false);
                     s.ResolvePermissionAccounts = Bool(map, "ResolvePermissionAccounts", true);
                     s.ExploreMeasure = (TreeMeasure)Math.Max(0, Math.Min(2, Int(map, "ExploreMeasure", 0)));
                     s.DisplayUnit = Math.Max(0, Math.Min(6, Int(map, "DisplayUnit", 0)));
@@ -608,6 +629,7 @@ namespace Spacetide.UI
                 W("FollowChanges", FollowChanges);
                 W("ScanWith", ScanWith);
                 W("ScanThreads", ScanThreads);
+                if (Exclusions.Active) W("IgnoredPaths", string.Join("|", Exclusions.Paths));
                 W("JournalRefresh", JournalRefresh);
                 W("DuplicatesFromDrive", DuplicatesFromDrive);
                 W("Simple", Simple);
@@ -615,6 +637,8 @@ namespace Spacetide.UI
                 W("ThemeChosen", ThemeChosen);
                 W("DarkTheme", DarkTheme);
                 W("LightTheme", LightTheme);
+                W("IconTheme", Icons);
+                W("SidebarIcons", SidebarIcons);
                 W("ClassicLayout", ClassicLayout);
                 W("UiScale", UiScale);
                 W("Zoom", Zoom.ToString("0.0", CultureInfo.InvariantCulture));
@@ -647,6 +671,7 @@ namespace Spacetide.UI
                 W("SidebarWidth", SidebarWidth);
                 W("SidebarHidden", SidebarHidden);
                 foreach (var divider in DividerWidths) W("Divider." + divider.Key, divider.Value);
+                foreach (var layout in SectionLayouts) W("PaneLayout." + layout.Key, layout.Value);
                 W("FolderMapLevels", FolderMapLevels);
                 W("FolderMapFreeSpace", FolderMapFreeSpace);
                 W("TreemapBelow", ChartStacked);
@@ -664,6 +689,9 @@ namespace Spacetide.UI
                 W("LogicalSize", LogicalSize);
                 W("DecimalUnits", DecimalUnits);
                 W("HideEmptyFolders", HideEmptyFolders);
+                W("TreeFreeSpace", TreeFreeSpace);
+                W("TreeUnaccounted", TreeUnaccounted);
+                W("TreeHardLinks", TreeHardLinks);
                 W("ResolvePermissionAccounts", ResolvePermissionAccounts);
                 W("ExploreMeasure", (int)ExploreMeasure);
                 W("DisplayUnit", DisplayUnit);
@@ -709,6 +737,7 @@ namespace Spacetide.UI
         /// <summary>Pushes the preferences that the core (which knows nothing about the UI) needs.</summary>
         public void Apply()
         {
+            IgnoredPaths.Current = Exclusions;
             Format.DecimalUnits = DecimalUnits;
             Format.DisplayUnit = DisplayUnit;
             Format.DecimalPlaces = DecimalPlaces;
@@ -728,6 +757,7 @@ namespace Spacetide.UI
         {
             var old = Current;
             Current = new Settings { LastScan = old.LastScan, WinLeft = old.WinLeft, WinTop = old.WinTop, WinWidth = old.WinWidth, WinHeight = old.WinHeight, WinMaximized = old.WinMaximized, WinLayout = old.WinLayout };
+            Current.Exclusions = old.Exclusions;
             Current.ScanSets.AddRange(old.ScanSets);
             Current.RecentSearches.AddRange(old.RecentSearches);
             Current.Treemap.KeepPresetsFrom(old.Treemap);

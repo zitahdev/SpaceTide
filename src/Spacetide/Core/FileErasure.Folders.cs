@@ -99,6 +99,7 @@ namespace Spacetide.Core
         internal static void CheckFolder(Target target, CancellationToken stop)
         {
             var tree = target.Folder;
+            if (IgnoredPaths.Current.Block(target.Path, true) is string reason) throw new IOException(reason);
             if (tree == null) throw new IOException("Review the current folder contents before deleting it.");
             if (!target.Stamp.Matches(ScannedDelete.ReviewFolderRoot(tree, target.Path)))
                 throw new IOException("The folder changed since review. Remove it from the list and add it again.");

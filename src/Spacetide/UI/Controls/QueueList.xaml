@@ -22,10 +22,10 @@
                                               Fill="{DynamicResource Accent2}">
                                             <Path.Style>
                                                 <Style TargetType="Path">
-                                                    <Setter Property="Data" Value="{StaticResource IcFile}" />
+                                                    <Setter Property="Data" Value="{DynamicResource IcFile}" />
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding IsFolder}" Value="True">
-                                                            <Setter Property="Data" Value="{StaticResource IcFolder}" />
+                                                            <Setter Property="Data" Value="{DynamicResource IcFolder}" />
                                                         </DataTrigger>
                                                     </Style.Triggers>
                                                 </Style>

@@ -43,7 +43,7 @@ namespace Spacetide.Core
                         ulong trailer = r.ReadUInt64();
                         if (trailer != MftTrailer && trailer != MftTrailerV2) continue;
                     }
-                    var t = Load(path, recentDays);
+                    var t = LoadIndex(path, recentDays);
                     if (NtfsMftScanner.WhyNotRefreshable(t) != null ||
                         !string.Equals(t.RootPath, root, StringComparison.OrdinalIgnoreCase)) continue;
                     if (t.Metric != metric) t.SortChildren(metric);

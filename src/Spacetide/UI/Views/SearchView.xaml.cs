@@ -271,7 +271,7 @@ namespace Spacetide.UI.Views
             _settle.Stop();
             _cts?.Cancel();
             _pageLoad?.Cancel();
-            Pages.IsEnabled = false;
+            MatchActions.IsEnabled = Pages.IsEnabled = false;
             _resultKey = Key.None;
             if (string.IsNullOrWhiteSpace(Query.Text) || Query.InvalidQuery) Run();
             else _typing.Start();
@@ -339,7 +339,7 @@ namespace Spacetide.UI.Views
             var t = AppState.I.Tree;
             _cts?.Cancel();
             _pageLoad?.Cancel();
-            Pages.IsEnabled = false;
+            MatchActions.IsEnabled = Pages.IsEnabled = false;
             var q = Asking;
             var options = new SearchOptions(this);
             if (t == null || q.IsEmpty || q.Problem != null)
@@ -402,7 +402,7 @@ namespace Spacetide.UI.Views
             _shownTree = t;
             ShowPage();
             _columns.ContentChanged();
-            Pages.IsEnabled = true;
+            MatchActions.IsEnabled = Pages.IsEnabled = true;
             bool searched = !q.IsEmpty;
             problem = problem ?? q.Problem;
             Hint.Visibility = _rows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -483,7 +483,7 @@ namespace Spacetide.UI.Views
                 MoveBtn.Content = $"Move {files:N0} selected…";
                 MoveBtn.Visibility = files > 0 ? Visibility.Visible : Visibility.Collapsed;
                 RenameBtn.ToolTip = "Preview new names for the selected files and folders.";
-                MoveBtn.ToolTip = "Preview a move for the selected files, or sort them into subfolders.";
+                MoveBtn.ToolTip = "Open the selected files in Copy / Move to move or sort them.";
                 ListSelection.UpdateButtons(count, CopyBtn, OpenFolderBtn, ExploreBtn, DeleteBtn);
             }
             ListSelection.ShowActions(ResultActions, count > 0, reserveSpace: false);
@@ -493,25 +493,21 @@ namespace Spacetide.UI.Views
         {
             var t = _shownTree;
             var matches = _hits;
-            if (t == null || t != AppState.I.Tree || t.Version != _shownTreeVersion || matches == null || _total == 0 || _gathering) return;
+            if (t == null || t != AppState.I.Tree || t.Version != _shownTreeVersion || matches == null || _total == 0 || !Pages.IsEnabled || _pageLoad != null) return;
             bool foldersOnly = _shown.Kind == NameSearch.Kind.Folders ||
                 _shownQuery.Extra?.Any(group => group.All(term => term.Kind == NameSearch.TermKind.Folders && !term.Not)) == true ||
                 (_total <= _pageSize && matches.All(t.IsDir));
-            var menu = new ContextMenu { PlacementTarget = MatchActions, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
-            var rename = new MenuItem { Header = foldersOnly ? "Rename matching folders…" : "Rename matching files…" };
-            rename.Click += (s, a) =>
+            void Open(bool move)
             {
-                if (_hits == matches) Rename(allMatches: true, kind: foldersOnly ? NameSearch.Kind.Folders : NameSearch.Kind.Files);
-            };
-            menu.Items.Add(rename);
-            if (!foldersOnly)
-            {
-                var move = new MenuItem { Header = "Move matching files…" };
-                move.Click += (s, a) => { if (_hits == matches) Move(allMatches: true); };
-                menu.Items.Add(move);
+                if (_hits == matches && Pages.IsEnabled && _pageLoad == null)
+                    OpenResults(move, foldersOnly ? NameSearch.Kind.Folders : NameSearch.Kind.Files);
             }
-            MatchActions.ContextMenu = menu;
-            ButtonMenu.Open(menu);
+            void Save()
+            {
+                if (_hits == matches && Pages.IsEnabled && _pageLoad == null && t == AppState.I.Tree && t.Version == _shownTreeVersion)
+                    _ = ExploreView.SaveMatches(_main, t, _total, AllMatches());
+            }
+            ListSelection.ResultMenu(MatchActions, () => Open(false), foldersOnly ? null : () => Open(true), Save);
         }
 
         /// <summary>The rows picked, in the order of the list (a numbered rename follows it), not the order clicked.</summary>
@@ -548,85 +544,60 @@ namespace Spacetide.UI.Views
             ShellOps.ShowInExplorer(t.GetPath(Selected.Node));
         }
 
-        /// <summary>Renaming happens on the Rename page: the files picked, or every file found, are opened there, in
-        /// the order they have here.</summary>
-        // Gather all matches on a worker, in the order shown in Search.
-        bool _gathering;
-
-        void Rename_Click(object sender, RoutedEventArgs e) => Rename();
-
-        async void Rename(bool allMatches = false, NameSearch.Kind kind = NameSearch.Kind.All)
-        {
-            var t = _shownTree;
-            if (t == null || t != AppState.I.Tree || t.Version != _shownTreeVersion || _gathering) return;
-            // During typing the previous results stay visible. Bulk actions belong to that list.
-            string asked = _shown.Asked;
-            var q = _shownQuery.WithoutPathCache();
-            var picked = allMatches ? null : PickedNodes();
-            if (!allMatches && picked.Count == 0) return;
-            var order = _shown.Order;
-            bool descending = _shown.Descending;
-            var within = _shown.Within;
-            var displayed = _hits;
-            int version = t.Version;
-            bool complete = displayed != null && displayed.Count == _total && version == _shownTreeVersion && kind == _shown.Kind;
-            _gathering = true;
-            try
-            {
-                using var loading = Loading.Begin(this, "Gathering items to rename");
-                if (allMatches)
-                    picked = complete ? displayed : await Task.Run(() => NameSearch.FindIn(t, within?.Value, q, kind,
-                        int.MaxValue, out _, CancellationToken.None, order, descending));
-            }
-            catch (TimeoutException ex) { _main?.Toast(ex.Message); return; }
-            finally { _gathering = false; }
-            if (picked.Count == 0 || t != AppState.I.Tree || t != _shownTree || version != t.Version || displayed != _hits) return;
-            Used(asked);
-            _main.RenameFiles(t, picked);
-        }
-
+        void Rename_Click(object sender, RoutedEventArgs e) => OpenResults(move: false);
         void Move_Click(object sender, RoutedEventArgs e) => Move();
+        void Move() => OpenResults(move: true);
 
-        void Move() => Move(allMatches: false);
-
-        /// <summary>The files to move or sort: the ones selected, or every file found (the dialog lets you choose).</summary>
-        async void Move(bool allMatches)
+        // Selected rows are already ordered. For all matches, use the exact query, scope and order of the list.
+        async void OpenResults(bool move, NameSearch.Kind? all = null)
         {
-            const int Most = 50000;
             var t = _shownTree;
-            if (t == null || t != AppState.I.Tree || t.Version != _shownTreeVersion || _gathering) return;
-            var picked = allMatches ? new List<int>() : PickedNodes();
-            if (_shown.Kind == NameSearch.Kind.Folders || (!allMatches && picked.All(t.IsDir))) return;
-            string asked = _shown.Asked;
-            var q = _shownQuery.WithoutPathCache();
-            List<Core.Organize.Source> selected, all = null;
-            string label = null;
-            var within = _shown.Within;
             var displayed = _hits;
-            int version = t.Version;
-            _gathering = true;
-            try
+            if (t == null || t != AppState.I.Tree || t.Version != _shownTreeVersion || displayed == null) return;
+            var options = _shown;
+            int version = _shownTreeVersion;
+            List<int> picked;
+            if (all == null)
             {
-                using var loading = Loading.Begin(this, "Gathering files to move");
-                selected = await Task.Run(() =>
-                {
-                    var some = picked.Where(n => !t.IsDir(n)).Select(n => OrganizeDialog.FromNode(t, n)).ToList();
-                    if (!q.IsEmpty && q.Problem == null)
-                    {
-                        // too many: the dialog opens all the same, and its search box says to narrow it down
-                        var hits = NameSearch.FindIn(t, within?.Value, q, NameSearch.Kind.Files, Most + 1, out _);
-                        if (hits.Count <= Most) all = hits.Select(n => OrganizeDialog.FromNode(t, n)).ToList();
-                    }
-                    return some;
-                });
+                picked = PickedNodes();
+                if (move) picked.RemoveAll(t.IsDir);
             }
-            catch (TimeoutException ex) { _main?.Toast(ex.Message); return; }
-            finally { _gathering = false; }
+            else if (displayed.Count == _total && options.Kind == all.Value) picked = displayed;
+            else
+            {
+                if (_pageLoad != null || !Pages.IsEnabled) return;
+                var query = _shownQuery.WithoutPathCache();
+                using var pending = _pageLoad = new CancellationTokenSource();
+                using var loading = Loading.Begin(this, move ? "Gathering files to move" : "Gathering items to rename");
+                MatchActions.IsEnabled = Pages.IsEnabled = false;
+                try
+                {
+                    int total = _total;
+                    picked = await Task.Run(() =>
+                    {
+                        bool folders = all.Value == NameSearch.Kind.Folders;
+                        if (displayed.Count == total)
+                            return displayed.Where(n => t.IsDir(n) == folders).ToList();
+                        var hits = NameSearch.FindIn(t, options.Within?.Value, query, all.Value, int.MaxValue,
+                            out _, pending.Token, options.Order, options.Descending);
+                        ResultPager.KeepFirst(displayed.Where(n => t.IsDir(n) == folders).ToList(), hits);
+                        return hits;
+                    }, pending.Token);
+                    if (pending.IsCancellationRequested || !IsVisible) return;
+                }
+                catch (OperationCanceledException) { return; }
+                catch (TimeoutException ex) { _main.Toast(ex.Message); return; }
+                finally
+                {
+                    _pageLoad = null;
+                    if (!pending.IsCancellationRequested) MatchActions.IsEnabled = Pages.IsEnabled = true;
+                }
+            }
             if (t != AppState.I.Tree || t != _shownTree || version != t.Version || displayed != _hits) return;
-            if (all != null) label = $"All {all.Count:N0} {(all.Count == 1 ? "file" : "files")} found";
-            Used(asked);
-            // the search goes along, to be changed in the dialog itself
-            OrganizeDialog.Show(_main, OrganizeDialog.Intent.Move, selected, all, label, null, asked);
+            if (picked.Count == 0) { _main.Toast("No matching files to open."); return; }
+            Used(options.Asked);
+            if (move) _main.MoveFiles(t, picked);
+            else _main.RenameFiles(t, picked);
         }
 
         void CopyPath_Click(object sender, RoutedEventArgs e)

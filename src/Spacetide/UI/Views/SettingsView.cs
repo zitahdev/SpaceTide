@@ -42,7 +42,7 @@ namespace Spacetide.UI.Views
         const double NavWidth = 206, Gap = 28;
 
         readonly SearchBox _search = new SearchBox { Tag = "Search settings (Ctrl+F)", OffersRegex = false, VerticalAlignment = VerticalAlignment.Center };
-        readonly StackPanel _nav = new StackPanel { Width = NavWidth, VerticalAlignment = VerticalAlignment.Top, Margin = V.Space(top: 18) };
+        readonly StackPanel _nav = new StackPanel { VerticalAlignment = VerticalAlignment.Top, Margin = V.Space(top: 18) };
         readonly StackPanel _body = new StackPanel { MaxWidth = V.ReadingPage, HorizontalAlignment = HorizontalAlignment.Left };
         readonly ScrollViewer _scroll;
         bool _searched;   // the cards were built to be searched: every section's, nothing folded away
@@ -55,11 +55,12 @@ namespace Spacetide.UI.Views
             _categories = new[]
             {
                 NewSection("general", "General", "IcCog", "Startup, background tasks and Windows integration.", AddGeneral, reusable: true),
-                NewSection("appearance", "Appearance", "IcSparkle", "Colors, layout, zoom and motion.", AddAppearance, reusable: true),
+                NewSection("appearance", "Appearance", "IcSparkle", "Colors, icons, layout, zoom and motion.", AddAppearance, reusable: true),
                 NewSection("sizes", "Sizes and lists", "IcSizes", "File sizes, dates and the number of results per page.", AddSizes, reusable: true),
                 NewSection("explore", "Explore", "IcFolderOpen", "Folder highlights, proportion bars and filters.", AddExploreSettings),
                 NewSection("charts", "Charts", "IcPie", "Chart shortcuts, palettes and detail in Explore.", AddCharts, reusable: true),
                 NewSection("scanning", "Scanning", "IcBolt", "Scan speed, refresh and access to files.", AddScanning, reusable: true),
+                NewSection("ignore", "Ignore list", "IcShield", "Exclude files and folders throughout SpaceTide.", AddIgnoreList),
                 NewSection("schedule", "Scheduled scans", "IcCalendar", "When to check for changes and which locations to scan.", AddSchedule, reusable: true),
                 NewSection("data", "History and data", "IcHistory", "Saved scans, undo history and other data on this PC.", AddData),
             };
@@ -121,12 +122,22 @@ namespace Spacetide.UI.Views
                 Content = _nav, VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
                 HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, Focusable = false
             };
-            Grid.SetRow(navigation, 1);
-            Grid.SetColumn(navigation, 1);
-            page.Children.Add(navigation);
-            Grid.SetRow(_scroll, 1);
-            Grid.SetColumn(_scroll, 2);
-            page.Children.Add(_scroll);
+            var sections = SectionGrid.Create("settings", "Categories|Settings", 22, navigation, _scroll);
+            // Keep the grip alongside the categories even when a search leaves the page mostly empty.
+            var divider = sections.ColumnDivider;
+            divider.VerticalAlignment = VerticalAlignment.Top;
+            divider.Margin = _nav.Margin;
+            divider.SetResourceReference(BackgroundProperty, "CardLine");
+            void FitDivider(object sender, SizeChangedEventArgs e)
+            {
+                divider.Height = Math.Min(_nav.ActualHeight, Math.Max(0, navigation.ActualHeight - _nav.Margin.Top));
+            }
+            _nav.SizeChanged += FitDivider;
+            navigation.SizeChanged += FitDivider;
+            Grid.SetRow(sections, 1);
+            Grid.SetColumn(sections, 1);
+            Grid.SetColumnSpan(sections, 2);
+            page.Children.Add(sections);
             Content = page;
         }
 
@@ -218,9 +229,10 @@ namespace Spacetide.UI.Views
             var name = new TextBlock { Text = c.Name, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
             var item = new RadioButton
             {
-                Style = V.StyleOf("SettingsSection"), GroupName = "settings-section", Tag = Visuals.Icon(c.Icon), Content = name,
+                Style = V.StyleOf("SettingsSection"), GroupName = "settings-section", Content = name,
                 Margin = V.Space(top: 1, bottom: 1), ToolTip = c.About, IsChecked = c.Key == _shown,
             };
+            item.SetResourceReference(TagProperty, c.Icon);
             AutomationProperties.SetName(item, c.Name);
             AutomationProperties.SetAutomationId(item, "settings-section-" + c.Key);
             item.Checked += (s, e) =>

@@ -138,6 +138,8 @@ namespace Spacetide.Cli
                     sb.AppendLine($"SpaceTide {typeof(CommandLine).Assembly.GetName().Version} - {OsVersion.FriendlyName}, " +
                                   $"{Environment.ProcessorCount} logical CPUs, {(Environment.Is64BitProcess ? "64" : "32")}-bit, " +
                                   $"administrator: {Elevation.IsAdministrator}, {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
+                if (args[0].ToLowerInvariant() is "--find" or "--export" or "--largest")
+                    IgnoredPaths.Current = UI.Settings.ReadExclusions();
                 ok = command.Run(a, sb);
             }
             catch (Exception ex)

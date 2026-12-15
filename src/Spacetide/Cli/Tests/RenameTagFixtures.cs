@@ -99,6 +99,10 @@ namespace Spacetide.Cli
             var plan = RenamePlan.Make(list, new[] { new Rule(RuleKind.Replace) { Text = "IMG_", With = "Trip " } }, ClashMode.Skip);
             check(list.Count == 8 && list.Tags.All(t => t == null) && plan.Ready == 2, "rename: what files say of themselves is not read while no rule asks for it");
 
+            CheckPreview(list, check);
+            CheckEmptyPhotos(dir, list, check);
+            CheckTiff(dir, photo, check);
+
             var taken = RenamePlan.Make(list, new[] { new Rule(RuleKind.Date) { Of = DateOf.Taken } }, ClashMode.Skip);
             string New(RenamePlan p, string name) => p.NewName[At(name)];
             check(New(taken, "IMG_0001.jpg") == "2019-04-03 IMG_0001.jpg" && New(taken, "IMG_0002.JPG") == "2022-12-24 IMG_0002.JPG" && New(taken, "VID_1.mp4") == FilmDay("yyyy-MM-dd") + " VID_1.mp4" &&
@@ -142,6 +146,164 @@ namespace Spacetide.Cli
             check(RuleSet.WantsTags(new[] { new Rule(RuleKind.Name) { Text = "x {Artist}" } }) && !RuleSet.WantsTags(new[] { new Rule(RuleKind.Name) { Text = "{artist}", On = false }, new Rule(RuleKind.Date) }) &&
                   elsewhere != null && elsewhere.Contains("Rename page"),
                 "rename: a rule asks for what files say only when one switched on uses it; {taken} where files are not read says it is for the Rename page");
+        }
+
+        static void CheckEmptyPhotos(string dir, RenameList source, Action<bool, string> check)
+        {
+            int empty = Array.IndexOf(source.Name, "Screenshot.jpg");
+            int photo = Array.IndexOf(source.Name, "IMG_0001.jpg");
+            var volume = VolumeInfo.ForPath(dir);
+            bool local = volume.IsNtfs && volume.Kind == DriveKind.Fixed && source.Changed[empty] > 0 && source.FileId[empty] != 0;
+            string previous = Environment.GetEnvironmentVariable("SPACETIDE_DATA");
+            try
+            {
+                Environment.SetEnvironmentVariable("SPACETIDE_DATA", Path.Combine(dir, "cache"));
+                string file = AppData.Sub(EmptyPhotoCache.FileName);
+                int Reads(RenameList list, int minimum = 1)
+                {
+                    var preview = new RenamePlan.TagPreview { PhotoCacheMinimum = minimum, First = 1 };
+                    var plan = RenamePlan.Make(list, new[] { new Rule(RuleKind.Name) { Text = "{date taken}" } },
+                        ClashMode.Skip, CancellationToken.None, null, preview);
+                    check(plan.Ready == 1 && plan.Unsaid == 1 && plan.NewName[1] == "2019-04-03.jpg",
+                        "rename: a saved fingerprint never replaces a photo date");
+                    return preview.Read;
+                }
+                RenameList Fresh() => source.InOrder(new[] { empty, photo });
+                check(Reads(Fresh(), 2048) == 2 && !File.Exists(file), "rename: small batches avoid the cost of a persistent cache");
+                using (File.Open(source.PathOf(empty), FileMode.Open, FileAccess.Read, FileShare.None))
+                    check(Reads(Fresh()) == 2 && !File.Exists(file), "rename: a failed read leaves no fingerprint");
+                check(Reads(Fresh()) == 2 && (local ? new FileInfo(file).Length == 16 : !File.Exists(file)) &&
+                    Reads(Fresh()) == (local ? 1 : 2), "rename: only an unchanged local NTFS photo without tags can skip a read");
+                var edited = Fresh();
+                edited.Changed[0]++;
+                check(Reads(edited) == 2, "rename: a new change time forces a read even with identical file size and date modified");
+                var changed = Fresh();
+                changed.Size[0]++;
+                check(Reads(changed) == 2 && Reads(Fresh()) == (local ? 1 : 2), "rename: file size is part of the fingerprint");
+                if (local)
+                {
+                    File.WriteAllBytes(file, new byte[] { 0 });
+                    check(Reads(Fresh()) == 2 && new FileInfo(file).Length == 16, "rename: a truncated fingerprint cache is rebuilt");
+                }
+            }
+            finally { Environment.SetEnvironmentVariable("SPACETIDE_DATA", previous); }
+        }
+
+        static void CheckPreview(RenameList source, Action<bool, string> check)
+        {
+            var list = source.InOrder(Enumerable.Range(0, source.Count).ToArray());
+            int At(string name) => Array.IndexOf(list.Name, name);
+            int a = At("IMG_0001.jpg"), b = At("IMG_0002.JPG"), song = At("track3.mp3"), movie = At("VID_1.mp4");
+            RenamePlan Plan(string text, int[] included = null, RenamePlan.TagPreview preview = null) =>
+                RenamePlan.Make(list, new[] { new Rule(RuleKind.Name) { Text = text } }, ClashMode.Skip,
+                    CancellationToken.None, included, preview ?? new RenamePlan.TagPreview());
+            list.Created[a] = new DateTime(2020, 4, 5, 12, 0, 0).ToFileTime();
+            list.Modified[a] = new DateTime(2023, 5, 6, 12, 0, 0).ToFileTime();
+            check(Plan("{date} {created:yyyyMMdd} {n}").NewName[a] == $"2023-05-06 20200405 {a + 1}.jpg" &&
+                Plan("{{taken}} {name}").NewName[a] == "{taken} IMG_0001.jpg" && Plan("{taken} {unknown}").Problem != null &&
+                list.Tags.All(t => t == null), "rename: Windows dates, escaped braces and invalid templates open no files");
+            int early = -1;
+            string sample = null;
+            var progress = new RenamePlan.TagPreview { First = b, Show = (i, e) => { early = i; sample = e.After[0]; } };
+            var selected = Plan("{taken} {n:3}", new[] { a, b, song }.OrderBy(i => i).ToArray(), progress);
+            check(early == b && sample == selected.NewName[b] && sample == "2022-12-24 002.JPG" &&
+                progress.Total == 2 && progress.Read == 2 && list.Tags.Count(t => t != null) == 2 &&
+                list.Tags[song] == null && list.Tags[movie] == null && selected.Unsaid == 1,
+                "rename: preview starts at the requested photo with final numbering and skips unrelated and filtered files");
+            var again = new RenamePlan.TagPreview();
+            Plan("{taken:yyyy}", new[] { a, b }, again);
+            check(again.Total == 0 && Plan("{artist}").NewName[song] == "AC DC.mp3" &&
+                list.Tags[movie].TakenFrom == FileTags.DateSource.Video && list.Tags[a].TakenFrom == FileTags.DateSource.Original,
+                "rename: changing date format reuses tags, changing variables can still read a song and distinguish video dates");
+
+            using var stop = new CancellationTokenSource();
+            var many = source.InOrder(Enumerable.Repeat(a, 256).ToArray());
+            var friendly = new[] { new Rule(RuleKind.Name) { Text = "{date taken} {number}" } };
+            RenamePlan Sample(RenamePlan.TagPreview sample) => RenamePlan.Make(many, friendly, ClashMode.Skip, CancellationToken.None, null, sample);
+            var initial = Sample(new RenamePlan.TagPreview { SampleSize = 8 });
+            var repeat = new RenamePlan.TagPreview { SampleSize = 8 };
+            var edit = Sample(repeat);
+            check(RuleSet.WantsTags(friendly) && initial.Pending == 248 && initial.Sampled == 8 && edit.Sampled == 8 && !initial.CanApply && initial.Order.All(o => o == null) &&
+                initial.State[8] == FileState.Pending && many.Tags.Count(t => t != null) == 8 && edit.Pending == 248 && repeat.Read == 0,
+                "rename: listing a large batch only opens eight examples and editing doesn't start a full read or permit a partial run");
+            var clicked = Sample(new RenamePlan.TagPreview { First = 151, SampleSize = 8 });
+            var full = new RenamePlan.TagPreview();
+            var complete = Sample(full);
+            check(clicked.Pending == 247 && clicked.Sampled == 9 && !clicked.CanApply && clicked.NewName[151] == "2019-04-03 152.jpg" && full.Read == 247 &&
+                complete.CanApply && complete.Pending == 0 && complete.Ready == 256 && complete.NewName[151] == clicked.NewName[151],
+                "rename: selecting an example reads just that file and the full preview checks all names using the same numbering");
+            check(Plan("{date modified} {date created} {file type} {extension} {camera model}").NewName[a] ==
+                    Plan("{date} {created} {kind} {ext} {camera}").NewName[a] && Plan("{track number}").NewName[song] == "03.mp3",
+                "rename: named variables and existing short forms agree");
+            list.Modified[song] = new DateTime(2024, 6, 7, 12, 0, 0).ToFileTime();
+            var fallback = Plan("{date taken or modified:yyyyMMdd} {name}");
+            check(fallback.NewName[a] == "20190403 IMG_0001.jpg" && fallback.NewName[song] == "20240607 track3.mp3" &&
+                Plan("{date taken}").State[song] == FileState.Invalid,
+                "rename: the explicit date fallback prefers the photo date and uses Windows date modified when needed");
+            list.Size[a] = 5000000000;
+            var names = RenamePlan.Make(list, new[] { new Rule(RuleKind.Replace) { Text = "IMG_", With = "Trip " },
+                new Rule(RuleKind.Name) { Text = "{original name} {name} {size bytes}" } }, ClashMode.Skip);
+            check(names.NewName[a] == "IMG_0001 Trip 0001 5000000000.jpg", "rename: original name survives earlier rules and byte counts are 64 bit");
+            var numbers = RuleSet.Compile(new[] { new Rule(RuleKind.Name) { Text = "{number} {folder number:3}" } });
+            check(numbers.NumbersPerFolder && numbers.Apply("img.jpg", 0, 0, null, "", 12, 50, 0, 12, out _) == "13 001.jpg" &&
+                numbers.Apply("img.jpg", 0, 0, null, "", 13, 50, 1, 12, out _) == "14 002.jpg",
+                "rename: folder numbers start over independently of list numbers");
+            many = source.InOrder(Enumerable.Repeat(a, 256).ToArray());
+            var job = new RenamePlan.TagPreview { Show = (_, _) => stop.Cancel() };
+            var rules = new[] { new Rule(RuleKind.Name) { Text = "{taken} {n}" } };
+            bool cancelled = false;
+            try { RenamePlan.Make(many, rules, ClashMode.Skip, stop.Token, null, job); }
+            catch (OperationCanceledException) when (stop.IsCancellationRequested) { cancelled = true; }
+            var resume = new RenamePlan.TagPreview();
+            var resumed = RenamePlan.Make(many, rules, ClashMode.Skip, CancellationToken.None, null, resume);
+            check(cancelled && job.Read > 0 && job.Read + resume.Read == many.Count && resumed.Ready == many.Count,
+                "rename: cancelling a read discards the plan but retains completed metadata for the next preview");
+
+            foreach (long time in new[] { -1L, 0, 1, TimeSpan.TicksPerDay - 1, long.MaxValue })
+            {
+                list.Created[a] = list.Modified[a] = time;
+                var changed = Plan("{date} {n}");
+                var created = Plan("{created}");
+                var byRule = RenamePlan.Make(list, new[] { new Rule(RuleKind.Date) }, ClashMode.Skip);
+                var made = RenamePlan.Make(list, new[] { new Rule(RuleKind.Date) { Of = DateOf.Made } }, ClashMode.Skip);
+                check(changed.Unsaid == 1 && created.Unsaid == 1 && changed.NewName[a] == null && created.NewName[a] == null &&
+                    changed.Note[a] == Organizer.MissingModified && created.Note[a] == Organizer.MissingCreated &&
+                    byRule.Note[a] == changed.Note[a] && made.Note[a] == created.Note[a] && Plan("{taken}").NewName[a] == "2019-04-03.jpg",
+                    $"rename: unavailable Windows time {time} leaves the original name and does not replace or prevent an EXIF date");
+            }
+        }
+
+        static void CheckTiff(string dir, FileTags photo, Action<bool, string> check)
+        {
+            // A TIFF directory and its values need not live in the same 4 KB.
+            byte[] bytes = new byte[65536];
+            bytes[0] = bytes[1] = (byte)'I';
+            bytes[2] = 42;
+            void Word(int at, int value) => BitConverter.GetBytes(value).CopyTo(bytes, at);
+            string path = Path.Combine(dir, "scan.tif");
+            FileTags Read(int first, int exif, int value)
+            {
+                Array.Clear(bytes, 4, bytes.Length - 4);
+                Word(4, first);
+                bytes[first] = 1;
+                Word(first + 2, 0x48769);
+                Word(first + 6, 1);
+                Word(first + 10, exif);
+                bytes[exif] = 1;
+                Word(exif + 2, 0x29004);
+                Word(exif + 6, 20);
+                Word(exif + 10, value);
+                Encoding.ASCII.GetBytes("2019:04:03 10:20:30").CopyTo(bytes, value);
+                File.WriteAllBytes(path, bytes);
+                return FileTags.Read(path);
+            }
+            bool Same(FileTags tags) => tags.Taken == photo.Taken && tags.TakenFrom == FileTags.DateSource.Digitized;
+            check(Same(Read(8, 26, 44)) && Same(Read(8, 26, 4090)) && Same(Read(8, 5000, 6000)) &&
+                Same(Read(4090, 8200, 16000)) && Same(Read(5000, 8200, 65516)),
+                "rename: TIFF digitization date in the first block, across its edge and up to the last byte of the full header");
+            Word(4, -1);
+            File.WriteAllBytes(path, bytes);
+            check(FileTags.Read(path) == FileTags.None, "rename: a damaged TIFF directory cannot reuse an earlier photo's date");
         }
     }
 }

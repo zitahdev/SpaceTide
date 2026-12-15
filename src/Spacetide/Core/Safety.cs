@@ -260,6 +260,7 @@ namespace Spacetide.Core
         internal static string CannotRenameFile(string path)
         {
             if (string.IsNullOrEmpty(path)) return "no path";
+            if (IgnoredPaths.Current.Hides(path)) return IgnoredPaths.Reason;
             string linux = Wsl.WhyNotOrganized(path);
             if (linux != null) return linux;
             if (IsUnder(path, WindowsDir)) return "inside the Windows folder";
@@ -369,6 +370,7 @@ namespace Spacetide.Core
         internal static string WhyKept(string path, bool folder)
         {
             // a Linux distro: nothing inside it, and not the one file or folder on the Windows drive that it is
+            if (IgnoredPaths.Current.Block(path, folder) is string ignored) return ignored;
             string linux = Wsl.WhyLeftAlone(path);
             if (linux != null) return linux;
             if (IsUnder(path, WindowsDir))

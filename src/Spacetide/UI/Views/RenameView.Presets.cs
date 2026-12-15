@@ -5,7 +5,6 @@ using System.Windows.Automation;
 using System.Windows.Media;
 using Spacetide.Core;
 using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
 using Spacetide.Core.Organize;
 using Spacetide.Core.Rename;
 
@@ -15,7 +14,7 @@ namespace Spacetide.UI.Views
     {
         ContextMenu PresetMenu(Button owner)
         {
-            var menu = new ContextMenu { PlacementTarget = owner, Placement = PlacementMode.Top };
+            var menu = new ContextMenu { PlacementTarget = owner };
             void Section(string heading, params (string Name, string Example, Func<Rule[]> Make)[] presets)
             {
                 var section = new MenuItem { Header = heading };
@@ -30,26 +29,29 @@ namespace Spacetide.UI.Views
 
             AddSavedRules(menu, singleOnly: false);
             Section("Dates and numbering",
-                ("Date and number", "2024-07-15 01", () => NameRule("{date} {n}")),
-                ("Date in front", "2024-07-15 Holiday", () => new[] { new Rule(RuleKind.Date) }),
-                ("Date and time", "2024-07-15 14.32.07", () => NameRule("{date:yyyy-MM-dd HH.mm.ss}")),
-                ("Date at the end", "Holiday 2024-07-15", () => new[] { new Rule(RuleKind.Date) { AtEnd = true } }),
+                ("Date modified and number", "2024-07-15 01", () => NameRule("{date modified} {number}")),
+                ("Date modified before name", "2024-07-15 Holiday", () => new[] { new Rule(RuleKind.Date) }),
+                ("Date and time modified", "2024-07-15 14.32.07", () => NameRule("{date modified:yyyy-MM-dd HH.mm.ss}")),
+                ("Date modified after name", "Holiday 2024-07-15", () => new[] { new Rule(RuleKind.Date) { AtEnd = true } }),
+                ("Date created and number", "2024-07-16 01", () => NameRule("{date created} {number}")),
                 ("Name and number", "Report 1, Report 2", () => new[] { new Rule(RuleKind.Number) }),
                 ("Number in front", "1 Song, 2 Song", () => new[] { new Rule(RuleKind.Number) { AtEnd = false } }),
                 ("Three-digit prefix", "001 - Report", () => new[] { new Rule(RuleKind.Number) { AtEnd = false, Digits = 3, With = " - " } }),
                 ("Folder and number", "Holiday 01, Holiday 02", () => new[] { new Rule(RuleKind.Name) { Text = "{folder}" }, new Rule(RuleKind.Number) { PerFolder = true } }));
             Section("Photos and videos",
-                ("Photos by date taken", "2024-07-15 14.32.07", () => NameRule("{taken:yyyy-MM-dd HH.mm.ss}")),
+                ("Photos by date taken", "2024-07-15 14.32.07", () => NameRule("{date taken:yyyy-MM-dd HH.mm.ss}")),
+                ("Date taken and number", "2024-07-15 01", () => NameRule("{date taken} {number}")),
+                ("Date taken or modified and number", "2024-07-15 01", () => NameRule("{date taken or modified} {number}")),
                 ("Date taken before name", "2024-07-15 IMG_1234", () => new[] { new Rule(RuleKind.Date) { Of = DateOf.Taken } }),
-                ("Date taken and camera", "2024-07-15 Canon EOS 5D", () => NameRule("{taken} {camera}")),
+                ("Date taken and camera", "2024-07-15 Canon EOS 5D", () => NameRule("{date taken} {camera model}")),
                 ("Format a camera date in the name", "IMG_20240715_143207 → 2024-07-15 14.32.07", () => new[]
                 {
                     Pattern(@"^(?:IMG|VID)_(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})$", "$1-$2-$3 $4.$5.$6")
                 }));
             Section("Music tags",
-                ("Songs by their tags", "03 Artist - Title", () => NameRule("{track} {artist} - {title}")),
+                ("Songs by their tags", "03 Artist - Title", () => NameRule("{track number} {artist} - {title}")),
                 ("Artist and title", "Artist - Title", () => NameRule("{artist} - {title}")),
-                ("Album, track and title", "Album - 03 - Title", () => NameRule("{album} - {track} - {title}")));
+                ("Album, track and title", "Album - 03 - Title", () => NameRule("{album} - {track number} - {title}")));
             Section("Name cleanup",
                 ("Tidy up names", "Copy of my_file (2) → my file", () => new[] { new Rule(RuleKind.Tidy) }),
                 ("Underscores to spaces", "my_file → my file", () => new[] { new Rule(RuleKind.Replace) { Text = "_", With = " " } }),

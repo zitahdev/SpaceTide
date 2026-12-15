@@ -9,7 +9,8 @@ namespace Spacetide.UI
             ("default", "All sections"), ("explore", "Explore"), ("files", "Largest files"), ("search", "Search"),
             ("apps", "Apps & games"), ("recover", "Recover"), ("rename", "Rename"), ("live-scan", "Live scan"),
             ("types", "File types"), ("dupes", "Duplicates"), ("delete", "Delete"), ("copy", "Copy / Move"),
-            ("changes", "Changes"), ("recent-changes", "Recently written data"),
+            ("home", "Overview"), ("changes", "Changes"), ("clean", "Cleanup"), ("drives", "Drive health"),
+            ("settings", "Settings"), ("about", "About"), ("recent-changes", "Recently written data"),
             ("cleanup-preview", "Cleanup preview"), ("organize", "Move and sort files"), ("file-picker", "Add files or folders")
         };
 
@@ -22,7 +23,13 @@ namespace Spacetide.UI
             var widths = Settings.Current.DividerWidths;
             double standard = widths.TryGetValue("default", out int value) ? value : Sizes[0].Width;
             foreach (var section in Sections)
-                resources["Divider." + section.Key] = widths.TryGetValue(section.Key, out value) ? (double)value : standard;
+            {
+                double width = widths.TryGetValue(section.Key, out value) ? value : standard;
+                resources["Divider." + section.Key] = width;
+                // Leave four more pixels on each side of a horizontal card grip. The entire gap is draggable.
+                if (section.Key == "recover" || section.Key == "rename")
+                    resources["SectionGap." + section.Key] = width + 8;
+            }
         }
     }
 }

@@ -80,7 +80,7 @@ namespace Spacetide.UI.Views
                 return folders;
             });
             _window = window;
-            PathCopy.Attach<Row>(_files, row => row.Path);
+            PathCopy.Attach<Row>(_files, row => row.Path, ignored: ExclusionsChanged);
             _at = Top(Source);
             var fitter = _compact ? null : BuildColumns();
             FrameworkElement content;

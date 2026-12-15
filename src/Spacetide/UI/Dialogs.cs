@@ -211,8 +211,8 @@ namespace Spacetide.UI
             return g;
         }
 
-        public static bool Confirm(Window owner, string title, string message, string okText, bool danger = false, string cancelText = "Cancel", bool review = false, string[] paths = null)
-            => Show(owner, title, message, okText, cancelText, danger, review: review, paths: paths) == true;
+        public static bool Confirm(Window owner, string title, string message, string okText, bool danger = false, string cancelText = "Cancel", bool review = false, string[] paths = null, Func<int, string> pathAt = null)
+            => Show(owner, title, message, okText, cancelText, danger, review: review, paths: paths, pathAt: pathAt) == true;
 
         public static void Info(Window owner, string title, string message, bool review = false) => Show(owner, title, message, "OK", null, false, review: review);
 
@@ -293,17 +293,17 @@ namespace Spacetide.UI
 
         public static void Error(Window owner, string title, string message) => Show(owner, title, message, "OK", null, true, isError: true);
 
-        static bool? Show(Window owner, string title, string message, string okText, string cancelText, bool danger, bool isError = false, bool review = false, string[] paths = null)
+        static bool? Show(Window owner, string title, string message, string okText, string cancelText, bool danger, bool isError = false, bool review = false, string[] paths = null, Func<int, string> pathAt = null)
         {
             owner = owner ?? Application.Current?.MainWindow;
             bool? result = null;
-            var w = MessageWindow(owner, title, message, okText, cancelText, danger, isError, r => result = r, review, paths);
+            var w = MessageWindow(owner, title, message, okText, cancelText, danger, isError, r => result = r, review, paths, pathAt);
             ShowModal(w);
             return result;
         }
 
         /// <summary>The message box, ready to show: <paramref name="answer"/> gets true (OK), false (Cancel, the x or Esc).</summary>
-        static Window MessageWindow(Window owner, string title, string message, string okText, string cancelText, bool danger, bool isError, Action<bool?> answer, bool review = false, string[] paths = null)
+        static Window MessageWindow(Window owner, string title, string message, string okText, string cancelText, bool danger, bool isError, Action<bool?> answer, bool review = false, string[] paths = null, Func<int, string> pathAt = null)
         {
             var w = NewWindow(owner, title);
             var card = new LayoutBorder(14)
@@ -337,6 +337,9 @@ namespace Spacetide.UI
                 var list = new ListBox { ItemsSource = paths, MaxHeight = Math.Min(200, SystemParameters.WorkArea.Height / MainWindow.UiScale / 4),
                     Margin = new Thickness(0, 10, 0, 0) };
                 ScrollViewer.SetHorizontalScrollBarVisibility(list, ScrollBarVisibility.Auto);
+                // An exclusion invalidates the batch being reviewed. Return to the updated list.
+                Views.PathCopy.Attach<string>(list, path => pathAt == null ? path : pathAt(list.SelectedIndex),
+                    ignored: () => { answer(false); w.Close(); });
                 stack.Children.Add(list);
             }
             var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 20, 0, 0) };

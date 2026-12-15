@@ -140,10 +140,7 @@ namespace Spacetide.UI.Views
 
         void UpdatePageButtons(int page, bool next)
         {
-            Pages.Visibility = page > 0 || next ? Visibility.Visible : Visibility.Collapsed;
-            PreviousPage.IsEnabled = page > 0;
-            NextPage.IsEnabled = next;
-            PageNumber.Text = $"Page {page + 1:N0}";
+            Pages.Update(page > 0 || next ? $"Page {page + 1:N0}" : null, page > 0, next);
         }
 
         // A range far in the past can start millions of records into the newest-first list.
@@ -185,6 +182,7 @@ namespace Spacetide.UI.Views
                     gone.Deletion = k;
                     gone.Set(was, seen != null ? TipOf(seen) : "The drive reused this file's record. SpaceTide can still check restore points for a copy.", -1, seen != null ? AsOf(seen) : null);
                     gone.Source = source;
+                    if (IgnoredPaths.Current.Active && IgnoredPaths.Current.Hides(gone.OriginalPath())) continue;
                     return gone;
                 }
                 int i = candidates[pos.File++];
@@ -202,6 +200,7 @@ namespace Spacetide.UI.Views
                              : Recovery.WhyNot(d, i, true) == null ? "Another file uses part of its space. Reading the rest will show how much is left."
                              : "The drive itself no longer holds it (" + Recovery.WhyNot(d, i, true) + "). A check looks for a copy in restore points.", o != null ? o.Share : -1, o != null ? AsOf(o) : null);
                 row.Source = source;
+                if (IgnoredPaths.Current.Active && IgnoredPaths.Current.Hides(row.OriginalPath())) continue;
                 return row;
             }
             // what the search of the free space found: whole files, with no name, folder or date of their own

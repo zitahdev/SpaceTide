@@ -10,6 +10,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
+using Spacetide.Core;
 using Spacetide.Core.Organize;
 using Spacetide.UI;
 using Spacetide.UI.Views;
@@ -207,18 +208,103 @@ namespace Spacetide.Cli
 
                 // rows leave the list as they do on every page of this kind: Remove from list on a right-click, and Del
                 var menu = page.Files.ContextMenu.Items.OfType<MenuItem>().ToList();
-                Check(menu.Count == 3 && Equals(menu[0].Header, "Remove from list") && menu[0].InputGestureText == "Del" &&
+                Check(menu.Count == 4 && Equals(menu[3].Header, "Add to ignore list") && Equals(menu[0].Header, "Remove from list") && menu[0].InputGestureText == "Del" &&
                     Equals(menu[1].Header, "Copy path") && menu[1].InputGestureText == "Ctrl+C" &&
                     Equals(menu[2].Header, "Copy as") && menu[2].Items.OfType<MenuItem>().Select(i => i.Header)
                         .SequenceEqual(new object[] { "Quoted paths", "Names only", "Containing folders" }) &&
                     ((MenuItem)menu[2].Items[0]).InputGestureText == "Ctrl+Shift+C",
-                    "a row offers Remove from list first, Copy path and all three formats, with their keys");
+                    "a row offers Remove from list first, Copy path and all three formats with their keys, and Add to ignore list");
                 page.Files.SelectedIndex = 0;
                 page.Files.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(page.Files), 0, Key.Delete)
                     { RoutedEvent = Keyboard.KeyDownEvent });
                 await Idle(main);
                 Check(page.Files.Items.Count == 0 && page.EmptyPreview.IsVisible && File.Exists(Path.Combine(moved, "note.txt")),
                     "Del takes the selected row off the list, and the file stays on the disk");
+
+                var savedRules = Settings.Current.Exclusions;
+                string ignore = Path.Combine(moved, "note.txt");
+                await page.AddPaths(new[] { ignore });
+                page.Files.SelectedIndex = 0;
+                menu.Single(m => Equals(m.Header, "Add to ignore list")).RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+                await Idle(main);
+                Check(Settings.Current.Exclusions.Hides(ignore) && page.Files.Items.Count == 0 && File.Exists(ignore),
+                    "the ignore command removes a queued file without touching it on disk");
+                main.SetExclusions(savedRules);
+
+                // The same file move and folder rules are available without opening the old organizer.
+                string source = Path.Combine(root, "sort"), sorted = Path.Combine(root, "sorted");
+                Directory.CreateDirectory(source);
+                string photo = Path.Combine(source, "photo.jpg"), doc = Path.Combine(source, "note.txt");
+                File.WriteAllText(photo, "photo");
+                File.WriteAllText(doc, "note");
+                var changed = new DateTime(2022, 6, 15, 12, 0, 0, DateTimeKind.Local);
+                File.SetLastWriteTime(photo, changed);
+                await page.AddPaths(new[] { photo, doc });
+                page.SortInto.Choices[1].IsChecked = true;
+                page.InPlace.IsChecked = true;
+                Check(page.Sorting.IsVisible && !page.To.IsEnabled && !page.Browse.IsEnabled && page.Go.IsEnabled &&
+                    page.MoveClash.IsVisible && !page.ClashPicker.IsVisible && Equals(page.Go.Content, "Review move…"),
+                    "sorting in the current folders needs no destination and offers only safe name handling");
+                bool preview = false;
+                using (Answer(main, "Review move", false, w => preview = Children<ListBox>(w).Any(list => list.Items.Count == 2)))
+                    await Press(main, page);
+                Check(preview && File.Exists(photo) && File.Exists(doc) && page.Files.Items.Count == 2,
+                    "the review lists both destinations and Cancel moves nothing");
+                using (Answer(main, "Review move", true, null)) await Press(main, page);
+                Check(File.Exists(Path.Combine(source, "Images", "photo.jpg")) && File.Exists(Path.Combine(source, "Documents", "note.txt")) &&
+                    page.Files.Items.Count == 0, "Move groups files by kind in the current folder");
+                page.InPlace.IsChecked = false;
+                page.SortInto.Choices[3].IsChecked = true;
+                page.KeepFolders.IsChecked = true;
+                page.To.Text = sorted;
+                await page.AddPaths(new[] { source });
+                using (Answer(main, "Review move", true, null)) await Press(main, page);
+                Check(File.Exists(Path.Combine(sorted, "Images", "2022", "06", "photo.jpg")) && Directory.Exists(source) &&
+                    page.Files.Items.Count == 0, "Move can group a folder's files by year and month and keep relative folders");
+
+                var builder = new TreeBuilder(70010, 1500000, false);
+                int rootNode = builder.AddNode(-1, source, NodeFlags.Directory);
+                var matches = new List<int>();
+                for (int i = 0; i < 70000; i++)
+                {
+                    var flags = i == 0 || i == 69999 ? NodeFlags.None : NodeFlags.Hidden | NodeFlags.System;
+                    int node = builder.AddNode(rootNode, $"entry{i:D5}.txt", flags);
+                    builder.Size[node] = builder.Alloc[node] = i + 1;
+                    matches.Add(node);
+                }
+                var scan = FileTree.Build(builder, rootNode, source);
+                AppState.I.SetTree(scan);
+                main.MoveFiles(scan, matches);
+                await Idle(main);
+                Check(page.Files.Items.Count == matches.Count && ((CopyView.Item)page.Files.Items[69999]).Name == "entry69999.txt" &&
+                    page.To.Text.Length == 0 && page.MoveMode.IsChecked == true && page.SortInto.Choices[0].IsChecked == true,
+                    "a move opens every match beyond 50,000 and does not reuse a prior destination or folder rule");
+                filters.Names.Text = "entry69999";
+                Check(page.Files.Items.Count == 1 && ((CopyView.Item)page.Files.Items[0]).Bytes == 70000,
+                    "the queue filters even the last matching file");
+                page.Files.SelectedIndex = 0;
+                page.Files.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(page.Files), 0, Key.Delete)
+                    { RoutedEvent = Keyboard.KeyDownEvent });
+                filters.Names.Clear();
+                Check(page.Files.Items.Count == 69999 && matches.Count == 70000, "removing a queue item leaves the original results intact");
+                page.ClearList.RaiseEvent(click);
+                string real = Path.Combine(source, "entry00000.txt");
+                File.WriteAllText(real, "entry");
+                string last = Path.Combine(source, "entry69999.txt");
+                File.WriteAllText(last, "last");
+                main.MoveFiles(scan, matches);
+                page.SortInto.Choices[4].IsChecked = true;
+                page.Pattern.Text = @"Archive\{kind}\{n}";
+                page.To.Text = sorted;
+                string archive = Path.Combine(sorted, "Archive", "Documents");
+                using (Answer(main, "Review move", true, null)) await Press(main, page);
+                Check(File.Exists(Path.Combine(archive, "00001", "entry00000.txt")) && !File.Exists(real) &&
+                    File.Exists(Path.Combine(archive, "70000", "entry69999.txt")) && !File.Exists(last) &&
+                    page.Files.Items.Count == 69998,
+                    "a custom pattern numbers across move groups and leaves protected files on the list");
+                page.ClearList.RaiseEvent(click);
+                AppState.I.SetTree(tree);
+                page.CopyMode.IsChecked = true;
 
                 // one look: Rename, Copy / Move and Delete have the same parts wherever they do the same thing
                 var parts = new List<string>();

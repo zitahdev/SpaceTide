@@ -91,6 +91,31 @@ namespace Spacetide.UI.Views
             deleteButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             check(requested == 1 && picked == -1, "The delete button targets its exact scan without picking it as an endpoint");
 
+            var earlier = new DateTime(2024, 2, 29);
+            calendar.SetScans(new[] { new ScanCalendar.Scan { Time = earlier }, new ScanCalendar.Scan { Time = start },
+                new ScanCalendar.Scan { Time = start.AddHours(1) } });
+            calendar.SetSelection(0, 1, true, center: true);
+            var dates = ((Grid)calendar.Child).Children.OfType<DateNavigator>().Single();
+            void Click(Button button) => button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Button[] Choices() => dates.Tiles.Children.OfType<Button>().Where(b => b.Visibility == Visibility.Visible && b.IsEnabled).ToArray();
+            Click(dates.Previous);
+            check(!dates.Previous.IsEnabled && dates.Next.IsEnabled && Equals(Choices().Single().Tag, earlier),
+                "The scan calendar skips empty months and only enables days with scans");
+            Click(Choices().Single());
+            check(picked == -1, "Picking To on the From day cannot choose the same scan");
+            Click(dates.Year);
+            dates.YearNumber.Text = "2025";
+            check(!dates.Go.IsEnabled, "The year jump cannot enter a year without scans");
+            dates.YearNumber.Text = "2026";
+            Click(dates.Go);
+            Click(Choices().Single());
+            Click(Choices().Single());
+            check(picked == -1 && Buttons(calendar).Any(b => Equals(b.ToolTip, deleteName)),
+                "Choosing a year, month and day with multiple scans leaves the time choice open");
+            calendar.SetSelection(0, 1, false, center: true);
+            Click(Choices().Single());
+            check(picked == 0, "A day with one eligible scan picks the exact endpoint");
+
             var dayButton = ((StackPanel)view._allRange.Parent).Children.OfType<RadioButton>().Single(button => Equals(button.Content, "Day"));
             dayButton.IsChecked = true;
             check(view._chart.From == 4 && view._chart.To == 5 && view._chartContext.Text.Contains("Only one scan on this day") &&
@@ -118,7 +143,18 @@ namespace Spacetide.UI.Views
         static void CheckPages(int size, Action<bool, string> check)
         {
             Settings.Current.SetPageSize(PagedList.Growth, size);
-            var view = new GrowthView(null);
+            // Previously saved card heights must not crop the history graph or the tables.
+            var layouts = Settings.Current.SectionLayouts;
+            const string key = "changes.Sizes";
+            bool hadSizes = layouts.TryGetValue(key, out string previousSizes);
+            layouts[key] = "160,160,160";
+            GrowthView view;
+            try { view = new GrowthView(null); }
+            finally
+            {
+                if (hadSizes) layouts[key] = previousSizes;
+                else layouts.Remove(key);
+            }
             int total = 2 * size + 11, largest = total + 10;
             const long mb = 1L << 20;
             string PathAt(int i) => @"T:\Generated\folder-" + i.ToString("D2");
@@ -130,14 +166,15 @@ namespace Spacetide.UI.Views
             string RowPath(int i) => (string)((FolderRow)list[i]).Name.ToolTip;
             double BarAt(int i) => ((FolderRow)list[i]).Proportion;
             void Turn(Button button) => button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-            var previous = view._previousChanges;
-            var next = view._nextChanges;
+            var pager = view._changePages;
+            var previous = pager.Previous;
+            var next = pager.Next;
 
             check(list.Count == size && RowPath(0) == PathAt(0) && RowPath(size - 1) == PathAt(size - 1) && !previous.IsEnabled && next.IsEnabled,
                 $"Growth opens on the first {size} changes in order");
             Turn(next);
             check(list.Count == size && RowPath(0) == PathAt(size) && RowPath(size - 1) == PathAt(2 * size - 1) && previous.IsEnabled && next.IsEnabled &&
-                  view._changeRange.Text == $"{size + 1:N0}–{2 * size:N0} of {total:N0}" && view._filterSummary.Text == summary &&
+                  pager.Range.Text == $"{size + 1:N0}–{2 * size:N0} of {total:N0}" && view._filterSummary.Text == summary &&
                   Math.Abs(BarAt(0) - (double)(largest - size) / largest) < 0.001,
                 "Next replaces Growth's rows and keeps totals and bar scale for the full comparison");
             Turn(next);
@@ -145,6 +182,28 @@ namespace Spacetide.UI.Views
             check(list.Count == 11 && RowPath(0) == PathAt(2 * size) && RowPath(10) == PathAt(total - 1) && previous.IsEnabled && !next.IsEnabled,
                 "the last Growth page stops at the last change");
             var proportion = ((GridView)view._snapList.View).Columns[1];
+            // The page owns vertical scrolling, even when a result page is taller than the window.
+            view.Measure(new Size(1040, 640));
+            view.Arrange(new Rect(0, 0, 1040, 640));
+            view.UpdateLayout();
+            Rect Bounds(FrameworkElement element) => new Rect(element.TranslatePoint(new Point(), view), element.RenderSize);
+            var counts = Bounds(view._filterSummary);
+            var range = Bounds(pager.Range);
+            var back = Bounds(previous);
+            var forward = Bounds(next);
+            var table = Bounds(view._snapList);
+            double Center(Rect box) => box.Top + box.Height / 2;
+            check(Math.Abs(counts.Left - table.Left) <= 1 && counts.Right <= range.Left && range.Right < back.Left &&
+                back.Right < forward.Left && Math.Abs(forward.Right - table.Right) <= 1 && forward.Bottom < table.Top &&
+                Math.Abs(Center(counts) - Center(range)) <= 1 && Math.Abs(Center(range) - Center(forward)) <= 1,
+                "Changes aligns the summary and range with the page buttons above the table at its right edge");
+            var sections = view._page.Children.OfType<SectionGrid>().Single();
+            var cards = sections.Children.OfType<Border>().ToArray();
+            check(cards.Length == 3 && cards.Any(c => c.IsAncestorOf(view._chart)) &&
+                cards.Any(c => c.IsAncestorOf(view._snapList)) && cards.Any(c => c.IsAncestorOf(view._recentList)) &&
+                cards.All(c => sections.RowDefinitions[Grid.GetRow(c)].Height.IsAuto && c.ActualHeight >= c.DesiredSize.Height - 1) &&
+                !sections.Children.OfType<GridSplitter>().Any() && !sections.Children.OfType<ScrollViewer>().Any(),
+                "Changes ignores old heights and fits all three cards without resize handles or nested scrolling");
             view._snapList.Measure(new Size(850, 400));
             view._snapList.Arrange(new Rect(0, 0, 850, 400));
             view._snapList.UpdateLayout();
@@ -162,7 +221,7 @@ namespace Spacetide.UI.Views
             var header = FindHeader(view._snapList);
             header?.RaiseEvent(new RoutedEventArgs(GridViewColumnHeader.ClickEvent));
             check(header?.Content is string title && title.StartsWith("Size Proportion") &&
-                RowPath(0) == PathAt(total - 1) && view._changeRange.Text == $"1–{size:N0} of {total:N0}" &&
+                RowPath(0) == PathAt(total - 1) && pager.Range.Text == $"1–{size:N0} of {total:N0}" &&
                 Math.Abs(BarAt(0) - 11.0 / largest) < 0.001,
                 $"the Size Proportion header reverses Growth's order across pages and keeps the original scale ({header?.Content}, {RowPath(0)}, {BarAt(0):F3})");
             header?.RaiseEvent(new RoutedEventArgs(GridViewColumnHeader.ClickEvent));

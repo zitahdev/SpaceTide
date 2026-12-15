@@ -5,6 +5,8 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
 using Spacetide.Core;
 using Spacetide.Core.Recover;
 
@@ -41,11 +43,11 @@ namespace Spacetide.UI.Views
                 MaxRows = 2;
                 Rebuild();
                 var firstBinPage = _shown.Select(r => r.BinItem.Original).ToArray();
-                bool binPaging = firstBinPage.Length == 2 && !PreviousPage.IsEnabled && NextPage.IsEnabled;
-                Page_Click(NextPage, null);
+                bool binPaging = firstBinPage.Length == 2 && !Pages.Previous.IsEnabled && Pages.Next.IsEnabled;
+                Pages.Next.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 binPaging &= _shown.Count == 1 && !firstBinPage.Contains(_shown[0].BinItem.Original) &&
-                    PreviousPage.IsEnabled && !NextPage.IsEnabled;
-                Page_Click(PreviousPage, null);
+                    Pages.Previous.IsEnabled && !Pages.Next.IsEnabled;
+                Pages.Previous.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 binPaging &= _shown.Select(r => r.BinItem.Original).SequenceEqual(firstBinPage);
                 ShowDeleted.IsChecked = true;
                 Search.Text = "tiny.txt";
@@ -53,10 +55,10 @@ namespace Spacetide.UI.Views
                 MaxRows = 1;
                 Rebuild();
                 var one = _shown.Single();
-                Page_Click(NextPage, null);
+                Pages.Next.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 var two = _shown.Single();
-                bool paging = one.Source != two.Source && one.Key == two.Key && !NextPage.IsEnabled;
-                Page_Click(PreviousPage, null);
+                bool paging = one.Source != two.Source && one.Key == two.Key && !Pages.Next.IsEnabled;
+                Pages.Previous.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 paging &= _shown.Single().Source == one.Source;
                 MaxRows = 20000;
                 Rebuild();

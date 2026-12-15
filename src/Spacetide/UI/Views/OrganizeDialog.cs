@@ -37,6 +37,7 @@ namespace Spacetide.UI.Views
 
         sealed class Row
         {
+            public string SourcePath;
             public string State { get; set; }
             public Brush StateBrush { get; set; }
             public string ProtectionReason { get; set; }
@@ -112,17 +113,6 @@ namespace Spacetide.UI.Views
 
         public bool Changed { get; private set; }
 
-        /// <summary>Opens the dialog for files found or selected; afterwards, when anything changed, the scan is brought up to date.</summary>
-        /// <param name="query">From Search: what was searched for - the dialog shows it in a box of its own, where it
-        /// can be changed (the files found follow); <paramref name="found"/> may then be null (too many to pass).</param>
-        public static void Show(MainWindow main, Intent intent, IList<Source> selected, IList<Source> found, string foundLabel, string context, string query = null)
-        {
-            var picked = selected?.Where(s => !s.Folder).ToList() ?? new List<Source>();
-            var every = found?.Where(s => !s.Folder).ToList();
-            var d = new OrganizeDialog(main, intent, picked, every, foundLabel, context, null, query);
-            Dialogs.ShowModal(d._w);
-        }
-
         /// <summary>Opens the dialog for the files of a folder; with no folder given, asks for one first.</summary>
         public static async void ShowFolder(MainWindow main, string folder)
         {
@@ -134,21 +124,6 @@ namespace Spacetide.UI.Views
             var d = new OrganizeDialog(main, Intent.Folder, new List<Source>(), null, null, null, folder);
             Dialogs.ShowModal(d._w);
         }
-
-        /// <summary>A file of the scan, as the organize tools see it.</summary>
-        public static Source FromNode(FileTree t, int n) => new Source
-        {
-            Path = t.GetPath(n),
-            Size = t.Size[n],
-            Modified = t.Modified[n],
-            FileId = t.IdentityOf(n),
-            Kind = FileTypes.Of(t, n),
-            CloudOnly = t.Has(n, NodeFlags.Offline),
-            Reparse = t.Has(n, NodeFlags.Reparse),
-            HiddenSystem = t.Has(n, NodeFlags.Hidden) && t.Has(n, NodeFlags.System),
-            Folder = t.IsDir(n),
-            Node = n,
-        };
 
         OrganizeDialog(MainWindow main, Intent intent, List<Source> selected, List<Source> found, string foundLabel, string context, string folder, string query = null)
         {
@@ -199,6 +174,7 @@ namespace Spacetide.UI.Views
                            goes = Column("Goes to", "Folder", 450, "FolderBrush"), size = Column("Size", "SizeText", 78, null, right: true);
             foreach (var column in new[] { state, name, goes, size }) view.Columns.Add(column);
             _list.View = view;
+            PathCopy.Attach<Row>(_list, row => row.SourcePath, ignored: Replan);
             var columns = new GridColumns(_list, "organize")
                 .Add(state, "state").Add(name, "name")
                 .Add(goes, "folder", min: 120).Add(size, "size");
@@ -304,7 +280,7 @@ namespace Spacetide.UI.Views
                 {
                     var hits = NameSearch.Find(t, q, NameSearch.Kind.Files, MostFiles + 1, out int all, CancellationToken.None);
                     total = all;
-                    return hits.Count > MostFiles ? new List<Source>() : hits.Select(n => FromNode(t, n)).ToList();
+                    return hits.Count > MostFiles ? new List<Source>() : hits.Select(n => Source.FromNode(t, n)).ToList();
                 });
             }
             catch (Exception ex)
@@ -478,7 +454,7 @@ namespace Spacetide.UI.Views
         {
             Destination = _elsewhere ? _destination : "",
             KeepStructure = _elsewhere && _keepFolders,
-            Subfolders = _sortBy == "kind" ? "{kind}" : _sortBy == "year" ? "{date:yyyy}" : _sortBy == "month" ? @"{date:yyyy}\{date:MM}" : _sortBy == "custom" ? _custom : "",
+            Subfolders = MoveRule.Pattern(_sortBy, _custom),
         };
 
         /// <summary>A long path shows its end - the folder's own name - not the drive and the first folders.</summary>
@@ -635,6 +611,7 @@ namespace Spacetide.UI.Views
             if (_busy || _done) return;
             int version = PlanOutdated();
             var sources = Current;
+            if (IgnoredPaths.Current.Active) sources = sources.Where(s => !IgnoredPaths.Current.Hides(s.Path)).ToList();
             var move = MoveRuleNow() ?? new MoveRule();   // nothing chosen yet: every file stays where it is
             var clash = _clash;
             var world = Organizer.World.Real(_protected);
@@ -769,6 +746,7 @@ namespace Spacetide.UI.Views
             }
             var row = new Row
             {
+                SourcePath = s.Status == StepStatus.Done ? s.To : s.From.Path,
                 State = state,
                 StateBrush = brush,
                 ProtectionReason = s.Status == StepStatus.Protected ? (s.Note.Length > 0 ? s.Note : "Protected from moving") : null,

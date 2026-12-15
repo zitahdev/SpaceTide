@@ -566,9 +566,10 @@ namespace Spacetide.Cli
             Check(RenameRange() == "1–2 of 5", "clearing the filter returns to the first page");
             CheckAlignment(rename, "Paged Rename preview");
             main.UpdateLayout();
-            Check(AboveList(rename.List, rename.ClearBtn, rename) &&
-                rename.Pages.TranslatePoint(new Point(rename.Pages.ActualWidth, 0), rename).X <= rename.ClearBtn.TranslatePoint(new Point(), rename).X,
-                "Clear list sits to the right of paging below the Rename preview");
+            Check(AboveList(rename.List, rename.ClearBtn, rename) && AboveList(rename.List, rename.Pages, rename) &&
+                rename.ClearBtn.TranslatePoint(new Point(rename.ClearBtn.ActualWidth, 0), rename).X + 12 <= rename.Pages.TranslatePoint(new Point(), rename).X &&
+                Math.Abs(rename.List.ActualWidth - renameNext.TranslatePoint(new Point(renameNext.ActualWidth, 0), rename.List).X - 12) <= 2,
+                "Clear list stays separate from paging and Next is at the right edge below the Rename preview");
             Check(AboveList(rename.List, rename.RenameBtn, rename), "Rename sits below the preview");
             Check(AboveList(rename.List, rename.Summary, rename), "the Rename summary sits below the preview rows");
             bool renameReview = false;

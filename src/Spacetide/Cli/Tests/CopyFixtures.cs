@@ -113,6 +113,9 @@ namespace Spacetide.Cli
                   new FileInfo(Path.Combine(both, "b.bin")).Length == 777 && Same(Path.Combine(from, "b.bin"), Path.Combine(both, "b (2).bin")),
                 "taken names, keep both: the copy gets a number, the file that was there stays");
 
+            DestinationChanges(root, Path.Combine(from, "b.bin"), check);
+            if (ntfs) StreamMoves(root, check);
+
             // ---- two picked items of one name; files picked on their own
             Write(Path.Combine(from, "x", "same.txt"), 50, 4);
             Write(Path.Combine(from, "y", "same.txt"), 60, 5);
@@ -246,6 +249,144 @@ namespace Spacetide.Cli
             check(result.Stopped && neither == 0 && twice == 0 && there == result.Removed && here > 0 && there > 0,
                 $"move to another drive, stopped half-way: every file is whole in exactly one place ({there} moved, {here} where they were, {neither} lost)");
             CopyPlan.OtherDriveForTests = false;
+        }
+
+        static void StreamMoves(string root, Action<bool, string> check)
+        {
+            string target = Path.Combine(root, "streams");
+            string file = Path.Combine(root, "many.txt");
+            Write(file, 52, 11);
+            // Enough names to exceed the initial 64 KiB listing.
+            string prefix = new string('a', 190);
+            for (int i = 0; i < 170; i++) SetStream(file, prefix + i, "part " + i);
+            var result = Copy(new[] { file }, target, CopyClash.Skip);
+            string there = Path.Combine(target, "many.txt");
+            bool complete = result.Files == 1;
+            try
+            {
+                for (int i = 0; i < 170 && complete; i++)
+                    complete = ReadStream(there, prefix + i) == "part " + i;
+            }
+            catch (Exception ex) when (ex is IOException || ex is ArgumentException) { complete = false; }
+            check(complete, "copy keeps named data even when its listing exceeds 64 KiB" + First(result));
+
+            string notes = Path.Combine(root, "notes.txt"), download = Path.Combine(root, "download.txt");
+            Write(notes, 100, 3);
+            Write(download, 100, 4);
+            SetStream(notes, "notes", "keep");
+            SetStream(download, "Zone.Identifier", "[ZoneTransfer]\r\nZoneId=3\r\n");
+            CopyPlan.OtherDriveForTests = true;
+            try
+            {
+                var plan = CopyPlan.Make(new[] { notes, download }, target, CopyClash.Skip, 2, CancellationToken.None, move: true);
+                result = CopyRun.Run(plan, new CopyOptions { Move = true, NoDestinationStreams = true }, CancellationToken.None);
+                check(result.Failed == 1 && result.Removed == 1 && File.Exists(notes) && ReadStream(notes, "notes") == "keep" &&
+                    !File.Exists(Path.Combine(target, "notes.txt")) && !File.Exists(download) && File.Exists(Path.Combine(target, "download.txt")),
+                    "moving to a drive without streams preserves files with named data and still moves downloads");
+
+                string sparse = Path.Combine(root, "sparse.bin"), copy = Path.Combine(target, "sparse.bin");
+                Write(sparse, 8192, 6);
+                using (var stream = File.OpenWrite(sparse))
+                {
+                    const uint SetSparse = 0x900C4;
+                    check(Native.DeviceIoControl(stream.SafeFileHandle, SetSparse, null, 0, null, 0, out _, IntPtr.Zero),
+                        "the test file is sparse so Windows handles the copy");
+                }
+                File.SetAttributes(sparse, FileAttributes.ReadOnly);
+                result = Move(new[] { sparse }, target, CopyClash.Skip);
+                check(result.Removed == 1 && !File.Exists(sparse) && File.Exists(copy) &&
+                    (File.GetAttributes(copy) & FileAttributes.ReadOnly) != 0 && new FileInfo(copy).Length == 8192,
+                    "a read-only sparse file can be moved across drives and stays read-only" + First(result));
+            }
+            finally { CopyPlan.OtherDriveForTests = false; }
+        }
+
+        static void DestinationChanges(string root, string large, Action<bool, string> check)
+        {
+            string target = Path.Combine(root, "changes"), source = Path.Combine(root, "source");
+            Directory.CreateDirectory(target);
+            Directory.CreateDirectory(source);
+            check(Throws(() => CopyPlan.Make(new[] { large }, @"\archive", CopyClash.Skip, 1, CancellationToken.None)) &&
+                Throws(() => CopyPlan.Make(new[] { large }, root.Substring(0, 2) + "archive", CopyClash.Skip, 1, CancellationToken.None)),
+                "a partial destination cannot silently use the current drive or working folder");
+            string blocked = Path.Combine(root, "blocked");
+            var pending = CopyPlan.Make(new[] { large }, blocked, CopyClash.Skip, 1, CancellationToken.None);
+            using (AppData.HoldWrites(new[] { root }))
+                check(Throws(() => CopyRun.Run(pending, new CopyOptions(), CancellationToken.None)) && !Directory.Exists(blocked),
+                    "a drive claimed by Recover after planning receives no destination folder or files");
+            bool canceled = false;
+            try { CopyRun.Run(pending, new CopyOptions(), new CancellationToken(true)); }
+            catch (OperationCanceledException) { canceled = true; }
+            check(canceled && !Directory.Exists(blocked), "Stop after planning leaves the destination untouched");
+            var before = IgnoredPaths.Current;
+            try
+            {
+                IgnoredPaths.Current = new IgnoredPaths(new[] { large });
+                check(Throws(() => CopyRun.Run(pending, new CopyOptions(), CancellationToken.None)) && !Directory.Exists(blocked),
+                    "a change to the ignore list invalidates an outstanding transfer plan");
+            }
+            finally { IgnoredPaths.Current = before; }
+            string unfinished = Path.Combine(target, Path.GetFileName(large) + CopyRun.PartEnding);
+            File.WriteAllText(unfinished, "keep");
+            var result = Copy(new[] { large }, target, CopyClash.Skip, options: new CopyOptions { LargeAtOnce = 1 });
+            check(result.Files == 1 && Same(large, Path.Combine(target, Path.GetFileName(large))) &&
+                File.Exists(unfinished) && File.ReadAllText(unfinished) == "keep",
+                "a large copy leaves an existing file with the unfinished suffix intact");
+
+            string existing = Path.Combine(target, Path.GetFileName(large));
+            DateTime modified = File.GetLastWriteTimeUtc(large);
+            File.SetLastWriteTimeUtc(existing, modified.AddDays(-1));
+            CopyRun.AfterWriteForTests = (file, at, length) =>
+            {
+                if (at != 0) return;
+                File.WriteAllText(existing, "changed during copy");
+                File.SetLastWriteTimeUtc(existing, modified.AddDays(1));
+            };
+            try { result = Copy(new[] { large }, target, CopyClash.ReplaceOlder, options: new CopyOptions { LargeAtOnce = 1 }); }
+            finally { CopyRun.AfterWriteForTests = null; }
+            check(result.Skipped == 1 && result.Files == 0 && result.Failed == 0 && File.ReadAllText(existing) == "changed during copy" &&
+                Directory.EnumerateFiles(target, "*" + CopyRun.PartEnding).SequenceEqual(new[] { unfinished }),
+                "a large replacement leaves a newer edit made during the copy and removes its own temporary file");
+
+            CopyPlan.OtherDriveForTests = true;
+            try
+            {
+                string small = Path.Combine(source, "small.bin");
+                Write(small, 16384, 5);
+                var movePlan = CopyPlan.Make(new[] { large, small }, target, CopyClash.Replace, 2, CancellationToken.None, move: true);
+                result = CopyRun.Run(movePlan, new CopyOptions { Move = true, Cached = true, LargeAtOnce = 1, FailFlush = true }, CancellationToken.None);
+                check(result.Failed == 2 && result.Removed == 0 && File.Exists(small) && File.Exists(large) &&
+                    !File.Exists(Path.Combine(target, "small.bin")) && File.ReadAllText(existing) == "changed during copy",
+                    "failed writes from the cache keep both originals and leave a previous destination intact");
+            }
+            finally { CopyPlan.OtherDriveForTests = false; }
+
+            string empty = Directory.CreateDirectory(Path.Combine(source, "empty")).FullName;
+            File.WriteAllText(Path.Combine(target, "empty"), "keep");
+            result = Copy(new[] { empty }, target, CopyClash.Skip);
+            check(result.Failed == 1 && result.ErrorCount == 1 && File.ReadAllText(Path.Combine(target, "empty")) == "keep",
+                "an empty folder blocked by a file counts as a failure and explains why");
+
+            foreach (bool move in new[] { false, true })
+            {
+                string action = move ? "move" : "copy";
+                string file = Path.Combine(source, action), there = Path.Combine(target, action);
+                File.WriteAllText(file, "original");
+                var plan = CopyPlan.Make(new[] { file }, target, CopyClash.Replace, 1, CancellationToken.None, move: move);
+                File.WriteAllText(there, "appeared");
+                result = CopyRun.Run(plan, new CopyOptions { Move = move }, CancellationToken.None);
+                check(plan.Replaced == 0 && result.Skipped == 1 && File.Exists(file) && File.ReadAllText(there) == "appeared",
+                    action + " leaves a file that appeared after the replacement count was confirmed");
+                File.WriteAllText(file, "original");
+                DateTime when = File.GetLastWriteTimeUtc(file);
+                File.SetLastWriteTimeUtc(there, when.AddDays(-1));
+                plan = CopyPlan.Make(new[] { file }, target, CopyClash.ReplaceOlder, 1, CancellationToken.None, move: move);
+                File.WriteAllText(there, "updated");
+                File.SetLastWriteTimeUtc(there, when.AddDays(1));
+                result = CopyRun.Run(plan, new CopyOptions { Move = move }, CancellationToken.None);
+                check(plan.Replaced == 1 && result.Skipped == 1 && File.Exists(file) && File.ReadAllText(there) == "updated",
+                    action + " checks Replace older again after review");
+            }
         }
 
         // ------------------------------------------------------------------ helpers

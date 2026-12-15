@@ -3,81 +3,27 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:c="clr-namespace:Spacetide.UI.Controls"
              xmlns:views="clr-namespace:Spacetide.UI.Views">
-    <UserControl.Resources>
-        <Style TargetType="DatePicker">
-            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-            <Setter Property="Height" Value="32" />
-            <!-- the calendar opens ButtonMenu.Gap clear of the box, as every list a control opens (WPF leaves 3) -->
-            <Setter Property="CalendarStyle">
-                <Setter.Value>
-                    <Style TargetType="Calendar">
-                        <Setter Property="CalendarItemStyle">
-                            <Setter.Value>
-                                <Style TargetType="CalendarItem">
-                                    <Setter Property="Margin" Value="0,6,0,6" />
-                                </Style>
-                            </Setter.Value>
-                        </Setter>
-                    </Style>
-                </Setter.Value>
-            </Setter>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="DatePicker">
-                        <Grid x:Name="PART_Root">
-                            <Border x:Name="Frame" CornerRadius="{DynamicResource Radius6}" BorderThickness="1" BorderBrush="{DynamicResource BorderBrush}" Background="{DynamicResource SegmentHostBg}">
-                                <DockPanel Margin="8,0,2,0">
-                                    <Button x:Name="PART_Button" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Padding="5" Focusable="False"
-                                            AutomationProperties.Name="Open calendar">
-                                        <Path Data="{StaticResource IcCalendar}" Stretch="Uniform" Width="15" Height="15" Fill="{DynamicResource Text2}" />
-                                    </Button>
-                                    <DatePickerTextBox x:Name="PART_TextBox" VerticalContentAlignment="Center" FocusVisualStyle="{x:Null}"
-                                                       Foreground="{DynamicResource Text}" CaretBrush="{DynamicResource Text}">
-                                        <DatePickerTextBox.Template>
-                                            <ControlTemplate TargetType="DatePickerTextBox">
-                                                <Grid>
-                                                    <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center" />
-                                                    <TextBlock x:Name="Hint" Text="Select date" Style="{StaticResource InputHint}" VerticalAlignment="Center"
-                                                               Visibility="Collapsed" />
-                                                </Grid>
-                                                <ControlTemplate.Triggers>
-                                                    <Trigger Property="Text" Value=""><Setter TargetName="Hint" Property="Visibility" Value="Visible" /></Trigger>
-                                                </ControlTemplate.Triggers>
-                                            </ControlTemplate>
-                                        </DatePickerTextBox.Template>
-                                    </DatePickerTextBox>
-                                </DockPanel>
-                            </Border>
-                            <Popup x:Name="PART_Popup" Placement="Bottom" PlacementTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
-                                   StaysOpen="False" AllowsTransparency="True" />
-                        </Grid>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource FocusOutline}" /></Trigger>
-                            <Trigger Property="IsDropDownOpen" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource FocusOutline}" /></Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-    </UserControl.Resources>
     <Grid Margin="{DynamicResource ListMargin}">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
-        <Grid x:Name="BrowseArea" SizeChanged="BrowseArea_SizeChanged">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" MinHeight="12" />
-                <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
+        <StackPanel>
+            <TextBlock Text="Recover" Style="{StaticResource H1}" />
+            <TextBlock x:Name="Intro" Style="{StaticResource Sub}" Margin="0,4,0,0" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+        <c:SectionGrid Grid.Row="1" Margin="0,16,0,0" x:Name="BrowseArea" Section="recover"
+                       Labels="Scan options|Recovery filters|Files|Damage map" FillIndex="2" ResizeIndex="0">
             <ScrollViewer x:Name="SearchTools" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                <StackPanel>
-                    <TextBlock Text="Recover" Style="{StaticResource H1}" />
-                    <TextBlock x:Name="Intro" Style="{StaticResource Sub}" Margin="0,4,0,0" TextTrimming="CharacterEllipsis" />
-                    <Border Style="{StaticResource ToolLocations}">
-                        <Grid>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Border x:Name="LocationCard" Style="{StaticResource ToolLocations}" Margin="0">
+                        <Grid VerticalAlignment="Center">
                             <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                             <c:LocationButton x:Name="Locations" Click="Locations_Click" MinHeight="{DynamicResource FieldHeight}" />
                             <Button x:Name="LostBtn" Grid.Column="1" Content="Search free space" Margin="12,2,0,2"
@@ -87,7 +33,7 @@
                                     ToolTip="Choose locations to search for permanently deleted files." />
                         </Grid>
                     </Border>
-                    <Border x:Name="ScanPanel" Style="{StaticResource Card}" Margin="0,8,0,0" Padding="0" Visibility="Collapsed">
+                    <Border x:Name="ScanPanel" Grid.Row="1" Style="{StaticResource Card}" Margin="0,8,0,0" Padding="0" Visibility="Collapsed">
                         <StackPanel>
                             <DockPanel Margin="10,6,12,6">
                                 <Button x:Name="ScanDetails" DockPanel.Dock="Left" Style="{StaticResource Ghost}" Click="ScanDetails_Click"
@@ -131,7 +77,7 @@
                                         <TextBlock Grid.Column="3" Text="Records found" Style="{StaticResource Caption}" VerticalAlignment="Center" HorizontalAlignment="Right" />
                                         <TextBlock Grid.Column="4" Text="Latest file" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="18,0,0,0" />
                                     </Grid>
-                                    <ScrollViewer x:Name="DriveScroll" MaxHeight="{Binding ActualHeight, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource ProgressListHeight}}" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                                    <ScrollViewer x:Name="DriveScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                                         <Grid x:Name="DriveProgress">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="1.1*" />
@@ -147,21 +93,21 @@
                         </StackPanel>
                     </Border>
                     <!-- what this drive does with deleted files, said before anyone counts on getting one back -->
-                    <Border x:Name="Notice" Style="{StaticResource Card}" Padding="14,10,14,10" Margin="0,12,0,0" Visibility="Collapsed">
+                    <Border x:Name="Notice" Grid.Row="2" Style="{StaticResource Card}" Padding="14,10,14,10" Margin="0,12,0,0" Visibility="Collapsed">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <Path x:Name="NoticeIcon" Data="{StaticResource IcInfo}" Width="16" Height="16" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,10,0" />
+                            <Path x:Name="NoticeIcon" Data="{DynamicResource IcInfo}" Width="16" Height="16" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,10,0" />
                             <TextBlock x:Name="NoticeText" Grid.Column="1" TextWrapping="Wrap" Foreground="{DynamicResource Text2}" VerticalAlignment="Center" />
                             <Button x:Name="ElevateBtn" Grid.Column="2" Content="Restart as administrator" Click="Elevate_Click" Margin="12,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" />
                         </Grid>
                     </Border>
-                </StackPanel>
+                </Grid>
             </ScrollViewer>
-            <Border Grid.Row="1" x:Name="FilterArea" SizeChanged="BrowseArea_SizeChanged" Padding="0,10,0,6">
+            <Border x:Name="FilterArea" Padding="0">
                 <StackPanel>
                     <DockPanel KeyboardNavigation.TabNavigation="Local">
                         <!-- two places a deleted file can be: still in the bin (put back as it was), or deleted for good (rebuilt from the drive) -->
@@ -217,7 +163,7 @@
                     <c:ActiveFilterBar x:Name="ActiveFilters" Margin="0,4,0,2" />
                 </StackPanel>
             </Border>
-            <Border Grid.Row="2" Style="{StaticResource Card}" Padding="0">
+            <Border Style="{StaticResource Card}" Padding="0">
                 <Grid>
                     <views:RecoveryList x:Name="List" Style="{StaticResource {x:Type ListView}}" Template="{StaticResource ToolListTemplate}"
                                         VirtualizingPanel.ScrollUnit="Item" SelectionMode="Extended" SelectionChanged="List_SelectionChanged">
@@ -273,21 +219,21 @@
                     </StackPanel>
                 </Grid>
             </Border>
-        </Grid>
-        <Border Grid.Row="1" x:Name="DamagePanel" Style="{StaticResource Card}" Padding="14,10" Margin="0,8,0,0" Visibility="Collapsed">
-            <StackPanel>
-                <TextBlock x:Name="DamageTitle" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-                <c:PartsBar x:Name="DamageMap" Height="12" Margin="0,7,0,5" />
-                <TextBlock x:Name="DamageLegend" Style="{StaticResource Caption}" TextWrapping="Wrap" />
-                <DockPanel x:Name="RangeLine" Margin="0,4,0,0">
-                    <StackPanel x:Name="RangeButtons" DockPanel.Dock="Right" Orientation="Horizontal">
-                        <Button x:Name="PrevRange" Content="Previous range" Click="PrevRange_Click" Padding="8,2" />
-                        <Button x:Name="NextRange" Content="Next range" Click="NextRange_Click" Padding="8,2" Margin="4,0,0,0" />
-                    </StackPanel>
-                    <TextBlock x:Name="RangeText" VerticalAlignment="Center" TextWrapping="Wrap" />
-                </DockPanel>
-            </StackPanel>
-        </Border>
+            <Border x:Name="DamagePanel" Style="{StaticResource Card}" Padding="14,10" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock x:Name="DamageTitle" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                    <c:PartsBar x:Name="DamageMap" Height="12" Margin="0,7,0,5" />
+                    <TextBlock x:Name="DamageLegend" Style="{StaticResource Caption}" TextWrapping="Wrap" />
+                    <DockPanel x:Name="RangeLine" Margin="0,4,0,0">
+                        <StackPanel x:Name="RangeButtons" DockPanel.Dock="Right" Orientation="Horizontal">
+                            <Button x:Name="PrevRange" Content="Previous range" Click="PrevRange_Click" Padding="8,2" />
+                            <Button x:Name="NextRange" Content="Next range" Click="NextRange_Click" Padding="8,2" Margin="4,0,0,0" />
+                        </StackPanel>
+                        <TextBlock x:Name="RangeText" VerticalAlignment="Center" TextWrapping="Wrap" />
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+        </c:SectionGrid>
         <Grid Grid.Row="2" Margin="0,12,0,0" Visibility="{Binding Visibility, ElementName=FilterArea}">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
@@ -299,14 +245,10 @@
                            ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
             </StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                <StackPanel x:Name="Pages" Orientation="Horizontal" Visibility="Collapsed">
-                    <TextBlock x:Name="PageNumber" VerticalAlignment="Center" Style="{StaticResource Caption}" Margin="2,0,6,0" />
-                    <Button x:Name="PreviousPage" Content="Previous" Click="Page_Click" Margin="0,0,4,0" ToolTip="Previous page of matching files" />
-                    <Button x:Name="NextPage" Content="Next" Click="Page_Click" Margin="0,0,8,0" ToolTip="Next page of matching files" />
-                </StackPanel>
                 <Button x:Name="CheckBtn" Content="Check" Click="Check_Click" Visibility="Collapsed" Margin="0,0,8,0"
                         ToolTip="Read selected files first to check what can be recovered." />
                 <Button x:Name="RestoreBtn" Style="{StaticResource Primary}" Content="Restore..." Click="Restore_Click" />
+                <c:ResultPager x:Name="Pages" Margin="16,0,0,0" />
             </StackPanel>
         </Grid>
     </Grid>

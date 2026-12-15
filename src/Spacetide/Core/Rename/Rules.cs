@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text.RegularExpressions;
 using Spacetide.Core.Organize;
+using PartKind = Spacetide.Core.Organize.Organizer.CompiledTemplate.PartKind;
 
 namespace Spacetide.Core.Rename
 {
@@ -84,6 +85,7 @@ namespace Spacetide.Core.Rename
             public string Ext;       // Extension: the new one with its dot, or null
             public string[] FromExtensions;
             public bool NeedsKind;   // Name: the template asks for {kind}
+            public bool NeedsExtension;
             public string DateFmt;   // Date: resolved format string
             public Organizer.CompiledTemplate Template; // Name: pre-parsed template
         }
@@ -100,7 +102,21 @@ namespace Spacetide.Core.Rename
         /// <summary>No rule would change anything.</summary>
         public bool IsEmpty => _steps.Count == 0;
         /// <summary>A rule asks what the files say of themselves (<see cref="FileTags"/>): when a photo was taken, a song's artist ...</summary>
-        public bool NeedsTags { get; private set; }
+        public bool NeedsTags => Sources != FileTags.Sources.None;
+        internal FileTags.Sources Sources { get; private set; }
+
+        // Explain reads from the compiled rules so disabled steps and escaped braces never appear.
+        internal IEnumerable<(int Rule, PartKind Field)> EmbeddedFields()
+        {
+            foreach (var step in _steps)
+            {
+                if (step.R.Kind == RuleKind.Date && step.R.Of == DateOf.Taken)
+                    yield return (step.Index + 1, PartKind.Taken);
+                if (step.Template == null) continue;
+                foreach (var part in step.Template.Parts)
+                    if (part.Kind >= PartKind.Taken) yield return (step.Index + 1, part.Kind);
+            }
+        }
 
         /// <summary>The same, of rules not made ready yet: one that is switched on asks.</summary>
         public static bool WantsTags(IEnumerable<Rule> rules)
@@ -111,11 +127,9 @@ namespace Spacetide.Core.Rename
         }
 
         static readonly Regex TidyPattern = new Regex(@"^copy of |\s+-\s+copy(\s*\(\d+\))?$|\s*\(\d+\)$|[._]+", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
-        static readonly Regex NumberPlaceholder = new Regex(@"\{\s*n\s*[:}]", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
         internal const string PatternTimedOut = "the pattern took too long on this name";
         /// <summary>The placeholders a file's own notes fill in.</summary>
-        internal static readonly Regex TagPlaceholder = new Regex(@"\{\s*(taken|camera|artist|title|album|track)\s*[:}]", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
-        /// <summary>Tags with every part said, to try a template on before any file is read.</summary>
+        internal static readonly Regex TagPlaceholder = new Regex(@"\{\s*(taken|date taken( or modified)?|camera( model)?|artist|title|album|track( number)?)\s*[:}]", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
         public static RuleSet Compile(IList<Rule> rules)
         {
@@ -154,7 +168,7 @@ namespace Spacetide.Core.Rename
                         step.DateFmt = DateFormat(r);
                         try { DateTime.Now.ToString(step.DateFmt, CultureInfo.InvariantCulture); }
                         catch (FormatException) { problem = "The date format is not one .NET understands (try yyyy-MM-dd)."; }
-                        if (r.Of == DateOf.Taken) set.NeedsTags = true;
+                        if (r.Of == DateOf.Taken) set.Sources |= FileTags.Sources.Photo | FileTags.Sources.Video;
                         break;
                     case RuleKind.Case:
                         if (r.Case == CaseMode.Keep) continue;
@@ -182,9 +196,25 @@ namespace Spacetide.Core.Rename
                         if (string.IsNullOrWhiteSpace(r.Text)) continue;
                         step.Template = Organizer.CompiledTemplate.Compile(r.Text, allowTags: true);
                         if (step.Template.CompileError != null) problem = "The new name: " + step.Template.CompileError + ".";
-                        step.NeedsKind = r.Text.IndexOf("{kind", StringComparison.OrdinalIgnoreCase) >= 0;
-                        if (TagPlaceholder.IsMatch(r.Text)) set.NeedsTags = true;
-                        if (NumberPlaceholder.IsMatch(r.Text)) set.Numbers = true;
+                        else foreach (var part in step.Template.Parts)
+                        {
+                            switch (part.Kind)
+                            {
+                                case PartKind.Kind: step.NeedsKind = true; break;
+                                case PartKind.Ext: step.NeedsExtension = true; break;
+                                case PartKind.Number: set.Numbers = true; break;
+                                case PartKind.FolderNumber: set.NumbersPerFolder = true; break;
+                                case PartKind.TakenOrModified:
+                                case PartKind.Taken: set.Sources |= FileTags.Sources.Photo | FileTags.Sources.Video; break;
+                                case PartKind.Camera: set.Sources |= FileTags.Sources.Photo; break;
+                                case PartKind.Title:
+                                    set.Sources |= FileTags.Sources.Document;
+                                    goto case PartKind.Artist;
+                                case PartKind.Artist: case PartKind.Track: case PartKind.Album:
+                                    set.Sources |= FileTags.Sources.Audio | FileTags.Sources.Video;
+                                    break;
+                            }
+                        }
                         break;
                 }
                 if (problem != null)
@@ -308,14 +338,21 @@ namespace Spacetide.Core.Rename
         internal sealed class Example
         {
             public readonly string[] After;
+            public readonly Dictionary<int, string[]> Values = new Dictionary<int, string[]>();
             public int FailedAt = -1;
             public string Error;
 
             public Example(int count) => After = new string[count];
+
+            public Action<int, string> Capture(int step, int count)
+            {
+                var values = Values[step] = new string[count];
+                return (part, value) => values[part] = value;
+            }
         }
 
         internal string Apply(string name, long modified, long created, FileTags tags, string folder, int n, int count, int nInFolder, int countInFolder, out string error,
-            bool directory, Example example)
+            bool directory, Example example, long size = -1)
         {
             error = null;
             var w = _work ??= new Work();
@@ -396,7 +433,12 @@ namespace Spacetide.Core.Rename
                                 return null;
                             }
                         }
-                        var when = time > 0 && time <= Organizer.LastFileTime ? DateTime.FromFileTimeUtc(time).ToLocalTime() : DateTime.MinValue;
+                        if (!Organizer.HasFileDate(time))
+                        {
+                            error = r.Of == DateOf.Made ? Organizer.MissingCreated : Organizer.MissingModified;
+                            return null;
+                        }
+                        var when = DateTime.FromFileTimeUtc(time).ToLocalTime();
                         int wrote = Organizer.FormatDateFast(when, s.DateFmt, w.DateBuf, 0);
                         if (wrote >= 0)
                         {
@@ -473,10 +515,12 @@ namespace Spacetide.Core.Rename
                         touched |= w.Length != untidy.Length || !ReferenceEquals(tidy, untidy);
                         break;
                     case RuleKind.Name:
-                        string made = s.Template.Expand(w.Text, w.Length, ext ?? (dot < name.Length ? name.Substring(dot) : ""), modified, folder,
-                            s.NeedsKind && !directory ? FileTypes.OfName(name) : FileCategory.Other, 1 + n, DigitsFor(1, count), tags ?? FileTags.None, out error);
+                        w.Length = s.Template.Write(ref w.Other, w.Text, w.Length, ext ?? (s.NeedsExtension && dot < name.Length ? name.Substring(dot) : ""), modified, folder,
+                            s.NeedsKind && !directory ? FileTypes.OfName(name) : FileCategory.Other, 1 + n, DigitsFor(1, count), tags ?? FileTags.None, out error,
+                            created, example?.Capture(s.Index, s.Template.Parts.Count), name, dot,
+                            1 + nInFolder, NumbersPerFolder ? DigitsFor(1, countInFolder) : 0, directory ? -1 : size);
                         if (error != null) return null;
-                        w.Set(made);
+                        (w.Text, w.Other) = (w.Other, w.Text);
                         touched = true;
                         break;
                 }

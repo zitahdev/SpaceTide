@@ -2343,7 +2343,7 @@ namespace Spacetide.UI
                 var seen = new Dictionary<string, HashSet<string>>();
                 var tour = new List<string>();
                 int allCards = 0;
-                bool sectionsOk = keys.Length == 8;
+                bool sectionsOk = keys.Length == 9;
                 foreach (var key in keys)
                 {
                     Nav(key).IsChecked = true;
@@ -2356,12 +2356,14 @@ namespace Spacetide.UI
                 }
                 bool Has(string key, params string[] texts) => texts.All(seen[key].Contains);
                 bool Lacks(string key, params string[] texts) => !texts.Any(seen[key].Contains);
-                sectionsOk &= allCards == 20 &&
+                sectionsOk &= allCards == 22 &&
+                    Has("ignore", "Ignore list", "Files and folders", "Ignored paths", "Add path", "Remove selected") &&
                     Has("general", "General", "Startup and File Explorer", "Background work", "Reset", "Save and reopen scans", "Task scheduling", reset) &&
                     Lacks("general", "Light or dark", "Chart", "Units", "Chart to customize") &&
                     Has("appearance", "Appearance", "Theme", "Size and layout", "Motion and status", "Light or dark", "Classic layout", "Interface size", "Zoom", "Sidebar width",
-                        "Divider size", "Animations", "Task animation", "Memory use") && Lacks("appearance", "Save and reopen scans", "Units") &&
-                    Has("explore", "Folder list", "Filters", "Hide empty folders", "Hidden folders", "Compare bars with", "Bold large folders", "Example folders") && Lacks("explore", "Chart") &&
+                        "Divider size", "Animations", "Task animation", "Memory use", "Icon theme", "Sidebar icon colors") && Lacks("appearance", "Save and reopen scans", "Units") &&
+                    Has("explore", "Folder list", "Filters", "Hide empty folders", "Hidden folders", "Compare bars with", "Bold large folders", "Example folders",
+                        "Drive details", "Show free space", "Show unaccounted space", "Show hard links") && Lacks("explore", "Chart") &&
                     Has("charts", "Explore charts", "Customize a chart", "Chart shortcuts", "Chart to customize") &&
                     Lacks("charts", "Chart", "Chart position", "Chart labels", "Chart colors", "Hidden folders") &&
                     Has("scanning", "Scan method and performance", "How drives are scanned", "Scan priority", "Refreshing results", "Advanced scan options") && Lacks("scanning", "Frequency") &&
@@ -2404,6 +2406,8 @@ namespace Spacetide.UI
                                  Cards() == 3 && Lines() == Rows() - 3 && Found("appearance") == Rows();
                 var two = await Typed("FOLDERS  Read");   // two words, both needed, capitals or not
                 bool twoWords = two.Contains("Folders read at once") && !two.Contains("Hidden folders") && !two.Contains("Start as administrator");
+                var iconsFound = await Typed("icon pack");
+                bySection &= iconsFound.Contains("Icon theme") && iconsFound.Contains("Outline") && iconsFound.Contains("Pixel") && Rows() == 1;
                 var other = await Typed("night mode");   // a word people use that the page does not
                 bool synonyms = other.Contains("Light or dark") && Rows() == 1;
                 other = await Typed("colour");   // the British spelling
@@ -2788,6 +2792,10 @@ namespace Spacetide.UI
                 Toggle("Classic layout").IsChecked = true;
                 await VisitExplore();
                 classicLayout &= Settings.Current.ClassicLayout && Tight();   // Restore defaults must switch back too.
+                Descendants<RadioButton>(page).Single(b => b.GroupName == "settings-icons" &&
+                    System.Windows.Automation.AutomationProperties.GetName(b) == "Pixel").IsChecked = true;
+                Mode("Multicolor").IsChecked = true;
+                bool iconsChanged = Settings.Current.Icons == IconTheme.Pixel && Settings.Current.SidebarIcons == SidebarColors.Multicolor;
                 Toggle("Animations").IsChecked = false;   // a page that faded in before shows whole at once
                 ShowView("about");
                 var aboutPage = GetView("about");
@@ -2838,6 +2846,10 @@ namespace Spacetide.UI
                 folderDisplay &= Settings.Current.CompareBars == BarComparison.Location && sampleBars.All(b => b.SolidFraction == b.TotalFraction);
                 Toggle("Hide empty folders").IsChecked = true;
                 bool exploreRows = Settings.Current.HideEmptyFolders && charts.ShowEmptyFolders.IsChecked == false;
+                Toggle("Show free space").IsChecked = true;
+                Toggle("Show unaccounted space").IsChecked = true;
+                Toggle("Show hard links").IsChecked = true;
+                bool driveDetails = Settings.Current.TreeFreeSpace && Settings.Current.TreeUnaccounted && Settings.Current.TreeHardLinks;
                 ShowView("explore");
                 await Idle();
                 var visibleFolders = Descendants<TextBlock>(charts.TreeList).Where(t => t.IsVisible && t.DataContext is TreeRow r && r.CanOpen && t.Text == r.Name).ToArray();
@@ -2881,7 +2893,10 @@ namespace Spacetide.UI
                     Settings.Current.ExploreFilter.RuleCount == 0 && Settings.Current.Bars == BarColoring.Accent && Settings.Current.TreemapLight.IsDefault &&
                     Settings.Current.ScanPriority == ScanPriority.Normal && ExploreScope.I.Tree == AppState.I.Tree;
                 // and the settings added with the sections, each as it was at first and put in place again
-                bool addedDefaults = Settings.Current.CompareBars == BarComparison.Both && Settings.Current.BoldFolderPercent == 0 &&
+                bool addedDefaults = iconsChanged && Settings.Current.Icons == IconTheme.SpaceTide && Settings.Current.SidebarIcons == SidebarColors.Neutral &&
+                    driveDetails && !Settings.Current.TreeFreeSpace && !Settings.Current.TreeUnaccounted && !Settings.Current.TreeHardLinks &&
+                    ReferenceEquals(NavHome.Tag, IconThemes.Sample(IconTheme.SpaceTide, "IcHome")) &&
+                    Settings.Current.CompareBars == BarComparison.Both && Settings.Current.BoldFolderPercent == 0 &&
                     Settings.Current.FileDates == FileDateStyle.Relative && Settings.Current.LowSpacePercent == 10 &&
                     Settings.Current.Animations && Settings.Current.RememberSearches && Settings.Current.DisplayUnit == 0 && Format.DisplayUnit == 0 &&
                     Settings.Current.DecimalPlaces == -1 && Format.DecimalPlaces == -1 && !Settings.Current.HideEmptyFolders && charts.ShowEmptyFolders.IsChecked == true &&
@@ -3075,6 +3090,8 @@ namespace Spacetide.UI
                 if (view != "recover" || locations == null || Arg("--action") != null)
                     (GetView(view) as IRenderPrep)?.PrepareForRender(Arg("--action"));
                 if (view == "recover") await GetView<RecoverView>(view).LabForRender;
+                if (view == "rename") await GetView<RenameView>(view).RenderSteps;
+                if (view == "drives") await GetView<DrivesView>(view).RenderSteps;
                 if (Arg("--dialog") is "set" or "history" or "add")
                 {
                     // the "drives and folders together" dialog over the page, as it opens
@@ -3133,10 +3150,27 @@ namespace Spacetide.UI
                     overlay.Children.Add(menu);
                     RootGrid.Children.Add(overlay);
                 }
+                if (Arg("--dialog") == "arrange")
+                {
+                    await Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle);
+                    SetArranging(true);
+                    UpdateLayout();
+                }
                 if ((Arg("--dialog") == "layout" || Arg("--dialog") == "dock") && GetView("explore") is ExploreView arranged)
                 {
                     await Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle);
-                    if (Arg("--dialog") == "dock") arranged.ShowGuides(true, ChartPosition.Bottom);
+                    if (Arg("--dialog") == "dock")
+                    {
+                        SetArranging(true);
+                        UpdateLayout();
+                        var grip = arranged.ChartGrip;
+                        var start = new Point(grip.ActualWidth / 2, grip.ActualHeight / 2);
+                        var target = Arg("--dialog-target") == "left" ? new Point(4, arranged.Body.ActualHeight / 2)
+                            : new Point(arranged.Body.ActualWidth / 2, arranged.Body.ActualHeight - 4);
+                        var delta = target - grip.TranslatePoint(start, arranged.Body);
+                        grip.RaiseEvent(new System.Windows.Controls.Primitives.DragStartedEventArgs(start.X, start.Y));
+                        grip.RaiseEvent(new System.Windows.Controls.Primitives.DragDeltaEventArgs(delta.X, delta.Y));
+                    }
                     else
                     {
                         // Explore's Layout menu, drawn under its button without opening it (as the tray menu above)
@@ -3182,7 +3216,7 @@ namespace Spacetide.UI
                     var files = new List<Core.Organize.Source>();
                     if (!folder && cur != null)
                         files = NameSearch.Find(cur, new NameSearch.Query(what), NameSearch.Kind.Files, 5000, out _, CancellationToken.None)
-                                          .Select(n => OrganizeDialog.FromNode(cur, n)).ToList();
+                                          .Select(n => Core.Organize.Source.FromNode(cur, n)).ToList();
                     var intent = folder ? OrganizeDialog.Intent.Folder : OrganizeDialog.Intent.Move;
                     var card = OrganizeDialog.ForRender(this, intent, files, $"All {files.Count:N0} files found", "found by \"" + what + "\"",
                         folder ? what : null, folder ? null : what);
@@ -3261,13 +3295,22 @@ namespace Spacetide.UI
                 if (view == "delete" && Arg("--action") == "delete-check") await Cli.DeleteFilesPageCheck.Run(this, output);
                 if (view == "settings" && Arg("--action") == "undo-history-check") await CheckUndoHistoryPaging(output);
                 if (view == "copy" && Arg("--action") == "copy-check") await Cli.CopyPageCheck.Run(this, output);
-                if (view == "copy" && Arg("--action") == "preview" && _args.Contains("--demo"))
-                    GetView<CopyView>("copy").PreviewFiles();
+                if (view == "copy" && _args.Contains("--demo") && Arg("--action") is "preview" or "sort-preview")
+                {
+                    var copy = GetView<CopyView>("copy");
+                    copy.PreviewFiles();
+                    if (Arg("--action") == "sort-preview")
+                    {
+                        copy.MoveMode.IsChecked = true;
+                        copy.SortInto.Choices[4].IsChecked = true;
+                    }
+                }
                 if (view == "delete" && Arg("--action") == "preview" && _args.Contains("--demo"))
                     GetView<DeleteFilesView>("delete").PreviewFiles();
                 if (Arg("--action") == "progress-layout") await CheckProgressLayout(output);
                 if (demo && view == "recover" && Arg("--action") == "filter-layout") await CheckFilterLayout(output);
                 if (Arg("--action") == "menu-gaps") await CheckMenuGaps(output);
+                if (Arg("--action") == "storage-check") await CompressionDialog.Check(this, output);
                 if (Arg("--action") == "memory-card") await CheckMemoryCard(Path.GetDirectoryName(Path.GetFullPath(output)));
                 int delay = int.TryParse(Arg("--delay"), out int d) ? d : 1500;
                 await Task.Delay(delay);
@@ -3316,6 +3359,7 @@ namespace Spacetide.UI
                     sections.ShowCategory(section);
                     await Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle);
                 }
+                if (demo && view == "settings" && Arg("--action") == "icon-check") await CheckIconThemes(output);
                 // --type "words": typed into the page's search box (Settings, Apps & games, Largest files, Changes)
                 if (Arg("--type") is string typed && Descendants<Controls.SearchBox>(GetView(view)).FirstOrDefault() is Controls.SearchBox typeBox)
                 {
@@ -3363,6 +3407,7 @@ namespace Spacetide.UI
                 var enc = new PngBitmapEncoder();
                 enc.Frames.Add(BitmapFrame.Create(rtb));
                 using (var fs = File.Create(output)) enc.Save(fs);
+                if (demo && Arg("--section-check") != null) await CheckSections(GetView(view), output);
                 if (Arg("--sidebar-test") != null) await CheckSidebar(output + ".sidebar");
                 if (RenameView.RenderReport.Count > 0) File.WriteAllLines(output + ".rename.txt", RenameView.RenderReport);
                 if (DrivesView.RenderReport.Count > 0) File.WriteAllLines(output + ".drives.txt", DrivesView.RenderReport);

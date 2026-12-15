@@ -4,7 +4,6 @@ using System.Globalization;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using Spacetide.Core;
@@ -30,17 +29,13 @@ namespace Spacetide.UI.Controls
 
         List<Scan> _scans = new List<Scan>();
         readonly Dictionary<DateTime, List<int>> _byDay = new Dictionary<DateTime, List<int>>();
-        DateTime _month;          // first day of the month on show
+        DateTime[] _days;
         DateTime? _day;           // the day whose scans are listed
         int _from = -1, _to = -1;
         bool _pickingTo;
-        readonly TextBlock _title;
-        readonly Button _prev, _next;
-        readonly UniformGrid _days = new UniformGrid { Columns = 7, Rows = 6 };
-        readonly UniformGrid _weekdays = new UniformGrid { Columns = 7, Rows = 1, Margin = V.Space(top: 10, bottom: 4) };
+        DateNavigator _navigator;
         readonly TextBlock _dayTitle;
         readonly StackPanel _dayList = new StackPanel();
-        readonly DayOfWeek _firstDay = CultureInfo.CurrentCulture.DateTimeFormat.FirstDayOfWeek;
 
         public ScanCalendar()
         {
@@ -48,34 +43,6 @@ namespace Spacetide.UI.Controls
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(286) });
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(33) });
             g.ColumnDefinitions.Add(new ColumnDefinition());
-
-            // ---- the month
-            var month = new StackPanel();
-            var head = new Grid();
-            head.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            head.ColumnDefinitions.Add(new ColumnDefinition());
-            head.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            _prev = Arrow("IcArrowLeft", "Earlier month with scans", -1);
-            head.Children.Add(_prev);
-            _title = V.Text("", weight: FontWeights.SemiBold, size: 14);
-            _title.HorizontalAlignment = HorizontalAlignment.Center;
-            _title.VerticalAlignment = VerticalAlignment.Center;
-            Grid.SetColumn(_title, 1);
-            head.Children.Add(_title);
-            _next = Arrow("IcArrowRight", "Later month with scans", +1);
-            Grid.SetColumn(_next, 2);
-            head.Children.Add(_next);
-            month.Children.Add(head);
-            for (int i = 0; i < 7; i++)
-            {
-                var d = (DayOfWeek)(((int)_firstDay + i) % 7);
-                var t = V.Text(CultureInfo.CurrentCulture.DateTimeFormat.GetShortestDayName(d), "Caption");
-                t.HorizontalAlignment = HorizontalAlignment.Center;
-                _weekdays.Children.Add(t);
-            }
-            month.Children.Add(_weekdays);
-            month.Children.Add(_days);
-            g.Children.Add(month);
 
             // ---- the scans of the day
             var divider = new Border { Width = 1, Background = V.Res("BorderBrush"), HorizontalAlignment = HorizontalAlignment.Center };
@@ -89,17 +56,6 @@ namespace Spacetide.UI.Controls
             Grid.SetColumn(right, 2);
             g.Children.Add(right);
             Child = g;
-        }
-
-        Button Arrow(string icon, string tip, int dir)
-        {
-            var b = new Button { Style = V.StyleOf("IconButton"), ToolTip = tip, Content = V.Icon(icon, 13, V.Res("Text2")) };
-            b.Click += (s, e) =>
-            {
-                var m = Step(dir);
-                if (m.HasValue) ShowMonth(m.Value);
-            };
-            return b;
         }
 
         /// <summary>The saved scans, oldest first, as on the chart.</summary>
@@ -116,8 +72,7 @@ namespace Spacetide.UI.Controls
             _from = _to = -1;
             var show = _scans.Count > 0 ? _scans[_scans.Count - 1].Time.Date : DateTime.Today;
             _day = _byDay.ContainsKey(show) ? show : (DateTime?)null;
-            // SetSelection draws the calendar when it is opened or when its visible range changes.
-            _month = new DateTime(show.Year, show.Month, 1);
+            _days = null;
         }
 
         /// <summary>Mark the comparison range while keeping the current month in view during a pick.</summary>
@@ -126,80 +81,28 @@ namespace Spacetide.UI.Controls
             _from = from;
             _to = to;
             _pickingTo = pickingTo;
-            int active = pickingTo ? to : from;
-            DateTime? day = DateOf(active);
-            if (center && day.HasValue)
+            if (center && DateOf(pickingTo ? to : from) is DateTime day) _day = day;
+
+            // Only build the tiles and the navigation index if the user opens scan history.
+            if (_navigator == null)
             {
-                var d = day.Value;
-                _day = d;
-                ShowMonth(new DateTime(d.Year, d.Month, 1));
+                _navigator = new DateNavigator { VerticalAlignment = VerticalAlignment.Top };
+                _navigator.DayPicked += PickDay;
+                ((Grid)Child).Children.Add(_navigator);
             }
-            else ShowMonth(_month);
+            _days ??= _byDay.Keys.OrderBy(d => d).ToArray();
+            _navigator.ShowHistory(_byDay, _days, _day, DateOf(from), DateOf(to), center);
+            ShowDay();
         }
 
         DateTime? DateOf(int index) => index >= 0 && index < _scans.Count ? _scans[index].Time.Date : (DateTime?)null;
 
-        /// <summary>The nearest month before or after the one on show that has scans.</summary>
-        DateTime? Step(int dir)
+        void PickDay(DateTime day)
         {
-            var months = _byDay.Keys.Select(d => new DateTime(d.Year, d.Month, 1)).Distinct().OrderBy(d => d).ToList();
-            return dir < 0 ? months.Where(m => m < _month).Select(m => (DateTime?)m).LastOrDefault()
-                           : months.Where(m => m > _month).Select(m => (DateTime?)m).FirstOrDefault();
-        }
-
-        void ShowMonth(DateTime month)
-        {
-            _month = month;
-            _title.Text = month.ToString("MMMM yyyy", CultureInfo.CurrentCulture);
-            _prev.IsEnabled = Step(-1).HasValue;
-            _next.IsEnabled = Step(+1).HasValue;   // (dimmed by the button's own style, as every button that cannot be used)
-            _days.Children.Clear();
-            int lead = ((int)month.DayOfWeek - (int)_firstDay + 7) % 7;
-            var start = month.AddDays(-lead);
-            var fromDay = DateOf(_from);
-            var toDay = DateOf(_to);
-            for (int i = 0; i < 42; i++)
-            {
-                var d = start.AddDays(i);
-                _days.Children.Add(DayCell(d, d.Month == month.Month, _byDay.TryGetValue(d, out var list) ? list.Count : 0,
-                    d == fromDay || d == toDay, d == _day));
-            }
-            ShowDay();
-        }
-
-        FrameworkElement DayCell(DateTime d, bool inMonth, int scans, bool picked, bool listed)
-        {
-            var cell = new LayoutBorder(8)
-            {
-                Height = 34,
-                Margin = new Thickness(2),
-                BorderThickness = new Thickness(1.5),
-                BorderBrush = picked ? V.Res("Accent") : listed ? V.Res("BorderBrush") : Brushes.Transparent,
-                Background = scans > 0 ? V.Res("AccentSoft") : Brushes.Transparent,
-                Cursor = scans > 0 ? Cursors.Hand : null,
-                ToolTip = scans > 0 ? (scans == 1 ? "1 scan" : scans + " scans") + " on " + d.ToString("ddd, MMM d yyyy", CultureInfo.CurrentCulture) : null,
-            };
-            var num = V.Text(d.Day.ToString(CultureInfo.CurrentCulture), size: 12.5,
-                brush: scans > 0 ? V.Res("Text") : V.Res(inMonth ? "Text2" : "Muted"),
-                weight: scans > 0 ? FontWeights.SemiBold : FontWeights.Normal);
-            num.HorizontalAlignment = HorizontalAlignment.Center;
-            num.VerticalAlignment = VerticalAlignment.Center;
-            if (!inMonth) num.Opacity = 0.45;
-            if (d == DateTime.Today) num.TextDecorations = TextDecorations.Underline;
-            cell.Child = num;
-            if (scans > 0)
-            {
-                cell.MouseEnter += (s, e) => { if (!picked) cell.BorderBrush = V.Res("AccentHover"); };
-                cell.MouseLeave += (s, e) => cell.BorderBrush = picked ? V.Res("Accent") : d == _day ? V.Res("BorderBrush") : Brushes.Transparent;
-                cell.MouseLeftButtonUp += (s, e) =>
-                {
-                    _day = d;
-                    var list = _byDay[d];
-                    if (list.Count == 1 && CanPick(list[0])) Picked?.Invoke(list[0]);
-                    else ShowMonth(_month);
-                };
-            }
-            return cell;
+            _day = day;
+            var list = _byDay[day];
+            if (list.Count == 1 && CanPick(list[0])) Picked?.Invoke(list[0]);
+            else SetSelection(_from, _to, _pickingTo, center: false);
         }
 
         bool CanPick(int index) => !_pickingTo || index > _from;

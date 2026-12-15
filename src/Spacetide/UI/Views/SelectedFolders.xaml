@@ -27,7 +27,7 @@
                     <ColumnDefinition />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <Path x:Name="ItemIcon" Data="{StaticResource IcFolder}" Fill="{DynamicResource FolderIcon}"
+                <Path x:Name="ItemIcon" Data="{DynamicResource IcFolder}" Fill="{DynamicResource FolderIcon}"
                       Width="17" Height="17" Stretch="Uniform" VerticalAlignment="Center" />
                 <StackPanel Grid.Column="1" Margin="12,7,10,8" VerticalAlignment="Center" ToolTip="{Binding Path}">
                     <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
@@ -48,7 +48,7 @@
             </Grid>
             <DataTemplate.Triggers>
                 <DataTrigger Binding="{Binding IsFile}" Value="True">
-                    <Setter TargetName="ItemIcon" Property="Data" Value="{StaticResource IcFile}" />
+                    <Setter TargetName="ItemIcon" Property="Data" Value="{DynamicResource IcFile}" />
                     <Setter TargetName="ItemIcon" Property="Fill" Value="{DynamicResource Text2}" />
                 </DataTrigger>
                 <DataTrigger Binding="{Binding Parent}" Value="{x:Null}">

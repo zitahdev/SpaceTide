@@ -22,6 +22,7 @@ namespace Spacetide.UI.Views
         {
             _pageSize = pageSize;
             InitializeComponent();
+            Pages.Turn += async direction => await Load(_offset + direction * _pageSize);
             HeaderHost.Content = Dialogs.Header(window.Title, window.Close);
         }
 
@@ -93,12 +94,10 @@ namespace Spacetide.UI.Views
                 view.GroupDescriptions.Add(new PropertyGroupDescription("Day"));
                 Runs.ItemsSource = view;
                 _offset = offset;
-                Previous.IsEnabled = offset > 0;
-                Next.IsEnabled = entries.Count > size;
                 bool paged = offset > 0 || entries.Count > size;
-                Pages.Visibility = paged ? Visibility.Visible : Visibility.Collapsed;
+                Pages.Update(paged && rows.Length > 0 ? $"{offset + 1:N0}–{offset + rows.Length:N0}" : null, offset > 0, entries.Count > size);
                 if (rows.Length == 0) Count.Text = "";
-                else if (paged) Count.Text = $"Showing {offset + 1:N0}–{offset + rows.Length:N0}, newest first";
+                else if (paged) Count.Text = "Newest first";
                 else Count.Text = rows.Length == 1 ? "1 entry" : $"{rows.Length:N0} entries, newest first";
                 Message.Text = offset == 0 ? "No scans recorded yet." : "No older scans.";
                 Message.Visibility = rows.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -115,7 +114,5 @@ namespace Spacetide.UI.Views
         }
 
         async void Refresh_Click(object sender, RoutedEventArgs e) => await Load(_offset);
-        async void Previous_Click(object sender, RoutedEventArgs e) => await Load(_offset - _pageSize);
-        async void Next_Click(object sender, RoutedEventArgs e) => await Load(_offset + _pageSize);
     }
 }

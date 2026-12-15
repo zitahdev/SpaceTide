@@ -22,13 +22,15 @@
                            TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
             </DockPanel>
         </StackPanel>
-        <Grid Grid.Row="1" Margin="0,16,0,12">
+        <c:SectionGrid Grid.Row="1" Grid.RowSpan="3" Section="apps" Labels="Filters|Apps and games" FillIndex="1" Margin="0,16,0,0"
+                       KeyboardNavigation.TabNavigation="Local">
+        <StackPanel KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="0">
+        <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <c:SearchBox x:Name="Search" Tag="Search by name or publisher…" AutomationProperties.Name="Search apps by name or publisher" FilterChanged="Search_TextChanged" />
+            <c:SearchBox x:Name="Search" Tag="Search by name or publisher…" AutomationProperties.Name="Search apps by name or publisher" FilterChanged="Filter_Changed" />
             <!-- which kind: games are told apart by the store or launcher that installed them -->
             <Border Grid.Column="1" Style="{StaticResource SegmentHost}" Margin="12,0,0,0">
                 <StackPanel Orientation="Horizontal">
@@ -38,18 +40,27 @@
                     <RadioButton x:Name="KindStore" Style="{StaticResource Segment}" GroupName="kind" Content="Store" Checked="Filter_Changed" ToolTip="Apps from the Microsoft Store" />
                 </StackPanel>
             </Border>
-            <!-- which come first; a click on a column header does the same, either way round -->
-            <c:Picker Grid.Column="2" Caption="Sort" Margin="12,0,0,0">
-                <RadioButton x:Name="SortSize" GroupName="sort" IsChecked="True" Content="Largest" Checked="Filter_Changed" />
-                <RadioButton x:Name="SortName" GroupName="sort" Content="Name" Checked="Filter_Changed" />
-                <RadioButton x:Name="SortDate" GroupName="sort" Content="Recently installed" Checked="Filter_Changed" />
-            </c:Picker>
         </Grid>
-        <c:ActiveFilterBar x:Name="ActiveFilters" Grid.Row="2" Margin="0,0,0,8" />
-        <Border Grid.Row="3" Style="{StaticResource Card}" Padding="0">
-            <ListView x:Name="List" SelectionMode="Single" MouseDoubleClick="List_MouseDoubleClick">
+        <c:ActiveFilterBar x:Name="ActiveFilters" Margin="0,6,0,0" />
+        </StackPanel>
+        <Border Style="{StaticResource Card}" Padding="0">
+            <ListView x:Name="List" SelectionMode="Single" MouseDoubleClick="List_MouseDoubleClick"
+                      KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="1">
+                <!-- Tab through the sort headings, then enter the rows as a single stop. -->
+                <ListView.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <VirtualizingStackPanel KeyboardNavigation.TabNavigation="Once" />
+                    </ItemsPanelTemplate>
+                </ListView.ItemsPanel>
                 <ListView.View>
                     <GridView>
+                        <GridView.ColumnHeaderContainerStyle>
+                            <Style TargetType="GridViewColumnHeader" BasedOn="{StaticResource {x:Type GridViewColumnHeader}}">
+                                <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocusMark}" />
+                                <EventSetter Event="Loaded" Handler="SortHeader_Loaded" />
+                                <EventSetter Event="PreviewKeyDown" Handler="SortHeader_PreviewKeyDown" />
+                            </Style>
+                        </GridView.ColumnHeaderContainerStyle>
                         <GridViewColumn x:Name="AppColumn" Header="App" Width="320">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
@@ -129,5 +140,6 @@
                 </ListView.View>
             </ListView>
         </Border>
+        </c:SectionGrid>
     </Grid>
 </UserControl>

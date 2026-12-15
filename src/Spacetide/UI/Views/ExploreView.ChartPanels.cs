@@ -29,10 +29,9 @@ namespace Spacetide.UI.Views
 
         sealed class PanelPicker
         {
-            public Border Slot;
+            public Border Heading;
             public Button Close;
             public Button Options;
-            public Button Add;
             public Button Resize;
             public RadioButton[] Shortcuts = new RadioButton[Charts.ShortcutCount];
             public ToggleButton More;
@@ -148,7 +147,7 @@ namespace Spacetide.UI.Views
         {
             var bar = new DockPanel { Margin = new Thickness(0, 0, 0, 4) };
             heading.Child = bar;
-            var picker = new PanelPicker { Slot = new Border { ClipToBounds = true } };
+            var picker = new PanelPicker { Heading = heading };
             picker.Close = new Button
             {
                 Style = (Style)FindResource("IconButton"), Width = 26, Height = 26, Padding = new Thickness(7),
@@ -158,19 +157,9 @@ namespace Spacetide.UI.Views
             picker.Close.Click += (s, e) => closeChart();
             DockPanel.SetDock(picker.Close, Dock.Right);
             bar.Children.Add(picker.Close);
-            bar.Children.Add(picker.Slot);
             var buttons = new StackPanel { Orientation = Orientation.Horizontal };
             var controls = new StackPanel { Orientation = Orientation.Horizontal };
-            var strip = new DockPanel();
-            picker.Slot.Child = strip;
-            if (heading == MainHeading)
-            {
-                picker.Add = new Button { Style = (Style)FindResource("AddChartButton"), Margin = new Thickness(0, 0, 4, 0) };
-                picker.Add.Click += AddChart_Click;
-                DockPanel.SetDock(picker.Add, Dock.Right);
-                strip.Children.Add(picker.Add);
-            }
-            strip.Children.Add(controls);
+            bar.Children.Add(new Border { ClipToBounds = true, Child = controls });
             controls.Children.Add(new Border
             {
                 Style = (Style)FindResource("SegmentHost"), Padding = new Thickness(2),
@@ -221,7 +210,7 @@ namespace Spacetide.UI.Views
             options.Click += (s, e) => ToggleMenu(options, settings);
             picker.Resize = ActionButton("IcFullscreenExit", "Exit full screen (Esc)");
             picker.Resize.Click += (s, e) => LeaveEnlarged();
-            picker.Slot.SizeChanged += (s, e) => { if (e.WidthChanged) FitPanelPicker(picker, current()); };
+            heading.SizeChanged += (s, e) => { if (e.WidthChanged) FitPanelPicker(picker, current()); };
             RefreshPanelShortcuts(picker, current());
             return picker;
         }
@@ -252,29 +241,29 @@ namespace Spacetide.UI.Views
             // Reserve the picker frame, dropdown, settings and Add before allocating space to shortcuts.
             var info = Charts.Of(current);
             var any = new Size(double.PositiveInfinity, double.PositiveInfinity);
-            double space = Math.Floor(picker.Slot.ActualWidth) - PanelMenuWidth - PanelOptionsWidth - PanelOptionsGap - 6;
+            double space = Math.Floor(picker.Heading.ActualWidth) - picker.Close.Width - PanelMenuWidth - PanelOptionsWidth - PanelOptionsGap - 6;
             picker.Name.Text = info.Name;
             picker.Name.Visibility = Visibility.Visible;
             picker.Name.Measure(any);
             double nameWidth = Math.Ceiling(picker.Name.DesiredSize.Width);
-            bool main = picker.Add != null && _room != ChartRoom.Screen;
-            if (picker.Add != null)
+            // Only the header occupying the top right needs room for the shared button.
+            var cell = (FrameworkElement)picker.Heading.Parent;
+            double reserve = 0;
+            if (PanelAddBtn.Visibility == Visibility.Visible && Grid.GetRow(cell) == 0 &&
+                Grid.GetColumn(cell) + Grid.GetColumnSpan(cell) == ChartSplit.ColumnDefinitions.Count)
             {
-                bool add = main && _panels.Count < Charts.MostPanels;
-                picker.Add.Visibility = add ? Visibility.Visible : Visibility.Collapsed;
-                if (add)
+                PanelAddBtn.Content = "Add chart";
+                PanelAddBtn.Measure(any);
+                if (space < PanelAddBtn.DesiredSize.Width + 4 + nameWidth + PanelOptionsWidth)
                 {
-                    picker.Add.Content = "Add chart";
-                    picker.Add.Measure(any);
-                    if (space < picker.Add.DesiredSize.Width + nameWidth + PanelOptionsWidth)
-                    {
-                        picker.Add.Content = "";
-                        picker.Add.Measure(any);
-                    }
-                    space -= picker.Add.DesiredSize.Width;
+                    PanelAddBtn.Content = "";
+                    PanelAddBtn.Measure(any);
                 }
+                reserve = PanelAddBtn.DesiredSize.Width + 4;
+                space -= reserve;
             }
-            bool resize = _room == ChartRoom.Screen || main && _room == ChartRoom.Window;
+            picker.Close.Margin = new Thickness(0, 0, reserve, 0);
+            bool resize = _room == ChartRoom.Screen || picker.Heading == MainHeading && _room == ChartRoom.Window;
             picker.Resize.Visibility = resize ? Visibility.Visible : Visibility.Collapsed;
             if (resize)
             {
@@ -412,27 +401,68 @@ namespace Spacetide.UI.Views
             if (_panels.Count > 0 && PanelLayout() != _panelLayout) ArrangePanels();
         }
 
+        SectionMoves _chartMoves;
+
         void ArrangePanels()
         {
             bool single = _room == ChartRoom.Screen;
             int count = single ? 1 : 1 + _panels.Count;
             var (columns, rows, spanTop) = _panelLayout = PanelLayout();
             bool span = columns * rows > count;
-            static void Cells<T>(IList<T> list, int n, Func<T> make)
+            _chartMoves?.Show(false);
+            _chartMoves = null;
+            string sizeKey = $"Charts.{count}.{columns}x{rows}";
+            var sizes = SectionMoves.Read(sizeKey, columns + rows);
+            ChartSplit.ColumnDefinitions.Clear();
+            ChartSplit.RowDefinitions.Clear();
+            for (int i = 0; i < columns; i++)
             {
-                while (list.Count > n) list.RemoveAt(list.Count - 1);
-                while (list.Count < n) list.Add(make());
+                if (i > 0) ChartSplit.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                // Even at the narrowest split leave room for the compact Add icon beside the picker and Close.
+                bool add = count < 4 && !spanTop && columns > 1 && i == columns - 1;
+                ChartSplit.ColumnDefinitions.Add(new ColumnDefinition { Width = Weight(i), MinWidth = add ? 140 : columns > 1 ? 64 : 0 });
             }
-            Cells(ChartSplit.ColumnDefinitions, columns, () => new ColumnDefinition());
-            Cells(ChartSplit.RowDefinitions, rows, () => new RowDefinition());
+            for (int i = 0; i < rows; i++)
+            {
+                if (i > 0) ChartSplit.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+                ChartSplit.RowDefinitions.Add(new RowDefinition { Height = Weight(columns + i), MinHeight = rows > 1 ? 48 : 0 });
+            }
+            GridLength Weight(int i) => new GridLength(Math.Max(1, sizes[i]), GridUnitType.Star);
+            void Save()
+            {
+                for (int i = 0; i < columns; i++) sizes[i] = (int)Math.Round(ChartSplit.ColumnDefinitions[i * 2].ActualWidth);
+                for (int i = 0; i < rows; i++) sizes[columns + i] = (int)Math.Round(ChartSplit.RowDefinitions[i * 2].ActualHeight);
+                Settings.Current.SectionLayouts[sizeKey] = string.Join(",", sizes);
+                Settings.Current.Save();
+            }
+            void Reset()
+            {
+                Settings.Current.SectionLayouts.Remove(sizeKey);
+                ArrangePanels();
+                Settings.Current.Save();
+            }
+
+            if (count > 1)
+            {
+                var parts = new FrameworkElement[] { MainCell }.Concat(_panels.Select(p => p.Host)).ToArray();
+                var names = Enumerable.Range(1, count).Select(i => "Chart " + i).ToArray();
+                _chartMoves = new SectionMoves(ChartSplit, "Charts." + count, parts, names, () =>
+                {
+                    for (int i = 0; i < parts.Length; i++) Position(parts[i], _chartMoves.Position(i));
+                    FitPanelHeaders();
+                    UpdateArrangement();
+                }, ChartGrip);
+            }
             for (int i = 0; i <= _panels.Count; i++)
             {
                 var panel = i == 0 ? null : _panels[i - 1];
                 var cell = (FrameworkElement)panel?.Host ?? MainCell;
                 cell.Visibility = !single || panel == _fullScreenPanel ? Visibility.Visible : Visibility.Collapsed;
                 if (cell.Visibility == Visibility.Collapsed) continue;
-                if (panel != null) FitPanelPicker(panel.Picker, panel.Kind);
-                int index = single ? 0 : i;
+                Position(cell, _chartMoves?.Position(i) ?? 0);
+            }
+            void Position(FrameworkElement cell, int index)
+            {
                 int column = index % columns, row = index / columns;
                 if (span && index > 0)
                 {
@@ -441,13 +471,18 @@ namespace Spacetide.UI.Views
                 }
                 int across = spanTop && index == 0 ? 2 : 1;
                 int down = span && !spanTop && index == 0 ? 2 : 1;
-                Place(cell, column, row, across, down);
-                // Divide each gap between the neighbouring cells so the plots have equal room.
-                cell.Margin = new Thickness(12.0 * column / columns, 12.0 * row / rows,
-                    12.0 * (columns - column - across) / columns, 12.0 * (rows - row - down) / rows);
+                Place(cell, 2 * column, 2 * row, 2 * across - 1, 2 * down - 1);
             }
-            DrawDividers(columns, rows, spanTop, span && !spanTop);
+            DrawDividers(columns, rows, spanTop, span && !spanTop, Save, Reset);
             UpdateChartHeader();
+            UpdateArrangement();
+        }
+
+        void FitPanelHeaders()
+        {
+            if (_fullScreenPanel == null) FitPanelPicker(_mainPicker, _kind);
+            foreach (var panel in _panels)
+                if (panel.Host.Visibility == Visibility.Visible) FitPanelPicker(panel.Picker, panel.Kind);
         }
 
         void UpdateChartHeader()
@@ -457,31 +492,25 @@ namespace Spacetide.UI.Views
                 _mainPicker = CreatePanelPicker(MainHeading, () => _kind, ShowChart, MainPanelMenu, () => ChartSettingsMenu(), CloseMainChart);
             MainHeading.Visibility = compact ? Visibility.Visible : Visibility.Collapsed;
             ChartTools.Visibility = compact ? Visibility.Collapsed : Visibility.Visible;
+            PanelAddBtn.Visibility = compact && _room != ChartRoom.Screen && _panels.Count < Charts.MostPanels
+                ? Visibility.Visible : Visibility.Collapsed;
             FitChartFooter();
-            FitToolbar();
+            if (compact) FitPanelHeaders();
+            else FitToolbar();
             AddChartBtn.IsEnabled = _panels.Count < Charts.MostPanels;
         }
 
         readonly List<UIElement> _dividers = new List<UIElement>();
 
-        void DrawDividers(int columns, int rows, bool spanTop, bool spanLeft)
+        void DrawDividers(int columns, int rows, bool spanTop, bool spanLeft, Action save, Action reset)
         {
             foreach (var line in _dividers) ChartSplit.Children.Remove(line);
             _dividers.Clear();
             void Line(int column, int row, bool vertical, int span)
             {
-                var line = new Border
-                {
-                    Width = vertical ? 1 : double.NaN, Height = vertical ? double.NaN : 1, IsHitTestVisible = false,
-                    HorizontalAlignment = vertical ? HorizontalAlignment.Left : HorizontalAlignment.Stretch,
-                    VerticalAlignment = vertical ? VerticalAlignment.Stretch : VerticalAlignment.Top,
-                    Margin = vertical ? new Thickness(12.0 * column / columns - 6, spanTop ? 6 : 0, 0, 0)
-                        : new Thickness(spanLeft ? 6 : 0, 12.0 * row / rows - 6, 0, 0),
-                };
-                line.SetResourceReference(Border.BackgroundProperty, "Line");
-                Grid.SetColumn(line, column);
-                Grid.SetRow(line, row);
-                if (vertical) Grid.SetRowSpan(line, span); else Grid.SetColumnSpan(line, span);
+                var line = SectionMoves.Divider("explore", vertical, "charts", save, reset);
+                Place(line, 2 * column - (vertical ? 1 : 0), 2 * row - (vertical ? 0 : 1),
+                    vertical ? 1 : 2 * span - 1, vertical ? 2 * span - 1 : 1);
                 ChartSplit.Children.Add(line);
                 _dividers.Add(line);
             }
@@ -501,7 +530,7 @@ namespace Spacetide.UI.Views
         internal Button MainCloseForTest => _mainPicker.Close;
         internal Button PanelCloseForTest(int i) => _panels[i].Picker.Close;
         internal TextBlock PanelNameForTest(int i) => (i < 0 ? _mainPicker : _panels[i].Picker).Name;
-        internal Button PanelAddForTest => _mainPicker.Add;
+        internal Button PanelAddForTest => PanelAddBtn;
         internal Button PanelResizeForTest(int i) => i < 0 ? _mainPicker.Resize : _panels[i].Picker.Resize;
         internal void RemovePanelForTest(int i) => RemovePanel(_panels[i]);
 #endif

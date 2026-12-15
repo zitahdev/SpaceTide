@@ -7,14 +7,14 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using Spacetide.Core.Organize;
+using Spacetide.UI.Controls;
 
 namespace Spacetide.UI.Views
 {
     public sealed partial class SettingsView
     {
-        StackPanel _runs, _runPager;
-        Button _previousRuns, _nextRuns;
-        TextBlock _runRange;
+        StackPanel _runs;
+        ResultPager _runPager;
         CancellationTokenSource _loadingRuns;
         List<string> _runFiles;
         int _runPage;
@@ -30,15 +30,8 @@ namespace Spacetide.UI.Views
             help.TextWrapping = TextWrapping.Wrap;
             help.Margin = V.Space(bottom: 4);
             panel.Children.Add(help);
-            _previousRuns = V.Button("Previous", (o, e) => { _runPage--; ShowRuns(false); });
-            _nextRuns = V.Button("Next", (o, e) => { _runPage++; ShowRuns(false); });
-            _runRange = V.Text("", "Caption");
-            _runRange.VerticalAlignment = VerticalAlignment.Center;
-            _runRange.Margin = V.Space(left: 12, right: 12);
-            _runPager = new StackPanel { Orientation = Orientation.Horizontal, Margin = V.Space(top: 8, bottom: 4), Visibility = Visibility.Collapsed };
-            _runPager.Children.Add(_previousRuns);
-            _runPager.Children.Add(_runRange);
-            _runPager.Children.Add(_nextRuns);
+            _runPager = new ResultPager { Margin = V.Space(top: 4, bottom: 4) };
+            _runPager.Turn += direction => { _runPage += direction; ShowRuns(false); };
             panel.Children.Add(_runPager);
             panel.Children.Add(_runs = new StackPanel());
             return panel;
@@ -49,9 +42,8 @@ namespace Spacetide.UI.Views
             _loadingRuns?.Cancel();
             _loadingRuns = null;
             _runFiles = null;
-            _runs = _runPager = null;
-            _runRange = null;
-            _previousRuns = _nextRuns = null;
+            _runs = null;
+            _runPager = null;
         }
 
         async void ShowRuns(bool refresh = true)
@@ -60,7 +52,9 @@ namespace Spacetide.UI.Views
             _loadingRuns?.Cancel();
             using var pending = new CancellationTokenSource();
             _loadingRuns = pending;
-            _previousRuns.IsEnabled = _nextRuns.IsEnabled = false;
+            _runPager.IsEnabled = false;
+            // Keep the page from scrolling up while the old rows are replaced by a loading message.
+            _runs.MinHeight = refresh ? 0 : _runs.ActualHeight;
             _runs.Children.Clear();
             _runs.Children.Add(V.Text("Loading history…", "Caption"));
             using var indicator = Loading.Begin(this, "Reading undo history", delayBar: true);
@@ -84,10 +78,10 @@ namespace Spacetide.UI.Views
                 if (_loadingRuns != pending) return;
                 _runFiles = files;
                 _runPage = start / size;
-                _runPager.Visibility = files.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-                _runRange.Text = $"{start + 1:N0}–{start + runs.Count:N0} of {files.Count:N0} runs";
-                _previousRuns.IsEnabled = start > 0;
-                _nextRuns.IsEnabled = start + runs.Count < files.Count;
+                _runPager.IsEnabled = true;
+                string range = files.Count > size ? $"{start + 1:N0}–{start + runs.Count:N0} of {files.Count:N0} runs"
+                    : files.Count > 0 ? CountItems(files.Count, "run") : null;
+                _runPager.Update(range, start > 0, start + runs.Count < files.Count);
                 _runs.Children.Clear();
                 if (runs.Count == 0) _runs.Children.Add(V.Text("No renames or moves recorded yet.", "Caption"));
                 foreach (var run in runs) _runs.Children.Add(UndoHistoryRow(run));
@@ -100,7 +94,14 @@ namespace Spacetide.UI.Views
                 _runs.Children.Clear();
                 _runs.Children.Add(V.Text("SpaceTide could not read the rename and move history.", "Caption"));
             }
-            finally { if (_loadingRuns == pending) _loadingRuns = null; }
+            finally
+            {
+                if (_loadingRuns == pending)
+                {
+                    _runs.MinHeight = 0;
+                    _loadingRuns = null;
+                }
+            }
         }
 
         static string CountItems(int count, string kind) => $"{count:N0} {kind}" + (count == 1 ? "" : "s");

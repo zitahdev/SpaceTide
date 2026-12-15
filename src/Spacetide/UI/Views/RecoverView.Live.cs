@@ -252,6 +252,20 @@ namespace Spacetide.UI.Views
                 recoveryDrives: remaining, stopLabel: StopSearchLabel, pause: detail != null ? _searchPause : null);
         }
 
+        void FitDriveDetails()
+        {
+            bool expanded = ScanTable.IsVisible && DriveProgress.RowDefinitions.Count > 1;
+            BrowseArea.EnableResize(expanded);
+            if (!expanded) return;
+            double chosen = BrowseArea.ChosenHeight(0);
+            double other = ((FrameworkElement)SearchTools.Content).DesiredSize.Height - DriveScroll.DesiredSize.Height;
+            double desired = chosen > 0 ? Math.Max(74, chosen - other) : Controls.ProgressListHeight.ForHeight(_main.ActualHeight);
+            // Keep the last drive in view when scrolled to the end. In a compact window the
+            // notice below the list can scroll with the panel.
+            double room = (chosen > 0 ? chosen : SearchTools.MaxHeight) - other + Notice.DesiredSize.Height;
+            DriveScroll.MaxHeight = Math.Min(desired, Math.Max(25, room));
+        }
+
         void ShowScanDetails(bool expanded)
         {
             ScanTable.Visibility = expanded ? Visibility.Visible : Visibility.Collapsed;
@@ -262,13 +276,6 @@ namespace Spacetide.UI.Views
         }
 
         void ScanDetails_Click(object sender, RoutedEventArgs e) => ShowScanDetails(ScanTable.Visibility != Visibility.Visible);
-
-        void BrowseArea_SizeChanged(object sender, SizeChangedEventArgs e)
-        {
-            // At minimum window height, keep the list header and several files in view even
-            // with drive details, date controls and a damage map open together.
-            SearchTools.MaxHeight = Math.Max(0, BrowseArea.ActualHeight - FilterArea.ActualHeight - 96);
-        }
 
         const string StopSearchLabel = "Stop search and checks";
 

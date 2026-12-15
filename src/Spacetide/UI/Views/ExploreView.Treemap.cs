@@ -84,7 +84,7 @@ namespace Spacetide.UI.Views
                 !S.Tree.IsAncestorOrSelf(S.Selected, hit))) S.Select(hit);
             int target = hit >= 0 ? S.Selected : hit == -1 ? map.NodeAt(at) : -1;
             int zoom = ZoomFolder(target);
-            var menu = new ContextMenu();
+            var menu = ItemMenu();
             var items = menu.Items;
             if (target >= 0)
                 items.Add(new MenuItem { Header = S.Tree.GetName(target).Replace("_", "__"), ToolTip = S.Tree.GetPath(target), IsEnabled = false });

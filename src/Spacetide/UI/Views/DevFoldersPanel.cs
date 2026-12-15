@@ -52,6 +52,7 @@ namespace Spacetide.UI.Views
         {
             _main = main;
             _owner = owner;
+            PathCopy.Attach<ListBoxItem>(_list, row => (row.Tag as DevFolder)?.Path);
             var h = V.Text("Project build folders", "H2");
             h.Margin = V.Space(2, 24, 0, 10);
             Children.Add(h);
@@ -131,6 +132,7 @@ namespace Spacetide.UI.Views
                 _sourceTree = initial;
                 _sourceButton.SetTarget(_source);
             }
+            _sourceTree = IgnoredPaths.Current.Apply(_sourceTree);
             var t = _sourceTree;
             if (!force && t == _tree && t != null && t.Version == _version) return;
             if (force && _finding) _version = -1;
@@ -196,6 +198,7 @@ namespace Spacetide.UI.Views
                 Find(); // the scan changed while we were looking
                 return;
             }
+            found?.RemoveAll(f => IgnoredPaths.Current.Block(f.Path, true) != null);
             _found = found;
             if (found != null) Show(t);
             IsReady = true;

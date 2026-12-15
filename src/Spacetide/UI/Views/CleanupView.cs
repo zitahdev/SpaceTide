@@ -135,10 +135,19 @@ namespace Spacetide.UI.Views
             Grid.SetColumnSpan(_mix, 2);
             hg.Children.Add(_mix);
             hero.Child = hg;
-            page.Children.Add(hero);
             ConfigureCleanupList();
-            page.Children.Add(_groups);
+            page.Children.Add(Controls.SectionGrid.Create("clean", "Cleanup options|Cleanup results", 0, hero, _groups));
             Content = V.Page(page, V.WidePage);
+        }
+
+        internal void ExclusionsChanged()
+        {
+            _measuredAt = DateTime.MinValue;
+            if (IsVisible)
+            {
+                Measure(force: true);
+                _dev.Refresh(force: true);
+            }
         }
 
         public void Activated()
@@ -280,7 +289,10 @@ namespace Spacetide.UI.Views
                 if (item.Folders.Count == 1)
                 {
                     string path = item.Folders[0];
-                    mid.Children.Add(new TextBlock { Text = path, Style = V.StyleOf("Caption"), TextWrapping = TextWrapping.Wrap, Margin = V.Space(top: 3) });
+                    var text = new TextBlock { Text = path, Style = V.StyleOf("Caption"), TextWrapping = TextWrapping.Wrap,
+                        Margin = V.Space(top: 3), ContextMenu = new ContextMenu() };
+                    PathCopy.Add(text.ContextMenu, text, () => new[] { path }, shortcuts: false);
+                    mid.Children.Add(text);
                     if (item.Risk == Risk.Review)
                         AddPathLink(mid, "Open folder in File Explorer", () => ShellOps.OpenFolder(path.TrimEnd('\\')));
                 }

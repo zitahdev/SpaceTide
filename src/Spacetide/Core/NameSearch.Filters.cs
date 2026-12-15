@@ -85,7 +85,7 @@ namespace Spacetide.Core
             public CompactLongs Metric;
             public PathMemo Memo;
             /// <summary>Without a scan: a file, and what its listing said of it is given here.</summary>
-            public bool Known;
+            public bool Known, IsFolder;
             public long Size, Modified;
             public string In;
         }
@@ -265,7 +265,7 @@ namespace Spacetide.Core
         }
 
         /// <summary>A size as written: 1gb, 500 kb, 1.5m, 2048 (bytes); 1 KB is 1,024 bytes, as the lists show sizes.</summary>
-        static bool Size(string v, out long bytes)
+        static bool Size(string v, out long bytes, bool roundUp = false, bool exact = false)
         {
             bytes = 0;
             v = v.Trim().ToLowerInvariant().Replace(',', '.');
@@ -284,7 +284,12 @@ namespace Spacetide.Core
             }
             long unit = 1L << shift;
             if (n > long.MaxValue / (decimal)unit) return false;
-            bytes = (long)(n * unit);
+            // File sizes are whole bytes. A lower bound rounds up, as does the first
+            // excluded byte of a strict upper bound. Exact matches must be representable.
+            decimal value = n * unit;
+            if (value > long.MaxValue) return false;
+            bytes = (long)(roundUp ? decimal.Ceiling(value) : value);
+            if (exact && bytes != value) return false;
             return true;
         }
 
@@ -300,15 +305,15 @@ namespace Spacetide.Core
                 return true;
             }
             int dots = v.IndexOf("..", StringComparison.Ordinal);
-            if (dots >= 0) return Size(v.Substring(0, dots), out min) && Size(v.Substring(dots + 2), out max) && min <= max;
+            if (dots >= 0) return Size(v.Substring(0, dots), out min, roundUp: true) && Size(v.Substring(dots + 2), out max) && min <= max;
             long n;
             if (v.StartsWith("="))
             {
-                if (!Size(v.Substring(1), out min)) return false;
+                if (!Size(v.Substring(1), out min, exact: true)) return false;
                 max = min;
                 return true;
             }
-            if (v.StartsWith(">=")) return Size(v.Substring(2), out min);
+            if (v.StartsWith(">=")) return Size(v.Substring(2), out min, roundUp: true);
             if (v.StartsWith("<=")) return Size(v.Substring(2), out max);
             if (v.StartsWith(">"))
             {
@@ -318,11 +323,11 @@ namespace Spacetide.Core
             }
             if (v.StartsWith("<"))
             {
-                if (!Size(v.Substring(1), out n) || n == 0) return false;
+                if (!Size(v.Substring(1), out n, roundUp: true) || n == 0) return false;
                 max = n - 1;
                 return true;
             }
-            return Size(v, out min);
+            return Size(v, out min, roundUp: true);
         }
 
         /// <summary>
@@ -451,7 +456,7 @@ namespace Spacetide.Core
                     return when >= term.Min && when <= term.Max;
                 case TermKind.Files:
                 case TermKind.Folders:
-                    bool folder = t != null && (t.Flags[e.Node] & NodeFlags.Directory) != 0;
+                    bool folder = t != null ? t.IsDir(e.Node) : e.IsFolder;
                     return folder == (term.Kind == TermKind.Folders) && (term.Text == null || IndexOf(s, start, len, term.Text) >= 0);
                 case TermKind.Ext:
                     int dot = len - 1;
@@ -462,7 +467,7 @@ namespace Spacetide.Core
                         if (ext.Length == extLen && IndexOf(s, start + dot + 1, extLen, ext) == 0) return true;
                     return false;
                 case TermKind.Category:
-                    var category = t != null ? FileTypes.Of(t, e.Node) : FileTypes.OfName(s.Text(start, len));
+                    var category = t != null ? FileTypes.Of(t, e.Node) : e.IsFolder ? FileCategory.Folder : FileTypes.OfName(s.Text(start, len));
                     return category == term.Category && (term.Text == null || IndexOf(s, start, len, term.Text) >= 0);
                 case TermKind.Word:
                     return IndexOf(s, start, len, term.Text) >= 0;

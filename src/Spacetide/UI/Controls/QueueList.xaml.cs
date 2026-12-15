@@ -19,6 +19,16 @@ namespace Spacetide.UI.Controls
     internal partial class QueueList : UserControl
     {
         HeaderSort _sort;
+        // A long list of scan results can supply its own virtual rows without building a dictionary of paths.
+        internal interface IResults
+        {
+            int Count { get; }
+            IList Filter(QueueFilters filters, HeaderSort sort, out int folders, out long bytes, out bool unknown);
+            void Remove(IList selected);
+        }
+        internal IResults Results { get; set; }
+        internal IList BatchRows => Files.SelectedItems.Count > 0 ? Files.SelectedItems : _shown;
+
         Func<IList> _rows = () => Array.Empty<object>();   // the page's items through the filters, in the list's order
         Func<int> _total = () => 0, _selectedFolders = () => 0;
         Action _removeSelected = () => { }, _clear = () => { };
@@ -59,7 +69,11 @@ namespace Spacetide.UI.Controls
                 .Column(NameColumn, "name", false).Column(SizeColumn, "size", true);
             _rows = () =>
             {
-                var rows = QueueTools.Apply(queue, _sort, name, bytes);
+                var rules = IgnoredPaths.Current;
+                if (rules.Active)
+                    foreach (string key in queue.Keys.Where(rules.Hides).ToList()) queue.Remove(key);
+                if (Results != null) return Results.Filter(QueueTools, _sort, out _folders, out _knownBytes, out _unknownSize);
+                var rows = QueueTools.Apply(queue.Values, _sort, name, bytes);
                 _folders = 0;
                 _knownBytes = 0;
                 _unknownSize = false;
@@ -74,15 +88,20 @@ namespace Spacetide.UI.Controls
                 return rows;
             };
             PathCopy.Attach(Files, path, TakeOff);
-            _total = () => queue.Count;
+            _total = () => queue.Count + (Results?.Count ?? 0);
             _selectedFolders = () =>
             {
                 int folders = 0;
                 foreach (T row in Files.SelectedItems) if (folder(row)) folders++;
                 return folders;
             };
-            _removeSelected = () => { foreach (T row in Files.SelectedItems) queue.Remove(path(row)); };
-            _clear = queue.Clear;
+            _removeSelected = () =>
+            {
+                if (Results != null) Results.Remove(Files.SelectedItems);
+                else foreach (T row in Files.SelectedItems) queue.Remove(path(row));
+                if (Results?.Count == 0) Results = null;
+            };
+            _clear = () => { Results = null; queue.Clear(); };
             _canAdd = canAdd;
             QueueTools.Changed += Refresh;
             page.AllowDrop = true;
@@ -98,6 +117,13 @@ namespace Spacetide.UI.Controls
             };
         }
 
+        internal void ResetFilters()
+        {
+            _sort.Set(null, false);
+            QueueTools.Names.Clear();
+            QueueTools.Sizes.ClearFilter();
+        }
+
         internal QueueFilters Filters => QueueTools;
         internal int Total => _total();
         /// <summary>How many rows an action takes: those selected, or with none selected all that are shown.</summary>
@@ -105,7 +131,7 @@ namespace Spacetide.UI.Controls
         internal int BatchFolders => Files.SelectedItems.Count > 0 ? _selectedFolders() : _folders;
         /// <summary>What the action button calls them: "3 files", "2 folders", "5 items".</summary>
         internal string BatchLabel => BatchCount == 0 ? "items" : ToolList.Items(BatchCount, BatchFolders);
-        internal IEnumerable<T> Batch<T>() => (Files.SelectedItems.Count > 0 ? Files.SelectedItems : _shown).Cast<T>();
+        internal IEnumerable<T> Batch<T>() => BatchRows.Cast<T>();
 
         /// <summary>While the page works on the rows, nothing in the list can be changed.</summary>
         internal bool Locked

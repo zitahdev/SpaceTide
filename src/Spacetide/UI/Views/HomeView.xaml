@@ -18,7 +18,8 @@
     </UserControl.Resources>
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
         <!-- as wide as the window allows up to the width every wide page stops at (V.WidePage), and in the middle beyond it -->
-        <StackPanel Margin="{DynamicResource PageMargin}" MaxWidth="1280">
+        <c:SectionGrid Section="home" Labels="Scan|Disk usage|Drives|Linux|Recent scan groups|Tools" FillIndex="-1"
+                       Margin="{DynamicResource PageMargin}" MaxWidth="1280">
             <!-- hero: one sentence, one line of help, one way to start -->
             <!-- full size before the first scan; smaller once there are results to show below it -->
             <Border x:Name="Hero" CornerRadius="{DynamicResource Radius18}" Padding="{DynamicResource HeroPadding}" Background="{DynamicResource HeroGradient}" BorderBrush="{DynamicResource HeroBorder}" BorderThickness="1">
@@ -33,16 +34,18 @@
                         <Button x:Name="ScanAllButton" Padding="16,9" Margin="0,0,10,0" Click="ScanAll_Click" Visibility="Collapsed"
                                     ToolTip="Scan all drives together">
                                 <StackPanel Orientation="Horizontal">
-                                    <Path Data="{StaticResource IcDrive}" Width="14" Height="14" Stretch="Uniform" Fill="{DynamicResource Text2}" />
+                                    <Path Data="{DynamicResource IcDrive}" Width="14" Height="14" Stretch="Uniform" Fill="{DynamicResource Text2}" />
                                     <TextBlock Text="Scan This PC" Margin="8,0,0,0" />
                                 </StackPanel>
                             </Button>
+                        <Button x:Name="ExportScan" Padding="16,9" Content="Export full scan to CSV…" Click="ExportScan_Click" Visibility="Collapsed"
+                                ToolTip="Save every file and folder in all scanned locations, regardless of the view or filters." />
                     </WrapPanel>
                 </StackPanel>
             </Border>
 
             <!-- what the current scan found, as a picture -->
-            <Border x:Name="UsageCard" Style="{StaticResource Card}" Margin="0,16,0,0" Padding="{DynamicResource UsagePadding}" Visibility="Collapsed">
+            <Border x:Name="UsageCard" Style="{StaticResource Card}" Padding="{DynamicResource UsagePadding}" Visibility="Collapsed">
                 <StackPanel>
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -62,9 +65,11 @@
                 </StackPanel>
             </Border>
 
-            <TextBlock Text="Drives" Style="{StaticResource H2}" Margin="2,24,0,12" />
+            <StackPanel>
+                <TextBlock Text="Drives" Style="{StaticResource H2}" Margin="2,10,0,12" />
             <!-- the cards of each kind fill their rows, in the same columns: a card under another has its edges -->
-            <c:FillPanel x:Name="DriveCards" MinItemWidth="318" Gap="16" Margin="0,0,0,16" />
+                <c:FillPanel x:Name="DriveCards" MinItemWidth="318" Gap="16" />
+            </StackPanel>
 
             <!-- Linux distros (WSL), when there are any: what each takes on the Windows drive, and a way to look inside -->
             <StackPanel x:Name="LinuxSection" Visibility="Collapsed">
@@ -86,6 +91,6 @@
                 <!-- (each tile keeps room after it: the last one's is given back, so the row ends where the cards do) -->
                 <UniformGrid Columns="5" x:Name="Tiles" Margin="0,0,-14,0" />
             </StackPanel>
-        </StackPanel>
+        </c:SectionGrid>
     </ScrollViewer>
 </UserControl>

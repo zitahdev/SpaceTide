@@ -74,11 +74,12 @@ namespace Spacetide.UI.Views
             using var cancel = new CancellationTokenSource();
             var token = cancel.Token;
             // The disk can start answering while WPF builds and lays out the dialog.
-            var firstRead = Task.Run(() =>
+            Task<(FilePreview, FilePreview.Entry[])> Read() => Task.Run(() =>
             {
                 var snapshot = new FilePreview(item, token);
                 return (snapshot, snapshot.Children(snapshot.Root));
             }, token);
+            var firstRead = Read();
             var window = Dialogs.NewWindow(owner, "Preview files by size");
             var stack = new StackPanel();
             stack.Children.Add(Dialogs.Header(item.Title, window.Close));
@@ -139,7 +140,6 @@ namespace Spacetide.UI.Views
                 if (list.SelectedItems.Count == 1) ShellOps.ShowInExplorer(EntryOf(list.SelectedItem).Path);
             });
             IEnumerable<string> Paths() => list.SelectedItems.Cast<object>().Select(row => EntryOf(row).Path);
-            PathCopy.Keys(list, Paths);
             var copy = V.Button("Copy path", (s, e) => Actions.CopyPath(PathCopy.Format(Paths(), PathCopy.Form.Full), window));
             foreach (var button in new[] { up, reveal, copy })
             {
@@ -178,6 +178,12 @@ namespace Spacetide.UI.Views
             stack.Children.Add(footer);
 
             bool syncing = false;
+            PathCopy.Attach<object>(list, row => EntryOf(row).Path, ignored: () =>
+            {
+                trail.Clear();
+                firstRead = Read();
+                _ = Display(null);
+            });
             up.Click += async (s, e) =>
             {
                 trail.Pop();

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
-using System.Windows;
+using System.Threading;
 using Spacetide.Core;
 
 namespace Spacetide.UI
@@ -23,18 +23,6 @@ namespace Spacetide.UI
             return needs ? "\"" + field.Replace("\"", "\"\"") + "\"" : field;
         }
 
-        static string Ask(Window owner, string suggestedName)
-        {
-            var dlg = new Microsoft.Win32.SaveFileDialog
-            {
-                Filter = "CSV file (*.csv)|*.csv",
-                FileName = suggestedName,
-                AddExtension = true,
-                DefaultExt = ".csv",
-            };
-            return dlg.ShowDialog(owner) == true ? dlg.FileName : null;
-        }
-
         internal static string Safe(string name)
         {
             var sb = new StringBuilder();
@@ -52,7 +40,49 @@ namespace Spacetide.UI
             return rows;
         }
 
-        internal static int WriteReport(FileTree t, int node, string file, CsvScope scope, bool includeEmpty = true)
+        // A scan export always starts at the original scan root, even inside a filtered subtree.
+        internal static int WriteScan(FileTree view, int version, string file, CancellationToken stop)
+        {
+            var tree = view.Source;
+            return WriteView(tree, version, tree.Root, true, file, stop);
+        }
+
+        internal static int WriteView(FileTree view, int version, int folder, bool includeEmpty, string file, CancellationToken stop)
+            => WriteChecked(view, version, file, stop,
+                temp => WriteReport(view, folder, temp, CsvScope.FilesAndFolders, includeEmpty, stop));
+
+        internal static int WriteMatches(FileTree tree, int version, Func<CancellationToken, List<int>> readAll,
+            int expected, string file, CancellationToken stop)
+            => WriteChecked(tree, version, file, stop, temp =>
+            {
+                var matches = readAll(stop);
+                if (matches.Count != expected) throw new IOException("The results changed. Export the updated results again.");
+                return WriteFileRows(tree, matches, temp, stop);
+            });
+
+        static int WriteChecked(FileTree view, int version, string file, CancellationToken stop, Func<string, int> write)
+        {
+            var source = view.Source;
+            int sourceVersion = source.Version;
+            void Check()
+            {
+                stop.ThrowIfCancellationRequested();
+                if (source.LiveSession != null) throw new IOException("Wait for the scan to finish.");
+                if (view.Version != version || source.Version != sourceVersion)
+                    throw new IOException("The scan or filters changed. Export the updated results again.");
+            }
+            int rows = 0;
+            Views.ExploreView.WriteExport(file, temp =>
+            {
+                Check();
+                rows = write(temp);
+                Check();
+            });
+            return rows;
+        }
+
+        internal static int WriteReport(FileTree t, int node, string file, CsvScope scope, bool includeEmpty = true,
+            CancellationToken stop = default)
         {
             int rows = 0;
             using (var w = new StreamWriter(file, false, new UTF8Encoding(true), 65536))
@@ -61,12 +91,14 @@ namespace Spacetide.UI
                 w.WriteLine("Path,Size (bytes),On disk (bytes),Files,Folders,Last change,Written recently (bytes)" + (foldersOnly ? "" : ",Type"));
                 long expected = scope == CsvScope.DirectChildren ? t.ChildCount[node] : (long)t.Dirs[node] + (foldersOnly ? 0 : t.Files[node]);
                 var csv = new CsvBatch(t, w, true, !foldersOnly, expected);
-                void WriteRow(int v)
+                // A virtual container can hold real files, including recovered orphan entries.
+                var skip = scope == CsvScope.FilesAndFolders ? NodeFlags.Deleted : NodeFlags.Virtual | NodeFlags.Deleted;
+                stop.ThrowIfCancellationRequested();
+                if (scope != CsvScope.DirectChildren)
                 {
-                    csv.Add(v);
+                    csv.Add(node);
                     rows++;
                 }
-                if (scope != CsvScope.DirectChildren) WriteRow(node);
                 var parents = new Stack<(int Next, int End)>();
                 int next = t.ChildStart[node], end = next + t.ChildCount[node];
                 while (true)
@@ -78,9 +110,14 @@ namespace Spacetide.UI
                         continue;
                     }
                     int child = t.ChildList[next++];
-                    if (t.Has(child, NodeFlags.Virtual | NodeFlags.Deleted) || (foldersOnly && !t.IsDir(child))) continue;
+                    if (t.Has(child, skip) || (foldersOnly && !t.IsDir(child))) continue;
                     if (!includeEmpty && TreeRowList.IsKnownEmpty(t, child)) continue;
-                    WriteRow(child);
+                    csv.Add(child);
+                    if ((++rows & 4095) == 0)
+                    {
+                        WorkPause.Point(stop);
+                        stop.ThrowIfCancellationRequested();
+                    }
                     if (scope == CsvScope.DirectChildren || t.ChildCount[child] == 0) continue;
                     parents.Push((next, end));
                     next = t.ChildStart[child];
@@ -91,34 +128,33 @@ namespace Spacetide.UI
             return rows;
         }
 
-        public static void FilesToCsv(Window owner, FileTree t, IList<int> nodes, string title)
-        {
-            string file = Ask(owner, "SpaceTide " + Safe(title) + " " + DateTime.Now.ToString("yyyy-MM-dd") + ".csv");
-            if (file == null) return;
-            try { WriteFiles(t, nodes, file); }
-            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
-            {
-                Dialogs.Error(owner, "Couldn't export", ex.Message);
-                return;
-            }
-            (owner as MainWindow)?.Toast($"Exported {nodes.Count:N0} files to {Path.GetFileName(file)}");
-        }
-
         /// <summary>The entries given (files, or what a search found: folders too), one a line, in the order given.
         /// Written beside <paramref name="file"/> and then put in its place, as <see cref="WriteFolders"/>.</summary>
         public static int WriteFiles(FileTree t, IList<int> nodes, string file)
         {
-            Views.ExploreView.WriteExport(file, temp =>
-            {
-                using (var w = new StreamWriter(temp, false, new UTF8Encoding(true), 65536))
-                {
-                    w.WriteLine("Path,Size (bytes),On disk (bytes),Type,Last change");
-                    var csv = new CsvBatch(t, w, false, true, nodes.Count);
-                    foreach (int n in nodes) csv.Add(n);
-                    csv.Flush();
-                }
-            });
+            Views.ExploreView.WriteExport(file, temp => WriteFileRows(t, nodes, temp, CancellationToken.None));
             return nodes.Count;
+        }
+
+        static int WriteFileRows(FileTree t, IList<int> nodes, string temp, CancellationToken stop)
+        {
+            int count = nodes.Count;
+            using (var w = new StreamWriter(temp, false, new UTF8Encoding(true), 65536))
+            {
+                w.WriteLine("Path,Size (bytes),On disk (bytes),Type,Last change");
+                var csv = new CsvBatch(t, w, false, true, count);
+                for (int i = 0; i < count; i++)
+                {
+                    if ((i & 4095) == 0)
+                    {
+                        WorkPause.Point(stop);
+                        stop.ThrowIfCancellationRequested();
+                    }
+                    csv.Add(nodes[i]);
+                }
+                csv.Flush();
+            }
+            return count;
         }
     }
 }

@@ -61,10 +61,11 @@ namespace Spacetide.UI.Views
                         throw new IOException("A scan changed. Choose the locations again.");
                 }
                 CheckSources();
-                Tree = FileTree.Combine(Parts.Select(p => (p.Tree, p.Node, p.Path)).ToArray(), source, options.Metric, options.RecentDays);
+                var full = FileTree.Combine(Parts.Select(p => (p.Tree.FullIndex, p.Node, p.Path)).ToArray(), source, options.Metric, options.RecentDays);
                 CheckSources();
-                Tree.ScannedAt = Parts.Min(p => p.Tree.ScannedAt);
-                if (fresh != null) Tree.MissingParts = fresh.MissingParts;
+                full.ScannedAt = Parts.Min(p => p.Tree.ScannedAt);
+                if (fresh != null) full.MissingParts = fresh.MissingParts;
+                Tree = IgnoredPaths.Current.Apply(full);
                 Roots = new[] { Tree.Root };
             }
         }

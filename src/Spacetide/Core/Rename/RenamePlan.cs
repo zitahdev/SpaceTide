@@ -28,6 +28,8 @@ namespace Spacetide.Core.Rename
         Renamed,
         /// <summary>After a run: it could not be renamed.</summary>
         Failed,
+        /// <summary>Preview only. The file hasn't been opened for its embedded details yet.</summary>
+        Pending,
     }
 
     /// <summary>
@@ -64,7 +66,8 @@ namespace Spacetide.Core.Rename
         public int DirectoriesShown, DirectoriesReady;
         /// <summary>Of <see cref="Invalid"/>: files that do not say what a rule asks of them (no date taken, no artist ...), or are only in the cloud.</summary>
         public int Unsaid;
-        public bool CanApply => Problem == null && Ready > 0;
+        public int Pending, Sampled;
+        public bool CanApply => Pending == 0 && Problem == null && Ready > 0;
 
         public static bool WillRename(FileState s) => s == FileState.Ready || s == FileState.Numbered;
 
@@ -77,7 +80,23 @@ namespace Spacetide.Core.Rename
         internal static string LastPhases = "";
 #endif
 
-        public static RenamePlan Make(RenameList list, IList<Rule> rules, ClashMode clash, CancellationToken ct = default(CancellationToken), int[] included = null)
+        internal sealed class TagPreview
+        {
+            public int First, Read, Pending, Sampled;
+            public int SampleSize, PageStart;
+            // Null for samples and non-interactive plans. A rotating disk benefits at a smaller batch size.
+            public int? PhotoCacheMinimum;
+            public RuleSet Rules;
+            public volatile int Total;
+            public FileTags.Sources Sources;
+            public Action<int> FirstRead;
+            public Action<int, RuleSet.Example> Show;
+        }
+
+        public static RenamePlan Make(RenameList list, IList<Rule> rules, ClashMode clash, CancellationToken ct = default(CancellationToken), int[] included = null) =>
+            Make(list, rules, clash, ct, included, null);
+
+        internal static RenamePlan Make(RenameList list, IList<Rule> rules, ClashMode clash, CancellationToken ct, int[] included, TagPreview preview)
         {
             ct.ThrowIfCancellationRequested();
 #if TESTS
@@ -112,8 +131,12 @@ namespace Spacetide.Core.Rename
                 }
                 var flags = list.Flags[i];
                 if ((flags & FileFlags.Directory) != 0) plan.DirectoriesShown++;
-                if ((flags & FileFlags.Gone) != 0) state[i] = FileState.Gone;
-                else if ((flags & FileFlags.Protected) != 0 || list.Folders[list.Folder[i]].Why != null) state[i] = FileState.Protected;
+                if ((flags & FileFlags.Gone) != 0) { state[i] = FileState.Gone; plan.Gone++; }
+                else if ((flags & FileFlags.Protected) != 0 || list.Folders[list.Folder[i]].Why != null)
+                {
+                    state[i] = FileState.Protected;
+                    plan.Protected++;
+                }
                 else
                 {
                     state[i] = FileState.Ready;
@@ -123,9 +146,26 @@ namespace Spacetide.Core.Rename
                 }
             }
 
-            // what the files say of themselves, where a rule asks and it was not read yet (the page reads it first, with
-            // its progress on show; this is for anything else that makes a plan)
-            if (set.NeedsTags && set.Problem == null) list.ReadTags(ct);
+            // The example can use the final numbering as soon as one file has been read.
+            // Keep the editable plan private until every conflict has been checked.
+            if (set.NeedsTags && set.Problem == null)
+            {
+                if (preview != null)
+                {
+                    preview.Sources = set.Sources;
+                    preview.Rules = set;
+                    preview.FirstRead = i =>
+                    {
+                        if (preview.Show == null) return;
+                        var example = new RuleSet.Example(rules.Count);
+                        plan.ShowSteps(i, included, example);
+                        preview.Show(i, example);
+                    };
+                }
+                list.ReadTags(ct, state, preview);
+                plan.Pending = preview?.Pending ?? 0;
+                plan.Sampled = preview?.Sampled ?? 0;
+            }
 
             // the rules, on all cores
             if (set.Problem != null || set.IsEmpty)
@@ -146,7 +186,7 @@ namespace Spacetide.Core.Rename
                         int f = list.Folder[i];
                         string name = list.Name[i];
                         string made = set.Apply(name, list.Modified[i], list.Created[i], list.Tags[i], list.Folders[f].Name, place != null ? place[i] : 0, numbered,
-                            placeInFolder != null ? placeInFolder[i] : 0, perFolder != null ? perFolder[f] : 0, out string error, list.IsDirectory(i));
+                            placeInFolder != null ? placeInFolder[i] : 0, perFolder != null ? perFolder[f] : 0, out string error, list.IsDirectory(i), null, list.Size[i]);
                         if (made == null)
                         {
                             state[i] = FileState.Invalid;
@@ -180,6 +220,9 @@ namespace Spacetide.Core.Rename
 #if TESTS
                 tRules = clock.Elapsed.TotalMilliseconds;
 #endif
+
+                // A sample can show how the rules work, but cannot resolve clashes or supply a run order.
+                if (plan.Pending > 0) return plan;
 
                 // the files of each folder, in the order of the list
                 var first = new int[list.Folders.Length];
@@ -215,15 +258,13 @@ namespace Spacetide.Core.Rename
                     case FileState.Numbered: plan.Ready++; plan.Numbered++; break;
                     case FileState.Unchanged: plan.Unchanged++; break;
                     case FileState.Taken: case FileState.Ring: plan.Taken++; break;
-                    case FileState.Invalid: plan.Invalid++; break;
-                    case FileState.Protected: plan.Protected++; break;
-                    case FileState.Gone: plan.Gone++; break;
+                    case FileState.Invalid:
+                        plan.Invalid++;
+                        if (Organizer.IsNotSaid(plan.Note[i])) plan.Unsaid++;
+                        break;
                 }
             }
             if (included != null) plan.Unchanged -= n - included.Length;
-            if (set.NeedsTags)
-                for (int i = 0; i < n; i++)
-                    if (state[i] == FileState.Invalid && Organizer.IsNotSaid(plan.Note[i])) plan.Unsaid++;
 #if TESTS
             LastPhases = $"rules {tRules:N1} ms, names taken and order {tSettle:N1} ms, all {clock.Elapsed.TotalMilliseconds:N1} ms; collections {GC.CollectionCount(0) - gc0} young, {GC.CollectionCount(2) - gc2} full";
 #endif
@@ -256,7 +297,7 @@ namespace Spacetide.Core.Rename
                 }
             }
             Rules.Apply(List.Name[index], List.Modified[index], List.Created[index], List.Tags[index], List.Folders[folder].Name,
-                place, count, inFolder, folderCount, out example.Error, List.IsDirectory(index), example);
+                place, count, inFolder, folderCount, out example.Error, List.IsDirectory(index), example, List.Size[index]);
         }
 
         /// <summary>

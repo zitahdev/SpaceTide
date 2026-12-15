@@ -65,6 +65,14 @@ namespace Spacetide.Core.Rename
                         string from = folder.PathOf(list.Name[i]), to = folder.PathOf(plan.NewName[i]);
                         progress.Current = from;
                         bool directory = list.IsDirectory(i);
+                        var rules = IgnoredPaths.Current;
+                        if (rules.Active && (rules.Block(from, directory) ?? rules.Block(to, directory)) is string reason)
+                        {
+                            plan.State[i] = FileState.Failed;
+                            plan.Note[i] = reason;
+                            Interlocked.Increment(ref progress.Failed);
+                            continue;
+                        }
                         long size = directory ? 0 : list.Size[i];
                         long modified = list.Modified[i], created = list.Created[i], fileId = list.FileId[i];
                         int error = 0;

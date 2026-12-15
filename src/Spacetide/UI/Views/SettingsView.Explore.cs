@@ -21,9 +21,7 @@ namespace Spacetide.UI.Views
         Button _clearFilters;
 
         /// <summary>
-        /// Explore's own settings, in two cards: the folder list - what it leaves out and the colours of its Size
-        /// proportion bars - and the filters that leave items out of Explore's view of a scan (the scan keeps them:
-        /// every other page sees all of it, and nothing is scanned again).
+        /// Folder list, drive details and filters affect Explore only. The other pages keep the full scan.
         /// </summary>
         void AddExploreSettings(Panel page)
         {
@@ -150,6 +148,13 @@ namespace Spacetide.UI.Views
                 Row("Level colors", "Choose By folder level to edit the swatches. The first color represents the top folder.", levelRow),
                 Row("Hide empty folders", "Skip empty folders in the list.",
                     Toggle(S.HideEmptyFolders, v => _main.GetView<ExploreView>("explore").SetHideEmptyFolders(v)))));
+            page.Children.Add(Section("IcDrive", "Drive details",
+                Row("Show free space", "Include available space in the size and percentages of each whole drive when showing size on disk.",
+                    Toggle(S.TreeFreeSpace, v => _main.GetView<ExploreView>("explore").SetTreeDetails(free: v))),
+                Row("Show unaccounted space", "Show used space outside the scanned files, such as restore points. Applies to whole drives by size on disk.",
+                    Toggle(S.TreeUnaccounted, v => _main.GetView<ExploreView>("explore").SetTreeDetails(unaccounted: v))),
+                Row("Show hard links", "Mark files with several names and list their paths together. Space is counted once.",
+                    Toggle(S.TreeHardLinks, v => _main.GetView<ExploreView>("explore").SetTreeDetails(links: v)))));
             page.Children.Add(Section("IcSearch", "Filters",
                 Row("Hidden folders", "Leave folders with these names, and everything in them, out of Explore. A full path hides one folder. Separate patterns with semicolons.", folders),
                 Row("Hidden files", "Leave out files with these names. In wildcard mode, use * for any text and ? for one character.", files),

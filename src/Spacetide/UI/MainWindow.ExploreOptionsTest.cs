@@ -5,6 +5,9 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
 using System.Windows.Threading;
 using Spacetide.Core;
 using Spacetide.UI.Views;
@@ -51,6 +54,21 @@ namespace Spacetide.UI
             AppState.I.Navigate(root);
             await Idle();
             await Task.Delay(300);   // the page has faded in
+
+            // Hit-test through the list, including the blank indentation, not just the arrow's drawing.
+            var arrows = Descendants<Button>(explore.TreeList)
+                .Where(b => b.IsVisible && b.DataContext is TreeRow r && r.HasChildren).ToList();
+            bool Hits(Button button, double x, double y)
+            {
+                var point = button.TranslatePoint(new Point(x, y), explore.TreeList);
+                return explore.TreeList.InputHitTest(point) is Visual hit && (hit == button || button.IsAncestorOf(hit));
+            }
+            bool EasyToHit(Button button) =>
+                button.ActualWidth >= 24 + ((TreeRow)button.DataContext).Indent.Left &&
+                Hits(button, 2, 2) && Hits(button, button.ActualWidth - 2, button.ActualHeight - 2) &&
+                !Hits(button, button.ActualWidth + 6, button.ActualHeight / 2);
+            Note(arrows.Count > 0 && arrows.GroupBy(b => ((TreeRow)b.DataContext).Depth).All(g => EasyToHit(g.First())),
+                $"folder arrows include indentation and padding but leave the icon selectable ({arrows.Count} visible)");
 
             // ---- the bars, a colour for each level
             settings.Bars = BarColoring.Levels;
@@ -154,6 +172,39 @@ namespace Spacetide.UI
             await Idle();
             Note(scope.Tree == scan && explore.FilterChipText == null &&
                  explore.TreeList.Items.OfType<TreeRow>().Any(r => r.Node == largest), "cleared, Explore shows the whole scan");
+            var exclusions = settings.Exclusions;
+            var menu = explore.TreemapMenu(largest, new Point());
+            var ignore = menu.Items.OfType<MenuItem>().Single(m => Equals(m.Header, "Add to ignore list"));
+            ignore.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            await Idle();
+            Note(settings.Exclusions.Hides(hidden) && AppState.I.Tree.FindByPath(hidden) < 0 &&
+                scope.Tree == AppState.I.Tree && scope.Tree.Files[root] == scan.Files[root] - scan.Files[largest],
+                "the chart menu removes the folder and its contents from shared results");
+            ShowView("settings");
+            var preferences = GetView<SettingsView>("settings");
+            preferences.ShowCategory("ignore");
+            await Idle();
+            var paths = Descendants<ListBox>(preferences.Scroller).Single(l => l.IsVisible);
+            paths.SelectedItem = hidden;
+            await Task.Delay(150); // let the page finish fading in for the picture
+            await Capture(Path.Combine(dir, "settings-ignore-selected.png"));
+            Descendants<Button>(preferences.Scroller).Single(b => Equals(b.Content, "Remove selected"))
+                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            await Idle();
+            Note(!settings.Exclusions.Hides(hidden) && AppState.I.Tree == scan && scan.FindByPath(hidden) == largest,
+                "removing the path in Settings restores the same scan without reading the disk");
+            var input = Descendants<TextBox>(preferences.Scroller).Single(box => box.IsVisible);
+            var add = Descendants<Button>(preferences.Scroller).Single(b => Equals(b.Content, "Add path"));
+            input.Text = "\"" + hidden + "\"";
+            add.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            input.Text = hidden.ToUpperInvariant();
+            add.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            await Idle();
+            Note(paths.Items.Count == 1 && settings.Exclusions.Hides(hidden) && AppState.I.Tree.FindByPath(hidden) < 0,
+                "pasting a quoted path in Settings hides it once, including when typed again in another case");
+            SetExclusions(exclusions);
+            ShowView("explore");
+            await Idle();
             File.WriteAllText(Path.Combine(dir, "explore-options.txt"),
                 string.Join(Environment.NewLine, lines) + Environment.NewLine + (passed ? "EXPLORE OPTIONS PASSED" : "EXPLORE OPTIONS FAILED"));
         }

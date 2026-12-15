@@ -22,6 +22,7 @@ namespace Spacetide.UI
             // the other side of its button when there is no room on its own, and the same gap is then there too
             // (the 8 on the right is its shadow's, as the style has it)
             menu.Padding = new Thickness(0, Gap, 8, Gap);
+            Controls.MenuPopup.FromButton(menu);
             menu.PreviewMouseDown += IgnoreRightClick;
             menu.PreviewMouseUp += IgnoreRightClick;
             menu.IsOpen = true;
@@ -30,7 +31,7 @@ namespace Spacetide.UI
         // WPF dismisses a captured menu before it sends the same mouse press to its owner.
         // Keep that press from opening a fresh menu. Keyboard and subsequent pointer input can reopen it.
         static ButtonBase _dismissingButton;
-        internal static void Toggle(ButtonBase button, Func<ContextMenu> build, PlacementMode placement = PlacementMode.Bottom)
+        internal static void Toggle(ButtonBase button, Func<ContextMenu> build)
         {
             if (button.ContextMenu?.IsOpen == true)
             {
@@ -41,7 +42,6 @@ namespace Spacetide.UI
             var menu = build();
             button.ContextMenu = menu;
             menu.PlacementTarget = button;
-            menu.Placement = placement;
             // The popup can finish its close animation after the input reaches the button. Observe the
             // outside press while the menu owns mouse capture, including presses handled by MenuBase.
             menu.AddHandler(Mouse.PreviewMouseDownOutsideCapturedElementEvent, new MouseButtonEventHandler((s, e) =>

@@ -28,7 +28,7 @@ namespace Spacetide.UI.Controls
             Sizes.Changed += (s, e) => Changed?.Invoke();
         }
 
-        internal List<T> Apply<T>(Dictionary<string, T> queue, HeaderSort sort, Func<T, string> name, Func<T, long> bytes)
+        internal List<T> Apply<T>(IEnumerable<T> items, HeaderSort sort, Func<T, string> name, Func<T, long> bytes)
         {
             var filter = Names.ReadFilter(allWords: true, wildcards: true);
             Problem = Sizes.TryRange(out long min, out long max) ? filter.Problem : SizePicker.InvalidSize;
@@ -36,11 +36,11 @@ namespace Spacetide.UI.Controls
 
             bool byName = !string.IsNullOrWhiteSpace(Names.Text), bySize = Sizes.FilterLabel != null;
             List<T> rows;
-            if (!byName && !bySize) rows = queue.Values.ToList();
+            if (!byName && !bySize) rows = items as List<T> ?? items.ToList();
             else
             {
                 rows = new List<T>();
-                foreach (var item in queue.Values)
+                foreach (var item in items)
                 {
                     // A folder without a measured size (-1) stays listed until a size is requested.
                     if (bySize)

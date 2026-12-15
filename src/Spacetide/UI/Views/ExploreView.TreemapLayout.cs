@@ -70,7 +70,7 @@ namespace Spacetide.UI.Views
             if (!page) Place(ChartCard, 0, 0, 3, 3);
             if (!charts) Place(ListCard, 0, 0, 3, 3);
             ListCard.Visibility = page ? Visibility.Visible : Visibility.Collapsed;
-            ChartGrip.Visibility = page && charts ? Visibility.Visible : Visibility.Collapsed;
+            UpdateArrangement();
             ChartCard.Visibility = LayoutButton.Visibility = charts ? Visibility.Visible : Visibility.Collapsed;
             ShowChartBtn.Visibility = charts ? Visibility.Collapsed : Visibility.Visible;
             Splitter.Visibility = verticalSplit ? Visibility.Visible : Visibility.Collapsed;
@@ -88,6 +88,13 @@ namespace Spacetide.UI.Views
             FitPaneMinimums();
         }
 
+        static (double Tree, double Chart) PaneMinimums(double room, bool stacked)
+        {
+            if (!stacked) return (Math.Min(330, room * .48), Math.Min(305, room * .48));
+            double tree = Math.Min(110, room * .5);
+            return (tree, Math.Min(210, room - tree));
+        }
+
         // Keep both panes reachable even at large interface scales or with a maximized chart on a small monitor.
         void FitPaneMinimums()
         {
@@ -96,11 +103,11 @@ namespace Spacetide.UI.Views
             bool splitX = Splitter.Visibility == Visibility.Visible, splitY = HeightSplitter.Visibility == Visibility.Visible;
             var settings = Settings.Current;
             bool chartLeft = settings.ExploreChartPosition == ChartPosition.Left;
-            Body.ColumnDefinitions[0].MinWidth = splitX ? Math.Min(chartLeft ? 305 : 330, width * .48) : 0;
-            Body.ColumnDefinitions[2].MinWidth = splitX ? Math.Min(chartLeft ? 330 : 305, width * .48) : 0;
+            var (treeWidth, chartWidth) = PaneMinimums(width, false);
+            Body.ColumnDefinitions[0].MinWidth = splitX ? (chartLeft ? chartWidth : treeWidth) : 0;
+            Body.ColumnDefinitions[2].MinWidth = splitX ? (chartLeft ? treeWidth : chartWidth) : 0;
             bool chartTop = settings.ExploreChartPosition == ChartPosition.Top;
-            double treeMin = Math.Min(110, height * .50);
-            double chartMin = Math.Min(210, height - treeMin);
+            var (treeMin, chartMin) = PaneMinimums(height, true);
             Body.RowDefinitions[0].MinHeight = splitY ? (chartTop ? chartMin : treeMin) : 0;
             Body.RowDefinitions[2].MinHeight = splitY ? (chartTop ? treeMin : chartMin) : 0;
         }
@@ -125,6 +132,16 @@ namespace Spacetide.UI.Views
         void HeightSplitter_KeyUp(object sender, KeyEventArgs e) { if (e.Key == Key.Up || e.Key == Key.Down) SaveSplit(false); }
         void Splitter_DragCompleted(object sender, DragCompletedEventArgs e) { if (!e.Canceled) SaveSplit(true); }
         void Splitter_KeyUp(object sender, KeyEventArgs e) { if (e.Key == Key.Left || e.Key == Key.Right) SaveSplit(true); }
+
+        void ResetSplit(object sender, MouseButtonEventArgs e)
+        {
+            Arrange(() =>
+            {
+                if (sender == Splitter) Settings.Current.ExploreTreeWidth = 55;
+                else Settings.Current.TreemapHeightPercent = 50;
+            });
+            e.Handled = true;
+        }
 
         void Arrange(Action change)
         {
@@ -241,7 +258,7 @@ namespace Spacetide.UI.Views
 
         /// <summary>
         /// The ways to lay Explore out, each drawn small beside its name: where the chart goes and how the room is
-        /// shared.  The handles in the panes' corners do the same by dragging.
+        /// shared. Arrange layout offers the same choices by dragging.
         /// </summary>
         internal ContextMenu LayoutMenu()
         {
@@ -255,7 +272,7 @@ namespace Spacetide.UI.Views
             Choice(menu.Items, "Split equally", SplitEqually);
             Choice(menu.Items, "More room for the chart", () => GiveTree(35));
             menu.Items.Add(new Separator());
-            MenuNote(menu.Items, "Or drag the handle in the corner of the tree or the chart to any side.");
+            MenuNote(menu.Items, "Choose Arrange layout, then drag the tree or charts to any side.");
             return menu;
         }
 

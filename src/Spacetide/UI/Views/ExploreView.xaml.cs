@@ -56,6 +56,7 @@ namespace Spacetide.UI.Views
         public ExploreView()
         {
             InitializeComponent();
+            MainWindow.RegisterLayout(ChartCard, on => { _arranging = on; UpdateArrangement(); }, ResetLayout);
             NameColumn.CellTemplateSelector = new TreeCells
             {
                 Entry = (DataTemplate)FindResource("TreeName"), File = (DataTemplate)FindResource("FileName"),
@@ -80,7 +81,8 @@ namespace Spacetide.UI.Views
             Loaded += ShowFirstLayout;
             _columns = new GridColumns(TreeList, "explore")
                 .Add(NameColumn, "name", min: 156, max: 300, pad: 74, texts: () => _rows.Rows.Select(r => r.Name),
-                    extraPad: () => S.Tree?.LiveSession != null && (DriveList || !S.Tree.IsSet) ? 88 : 0)
+                    extraPad: () => S.Tree?.LiveSession != null && (DriveList || !S.Tree.IsSet) ? 88 :
+                        _rows.HasDetails ? (DriveList ? 44 : 28) : 0)
                 .Add(BarColumn, "bar", min: 88)
                 .Add(SizeColumn, "size", max: 240, texts: () => DriveList ? new[] {
                     Settings.Current.ExploreMeasure == TreeMeasure.Files ? Format.Count(int.MaxValue) :
@@ -119,7 +121,6 @@ namespace Spacetide.UI.Views
             Splitter.SizeChanged += (s, e) => { if (e.WidthChanged) FitPaneMinimums(); };
             SizeChangedEventHandler fitLegendWidth = (s, e) => { if (e.WidthChanged) FitLegend(); };
             ChartFooter.SizeChanged += fitLegendWidth;
-            ChartGrip.SizeChanged += fitLegendWidth;
             ChartActions.SizeChanged += fitLegendWidth;
             ChartCard.SizeChanged += (s, e) => FitChartFooter();
             ChartTools.SizeChanged += (s, e) => { if (e.WidthChanged) FitToolbar(); };
@@ -372,7 +373,7 @@ namespace Spacetide.UI.Views
         /// How a folder's children are put in order for a column; null for the scan's own order (largest first).
         /// The sort keys are read once per folder, so even a folder with 100,000 entries sorts in a moment.
         /// </summary>
-        static Action<FileTree, int[]> SortOrder(string key, bool descending)
+        Action<FileTree, int[]> SortOrder(string key, bool descending)
         {
             if (key == "share" || key == "totalShare" || key == "parentShare") key = "size"; // siblings have the same denominators
             if (key == "size" && Settings.Current.ExploreMeasure == TreeMeasure.Files) key = "fileCount";
@@ -382,7 +383,7 @@ namespace Spacetide.UI.Views
                 if (key == "name")
                 {
                     var names = new string[a.Length];
-                    for (int i = 0; i < a.Length; i++) names[i] = t.GetName(a[i]);
+                    for (int i = 0; i < a.Length; i++) names[i] = a[i] < 0 ? _rows.SortDetails.Get(a[i]).Name : t.GetName(a[i]);
                     ParallelSort.Sort(names, a, StringComparer.CurrentCultureIgnoreCase);   // a folder of 100,000 on all cores
                 }
                 else if (key == "type" || key == "app")
@@ -392,7 +393,7 @@ namespace Spacetide.UI.Views
                     for (int i = 0; i < a.Length; i++)
                     {
                         int n = a[i];
-                        names[i] = key == "app" ? S.Apps.ForNode(n)?.Name ?? "" : t.IsDir(n) ? "" : FileTypes.Name(FileTypes.Of(t, n));
+                        names[i] = n < 0 ? "" : key == "app" ? S.Apps.ForNode(n)?.Name ?? "" : t.IsDir(n) ? "" : FileTypes.Name(FileTypes.Of(t, n));
                     }
                     ParallelSort.Sort(names, a, NamedFirst);
                 }
@@ -402,8 +403,14 @@ namespace Spacetide.UI.Views
                     for (int i = 0; i < a.Length; i++)
                     {
                         int n = a[i];
+                        if (n < 0)
+                        {
+                            k[i] = key == "size" || key == "disk" ? _rows.SortDetails.Bytes(n) : 0;
+                            continue;
+                        }
                         k[i] = key == "fileCount" ? (t.IsDir(n) ? t.Files[n] : 1) : key == "files" ? t.Files[n] : key == "changed" ? t.Modified[n] : key == "recent" ? (t.Recent != null ? t.Recent[n] : 0) :
-                            key == "disk" ? t.Alloc[n] : key == "logical" ? t.Size[n] : key == "folders" ? t.Dirs[n] : t.MetricOf(n);
+                            key == "disk" ? _rows.SortDetails?.Bytes(n) ?? t.Alloc[n] : key == "logical" ? t.Size[n] :
+                            key == "folders" ? t.Dirs[n] : _rows.SortDetails?.Bytes(n) ?? t.MetricOf(n);
                     }
                     Array.Sort(k, a);
                 }
@@ -440,7 +447,7 @@ namespace Spacetide.UI.Views
             UpdateFullInfo();
             _charts[(int)_kind].SetHighlight(S.Selected);
             foreach (var panel in _panels) panel.Chart.SetHighlight(S.Selected);
-            if (TreeList.SelectedItem is TreeRow r && r.Node == S.Selected) return;
+            if (TreeList.SelectedItem is TreeRow r && (r.Node == S.Selected || r.IsDetail && S.Selected < 0)) return;
             // a key in the list moves on from the row it chose, at once; what the charts choose is shown once they are drawn
             if (TreeList.IsKeyboardFocusWithin) RevealAndSelect(S.Selected);
             else SyncList(folderChanged: false);
@@ -808,7 +815,7 @@ namespace Spacetide.UI.Views
                 var button = (RadioButton)ChartShortcuts.Children[i];
                 var info = Charts.Of(Settings.Current.ChartOrder[i]);
                 button.Content = info.Name;
-                button.Tag = Visuals.Icon(info.Icon);
+                button.SetResourceReference(TagProperty, info.Icon);
                 button.ToolTip = info.Name + " — " + info.About + ". " + (info.Kind == ChartKind.Treemap
                     ? "Click a tile to select, double-click to zoom, or right-click for actions. " : "") + "Drag the shortcut to move it.";
                 System.Windows.Automation.AutomationProperties.SetName(button, info.Name);
@@ -997,6 +1004,7 @@ namespace Spacetide.UI.Views
             _suppress = true;
             SyncMeasure();
             _suppress = false;
+            if (_rows.HasDetails) RebuildTree();
             UpdateTreeSummary();
             ResetColumns();
         }
@@ -1135,9 +1143,7 @@ namespace Spacetide.UI.Views
             bool levelKey = _kind == ChartKind.FolderMap;
             int levels = FolderMap.Levels;
             double footerWidth = ChartFooter.ActualWidth;
-            double betweenButtons = footerWidth -
-                (ChartGrip.Visibility == Visibility.Visible ? ChartGrip.DesiredSize.Width : 0) -
-                ChartActions.DesiredSize.Width;
+            double betweenButtons = footerWidth - ChartActions.DesiredSize.Width;
             bool above = Legend.Children.Count > 0 && betweenButtons < (levelKey ? levels * fullLabelWidth + 2 : 175);
             Grid.SetRow(LegendArea, above ? 0 : 1);
             Grid.SetColumn(LegendArea, above ? 0 : 1);
@@ -1238,10 +1244,11 @@ namespace Spacetide.UI.Views
 
         void TreeList_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (_suppress || S.Tree == null) return;
+            if (_suppress || S.Tree == null || TreeList.SelectedItems.Count > 1) return;
             if (!(TreeList.SelectedItem is TreeRow row)) return;
             var t = S.Tree;
             _openWhenReady = null;
+            if (row.IsDetail) { S.Select(-1); return; }
             S.Select(row.Node);
             if (_kind != ChartKind.Treemap) S.Navigate(t.IsDir(row.Node) ? row.Node : t.Parent[row.Node]);
         }
@@ -1255,6 +1262,12 @@ namespace Spacetide.UI.Views
 
         void ToggleFolder(TreeRow row)
         {
+            if (row.IsDetail)
+            {
+                _rows.Toggle(row);
+                _columns.ContentChanged();
+                return;
+            }
             bool collapsing = row.IsExpanded;
             if (!collapsing && S.Tree?.LiveSession != null)
             {
@@ -1293,6 +1306,16 @@ namespace Spacetide.UI.Views
         void ActivateRow(TreeRow row)
         {
             _openWhenReady = null;
+            if (row.IsDetail)
+            {
+                if (row.CanOpen) ToggleFolder(row);
+                else if (row.ShortcutTarget >= 0)
+                {
+                    RevealAndSelect(row.ShortcutTarget);
+                    S.Select(row.ShortcutTarget);
+                }
+                return;
+            }
             if (S.Tree.IsDir(row.Node)) ToggleFolder(row);
             else OpenFile(row.Node);
         }
@@ -1309,9 +1332,61 @@ namespace Spacetide.UI.Views
             ShellOps.Open(path);
         }
 
+        void TreeList_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            // A virtual tree can contain millions of rows. Never materialize them all with Ctrl+A.
+            if (e.Key == Key.A && Keyboard.Modifiers == ModifierKeys.Control) e.Handled = true;
+        }
+
+        List<int> SelectedNodes(FileTree tree)
+        {
+            var nodes = new List<int>(TreeList.SelectedItems.Count);
+            foreach (TreeRow r in TreeList.SelectedItems)
+            {
+                if (r.IsDetail || tree.Has(r.Node, NodeFlags.Virtual | NodeFlags.Metadata) || tree.IsSet && r.Node == tree.Root)
+                    return null;
+                nodes.Add(r.Node);
+            }
+            return nodes;
+        }
+
         void TreeList_KeyDown(object sender, KeyEventArgs e)
         {
             if (!(TreeList.SelectedItem is TreeRow row) || S.Tree == null) return;
+            if (TreeList.SelectedItems.Count > 1)
+            {
+                if (e.Key != Key.Delete && e.Key != Key.C && e.Key != Key.Enter) return;
+                e.Handled = true;
+                var t = S.Tree;
+                if (e.Key == Key.Enter || _rows.Tree != t || SelectedNodes(t) is not List<int> nodes) return;
+                if (e.Key == Key.Delete)
+                {
+                    if (Keyboard.Modifiers == ModifierKeys.Shift) Actions.DeletePermanently(Owner, t, nodes);
+                    else Actions.Recycle(Owner, t, nodes);
+                }
+                else if (Keyboard.Modifiers.HasFlag(ModifierKeys.Control))
+                    Actions.CopyPath(PathCopy.Format(nodes.Select(t.GetPath),
+                        Keyboard.Modifiers.HasFlag(ModifierKeys.Shift) ? PathCopy.Form.Quoted : PathCopy.Form.Full), Owner);
+                return;
+            }
+            if (row.IsDetail)
+            {
+                if (e.Key == Key.Enter) ActivateRow(row);
+                else if (e.Key == Key.Right && !row.IsExpanded && row.HasChildren) ToggleFolder(row);
+                else if (e.Key == Key.Left)
+                {
+                    if (row.IsExpanded) ToggleFolder(row);
+                    else
+                    {
+                        int i = TreeList.SelectedIndex;
+                        while (i > 0 && _rows.Rows.Entries[i].Depth >= row.Depth) i--;
+                        TreeList.SelectedIndex = i;
+                    }
+                }
+                else if (e.Key != Key.Delete && e.Key != Key.C) return;
+                e.Handled = true;
+                return;
+            }
             if (e.Key == Key.C && (Keyboard.Modifiers == ModifierKeys.Control || Keyboard.Modifiers == (ModifierKeys.Control | ModifierKeys.Shift)))
             {
                 var form = Keyboard.Modifiers == ModifierKeys.Control ? PathCopy.Form.Full : PathCopy.Form.Quoted;
@@ -1354,9 +1429,27 @@ namespace Spacetide.UI.Views
             var item = ListSelection.ItemAt(TreeList, e);
             var row = item?.Content as TreeRow;
             if (row == null && e.CursorLeft < 0) row = TreeList.SelectedItem as TreeRow;
-            if (row == null || S.Tree == null || S.Tree != _rows.Tree)
+            if (row == null || row.IsDetail || S.Tree == null || S.Tree != _rows.Tree)
             {
                 e.Handled = true;
+                return;
+            }
+            if (TreeList.SelectedItems.Count > 1 && (item == null || item.IsSelected))
+            {
+                var t = S.Tree;
+                if (Owner is not MainWindow main || SelectedNodes(t) is not List<int> nodes)
+                {
+                    e.Handled = true;
+                    return;
+                }
+                var sameScan = FileStorageMenu.ScanGuard(t);
+                var batch = ListSelection.Menu(main, t, nodes, () =>
+                {
+                    if (!sameScan()) { main.Toast("The scan changed. Select the files again."); return; }
+                    main.MoveFiles(t, nodes.Where(n => !t.IsDir(n)).ToList());
+                }, null);
+                batch.Style = (Style)FindResource("ExploreCommands");
+                TreeList.ContextMenu = batch;
                 return;
             }
             var menu = BuildMenu(row.Node);
@@ -1402,6 +1495,8 @@ namespace Spacetide.UI.Views
 
         // ------------------------------------------------------------------ actions
 
+        ContextMenu ItemMenu() => new ContextMenu { Style = (Style)FindResource("ExploreCommands") };
+
         ContextMenu BuildMenu(int node, ContextMenu menu = null)
         {
             var t = S.Tree;
@@ -1409,7 +1504,7 @@ namespace Spacetide.UI.Views
             bool dir = t.IsDir(node);
             bool real = !t.Has(node, NodeFlags.Virtual);
             Safety.CanDelete(t, node, path, out string deleteReason);
-            var m = menu ?? new ContextMenu();
+            var m = menu ?? ItemMenu();
             MenuItem Item(string header, string icon, Action a, bool enabled = true, string reason = null)
             {
                 var mi = new MenuItem { Header = header, IsEnabled = enabled };
@@ -1427,7 +1522,8 @@ namespace Spacetide.UI.Views
             Item("Open in Explorer", "IcOpenExternal", () => ShellOps.ShowInExplorer(path), real);
             Item(ShellOps.PowerShellLabel, "IcTerminal", () => ShellOps.OpenPowerShell(dir ? path : FileTree.FolderOf(path)), real);
             if (dir && menu == null) Item("Show in chart", "IcPie", () => { S.Select(node); S.Navigate(node); }, S.Selected != node || S.Folder != node);
-            PathCopy.Add(m, this, () => PathsOf(t, node), CopyPathLabel(t, node), shortcuts: menu == null);
+            PathCopy.Add(m, this, () => PathsOf(t, node), CopyPathLabel(t, node), shortcuts: menu == null,
+                canIgnore: real && !(t.IsSet && node == t.Root) && !t.Has(node, NodeFlags.Metadata));
             if (dir) Item("Largest files in this folder", "IcFile", () => LargestFilesRequested?.Invoke(node), real);
             if (dir) Item("Kinds of files in this folder", "IcTreemap", () => FileTypesRequested?.Invoke(node), real);
             if (dir) Item("Find duplicates in this folder", "IcFiles", () => FindDuplicatesRequested?.Invoke(node), real);
@@ -1448,8 +1544,9 @@ namespace Spacetide.UI.Views
                 else
                 {
                     Item("Open in Rename", "IcLabel", () => main.RenameFiles(t, new[] { node }));
-                    Item("Move...", "IcFolderOpen", () => OrganizeDialog.Show(main, OrganizeDialog.Intent.Move, new[] { OrganizeDialog.FromNode(t, node) }, null, null, null));
+                    Item("Move...", "IcFolderOpen", () => main.MoveFiles(t, new[] { node }));
                 }
+                FileStorageMenu.Add(m, main, t, new[] { node });
             }
             m.Items.Add(new Separator());
             var app = S.Apps.Containing(node);

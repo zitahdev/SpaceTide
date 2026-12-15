@@ -94,6 +94,7 @@ namespace Spacetide.UI.Views
             internal readonly string Blocked;  // why the item itself can't be renamed or deleted
             internal readonly bool Listed;
             internal readonly int[] Nodes;     // every match of a search, taken as one item; null for a single item
+            internal readonly string Where;
             internal readonly bool HasFolders; // some of those matches are folders
             readonly BitArray _has;
             internal readonly object Gate = new object();
@@ -141,6 +142,7 @@ namespace Spacetide.UI.Views
                 foreach (int node in nodes) _has[node] = true;
                 Path = key;   // not a path: no file or folder can have this name
                 Name = name;
+                Where = where;
                 Label = name + " (" + where + ")";
                 Icon = ItemSymbol.Results;
             }
@@ -291,6 +293,15 @@ namespace Spacetide.UI.Views
             _ruleBox.Children.Add(_ruleNote);
 
             var chosen = new ItemsControl { Style = BasketStyle, ItemsSource = _entries };
+            chosen.ContextMenu = new ContextMenu();
+            chosen.ContextMenuOpening += (s, e) =>
+            {
+                if (_busy || !(e.OriginalSource is FrameworkElement { DataContext: Entry entry }) || entry.Nodes != null)
+                { e.Handled = true; return; }
+                var menu = new ContextMenu();
+                PathCopy.AddIgnore(menu, () => new[] { entry.Path }, ExclusionsChanged);
+                chosen.ContextMenu = menu;
+            };
             chosen.AddHandler(ButtonBase.ClickEvent, new RoutedEventHandler((s, e) =>
             {
                 if (!(e.OriginalSource is Button { DataContext: Entry entry } pressed)) return;
@@ -477,8 +488,41 @@ namespace Spacetide.UI.Views
 
         void Add(Row row) => Put(new Entry(this, row.Path, row.IsFolder, row.Item, row.Restriction));
 
+        void ExclusionsChanged()
+        {
+            var rules = IgnoredPaths.Current;
+            // Filtered scans preserve node numbers. Keep unrelated matches and recalculate
+            // folder restrictions, including folders that now contain an ignored item.
+            var previous = _tree;
+            _tree = rules.Apply(previous);
+            for (int i = _entries.Count - 1; i >= 0; i--)
+            {
+                var entry = _entries[i];
+                if (rules.Hides(entry.Path)) { Remove(entry.Path); continue; }
+                Entry fresh;
+                if (entry.Nodes != null)
+                {
+                    var tree = entry.Scan.Tree == previous ? _tree : rules.Apply(entry.Scan.Tree);
+                    if (tree == entry.Scan.Tree) continue;
+                    var nodes = entry.Nodes.Where(tree.IsAlive).ToArray();
+                    if (nodes.Length == 0) { Remove(entry.Path); continue; }
+                    fresh = new Entry(tree, tree.Version, nodes, nodes.Any(tree.IsDir), entry.Path,
+                        Counted(nodes.Length, "matching item", "matching items"), entry.Where);
+                }
+                else
+                {
+                    fresh = EntryFor(entry.Path, entry.IsFolder);
+                    fresh.Choose(entry.Own);
+                }
+                _entries[i] = _byPath[entry.Path] = fresh;
+            }
+            BasketChanged();
+            if (!_compact) Load(Source);
+        }
+
         void Put(Entry entry)
         {
+            if (IgnoredPaths.Current.Hides(entry.Path)) { Problem(IgnoredPaths.Reason); return; }
             Remove(entry.Path);
             _byPath[entry.Path] = entry;
             _entries.Add(entry);
@@ -887,12 +931,14 @@ namespace Spacetide.UI.Views
             // above: how many of its folders another item gave already.
             int InsideDisk(Entry entry, bool files, bool dirs, bool deep, ref int existing, ref int skipped, ref int above)
             {
+                var rules = IgnoredPaths.Current;
                 var reads = DiskReads(entry, deep, token, found);
                 int take = deep ? reads.Count : Math.Min(1, reads.Count), inside = 0;
                 for (int r = 0; r < take; r++)
                 {
                     token.ThrowIfCancellationRequested();
                     var read = reads[r];
+                    if (rules.Hides(read.Path)) continue;
                     // A folder gives its files once and its folders once, whichever items ask for them.
                     bool takeFiles = files && filesFrom.Add(read.Path), takeDirs = dirs && foldersFrom.Add(read.Path);
                     if (!takeFiles && !takeDirs)
@@ -906,7 +952,7 @@ namespace Spacetide.UI.Views
                         result.Held += read.Entries.Count;
                     }
                     var at = new RenameFolder { Path = read.Path };
-                    bool single = singles.Contains(read.Path);
+                    bool single = singles.Contains(read.Path) || rules.Below(read.Path);
                     bool listed = _already.Count > 0 && _alreadyIn.Value.Contains(read.Path);   // only then is a path built per file
                     var entriesHere = read.Entries;
                     order.Clear();
@@ -935,7 +981,7 @@ namespace Spacetide.UI.Views
                         {
                             string path = at.PathOf(entriesHere[order[n]].Name);
                             if (listed && _already.Contains(path)) existing++;
-                            else if (skip.Contains(path)) skipped++;
+                            else if (skip.Contains(path) || rules.Block(path, entriesHere[order[n]].IsFolder) != null) skipped++;
                             else if (seen.Add(path)) order[picked++] = order[n];
                         }
                         order.RemoveRange(picked, order.Count - picked);

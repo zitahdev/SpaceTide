@@ -18,7 +18,7 @@ namespace Spacetide.UI.Views
     /// <list type="bullet">
     /// <item>The files come from a folder, a file dialog, the clipboard (files copied in File Explorer), a drop - or
     /// from Search, Largest files and Explore, whose Rename sends them here.  Each folder is read once
-    /// (<see cref="RenameList"/>); after that nothing here touches the disk until Rename is pressed.</item>
+        /// (<see cref="RenameList"/>). Only rules that need embedded details open files for preview.</item>
     /// <item>The rules run from the top (RenameView.Rules.cs).  Every key pressed in one
     /// works the whole list out again (<see cref="RenamePlan"/>) - at once for a few thousand files, on other
     /// threads for more, where a newer change overtakes the one being worked on.</item>
@@ -54,7 +54,7 @@ namespace Spacetide.UI.Views
         CancellationTokenSource _run;
         WorkPause _pause;
         CancellationTokenSource _tagsCts;   // the files being read for what they say of themselves
-        string _tagsNote;                   // how far that has got
+        bool _readingAll;
         OrganizeRun.Progress _progress;
         Loading _runBar;
         int _progressTotal;
@@ -64,13 +64,15 @@ namespace Spacetide.UI.Views
         {
             _main = main;
             InitializeComponent();
+            // The virtualized list can reveal more rules than its measured viewport contains.
+            Sections.ExtraContentHeight = () => Math.Max(0, 2 + 32 * RuleList.Items.Count - RuleList.DesiredSize.Height);
             PathCopy.Keys(List, () => List.SelectedItems.Cast<Row>().Where(r => r.Index < _list.Count).Select(r => _list.PathOf(r.Index)));
             _columns = new GridColumns(List, "rename")
                 .Add(StateColumn, "state")
                 .Add(NameColumn, "name", min: 180, max: 420, texts: () => Sample(i => _list.Name[i]))
                 .Add(KindColumn, "kind", min: 62, max: 95)
                 .Add(NewColumn, "new", min: 200)
-                .Add(ChangedColumn, "changed", min: 96, max: 170, texts: () => Sample(i => Settings.Current.LastChange(_list.Modified[i])))
+                .Add(ChangedColumn, "changed", min: 96, max: 170, texts: () => Sample(i => ModifiedText(_list.Modified[i])))
                 .Add(FolderColumn, "folder", min: 140, max: 320, texts: () => _list.Folders.Take(150).Select(f => f.Path));
             _sort = new HeaderSort(List, SortBy)
                 .Column(StateColumn, "state", descendingFirst: false)
@@ -119,9 +121,13 @@ namespace Spacetide.UI.Views
         {
             // Keep the buttons anchored and leave room for preview rows even with options open.
             // Beyond five rows only the rules scroll. Include the list's two one-pixel insets.
-            double room = Page.ActualHeight / 2 - 115 - EditorScroll.ActualHeight;
+            double room = Page.ActualHeight / 2 - 155 - EditorScroll.ActualHeight - RulePurpose.ActualHeight;
+            if (VariableGuide.Visibility == Visibility.Visible) room -= VariableGuide.ActualHeight + 7;
             if (RuleWarning.Visibility == Visibility.Visible) room -= RuleWarning.ActualHeight + 6;
             double height = 2 + 32 * Math.Max(2, Math.Min(5, Math.Floor(room / 32)));
+            double chosen = Sections.ChosenHeight(1);
+            if (chosen > 0 && RuleDetails.IsVisible)
+                height = Math.Max(34, chosen - 26 - (RuleContent.ActualHeight - RuleList.ActualHeight));
             if (height == RuleList.MaxHeight) return;
             RuleList.MaxHeight = height;
             RevealRule();
@@ -130,6 +136,7 @@ namespace Spacetide.UI.Views
         public void Detach()
         {
             _filterEdit?.Cancel();
+            _tagsCts?.Cancel();
             _columns.Detach();
             _progressTimer.Stop();
         }
@@ -201,7 +208,9 @@ namespace Spacetide.UI.Views
 
         internal void DefaultAction(bool typing)
         {
-            if (_running || _changing > 0) return;
+            // The window handles Enter before the focused text box sees it.
+            if (typing && _suggestions?.Handle(Key.Enter) == true) return;
+            if (_running || _changing > 0 || _planning) return;
             if (RenameBtn.IsVisible && RenameBtn.IsEnabled) Rename_Click(null, null);
             else if (!typing && _list.Count == 0) Add_Click(null, null);
         }
@@ -213,8 +222,6 @@ namespace Spacetide.UI.Views
         {
             if (_running) return;
             (RuleList.SelectedItem as RuleItem)?.RefreshDescription();
-            // the files being read for what they say of themselves, and no rule asks for that any more: stop
-            if (_tagsCts != null && !RuleSet.WantsTags(Rules)) _tagsCts.Cancel();
             // sorted by what the rules made of the names: with the rules changed, the list is no longer in that order
             if (_sort.Key == "new" || _sort.Key == "state") _sort.Set(null, false);
             _result = false;
@@ -226,78 +233,149 @@ namespace Spacetide.UI.Views
         /// than a trip to another thread would take; more are done on other threads, and what changed meanwhile
         /// is worked out right after (once, however many keys were pressed).
         /// </summary>
-        async void Replan()
+        async void Replan(bool readAll = false)
         {
-            if (_running) return;
+            if (_running || _filtering) return;
             _exampleVersion++;
             if (_planning)
             {
                 _planAgain = true;
+                _tagsCts?.Cancel();
                 return;
             }
-            using var loading = Loading.Begin(this, "Checking proposed names");
+            bool sample = MatchCount > 0 && RuleSet.WantsTags(Rules);
+            string activity = readAll && _shown?.Rules.Sources == (FileTags.Sources.Photo | FileTags.Sources.Video)
+                ? "Looking for dates inside photos and videos" : readAll ? "Reading tags for the name preview" :
+                sample ? "Sampling files for the rename preview" : "Checking proposed names";
+            using var loading = Loading.Begin(this, activity, delayBar: true);
             _planning = true;
             try
             {
                 do
                 {
+                    bool tags = _planAgain ? MatchCount > 0 && RuleSet.WantsTags(Rules) : sample;
                     _planAgain = false;
                     var list = _list;
                     var included = _included;
                     var rules = Rules.Select(r => r.Copy()).ToList();
                     var clash = _clash;
-                    bool quick = list.Count <= 4000 && (long)rules.Count * list.Count <= 32000;
-                    // What the files say of themselves, where a rule asks: read once (a list made from this one keeps it),
-                    // on other threads, with how far it has got under the list - a plan would read it too, out of sight.
-                    int toRead = RuleSet.WantsTags(rules) ? list.TagsToRead() : 0;
-                    if (!quick || toRead > 0)
+                    bool quick = !tags && list.Count <= 4000 && (long)rules.Count * list.Count <= 32000;
+                    if (!quick && !readAll)
                     {
                         RenameBtn.IsEnabled = false;
                         ExampleLabel.Text = "";
-                        ExampleName.Text = "Updating preview…";
+                        ExampleName.Text = Rules.Count == 0 ? "" : "Updating preview…";
                         ShowRuleProblem(-1, null, false);
                     }
-                    if (toRead > 0)
+                    RenamePlan plan;
+                    if (tags)
                     {
-                        var cts = _tagsCts = new CancellationTokenSource();
-                        _tagsNote = $"Reading file details for {Files(toRead)}…";
-                        ShowFooter();
+                        using var cts = _tagsCts = new CancellationTokenSource();
+                        _readingAll = readAll;
+                        readAll = false;   // a superseding edit starts a fresh sample
+                        if (_readingAll)
+                        {
+                            ShowFooter();
+                            Summary.Text = "Preparing the full preview…";
+                            Detail.Text = "Rename is disabled until the check finishes.";
+                        }
+                        int selected = (List.SelectedItem as Row)?.Index ?? -1;
+                        int page = included?[_pageOffset] ?? _pageOffset;
+                        bool exampleShown = false;
+                        var progress = new RenamePlan.TagPreview
+                        {
+                            First = selected >= 0 ? selected : page,
+                            PageStart = page, SampleSize = _readingAll ? 0 : 8,
+                            PhotoCacheMinimum = _readingAll ? 2048 : (int?)null,
+                            Show = _readingAll ? null : (i, example) => Dispatcher.BeginInvoke(new Action(() =>
+                            {
+                                if (_tagsCts != cts || cts.IsCancellationRequested || _list != list || _running ||
+                                    (List.SelectedItem is Row row && row.Index != i)) return;
+                                exampleShown = true;
+                                DisplayExample(list.Name[i], list.Tags[i], example, null, -1, false);
+                            }))
+                        };
+                        // Cached edits usually finish before the first tick. Avoid clearing and
+                        // rebuilding all visible rows twice for every keystroke.
+                        var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(120) };
+                        bool reading = false;
+                        timer.Tick += (s, e) =>
+                        {
+                            int total = progress.Total;
+                            if (total == 0 || cts.IsCancellationRequested || _running) return;
+                            if (!reading && !_readingAll)
+                            {
+                                _shown = null;
+                                _shownVersion++;
+                                _rows?.Refresh();
+                                if (!exampleShown) ResetExample();
+                                ShowFooter();
+                            }
+                            if (!reading)
+                            {
+                                ExplainPreview(progress.Rules);
+                                ReadReason.Text += " Rename stays disabled until the full preview finishes.";
+                            }
+                            reading = true;
+                            int read = Volatile.Read(ref progress.Read);
+                            string eta = loading.Report((double)read / total);
+                            bool photos = (progress.Sources & ~(FileTags.Sources.Photo | FileTags.Sources.Video)) == 0;
+                            string what = !_readingAll ? "Sampling" : photos ? "Reading file headers" : "Reading file tags";
+                            Summary.Text = read < total ? $"{what}  ·  {read:N0} of {Files(total)}"
+                                : _readingAll ? "Checking names for conflicts…" : "Preparing examples…";
+                            int skipped = MatchCount - total;
+                            string detail = !_readingAll ? "Automatically checking examples" : skipped <= 0 ? "Full preview in progress" :
+                                skipped == 1 ? "1 item already checked or skipped" : $"{skipped:N0} items already checked or skipped";
+                            Detail.Text = eta.Length > 0 ? detail + "  ·  " + eta : detail;
+                        };
+                        timer.Start();
                         try
                         {
-                            await Task.Run(() => list.ReadTags(cts.Token, read => Dispatcher.BeginInvoke(new Action(() =>
-                            {
-                                if (!ReferenceEquals(_tagsCts, cts)) return;
-                                if (!ReferenceEquals(list, _list)) cts.Cancel();   // another list now: it is read instead
-                                _tagsNote = $"Reading file details ({read:N0} of {toRead:N0})…";
-                                if (!_running && !_result) Summary.Text = _tagsNote;
-                            }))));
+                            plan = await Task.Run(() => RenamePlan.Make(list, rules, clash, cts.Token, included, progress));
                         }
-                        catch (OperationCanceledException) { }
+                        catch (OperationCanceledException) when (cts.IsCancellationRequested) { continue; }
                         finally
                         {
-                            if (ReferenceEquals(_tagsCts, cts)) _tagsCts = null;
-                            _tagsNote = null;
+                            timer.Stop();
+                            if (reading) loading.Report(-1);
+                            _tagsCts = null;
+                            _readingAll = false;
                         }
-                        if (cts.IsCancellationRequested || _running || _planAgain || !ReferenceEquals(list, _list)) continue;
+                        if (cts.IsCancellationRequested) continue;
                     }
-                    var plan = quick ? RenamePlan.Make(list, rules, clash, included: included) : await Task.Run(() => RenamePlan.Make(list, rules, clash, included: included));
+                    else plan = quick ? RenamePlan.Make(list, rules, clash, included: included) : await Task.Run(() => RenamePlan.Make(list, rules, clash, included: included));
                     if (_running || _planAgain || !ReferenceEquals(list, _list) || included != _included || _filtering) continue;
                     _shown = plan;
                     _shownVersion++;
                     _rows?.Refresh();
+                    if (plan.Pending > 0 && List.SelectedItem is Row chosen && plan.State[chosen.Index] == FileState.Pending)
+                    {
+                        _planAgain = true; // selection moved while the sample was being read
+                        continue;
+                    }
                     ShowExample();
-                } while (_planAgain);
+                } while (_planAgain && !_filtering && !_running);
             }
             catch (Exception ex)
             {
                 App.WriteCrash("rename plan", ex);
+                _shown = null;
+                ExplainPreview(null);
                 Summary.Text = "Could not preview the new names: " + ex.Message;
+                RenameBtn.IsEnabled = false;
+                return;
             }
             finally { _planning = false; }
             ShowFooter();
         }
 
         static string Files(int n) => ToolList.Items(n, 0);
+
+        void ExplainPreview(RuleSet rules)
+        {
+            ReadReason.Text = rules == null ? "" : ExplainReads(rules);
+            ReadReason.Visibility = ReadReason.Text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+        }
 
         static string Items(int count, int directories) => ToolList.Items(count, directories);
 
@@ -319,13 +397,15 @@ namespace Spacetide.UI.Views
             if (!Pages.IsEnabled || offset < 0 || offset >= MatchCount) return;
             _pageOffset = offset;
             ShowPage();
-            if (!_planning) ShowExample();
+            if (!_readingAll && _shown?.Pending > 0) Replan();
+            else if (!_planning) ShowExample();
         }
 
         /// <summary>The two lines under the list and the buttons beside them, for whatever the page is doing.</summary>
         void ShowFooter()
         {
             if (_running) return;   // the progress has the lines meanwhile
+            if (!_readingAll) ExplainPreview(null);
             Pages.IsEnabled = !_filtering && _changing == 0;
             var p = _shown;
             bool current = p != null && ReferenceEquals(p.List, _list);
@@ -339,12 +419,13 @@ namespace Spacetide.UI.Views
             bool clash = _clash != ClashMode.AddNumber || current && p.Numbered + p.Taken > 0;
             ClashChoice.Visibility = _result || !clash ? Visibility.Collapsed : Visibility.Visible;
             RenameBtn.Content = "Rename";
+            RenameBtn.ToolTip = "Review and apply the names shown in the preview (Enter or Ctrl+Enter).";
             RenameBtn.IsEnabled = false;
             Summary.Foreground = V.Res("Text2");
             if (_result) return;       // the run's own lines stay until something changes
             if (_list.Count == 0)
             {
-                Summary.Text = _changing > 0 ? "Reading..." : "";
+                Summary.Text = _changing > 0 ? "Listing names, sizes and Windows dates…" : "";
                 Detail.Text = "";
                 return;
             }
@@ -354,9 +435,18 @@ namespace Spacetide.UI.Views
                 Detail.Text = "";
                 return;
             }
+            if (_readingAll)
+            {
+                if (current) ExplainPreview(p.Rules);
+                RenameBtn.Content = "Stop preview";
+                RenameBtn.ToolTip = "Keep the details already read. No files will be renamed.";
+                RenameBtn.IsEnabled = true;
+                return;
+            }
             if (!current)
             {
-                Summary.Text = _changing > 0 ? "Reading the folders..." : _tagsNote ?? "Preparing rename preview…";
+                Summary.Text = _changing > 0 ? "Listing names, sizes and Windows dates…" : "Preparing rename preview…";
+                Detail.Text = "";
                 return;
             }
             if (p.Problem != null)
@@ -364,6 +454,18 @@ namespace Spacetide.UI.Views
                 Summary.Text = p.Problem;
                 Summary.Foreground = V.Res("DangerText");
                 Detail.Text = p.ProblemRule >= 0 ? $"Fix rule {p.ProblemRule + 1} before applying the changes." : "Check the rules before applying the changes.";
+                return;
+            }
+            if (p.Pending > 0)
+            {
+                ExplainPreview(p.Rules);
+                Summary.Text = $"{Files(p.Sampled)} sampled  ·  {Files(p.Pending)} still to check";
+                Summary.Foreground = V.Res("Accent2");
+                Detail.Text = "Examples only. Select a file to preview it.";
+                ReadReason.Text = "Rename is disabled until “Preview all names” finishes. " + ReadReason.Text;
+                RenameBtn.Content = "Preview all names";
+                RenameBtn.ToolTip = "Read the remaining file details and check all names. You can review them before renaming.";
+                RenameBtn.IsEnabled = _changing == 0 && !_planning;
                 return;
             }
             var parts = new List<string>();
@@ -383,11 +485,12 @@ namespace Spacetide.UI.Views
             if (p.Unchanged > 0 && p.Ready > 0) parts.Add(p.Unchanged == 1 ? "1 stays as it is" : $"{p.Unchanged:N0} stay as they are");
             if (p.Taken > 0) parts.Add(p.Taken == 1 ? "1 name is taken" : $"{p.Taken:N0} names are taken");
             // (a file that does not say what a rule asks - no date taken, no artist - is not one whose name Windows refuses)
-            if (p.Unsaid > 0) parts.Add(p.Unsaid == 1 ? "1 file is missing details required by a rule" : $"{p.Unsaid:N0} files are missing details required by a rule");
+            if (p.Unsaid > 0) parts.Add(p.Unsaid == 1 ? "1 item lacks a required detail" : $"{p.Unsaid:N0} items lack a required detail");
             if (p.Invalid > p.Unsaid) parts.Add(p.Invalid - p.Unsaid == 1 ? "1 name is not allowed" : $"{p.Invalid - p.Unsaid:N0} names are not allowed");
             if (p.Protected > 0) parts.Add($"{p.Protected:N0} protected");
             if (p.Gone > 0) parts.Add($"{p.Gone:N0} no longer there");
             Summary.Text = string.Join(", ", parts);
+            if (p.Rules.NeedsTags) Summary.Text = "Full preview complete  ·  " + Summary.Text;
             // short: in a small window the line is cut at the end (the tooltip has it whole)
             Detail.Text = p.Taken + p.Invalid > 0 ? "Click the first column heading to group rows by status."
                         : p.Numbers ? "Numbers follow the list: click a column header to sort it."
@@ -413,7 +516,10 @@ namespace Spacetide.UI.Views
                 return;
             }
             var plan = _shown;
-            if (_filtering || _filterProblem != null || plan == null || !plan.CanApply || _result || _changing > 0 || _planning || !ReferenceEquals(plan.List, _list)) return;
+            if (_readingAll && sender == RenameBtn) { Replan(); return; }
+            if (_filtering || _filterProblem != null || plan == null || _result || _changing > 0 || _planning || !ReferenceEquals(plan.List, _list)) return;
+            if (plan.Pending > 0 && plan.Problem == null) { Replan(readAll: true); return; }
+            if (!plan.CanApply) return;
             int total = plan.Ready;
             string targetCount = Items(total, plan.DirectoriesReady);
             var places = plan.List.Folders.Where((f, i) => plan.Order[i] != null).Select(f => f.Path).ToList();
@@ -494,6 +600,7 @@ namespace Spacetide.UI.Views
         /// <summary>While files are renamed or put back: the rules and the list wait, the lines show how far it is, the button stops it.</summary>
         void Busy(string what, int total)
         {
+            ExplainPreview(null);
             _running = true;
             _run = new CancellationTokenSource();
             _pause = new WorkPause();
@@ -505,6 +612,7 @@ namespace Spacetide.UI.Views
             UndoBtn.Visibility = BackBtn.Visibility = ClashChoice.Visibility = Visibility.Collapsed;
             RenameBtn.Visibility = Visibility.Visible;
             RenameBtn.Content = "Stop";
+            RenameBtn.ToolTip = "Stop after the current item.";
             RenameBtn.IsEnabled = true;
             Summary.Foreground = V.Res("Text2");
             Summary.Text = what + "...";
@@ -555,7 +663,11 @@ namespace Spacetide.UI.Views
         /// first rule's Options button, "drop:1" its "Remove rule", and "clear-rules" clears the rules.
         /// What each did is written to <see cref="RenderReport"/>.
         /// </summary>
-        public async void PrepareForRender(string action)
+        public void PrepareForRender(string action) => RenderSteps = RunSteps(action);
+
+        internal Task RenderSteps { get; private set; } = Task.CompletedTask;
+
+        async Task RunSteps(string action)
         {
             if (string.IsNullOrEmpty(action)) return;
             var parts = action.Split('|');
@@ -595,6 +707,23 @@ namespace Spacetide.UI.Views
                 if (step == "rules-check")
                 {
                     await CheckRuleEditor();
+                    continue;
+                }
+                if (step == "arrange-layout" || step == "rules-first" || step == "swap-preview")
+                {
+                    await Dispatcher.InvokeAsync(UpdateLayout, DispatcherPriority.ApplicationIdle);
+                    _main.SetArranging(true);
+                    if (step == "swap-preview")
+                    {
+                        _main.UpdateLayout();
+                        DragRulesToList(false, previewOnly: true);
+                    }
+                    else if (step == "rules-first")
+                    {
+                        _main.UpdateLayout();
+                        DragRulesToList(false);
+                        _main.SetArranging(false);
+                    }
                     continue;
                 }
                 if (step.StartsWith("sort:")) SortBy(arg, false);
@@ -643,6 +772,9 @@ namespace Spacetide.UI.Views
                 else if (step == "clear-rules")
                     AddRule.Children.OfType<Button>().Single(b => Equals(b.Content, "Clear rules"))
                         .RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+                else if (step == "preview-all" && _shown?.Pending > 0 && RenameBtn.IsEnabled)
+                    RenameBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                else if (step.StartsWith("select:") && int.TryParse(arg, out int selected)) List.SelectedIndex = selected - 1;
                 else if (step == "run" || step == "cancel-run")
                 {
                     string accept = "Rename " + Files(_shown?.Ready ?? 0);
@@ -677,6 +809,7 @@ namespace Spacetide.UI.Views
                 int last = _list.Count - 1;
                 RenderReport.Add($"{step}: {_list.Count} listed, first \"{(last >= 0 ? _list.Name[0] : "")}\", last \"{(last >= 0 ? _list.Name[last] : "")}\"; {Summary.Text}" +
                                  (p != null ? $" [{p.State.Count(s => s == FileState.Renamed)} renamed, {p.State.Count(s => s == FileState.Failed)} failed]" : "") +
+                                 (p?.Pending > 0 ? $" [{p.Pending} pending, {RenameBtn.Content}]" : "") +
                                  (t != null && last >= 0 ? $" [the scan {(t.FindByPath(_list.PathOf(last)) >= 0 ? "has" : "DOES NOT have")} the last file under this name]" : "") +
                                  (step.StartsWith("clicks:") && FindName(arg) is GridViewColumn col ? $" [header \"{col.Header}\"]" : "") +
                                  (step.StartsWith("pick:") || step.StartsWith("preset:") || step.StartsWith("options:") || step.StartsWith("drop:") || step == "clear-rules"

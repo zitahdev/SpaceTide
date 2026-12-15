@@ -65,16 +65,29 @@ namespace Spacetide.UI
                     for (int wait = 0; wait < 120 && Rows().Length == 0; wait++) await Task.Delay(25);
                 }
                 await WaitForRows();
+                UpdateLayout();
+                var pager = (Controls.ResultPager)next.Parent;
+                var panel = (StackPanel)pager.Parent;
+                double Right(FrameworkElement part) => part.TranslatePoint(new Point(part.ActualWidth, 0), panel).X;
+                double left = previous.TranslatePoint(new Point(), panel).X;
+                Check(Right(pager.Range) < left && Right(previous) < next.TranslatePoint(new Point(), panel).X &&
+                    Math.Abs(Right(next) - panel.ActualWidth) <= 1 &&
+                    pager.TranslatePoint(new Point(0, pager.ActualHeight), panel).Y <= panel.Children[panel.Children.Count - 1].TranslatePoint(new Point(), panel).Y,
+                    "Undo history places the range and both buttons at the top right above the runs.");
                 Check(!previous.IsEnabled && next.IsEnabled && Rows().Length == size && Rows().FirstOrDefault() == "History test 1031",
                     "The first page starts with the newest run and disables Previous.");
                 var seen = new HashSet<string>(Rows());
+                bool anchored = true;
                 for (int page = 1; page <= (total - 1) / size; page++)
                 {
                     if (!next.IsEnabled) break;
                     next.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     await WaitForRows();
+                    UpdateLayout();
+                    anchored &= Math.Abs(previous.TranslatePoint(new Point(), panel).X - left) <= 1 && Math.Abs(Right(next) - panel.ActualWidth) <= 1;
                     foreach (string row in Rows()) seen.Add(row);
                 }
+                Check(anchored, "Undo history keeps Previous and Next in place through the partial last page.");
                 Check(previous.IsEnabled && !next.IsEnabled && Rows().Length == 31 && Rows().LastOrDefault() == "History test 1" && seen.Count == total &&
                     Descendants<Button>(view).Count(b => Equals(b.Content, "Undo")) == 30,
                     "All 1,031 runs are reachable once. The last page disables Next and the completed run has no Undo button.");

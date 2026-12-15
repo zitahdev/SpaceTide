@@ -39,6 +39,15 @@ namespace Spacetide
                                                    string.Equals(a, "--offscreen", StringComparison.OrdinalIgnoreCase));
             InstallCrashHandlers();
 
+            if (e.Args.Length > 0 && e.Args[0] == UI.ExplorerMenu.Switch)
+            {
+                Shutdown(UI.ExplorerMenu.Host(e.Args));
+                return;
+            }
+
+            bool transfer = Core.ShellIntegration.TransferRequest(e.Args, out bool move, out string source);
+            if (transfer && source == null) { Shutdown(1); return; }
+
             if (e.Args.Length > 0 && e.Args[0] == Core.Scanning.UsnJournal.SetupSwitch)
             {
                 Shutdown(e.Args.Length == 3 && e.Args[1].Length == 1
@@ -82,7 +91,12 @@ namespace Spacetide
             diagnostic = Unattended || Has("--reopen-test") || Has("--scan-test") || Has("--tray-test");
             UI.BackgroundTasks.SkipStartupRegistration = diagnostic;
 #endif
-            if (!diagnostic)
+#if TESTS
+            bool transferTest = Has("--transfer-test");
+            transfer |= transferTest;
+#endif
+            // Explorer transfers run in a compact window at the caller's privilege level.
+            if (!diagnostic && !transfer)
             {
                 Core.Elevation.WaitForRestart(e.Args);
                 _instance = new SingleInstance();
@@ -102,7 +116,7 @@ namespace Spacetide
             // "Start as administrator" in Settings (off unless switched on): ask Windows now for the rights Fast scan
             // needs.  Never in test or screenshot runs, and never for a standard account (Windows would ask that user
             // for somebody else's password at every start; they can still ask for it with the switch in the title bar).
-            bool testRun = UI.Settings.Disabled || Has("--no-elevate") || Has("--reopen-test") || Has("--scan-test") || Has("--tray-test");
+            bool testRun = transfer || UI.Settings.Disabled || Has("--no-elevate") || Has("--reopen-test") || Has("--scan-test") || Has("--tray-test");
             // --tray: started with Windows, into the notification area.  That start never asks for administrator rights
             // (no permission prompt at every sign-in); its checks use Windows' record of changes instead of Fast scan.
             if (trayStart && !UI.Settings.Current.TrayMode)
@@ -144,7 +158,7 @@ namespace Spacetide
             // beside the settings) and, from the second start on, compiles them ahead on the other processors while
             // this one makes the window.  Only for a start that shows the window, so no other kind of run replaces
             // the list with its own.
-            if (!UI.Settings.Disabled && !trayStart)
+            if (!transfer && !UI.Settings.Disabled && !trayStart)
             {
                 try
                 {
@@ -174,6 +188,24 @@ namespace Spacetide
 #endif
             UI.LayoutMetrics.Apply();
             UI.Theme.Apply(theme);
+            UI.IconThemes.Apply(UI.Settings.Current.Icons);
+            EventManager.RegisterClassHandler(typeof(System.Windows.Controls.ContextMenu),
+                System.Windows.Controls.ContextMenu.OpenedEvent, new RoutedEventHandler(UI.Controls.MenuPopup.PointerMenu));
+            if (transfer)
+            {
+#if TESTS
+                if (transferTest)
+                {
+                    ShutdownMode = ShutdownMode.OnExplicitShutdown;
+                    UI.TransferWindow.Test(e.Args);
+                    return;
+                }
+#endif
+                MainWindow = new UI.TransferWindow(source, move);
+                ShutdownMode = ShutdownMode.OnMainWindowClose;
+                MainWindow.Show();
+                return;
+            }
             if (!diagnostic && !UI.Settings.Disabled) Task.Run(() => Core.ShellIntegration.RepairIfMoved());   // the Explorer menu follows the exe when it moved
 
             if (trayStart)

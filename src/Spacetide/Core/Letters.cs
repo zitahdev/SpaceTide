@@ -51,6 +51,14 @@ namespace Spacetide.Core
         public string Text(int start, int len) => new string(_a, start, len);
     }
 
+    internal readonly struct StringLetters : ILetters
+    {
+        readonly string _name;
+        public StringLetters(string name) => _name = name;
+        public char this[int i] => _name[i];
+        public string Text(int start, int len) => _name.Substring(start, len);
+    }
+
     /// <summary>Moving letters between strings, the one-byte pool and the two-byte pool.</summary>
     internal static unsafe class Letters
     {

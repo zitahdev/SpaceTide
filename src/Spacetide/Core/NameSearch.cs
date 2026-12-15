@@ -32,7 +32,7 @@ namespace Spacetide.Core
             internal readonly Term[][] Extra;      // what is asked beyond words alone (size:, date:, !, |, path ...), or null
             internal readonly byte[] Shifts;
             internal readonly long RegexMin, RegexMax = long.MaxValue;
-            internal bool HasRegexSize => RegexMin != 0 || RegexMax != long.MaxValue;
+            internal readonly bool HasRegexSize;
             internal bool SizeMatches(long size) => size >= RegexMin && size <= RegexMax;
             readonly int _pathTerms;
             PathMemo _memo;
@@ -48,7 +48,6 @@ namespace Spacetide.Core
             public Query(string text, bool regex = false)
             {
                 string input = (text ?? "").Trim();
-                bool combined = false;
                 if (!regex && input.StartsWith("size:", StringComparison.OrdinalIgnoreCase))
                 {
                     int space = input.IndexOf(' ');
@@ -57,14 +56,14 @@ namespace Spacetide.Core
                         string expression = input.Substring(space + 1).TrimStart();
                         if (Spacetide.Core.Patterns.Unwrap(ref expression))
                         {
-                            combined = regex = true;
+                            HasRegexSize = regex = true;
                             if (!SizeRange(input.Substring(5, space - 5), out RegexMin, out RegexMax))
                                 Problem = "Use a size such as =1mb, >1gb or 10mb..50mb.";
                             input = expression;
                         }
                     }
                 }
-                if (!combined) regex |= Spacetide.Core.Patterns.Unwrap(ref input);
+                if (!HasRegexSize) regex |= Spacetide.Core.Patterns.Unwrap(ref input);
                 Words = Patterns = new string[0];
                 Whole = "";
                 IsRegex = regex && input.Length > 0;

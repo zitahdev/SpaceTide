@@ -54,15 +54,13 @@ namespace Spacetide.UI.Views
         readonly TextBlock _noChanges = V.Text("", "Caption");
         readonly System.Windows.Controls.Primitives.UniformGrid _stats = new System.Windows.Controls.Primitives.UniformGrid { Rows = 1, Margin = V.Space(top: 18, bottom: 2) };
         // what changed, and the filters on it: computed once per comparison, filtered as the user types and clicks
-        readonly StackPanel _filters = new StackPanel { Margin = V.Space(bottom: 10) };
+        readonly StackPanel _filters = new StackPanel { Margin = V.Space(bottom: 8) };
         readonly SearchBox _changeSearch = new SearchBox { Tag = "Filter folders...", Width = 280 };
         readonly TextBlock _filterSummary;
         readonly ActiveFilterBar _changeFilters = new ActiveFilterBar { Margin = V.Space(top: 6) };
         readonly RadioButton _allChanges, _defaultMinimum;
         bool _clearingChangeFilters;
-        readonly StackPanel _changePages;
-        readonly Button _previousChanges, _nextChanges;
-        readonly TextBlock _changeRange;
+        readonly ResultPager _changePages = new ResultPager();
         List<Snapshots.Change> _changes = new List<Snapshots.Change>();
         bool _changesToNow;
         string _direction = "all";      // all, grew, shrank
@@ -252,9 +250,9 @@ namespace Spacetide.UI.Views
             historyContent.Children.Add(_calendar);
             var historyCard = new Border { Style = V.StyleOf("Card"), Child = historyContent };
             historyCard.SetResourceReference(Border.BackgroundProperty, "Elevated");
-            _historyPopup = new Popup
+            _historyPopup = new MenuPopup
             {
-                PlacementTarget = _calendarButton, Placement = PlacementMode.Bottom, StaysOpen = false, AllowsTransparency = true,
+                PlacementTarget = _calendarButton, StaysOpen = false, AllowsTransparency = true,
                 Child = new Border { Padding = new Thickness(0, ButtonMenu.Gap, 0, ButtonMenu.Gap), Child = historyCard }
             };
             _historyPopup.PreviewKeyDown += (o, e) =>
@@ -268,10 +266,9 @@ namespace Spacetide.UI.Views
             _calendar.Picked += PickHistoryPoint;
             _calendar.DeleteRequested += DeleteHistoryScan;
             c1.Child = s1;
-            _page.Children.Add(c1);
 
             // ---- what changed between the two picked scans
-            var c3 = new Border { Style = V.StyleOf("Card"), Margin = V.Space(top: 16) };
+            var c3 = new Border { Style = V.StyleOf("Card") };
             var s3 = new StackPanel();
             s3.Children.Add(Header("IcHistory", "What changed", "Folders with the largest changes appear first. Select one to open it in Explore."));
             _snapSummary = V.Text("", "Sub");
@@ -282,7 +279,7 @@ namespace Spacetide.UI.Views
             // which folders (by name or path), which way, how much - and, on a line of its own under them, what that
             // comes to (beside them, a long summary took their room and pushed the sizes onto a second line)
             _filterSummary = V.Text("", "Caption");
-            _filterSummary.Margin = V.Space(left: 2, right: 10);
+            _filterSummary.Margin = V.Space(right: 10);
             _filterSummary.VerticalAlignment = VerticalAlignment.Center;
             _filterSummary.TextTrimming = TextTrimming.CharacterEllipsis;
             _filterSummary.SetBinding(ToolTipProperty, new System.Windows.Data.Binding("Text") { Source = _filterSummary });
@@ -306,17 +303,8 @@ namespace Spacetide.UI.Views
             _filters.Children.Add(controls);
             _filters.Children.Add(_changeFilters);
             s3.Children.Add(_filters);
-            _changePages = new StackPanel { Orientation = Orientation.Horizontal, Visibility = Visibility.Collapsed };
-            _previousChanges = V.Button("Previous", (o, e) => TurnChangePage(-PageSize));
-            _nextChanges = V.Button("Next", (o, e) => TurnChangePage(PageSize));
-            _nextChanges.Margin = V.Space(left: 4);
-            _changeRange = V.Text("", "Caption");
-            _changeRange.Margin = V.Space(right: 10);
-            _changeRange.VerticalAlignment = VerticalAlignment.Center;
-            _changePages.Children.Add(_changeRange);
-            _changePages.Children.Add(_previousChanges);
-            _changePages.Children.Add(_nextChanges);
-            var counts = new DockPanel { MinHeight = 30, Margin = V.Space(top: 8) };
+            _changePages.Turn += direction => TurnChangePage(direction * PageSize);
+            var counts = new DockPanel { MinHeight = 32, Margin = V.Space(top: 8) };
             DockPanel.SetDock(_changePages, Dock.Right);
             counts.Children.Add(_changePages);
             counts.Children.Add(_filterSummary);
@@ -331,10 +319,9 @@ namespace Spacetide.UI.Views
             _noChanges.Visibility = Visibility.Collapsed;
             s3.Children.Add(_noChanges);
             c3.Child = s3;
-            _page.Children.Add(c3);
 
             // ---- recently written
-            var c2 = new Border { Style = V.StyleOf("Card"), Margin = V.Space(top: 16) };
+            var c2 = new Border { Style = V.StyleOf("Card") };
             var s2 = new StackPanel();
             var hdr = new Grid();
             hdr.ColumnDefinitions.Add(new ColumnDefinition());
@@ -373,7 +360,7 @@ namespace Spacetide.UI.Views
             _noRecent.Visibility = Visibility.Collapsed;
             s2.Children.Add(_noRecent);
             c2.Child = s2;
-            _page.Children.Add(c2);
+            _page.Children.Add(SectionGrid.Create("changes", "Scan history|Changes|Recently written", 0, c1, c3, c2));
 
             _root.Children.Add(V.Page(_page, V.WidePage));
             _root.Children.Add(_empty);
@@ -820,7 +807,7 @@ namespace Spacetide.UI.Views
                     {
                         livePrior = Snapshots.Load(fromInfo.File);
                         then = livePrior.Info;
-                        changes = Snapshots.Compare(t, scope, livePrior, 1L << 20);
+                        changes = Snapshots.Compare(t.FullIndex, scope, livePrior, 1L << 20);
                         // Folders this scan could not read (a standard scan without administrator rights) are not gone:
                         // leave them out of the list rather than report them as deleted, and say why the total may be off.
                         if (t.DeniedCount > 0) unreadable = changes.RemoveAll(c => c.Delta < 0 && Unreadable(t, c));
@@ -836,7 +823,7 @@ namespace Spacetide.UI.Views
                 return;
             }
             if (token != _compareToken || t != _tree) return;   // another scan was picked meanwhile
-            long thenAlloc = then.TotalAlloc, laterAlloc = later?.TotalAlloc ?? t.Alloc[scope];
+            long thenAlloc = then.TotalAlloc, laterAlloc = later?.TotalAlloc ?? t.FullIndex.Alloc[scope];
             if (toInfo == null)
                 foreach (string m in missingParts)
                     if (livePrior.ByPath.TryGetValue(m.TrimEnd('\\'), out var gone)) thenAlloc -= gone.Alloc;   // compared without it
@@ -871,7 +858,7 @@ namespace Spacetide.UI.Views
         }
 
         /// <summary>The comparison through the current filters, largest change first.</summary>
-        void Refilter()
+        internal void Refilter()
         {
             if (_clearingChangeFilters) return;
             string query = _changeSearch.Text.Trim();
@@ -882,7 +869,7 @@ namespace Spacetide.UI.Views
             var filter = _changeSearch.ReadFilter();
             var matching = _changes.Where(c => Math.Abs(c.Delta) >= _minChange
                                             && (_direction == "all" || (_direction == "grew") == (c.Delta > 0))
-                                            && filter.Matches(c.Path)).ToList();
+                                            && !IgnoredPaths.Current.Hides(c.Path) && filter.Matches(c.Path)).ToList();
             if (filter.Problem != null) matching.Clear();
             // what they add up to: a folder inside another one of the list is already in that one's change
             var listed = new HashSet<string>(matching.Select(c => c.Path), StringComparer.OrdinalIgnoreCase);
@@ -920,22 +907,15 @@ namespace Spacetide.UI.Views
         {
             int next = _changeOffset + step;
             if (_matching == null || next < 0 || next >= _matching.Count) return;
-            var button = step > 0 ? _nextChanges : _previousChanges;
-            bool focused = button.IsKeyboardFocused;
             _changeOffset = next;
             ShowChangePage();
-            if (focused && !button.IsEnabled)
-                (step > 0 ? _previousChanges : _nextChanges).Focus();
         }
 
         void ShowChangePage()
         {
             _shownPageSize = PageSize;
             int total = _matching.Count;
-            int end = _changeOffset + Math.Min(PageSize, total - _changeOffset);
-            _previousChanges.IsEnabled = _changeOffset > 0;
-            _nextChanges.IsEnabled = end < total;
-            _changePages.Visibility = total > PageSize ? Visibility.Visible : Visibility.Collapsed;
+            int end = _changePages.Update(_changeOffset, _shownPageSize, total);
             _snapList.Visibility = total > 0 ? Visibility.Visible : Visibility.Collapsed;
             _noChanges.Visibility = total == 0 ? Visibility.Visible : Visibility.Collapsed;
             if (total == 0)
@@ -944,7 +924,6 @@ namespace Spacetide.UI.Views
                 _noChanges.Text = _changes.Count == 0 ? "No folder changed by 1 MB or more." : "No folder matches these filters.";
                 return;
             }
-            if (total > PageSize) _changeRange.Text = $"{_changeOffset + 1:N0}–{end:N0} of {total:N0}";
             var t = _tree;
             var rows = new List<FolderRow>(end - _changeOffset);
             for (int i = _changeOffset; i < end; i++)

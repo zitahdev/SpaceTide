@@ -37,6 +37,31 @@ namespace Spacetide.UI.Views
             return $"Explore scan ({count:N0} {items}" + (tree.LiveSession == null ? ")" : " so far)");
         }
 
+        internal static void ResultMenu(Button button, Action rename, Action move, Action exportMatches = null)
+        {
+            var menu = new ContextMenu { PlacementTarget = button, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
+            bool page = exportMatches == null;
+            MenuItem Item(string label, Action open)
+            {
+                var item = new MenuItem { Header = label };
+                item.Click += (s, e) => open();
+                menu.Items.Add(item);
+                return item;
+            }
+            Item(page ? "Rename files on this page…" : move == null ? "Rename matching folders…" : "Rename matching files…", rename);
+            if (move != null) Item(page ? "Move files on this page…" : "Move matching files…", move);
+            if (exportMatches != null)
+            {
+                menu.Items.Add(new Separator());
+                var export = Item("Export current view to CSV…", exportMatches);
+                export.IsEnabled = AppState.I.Tree?.LiveSession == null;
+                ToolTipService.SetShowOnDisabled(export, true);
+                export.ToolTip = export.IsEnabled ? "All results on every page with the current filters applied." : "Wait for the scan to finish.";
+            }
+            button.ContextMenu = menu;
+            ButtonMenu.Open(menu);
+        }
+
         public static void UpdateButtons(int count, Button copy, Button open, Button explore, Button delete)
         {
             copy.Content = count > 1 ? $"Copy {count:N0} paths" : "Copy path";
@@ -75,7 +100,7 @@ namespace Spacetide.UI.Views
         /// The right-click menu of <paramref name="list"/>.  A right-click on a row that is not picked picks it alone
         /// first, as File Explorer does; on no row (the headers, the empty space below), no menu.
         /// </summary>
-        /// <param name="move">Opens the page's Move dialog for the rows picked.</param>
+        /// <param name="move">Opens the files picked in Copy / Move.</param>
         public static void Attach(ListView list, MainWindow main, Func<FileTree> displayedTree, Func<List<int>> picked,
                                   Action move, Action afterDelete = null)
         {
@@ -124,7 +149,7 @@ namespace Spacetide.UI.Views
             };
         }
 
-        static ContextMenu Menu(MainWindow main, FileTree t, List<int> nodes, Action move, Action afterDelete)
+        internal static ContextMenu Menu(MainWindow main, FileTree t, List<int> nodes, Action move, Action afterDelete)
         {
             var m = new ContextMenu();
             void Item(string header, string icon, Action a)
@@ -137,7 +162,7 @@ namespace Spacetide.UI.Views
             int files = nodes.Count(n => !t.IsDir(n));
             void Rename()
             {
-                if (t == AppState.I.Tree && nodes.All(n => t.IsAlive(n))) main.RenameFiles(t, nodes);
+                if (t.Source == AppState.I.Tree && nodes.All(n => t.IsAlive(n))) main.RenameFiles(t, nodes);
                 else main.Toast("The scan changed. Select the files again.");
             }
             if (nodes.Count == 1)
@@ -164,6 +189,7 @@ namespace Spacetide.UI.Views
                     Item("Open in Rename", "IcLabel", Rename);
                     Item("Move or sort...", "IcFolderOpen", move);
                 }
+                FileStorageMenu.Add(m, main, t, nodes);
                 m.Items.Add(new Separator());
                 Actions.AddDeleteItems(m, 1, () => Actions.Recycle(main, t, nodes, afterDelete), () => Actions.DeletePermanently(main, t, nodes, afterDelete));
                 PermissionsDialog.AddItem(m, main, t, node, path);
@@ -180,6 +206,7 @@ namespace Spacetide.UI.Views
                 m.Items.Add(new Separator());
             }
             PathCopy.Add(m, main, () => nodes.Select(t.GetPath), $"Copy {nodes.Count:N0} paths");
+            FileStorageMenu.Add(m, main, t, nodes);
             Item("Permission report for selected items…", "IcShield", () => PermissionReportDialog.Show(main, t, nodes.ToArray()));
             m.Items.Add(new Separator());
             Actions.AddDeleteItems(m, nodes.Count, () => Actions.Recycle(main, t, nodes, afterDelete), () => Actions.DeletePermanently(main, t, nodes, afterDelete));

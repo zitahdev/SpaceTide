@@ -102,6 +102,6 @@ namespace Spacetide.UI
         static readonly Brush[] CategoryBrushes = new Brush[(int)FileCategory.Folder + 1];
         public static Brush CategoryBrush(FileCategory c) => CategoryBrushes[(int)c] ??= Frozen(FileTypes.Color(c));
 
-        public static Geometry Icon(string key) => (Geometry)Application.Current.TryFindResource(key) ?? Geometry.Empty;
+        public static Geometry Icon(string key) => IconThemes.Live(key);
     }
 }

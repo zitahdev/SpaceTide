@@ -130,7 +130,7 @@ namespace Spacetide.Core.Scanning
                 GC.Collect();
                 tree.Notes.Add($"Memory tidy-up after the scan: {gc.ElapsedMilliseconds:N0} ms");
             }
-            return tree;
+            return IgnoredPaths.Current.Apply(tree);
         }
 
         /// <summary>
@@ -144,8 +144,12 @@ namespace Spacetide.Core.Scanning
             var held = p.Pause?.Held ?? TimeSpan.Zero;
             FileTree Core(out string why)
             {
-                var refreshed = RefreshCore(old, o, p, ct, out why);
-                return LeaveOutPause(refreshed, p, held, measured: !ReferenceEquals(refreshed, old));
+                var index = old?.FullIndex;
+                var refreshed = RefreshCore(index, o, p, ct, out why);
+                bool unchanged = refreshed != null && refreshed == index;
+                LeaveOutPause(refreshed, p, held, measured: !unchanged);
+                if (unchanged) old.LastRefreshElapsed = refreshed.LastRefreshElapsed;
+                return IgnoredPaths.Current.Apply(unchanged ? old : refreshed);
             }
             if (o.HistoryName == null) return Core(out whyNot);
             using var run = new ScanHistory(o.HistoryName, old?.Target ?? o.Path);
@@ -226,6 +230,7 @@ namespace Spacetide.Core.Scanning
                 o = Clone(o, target);   // what was left is one folder (the others were inside it): a plain scan of it
             }
             string path = NormalizePath(o.Path);
+            if (IgnoredPaths.Current.Hides(path)) throw new ScanException(IgnoredPaths.Reason);
             if (Wsl.IsBridgePath(path))
             {
                 if (p.Live != null) p.Live.For(path).Progress = p;
@@ -627,7 +632,7 @@ namespace Spacetide.Core.Scanning
                     if (keep && baselines != null && baselines.TryGetValue(vol.Root, out var old) &&
                         old.Metric == o.Metric && old.RecentDays == o.RecentDays)
                     {
-                        t = NtfsMftScanner.Refresh(old, vol, p, ct, o.Metric, o.RecentDays, out string why);
+                        t = NtfsMftScanner.Refresh(old.FullIndex, vol, p, ct, o.Metric, o.RecentDays, out string why);
                         r.Notes.Add(vol.Root + (t != null ? " checked against the change journal. " + t.RefreshNote
                                                          : " read in full: " + why + "."));
                         if (t == null) Interlocked.Exchange(ref p.BytesRead, 0);

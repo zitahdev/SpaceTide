@@ -193,6 +193,8 @@ begin
   if CurUninstallStep <> usUninstall then Exit;
   RemoveStart('Spacetide');
   RemoveStart('SpacetideFollower');
+  RemoveMenu('Software\Classes\AllFilesystemObjects\shell\SpaceTide.Copy');
+  RemoveMenu('Software\Classes\AllFilesystemObjects\shell\SpaceTide.Move');
   RemoveMenu('Software\Classes\Directory\shell\Spacetide');
   RemoveMenu('Software\Classes\Drive\shell\Spacetide');
   RemoveMenu('Software\Classes\Directory\Background\shell\Spacetide');

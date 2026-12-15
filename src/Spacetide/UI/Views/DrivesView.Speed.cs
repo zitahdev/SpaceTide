@@ -209,7 +209,11 @@ namespace Spacetide.UI.Views
         /// starts it.  What each step showed and the result go to out.png.drives.txt, which ends with DRIVES PAGE
         /// TEST PASSED; the picture (after --delay) shows the card with its result.  --action "testing" (with the
         /// made-up drives): the first drive's card as it is halfway through a test, for the website - nothing is run.</summary>
-        public async void PrepareForRender(string action)
+        public void PrepareForRender(string action) => RenderSteps = RunSteps(action);
+
+        internal Task RenderSteps { get; private set; } = Task.CompletedTask;
+
+        async Task RunSteps(string action)
         {
             if (action == "testing")
             {

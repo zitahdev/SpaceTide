@@ -81,6 +81,9 @@ namespace Spacetide.Core.Rename
         /// <summary>The folder it is in: an index into <see cref="Folders"/>.</summary>
         public readonly int[] Folder;
         public readonly long[] Size, Modified, Created, FileId;
+        // NTFS change time also advances when an editor restores the last-write time.
+        // Zero for links, which can point to different content without changing themselves.
+        internal readonly long[] Changed;
         public readonly FileFlags[] Flags;
         /// <summary>The name it had before the last run renamed it (null: it was not): were that run undone, this is its name again.</summary>
         public readonly string[] Before;
@@ -102,6 +105,7 @@ namespace Spacetide.Core.Rename
             Modified = new long[count];
             Created = new long[count];
             FileId = new long[count];
+            Changed = new long[count];
             Flags = new FileFlags[count];
             Before = new string[count];
             Tags = new FileTags[count];
@@ -134,6 +138,7 @@ namespace Spacetide.Core.Rename
             to.Modified[at] = Modified[from];
             to.Created[at] = Created[from];
             to.FileId[at] = FileId[from];
+            to.Changed[at] = Changed[from];
             to.Flags[at] = Flags[from];
             to.Before[at] = Before[from];
             to.Tags[at] = Tags[from];
@@ -155,31 +160,119 @@ namespace Spacetide.Core.Rename
         /// notes is not opened, and one only in the cloud is not read (it would be downloaded).  <paramref name="done"/>
         /// is told how many have been read, now and then, from the threads that read them.
         /// </summary>
-        public void ReadTags(CancellationToken ct = default(CancellationToken), Action<int> done = null)
+        public void ReadTags(CancellationToken ct = default(CancellationToken), Action<int> done = null) =>
+            ReadTags(ct, null, null, done);
+
+        internal void ReadTags(CancellationToken ct, FileState[] state, RenamePlan.TagPreview preview, Action<int> done = null)
         {
             var todo = new List<int>();
+            // A full tag read primes all supported types. A live preview can leave unrelated
+            // types unread until a rule asks for them. Never cache those as missing.
+            var sources = preview?.Sources ?? FileTags.Sources.All;
+            int sample = preview?.SampleSize ?? 0;
             for (int i = 0; i < Count; i++)
-                if (Tags[i] == null && (Flags[i] & (FileFlags.Gone | FileFlags.Directory)) == 0) todo.Add(i);
-            if (todo.Count == 0) return;
-            int read = 0;
-            void One(int i)
             {
-                Tags[i] = (Flags[i] & FileFlags.CloudOnly) != 0 ? FileTags.InCloud : FileTags.MayHave(Name[i]) ? FileTags.Read(PathOf(i)) : FileTags.None;
-                int now = Interlocked.Increment(ref read);
-                if (done != null && (now & 63) == 0) done(now);
+                if ((i & 4095) == 0) ct.ThrowIfCancellationRequested();
+                if ((Tags[i] != null && sample == 0 && i != preview?.First) || (state != null && state[i] != FileState.Ready) ||
+                    (Flags[i] & (FileFlags.Gone | FileFlags.Directory)) != 0) continue;
+                if ((Flags[i] & FileFlags.CloudOnly) != 0) Tags[i] = FileTags.InCloud;
+                else
+                {
+                    var source = FileTags.SourceOf(Name[i]);
+                    if (source == FileTags.Sources.None) Tags[i] = FileTags.None;
+                    else if ((sources & source) != 0)
+                    {
+                        // Count cached entries too. Editing a template must not open another
+                        // batch on every keystroke. A click can request one other example.
+                        bool inSample = sample > 0 && i >= preview.PageStart;
+                        if (inSample) sample--;
+                        if (inSample || (preview?.SampleSize > 0 && i == preview.First)) preview.Sampled++;
+                        if (Tags[i] != null) continue;
+                        if (preview?.SampleSize > 0 && !inSample && i != preview.First)
+                        {
+                            state[i] = FileState.Pending;
+                            preview.Pending++;
+                        }
+                        else todo.Add(i);
+                    }
+                }
             }
-            // several reads at once: an SSD answers them together, and a disk is no slower for them
-            if (todo.Count < 16) foreach (int i in todo) One(i);
-            else Parallel.ForEach(todo, new ParallelOptions { MaxDegreeOfParallelism = Math.Min(8, Environment.ProcessorCount), CancellationToken = ct }, One);
+            bool photoBatch = preview != null && (sources & FileTags.Sources.Photo) != 0;
+            bool rotating = photoBatch && todo.Count >= 512 && OnOneHardDisk(todo);
+            EmptyPhotoCache cache = null;
+            // On SSDs the cost of opening and hashing a cache exceeds a few hundred short reads.
+            if (photoBatch && preview.PhotoCacheMinimum is int minimum && (rotating || todo.Count >= minimum))
+            {
+                cache = new EmptyPhotoCache(todo.Count);
+                cache.Filter(this, todo, ct);
+            }
+            if (todo.Count == 0)
+            {
+                if (done != null) done(0);
+                return;
+            }
+            int start = 0;
+            if (preview != null)
+            {
+                start = todo.BinarySearch(preview.First);
+                if (start < 0) start = ~start;
+                if (start == todo.Count) start = 0;
+                preview.Total = todo.Count;
+            }
+            // Take adjacent files together, starting at the page in view. Static partitions
+            // would send a spinning disk to widely separated folders for every group of reads.
+            int next = -1, read = 0;
+            void Worker(int worker)
+            {
+                int position;
+                while ((position = Interlocked.Increment(ref next)) < todo.Count)
+                {
+                    ct.ThrowIfCancellationRequested();
+                    int at = position + start;
+                    if (at >= todo.Count) at -= todo.Count;
+                    int i = todo[at];
+                    Tags[i] = FileTags.Read(PathOf(i), Size[i], out bool empty);
+                    if (empty) cache?.Remember(at);
+                    if (preview != null)
+                    {
+                        Interlocked.Increment(ref preview.Read);
+                        if (position == 0) preview.FirstRead(i);
+                    }
+                    if (done != null)
+                    {
+                        int now = Interlocked.Increment(ref read);
+                        if ((now & 63) == 0) done(now);
+                    }
+                }
+            }
+            int workers = Math.Min(todo.Count, Math.Min(8, Environment.ProcessorCount));
+            // A hard disk can reorder a queue of short header reads to catch sectors as they pass.
+            // Keep the list order and the smaller pool for samples, mixed drives, shares and SSDs.
+            if (rotating && todo.Count >= 256 && sources == (FileTags.Sources.Photo | FileTags.Sources.Video))
+                workers = 32;
+            if (workers == 1) Worker(0);
+            else Parallel.For(0, workers, new ParallelOptions { CancellationToken = ct }, Worker);
+            cache?.Save();
             done?.Invoke(read);
+        }
+
+        bool OnOneHardDisk(List<int> files)
+        {
+            string first = Folders[Folder[files[0]]].Path;
+            if (first.Length < 3 || first[1] != ':' || first[2] != '\\') return false;
+            string root = first.Substring(0, 3);
+            if (Native.GetDriveTypeW(root) != 3) return false;
+            foreach (int i in files)
+                if (!Folders[Folder[i]].Path.StartsWith(root, StringComparison.OrdinalIgnoreCase)) return false;
+            return VolumeInfo.Query(root).SeekPenalty == true;
         }
 
         // ------------------------------------------------------------------ reading the disk
 
         /// <summary>
         /// Lists these folders, several at a time: what is in each, and whether its files may be renamed at all
-        /// (<paramref name="isProtected"/> answers for a file's whole path; null when it may).  The only part of the
-        /// Rename page that reads the disk; everything after it works on what this found.
+        /// (<paramref name="isProtected"/> answers for a file's whole path; null when it may). Only rules using
+        /// embedded details need to open individual files for the preview.
         /// </summary>
         public static List<FolderRead> Read(IList<string> folders, Func<string, string> isProtected, CancellationToken ct)
         {
@@ -266,7 +359,8 @@ namespace Spacetide.Core.Rename
                     var at = new RenameFolder { Path = r.Path };
                     var paths = new string[names.Count];
                     for (int k = 0; k < paths.Length; k++) paths[k] = at.PathOf(names[k]);
-                    below[i] = paths;
+                    var rules = IgnoredPaths.Current;
+                    below[i] = rules.Below(r.Path) ? Array.FindAll(paths, path => !rules.Hides(path)) : paths;
                 }
                 if (below != null)
                 {
@@ -807,6 +901,7 @@ namespace Spacetide.Core.Rename
             var size = reuseArrays ? Size : (long[])Size.Clone();
             var modified = reuseArrays ? Modified : (long[])Modified.Clone();
             var created = reuseArrays ? Created : (long[])Created.Clone();
+            var changed = reuseArrays ? Changed : (long[])Changed.Clone();
             var ids = reuseArrays ? FileId : (long[])FileId.Clone();
             var flags = reuseArrays ? Flags : (FileFlags[])Flags.Clone();
             var before = reuseArrays ? Before : (string[])Before.Clone();
@@ -908,11 +1003,13 @@ namespace Spacetide.Core.Rename
                     var e = r.Entries[k];
                     listed[k] = true;
                     // what it says of itself is read again once it has changed
-                    if (ids[i] != e.FileId || size[i] != e.Size || modified[i] != e.Modified || e.IsCloudOnly != ((flags[i] & FileFlags.CloudOnly) != 0)) tags[i] = null;
+                    if (ids[i] != e.FileId || size[i] != e.Size || modified[i] != e.Modified || changed[i] != e.Changed ||
+                        e.IsLink || e.IsCloudOnly != ((flags[i] & FileFlags.CloudOnly) != 0)) tags[i] = null;
                     name[i] = e.Name;   // as the disk spells it
                     size[i] = e.Size;
                     modified[i] = e.Modified;
                     created[i] = e.Created;
+                    changed[i] = e.IsLink ? 0 : e.Changed;
                     ids[i] = e.FileId;
                     flags[i] = Marks(e, folder, checkNames);
                 }
@@ -994,6 +1091,7 @@ namespace Spacetide.Core.Rename
             Array.Copy(size, list.Size, Count);
             Array.Copy(modified, list.Modified, Count);
             Array.Copy(created, list.Created, Count);
+            Array.Copy(changed, list.Changed, Count);
             Array.Copy(ids, list.FileId, Count);
             Array.Copy(flags, list.Flags, Count);
             Array.Copy(before, list.Before, Count);
@@ -1019,6 +1117,7 @@ namespace Spacetide.Core.Rename
                     list.Size[row] = e.Size;
                     list.Modified[row] = e.Modified;
                     list.Created[row] = e.Created;
+                    list.Changed[row] = e.IsLink ? 0 : e.Changed;
                     list.FileId[row] = e.FileId;
                     list.Flags[row++] = Marks(e, here, checkNames);
                 }
@@ -1039,6 +1138,7 @@ namespace Spacetide.Core.Rename
                     list.Size[i] = e.Size;
                     list.Modified[i] = e.Modified;
                     list.Created[i] = e.Created;
+                    list.Changed[i] = e.IsLink ? 0 : e.Changed;
                     list.FileId[i] = e.FileId;
                     list.Flags[i] = Marks(e, folder, checkNames);
                     i++;

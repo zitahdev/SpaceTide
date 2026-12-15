@@ -6,15 +6,15 @@
     <Grid Margin="{DynamicResource ListMargin}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" /><RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         <StackPanel>
             <TextBlock Text="Copy / Move" Style="{StaticResource H1}" />
             <TextBlock Text="Add files or folders, choose where they go, then copy or move them. Each copy is read back from the drive and compared."
                        Style="{StaticResource Sub}" Margin="0,4,0,0" />
         </StackPanel>
-        <c:QueueList x:Name="Picked" Grid.Row="1" Margin="0,16,0,0" EmptyTitle="Add items to copy or move" />
-        <Border Grid.Row="2" Style="{StaticResource Card}" Margin="0,12,0,0" Padding="12,10">
+        <c:SectionGrid x:Name="Sections" Section="copy" Labels="File list|Copy or move options" Grid.Row="1" Margin="0,16,0,0">
+        <c:QueueList x:Name="Picked" EmptyTitle="Add items to copy or move" />
+        <Border Style="{StaticResource Card}" Padding="12,10">
             <StackPanel>
                 <DockPanel x:Name="Where">
                     <Border DockPanel.Dock="Left" Style="{StaticResource SegmentHost}" VerticalAlignment="Center" Margin="0,0,14,0">
@@ -27,12 +27,28 @@
                     </Border>
                     <Button x:Name="Browse" DockPanel.Dock="Right" Content="Browse…" Click="Browse_Click" Margin="8,0,0,0"
                             MinHeight="{DynamicResource FieldHeight}" ToolTip="Choose the folder the items go into." />
-                    <Label DockPanel.Dock="Left" Content="_To" Target="{Binding ElementName=To}" Foreground="{DynamicResource Text}"
+                    <Label x:Name="ToLabel" DockPanel.Dock="Left" Content="_To" Target="{Binding ElementName=To}" Foreground="{DynamicResource Text}"
                            Padding="0,0,8,0" VerticalAlignment="Center" />
                     <TextBox x:Name="To" VerticalContentAlignment="Center" MinHeight="{DynamicResource FieldHeight}"
                              AutomationProperties.Name="Destination folder"
                              ToolTip="The folder the items go into. It is made if it is not there." />
                 </DockPanel>
+                <WrapPanel x:Name="Sorting" Visibility="Collapsed" Margin="0,6,0,0">
+                    <c:Picker x:Name="SortInto" Caption="Sort into" Margin="0,2,12,2">
+                        <RadioButton Content="No subfolders" Tag="none" IsChecked="True" />
+                        <RadioButton Content="By kind" Tag="kind" ToolTip="Create folders such as Images, Video and Documents." />
+                        <RadioButton Content="By year" Tag="year" ToolTip="Use the year each file was last changed." />
+                        <RadioButton Content="By year and month" Tag="month" ToolTip="Put numbered months inside each year." />
+                        <RadioButton Content="Custom" Tag="custom" ToolTip="Choose a folder pattern using file names, kinds or dates." />
+                    </c:Picker>
+                    <TextBox x:Name="Pattern" Width="200" Margin="0,2,12,2" Visibility="Collapsed" Text="{}{kind}\{date:yyyy}"
+                             AutomationProperties.Name="Custom subfolders" VerticalContentAlignment="Center" MinHeight="{DynamicResource FieldHeight}"
+                             ToolTip="Use a backslash between folders. For example, Photos\{date:yyyy-MM} or {kind}\{date:yyyy}." />
+                    <CheckBox x:Name="InPlace" Content="Sort in current folders" Margin="0,2,14,2" VerticalAlignment="Center"
+                              ToolTip="Create subfolders beside each file, without choosing another destination." />
+                    <CheckBox x:Name="KeepFolders" Content="Keep folder structure" Margin="0,2,0,2" VerticalAlignment="Center"
+                              ToolTip="Recreate the folders below the files’ common parent at the destination." />
+                </WrapPanel>
                 <Grid Margin="0,8,0,0">
                     <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                     <WrapPanel x:Name="Choices">
@@ -46,6 +62,10 @@
                             <RadioButton Content="Keep both"
                                          ToolTip="The copy gets a number after its name, such as Report (2).docx." />
                         </c:Picker>
+                        <c:Picker x:Name="MoveClash" Caption="If a file is already there" MinWidth="300" Margin="0,2,14,2" Visibility="Collapsed">
+                            <RadioButton Content="Skip it" ToolTip="Leave the original where it is." />
+                            <RadioButton Content="Keep both" IsChecked="True" ToolTip="Add a number to the name of the incoming file." />
+                        </c:Picker>
                         <Grid VerticalAlignment="Center" Margin="0,2">
                             <CheckBox x:Name="Verify" Content="Verify each copy" IsChecked="True" VerticalAlignment="Center"
                                       ToolTip="Read each copy back from the drive and compare it with the original. A copy that differs is removed and reported." />
@@ -58,7 +78,9 @@
                             Margin="12,2,0,0" Click="Go_Click" ToolTip="Start (Enter)." />
                 </Grid>
                 <Grid x:Name="Descriptions" Margin="0,6,0,0" />
+                <TextBlock x:Name="MoveHint" Margin="0,6,0,0" Style="{StaticResource Sub}" TextWrapping="Wrap" Visibility="Collapsed" />
             </StackPanel>
         </Border>
+        </c:SectionGrid>
     </Grid>
 </UserControl>

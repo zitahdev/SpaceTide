@@ -38,6 +38,12 @@ namespace Spacetide.UI.Views
                     {
                         string problem = ShellIntegration.SetEnabled(v);
                         if (problem != null) { _main.Toast(problem); Dispatcher.BeginInvoke(new Action(Build)); }
+                    })),
+                Row("Copy and move in File Explorer", "Add Copy with SpaceTide and Move with SpaceTide for one file or folder. On Windows 11, choose Show more options.",
+                    Toggle(_transferShortcuts = ShellIntegration.TransfersEnabled, v =>
+                    {
+                        string problem = ShellIntegration.SetTransfers(v);
+                        if (problem != null) { _main.Toast(problem); Dispatcher.BeginInvoke(new Action(Build)); }
                     }))));
 
             page.Children.Add(Section("IcClock", "Background work",
@@ -70,12 +76,12 @@ namespace Spacetide.UI.Views
 
             var reset = V.Button("Restore defaults", (s, e) => RestoreDefaults());
             page.Children.Add(Section("IcUndo", "Reset",
-                Row("Restore default settings", "Keep saved locations, results, history, searches, chart presets and the File Explorer shortcut.", reset)));
+                Row("Restore default settings", "Keep the ignore list, saved locations, results, history, searches, chart presets and the File Explorer shortcut.", reset)));
         }
 
         void RestoreDefaults()
         {
-            if (!Dialogs.Confirm(Window.GetWindow(this), "Restore default settings?", "Reset app preferences, including the theme, scan schedule and run mode. Saved locations, results, search history, chart presets and the File Explorer shortcut are kept.", "Restore defaults")) return;
+            if (!Dialogs.Confirm(Window.GetWindow(this), "Restore default settings?", "Reset app preferences, including the theme, scan schedule and run mode. The ignore list, saved locations, results, search history, chart presets and the File Explorer shortcut are kept.", "Restore defaults")) return;
             if (S.FollowChanges)
             {
                 string problem = JournalFollower.SetEnabled(false);
@@ -85,6 +91,8 @@ namespace Spacetide.UI.Views
             explore.SetHideEmptyFolders(false);   // the folder list made again, with them
             bool wasClassic = S.UseClassicLayout;
             Settings.Reset();
+            IconThemes.Apply(S.Icons);
+            _main.ApplySidebarColors();
             _main.RefreshStartupReminder();
             _main.ApplyTaskAnimation();
             BackgroundTasks.Apply();

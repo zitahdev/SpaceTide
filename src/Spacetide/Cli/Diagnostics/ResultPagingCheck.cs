@@ -162,6 +162,7 @@ namespace Spacetide.UI
                         "Search shows selection actions immediately when animations are disabled.");
                 }
                 finally { settings.Animations = animations; }
+                await CheckActions(search.MatchActions, count, "search");
                 CheckFooter("Search", search.List, search.Summary, search.Pages, search.ResultActions, searchSize);
                 await CheckPages("Search", search.List, search.Pages, searchSize, row => ((SearchView.Row)row).Node, search.Activated);
                 var searchBounds = Bounds(search.List);
@@ -218,9 +219,19 @@ namespace Spacetide.UI
                     largest.PageActions.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     var menu = largest.PageActions.ContextMenu;
                     check(!largest.ResultActions.IsVisible && menu.IsOpen && menu.Items.OfType<MenuItem>().Select(item => item.Header)
-                        .SequenceEqual(new[] { "Rename files on this page…", "Move files on this page…", "Export this page to CSV…" }),
-                        "Clearing a selection preserves all three explicit whole-page actions.");
+                        .SequenceEqual(new[] { "Rename files on this page…", "Move files on this page…" }),
+                        "Clearing a selection keeps both whole-page actions and no page export.");
                     menu.IsOpen = false;
+                    await CheckActions(largest.MatchActions, count, "files");
+                    await CheckActions(largest.PageActions, largestSize, "files", page: true);
+                    largest.List.SelectedIndex = 0;
+                    largest.MoveBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    var mover = GetView<CopyView>("copy");
+                    check(_current == "copy" && mover.Files.Items.Count == 1 && mover.MoveMode.IsChecked == true,
+                        "Move selected opens only the selected file on Copy / Move.");
+                    mover.ClearList.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    ShowView("files");
+                    largest.List.UnselectAll();
                     CheckFooter("Largest files", largest.List, largest.Summary, largest.Pages, largest.ResultActions, largestSize);
                     await CheckPages("Largest files", largest.List, largest.Pages, largestSize, row => ((FileRow)row).Node, largest.Activated);
                     var unfilteredBounds = Bounds(largest.List);
@@ -272,6 +283,8 @@ namespace Spacetide.UI
                 largest.Ages.PickForTest("Last 7 days");
                 check(await WaitForPage(() => HasFiles("recent.mp4", "recent.pdf")),
                     "The recent age filter combines with Kind and excludes missing and future timestamps.");
+                check((await ExportPaths(largest.MatchActions)).OrderBy(s => s).SequenceEqual(new[] { @"T:\recent.mp4", @"T:\recent.pdf" }),
+                    "Largest files CSV respects combined kind and date filters.");
                 largest.Categories.PickForTest("Video");
                 check(await WaitForPage(() => HasFiles("recent.pdf")), "Unchecking a kind keeps the other kind and date filter.");
                 largest.Categories.PickForTest("All");
@@ -282,6 +295,36 @@ namespace Spacetide.UI
                     "The older age filter uses the last-modified date and excludes missing timestamps.");
                 largest.ShowExtension("jpg");
                 check(await WaitForPage(() => HasFiles("recent.jpg")), "Opening an extension from File types clears the age and kind filters.");
+
+                // Start both exports on page one, before paging can populate the full result cache.
+                var mixed = new TreeBuilder(count + 3, 32 * count, false);
+                int group = mixed.AddNode(-1, @"T:\", NodeFlags.Directory);
+                int folder = mixed.AddNode(group, "matching", NodeFlags.Directory);
+                mixed.AddNode(group, "unrelated.txt", NodeFlags.None);
+                for (int i = 0; i < count; i++)
+                {
+                    int id = mixed.AddNode(folder, $"matching-{i:D4}.txt", NodeFlags.None);
+                    mixed.Size[id] = mixed.Alloc[id] = i + 1;
+                }
+                var tree = FileTree.Build(mixed, group, @"T:\");
+                AppState.I.SetTree(tree);
+                largest.PrepareForRender("matching");
+                var expectedPaths = Enumerable.Range(3, count).Select(tree.GetPath).ToArray();
+                check(await WaitForPage(() => largest.ShowsResultsFor("matching") && largest.List.Items.Count == largestSize) &&
+                    (await ExportPaths(largest.MatchActions)).SequenceEqual(expectedPaths.Reverse()),
+                    "Largest files CSV includes every filtered page, largest first, and excludes unrelated files.");
+                UpdateLayout();
+                var header = Find<GridViewColumnHeader>(largest.List, h => h.Column == largest.NameColumn);
+                header?.RaiseEvent(new RoutedEventArgs(GridViewColumnHeader.ClickEvent));
+                var byName = expectedPaths.Reverse().Select((path, index) => (path, index))
+                    .GroupBy(row => row.index / largestSize).SelectMany(grouping => grouping.Select(row => row.path).OrderBy(path => path));
+                check(header != null && (await ExportPaths(largest.MatchActions)).SequenceEqual(byName),
+                    "Largest files CSV follows the selected column within each page.");
+                ShowView("search");
+                search.PrepareForRender("matching");
+                var matches = await ExportPaths(search.MatchActions);
+                check(matches.Length == count + 1 && new HashSet<string>(matches).SetEquals(expectedPaths.Concat(new[] { tree.GetPath(folder) })),
+                    "Search CSV includes matching files and folders across all pages and excludes unrelated entries.");
             }
             finally
             {
@@ -319,6 +362,40 @@ namespace Spacetide.UI
                 }
             }
 
+            async Task CheckActions(Button button, int expected, string view, bool page = false)
+            {
+                button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                var menu = button.ContextMenu;
+                var labels = page ? new[] { "Rename files on this page…", "Move files on this page…" }
+                    : new[] { "Rename matching files…", "Move matching files…", "Export current view to CSV…" };
+                check(button.IsVisible && menu?.IsOpen == true && menu.Items.OfType<MenuItem>().Select(i => i.Header).SequenceEqual(labels),
+                    view + " offers Rename and Move, with CSV only for All matches (" + button.Content + ").");
+                menu.IsOpen = false;
+                menu.Items.OfType<MenuItem>().ElementAt(1).RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+                var copy = GetView<CopyView>("copy");
+                bool ready = await WaitForPage(() => _current == "copy" && copy.Files.Items.Count == expected && copy.SortInto.IsVisible);
+                check(ready && copy.MoveMode.IsChecked == true && !copy.Go.IsEnabled &&
+                    copy.Files.Items.Cast<CopyView.Item>().Select(i => i.Node).Distinct().Count() == expected,
+                    view + " sends exactly " + expected + " distinct files to Move without starting a transfer." +
+                    $" (page {_current}, {copy.Files.Items.Count} rows, sorting visible {copy.SortInto.IsVisible})");
+                copy.ClearList.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                ShowView(view);
+                await Dispatcher.InvokeAsync(UpdateLayout, DispatcherPriority.ApplicationIdle);
+
+                button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                menu = button.ContextMenu;
+                menu.IsOpen = false;
+                menu.Items.OfType<MenuItem>().First().RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+                var rename = GetView<RenameView>("rename");
+                check(await WaitForPage(() => _current == "rename" && rename.Summary.Text.Contains($"{expected:N0} files") &&
+                    rename.List.Items.Count > 0 && !rename.RenameBtn.IsEnabled),
+                    view + " sends " + expected + " files to the Rename preview without changing names.");
+                rename.ClearBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                await WaitForPage(() => rename.List.Items.Count == 0);
+                ShowView(view);
+                await Dispatcher.InvokeAsync(UpdateLayout, DispatcherPriority.ApplicationIdle);
+            }
+
             async Task CheckPages(string name, ListView list, ResultPager pager, int size, Func<object, int> node, Action activate)
             {
                 int[] Rows() => list.Items.Cast<object>().Select(node).ToArray();
@@ -350,6 +427,13 @@ namespace Spacetide.UI
                     visited.AddRange(rows);
                 }
                 bool last = previous.IsEnabled && !next.IsEnabled;
+                var tree = AppState.I.Tree;
+                var exportButton = name == "Search" ? GetView<SearchView>("search").MatchActions : GetView<LargestFilesView>("files").MatchActions;
+                list.SelectedIndex = 0;
+                var paths = await ExportPaths(exportButton);
+                check(paths.SequenceEqual(visited.Select(tree.GetPath)) && Rows().SequenceEqual(visited.Skip(visited.Count - list.Items.Count)),
+                    name + " exports all pages in order from the last page, ignoring row selection and preserving the page.");
+                list.UnselectAll();
                 var lastPage = list.ItemsSource;
                 var original = settings.FileDates;
                 string Changed() => list.Items[0] is SearchView.Row result ? result.AgeText : ((FileRow)list.Items[0]).AgeText;
@@ -379,6 +463,29 @@ namespace Spacetide.UI
                 check(boundaries && last && Rows().SequenceEqual(first) && !previous.IsEnabled && next.IsEnabled &&
                     visited.OrderBy(id => id).SequenceEqual(Enumerable.Range(1, count)),
                     name + " uses its saved size, visits every matching file once and returns to the same first page.");
+            }
+        }
+
+        // Exercise the actual menu and asynchronous writer, substituting only the native Save As dialog.
+        static async Task<string[]> ExportPaths(Button button, string command = "Export current view to CSV…")
+        {
+            button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            var menu = button.ContextMenu;
+            var action = menu.Items.OfType<MenuItem>().Single(i => Equals(i.Header, command));
+            menu.IsOpen = false;
+            string path = Path.Combine(Path.GetTempPath(), "spacetide-view-" + Guid.NewGuid().ToString("N") + ".csv");
+            try
+            {
+                ExploreView.CsvPathForTest = path;
+                if (!action.IsEnabled) return Array.Empty<string>();
+                action.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+                if (!await WaitForPage(() => File.Exists(path))) return Array.Empty<string>();
+                return File.ReadAllLines(path).Skip(1).Select(line => line.Split(',')[0]).ToArray();
+            }
+            finally
+            {
+                ExploreView.CsvPathForTest = null;
+                File.Delete(path);
             }
         }
 

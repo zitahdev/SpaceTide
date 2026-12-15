@@ -31,32 +31,34 @@ namespace Spacetide.UI.Views
             AddLink(pb, "Source code", Branding.RepoUrl, "IcCode", primary: true);
             AddLink(pb, "Report a problem", Branding.IssuesUrl, "IcAlert");
             ((StackPanel)proj.Child).Children.Add(pb);
-            page.Children.Add(proj);
 
             // ---- how it works
-            page.Children.Add(Card("IcBolt", "How scanning works",
+            var scanning = Card("IcBolt", "How scanning works",
                 "Fast scan reads a supported drive's file index and needs administrator rights. " +
-                "Standard scans read several folders at once."));
+                "Standard scans read several folders at once.");
 
             // ---- environment
             var t = AppState.I.Tree;
-            page.Children.Add(Card("IcInfo", "This PC",
+            var pc = Card("IcInfo", "This PC",
                 $"{OsVersion.FriendlyName} ({(Environment.Is64BitProcess ? "64-bit" : "32-bit")}), {Environment.ProcessorCount} logical CPUs\n" +
                 (MainWindow.FastScanOn ? "Running as administrator (Fast scan on)"
                  : Elevation.IsAdministrator ? "Running as administrator (Fast scan off)"
                  : "Standard user (Fast scan requires administrator rights)") +
                 (t != null ? $"\nLast scan: {t.RootPath}, {Format.ScanName(t.ScanMethod)}, {Format.Duration(t.Elapsed)}, {t.Files[t.Root]:N0} files." : "") +
-                "\nData folder: " + App.DataDir));
+                "\nData folder: " + App.DataDir);
 
-            page.Children.Add(Card("IcStar", "Credits",
-                "Icons from Material Design Icons by Pictogrammers (Apache License 2.0). xxHash algorithm by Yann Collet (BSD 2-Clause)."));
+            var credits = Card("IcStar", "Credits",
+                "Icons from Material Design Icons by Pictogrammers (Apache License 2.0). xxHash algorithm by Yann Collet (BSD 2-Clause).");
+            var sections = Controls.SectionGrid.Create("about", "Source code|How scanning works|This PC|Credits", 0, proj, scanning, pc, credits);
+            sections.Margin = V.Space(top: 18);
+            page.Children.Add(sections);
 
             Content = V.Page(page, V.ReadingPage);
         }
 
         static Border Card(string icon, string title, string text)
         {
-            var b = new Border { Style = V.StyleOf("Card"), Margin = V.Space(top: 18) };
+            var b = new Border { Style = V.StyleOf("Card") };
             var sp = new StackPanel();
             var h = new StackPanel { Orientation = Orientation.Horizontal };
             h.Children.Add(V.Icon(icon, 16, V.Res("AccentHover")));

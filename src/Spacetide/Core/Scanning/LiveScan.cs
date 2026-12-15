@@ -180,7 +180,7 @@ namespace Spacetide.Core.Scanning
         {
             if (_edits.Count == 0) return;
             var session = t.LiveSession;
-            t.LiveSession = null;
+            t.FullIndex.LiveSession = t.LiveSession = null;
             try
             {
                 var removed = new List<int>();
@@ -193,7 +193,7 @@ namespace Spacetide.Core.Scanning
                 }
                 t.RemoveMany(removed);
             }
-            finally { t.LiveSession = session; }
+            finally { t.FullIndex.LiveSession = t.LiveSession = session; }
         }
 
         internal FileTree Snapshot(SizeMetric metric, int days, string focus, CancellationToken token, bool shell = false)
@@ -211,8 +211,8 @@ namespace Spacetide.Core.Scanning
                 var listings = part.Listings.Entries;
                 if (!shell && node < 0 && part.Previous != null && !part.Unavailable)
                 {
-                    t = WithListings(part.Previous, part.PreviousRoot, part, metric, days, listings);
-                    node = t == part.Previous ? part.PreviousRoot : t.Root;
+                    t = WithListings(part.Previous.FullIndex, part.PreviousRoot, part, metric, days, listings);
+                    node = t == part.Previous.FullIndex ? part.PreviousRoot : t.Root;
                 }
                 if (!shell && node < 0 && !part.Unavailable)
                 {
@@ -270,7 +270,7 @@ namespace Spacetide.Core.Scanning
                 }
                 else { tree.VolumeRoot = v.Root; tree.VolumeTotalBytes = v.TotalBytes; tree.VolumeFreeBytes = v.FreeBytes; }
             }
-            return tree;
+            return IgnoredPaths.Current.Apply(tree);
         }
 
         internal static unsafe void AddListings(TreeBuilder b, int root, string rootPath, IDictionary<string, FileTree> listings)

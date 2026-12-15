@@ -26,6 +26,23 @@ namespace Spacetide.UI.Views
             Pages.Update(_pageOffset, _pageSize, _total);
         }
 
+        // Capture the displayed query before a page load or CSV export leaves the UI thread.
+        Func<CancellationToken, List<int>> AllMatches()
+        {
+            var first = _hits;
+            if (first.Count == _total) return _ => first;
+            var tree = _shownTree;
+            var query = _shownQuery.WithoutPathCache();
+            var options = _shown;
+            return stop =>
+            {
+                var results = NameSearch.FindIn(tree, options.Within?.Value, query, options.Kind, int.MaxValue,
+                    out _, stop, options.Order, options.Descending);
+                ResultPager.KeepFirst(first, results);
+                return results;
+            };
+        }
+
         async void TurnPage(int direction)
         {
             int offset = _pageOffset + direction * _pageSize;
@@ -35,23 +52,13 @@ namespace Spacetide.UI.Views
                 var first = _hits;
                 var tree = _shownTree;
                 int version = tree.Version;
-                var query = _shownQuery.WithoutPathCache();
-                var within = _shown.Within;
-                var kind = _shown.Kind;
-                var order = _shown.Order;
-                bool descending = _shown.Descending;
+                var read = AllMatches();
                 using var pending = _pageLoad = new CancellationTokenSource();
                 using var activity = Loading.Begin(this, "Ordering the remaining search results");
                 Pages.IsEnabled = false;
                 try
                 {
-                    var all = await Task.Run(() =>
-                    {
-                        var results = NameSearch.FindIn(tree, within?.Value, query, kind, int.MaxValue, out _,
-                            pending.Token, order, descending);
-                        ResultPager.KeepFirst(first, results);
-                        return results;
-                    }, pending.Token);
+                    var all = await Task.Run(() => read(pending.Token), pending.Token);
                     if (pending.IsCancellationRequested || tree != AppState.I.Tree || tree.Version != version || first != _hits) return;
                     _hits = all;
                 }

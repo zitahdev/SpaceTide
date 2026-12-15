@@ -16,7 +16,9 @@
                 <TextBlock Style="{StaticResource Sub}" Margin="0,4,0,0"
                            Text="Compare files across folders and drives. Games and apps may need a copy at every path." />
             </StackPanel>
-            <Border Grid.Row="1" Style="{StaticResource ToolLocations}">
+            <c:SectionGrid Grid.Row="1" Grid.RowSpan="4" Section="dupes" Labels="Scan options|Duplicates|Selection" FillIndex="1" Margin="0,16,0,0">
+            <StackPanel>
+            <Border Style="{StaticResource ToolLocations}" Margin="0">
                 <StackPanel>
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -69,13 +71,14 @@
                     <c:LocationProgress x:Name="LocationDetails" />
                 </StackPanel>
             </Border>
-            <Border Grid.Row="3" Style="{StaticResource Card}" Margin="0,12,0,0" Padding="0">
+            </StackPanel>
+            <Border Style="{StaticResource Card}" Padding="0">
                 <Grid>
                     <Grid.RowDefinitions><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
                     <!-- before a search, and when a search finds nothing: one calm line instead of an empty table -->
                     <StackPanel x:Name="EmptyHint" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="420">
                         <Border Width="64" Height="64" CornerRadius="{DynamicResource Radius18}" Background="{DynamicResource AccentSoft}" HorizontalAlignment="Center">
-                            <Path Data="{StaticResource IcFiles}" Width="26" Height="26" Stretch="Uniform" Fill="{DynamicResource AccentHover}" />
+                            <Path Data="{DynamicResource IcFiles}" Width="26" Height="26" Stretch="Uniform" Fill="{DynamicResource AccentHover}" />
                         </Border>
                         <TextBlock x:Name="EmptyTitle" Style="{StaticResource H2}" HorizontalAlignment="Center" Margin="0,18,0,6" />
                         <TextBlock x:Name="EmptyText" Style="{StaticResource Sub}" TextAlignment="Center" />
@@ -159,7 +162,7 @@
                     </Border>
                 </Grid>
             </Border>
-            <Border x:Name="ResultHeader" Grid.Row="4" Style="{StaticResource Card}" Margin="0,12,0,0" Padding="12"
+            <Border x:Name="ResultHeader" Style="{StaticResource Card}" Padding="12"
                     Visibility="Collapsed">
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -190,6 +193,7 @@
                     </StackPanel>
                 </Grid>
             </Border>
+            </c:SectionGrid>
         </Grid>
     </Grid>
 </UserControl>

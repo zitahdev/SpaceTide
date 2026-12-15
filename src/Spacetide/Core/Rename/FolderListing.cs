@@ -8,7 +8,7 @@ namespace Spacetide.Core.Rename
     public struct FolderEntry
     {
         public string Name;
-        public long Size, Modified, Created, FileId;   // the times: FILETIME, UTC
+        public long Size, Modified, Created, Changed, FileId;   // the times: FILETIME, UTC
         public uint Attributes;
         public bool IsFolder => (Attributes & Native.FILE_ATTRIBUTE_DIRECTORY) != 0;
         public bool IsLink => (Attributes & Native.FILE_ATTRIBUTE_REPARSE_POINT) != 0;
@@ -96,7 +96,7 @@ namespace Spacetide.Core.Rename
                         char* name = (char*)(p + (cls == Native.FileIdFullDirectoryInformation ? 80 : cls == Native.FileFullDirectoryInformation ? 68 : 64));
                         bool dots = (chars == 1 && name[0] == '.') || (chars == 2 && name[0] == '.' && name[1] == '.');
                         if (chars > 0 && !dots)
-                            list.Add(new FolderEntry { Name = new string(name, 0, chars), FileId = cls == Native.FileIdFullDirectoryInformation ? *(long*)(p + 72) : 0, Created = *(long*)(p + 8), Modified = *(long*)(p + 24), Size = *(long*)(p + 40), Attributes = *(uint*)(p + 56) });
+                            list.Add(new FolderEntry { Name = new string(name, 0, chars), FileId = cls == Native.FileIdFullDirectoryInformation ? *(long*)(p + 72) : 0, Created = *(long*)(p + 8), Modified = *(long*)(p + 24), Changed = *(long*)(p + 32), Size = *(long*)(p + 40), Attributes = *(uint*)(p + 56) });
                         if (next == 0) break;
                         p += next;
                     }

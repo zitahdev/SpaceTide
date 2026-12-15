@@ -35,10 +35,15 @@ namespace Spacetide.UI.Views
         internal LiveScanView(LiveScan scan, CancellationToken stop)
         {
             InitializeComponent();
-            PathCopy.Attach<Row>(Entries, row => _tree?.GetPath(row.Node));
-            int left = Settings.Current.LiveScanTreeWidth;
-            ListPane.Width = new GridLength(left, GridUnitType.Star);
-            MapPane.Width = new GridLength(100 - left, GridUnitType.Star);
+            PathCopy.Attach<Row>(Entries, row => _tree?.GetPath(row.Node), ignored: Reload);
+            Map.NodeContextMenu += (node, point) =>
+            {
+                if (node < 0 || _tree == null || node == _tree.Root || _tree.Has(node, NodeFlags.Metadata)) return;
+                string path = _tree.GetPath(node);
+                var menu = new ContextMenu { PlacementTarget = Map };
+                PathCopy.AddIgnore(menu, () => new[] { path }, Reload);
+                menu.IsOpen = true;
+            };
             _scan = scan;
             _stop = stop;
             Map.NodeClicked += OpenNode;
@@ -49,17 +54,7 @@ namespace Spacetide.UI.Views
             Map.ShowNames = Settings.Current.ChartNames;
         }
 
-        void SaveSplit()
-        {
-            double total = ListPane.Width.Value + MapPane.Width.Value;
-            int percent = Math.Max(1, Math.Min(99, (int)Math.Round(100 * ListPane.Width.Value / total)));
-            if (percent == Settings.Current.LiveScanTreeWidth) return;
-            Settings.Current.LiveScanTreeWidth = percent;
-            Settings.Current.Save();
-        }
-
-        void Divider_DragCompleted(object sender, DragCompletedEventArgs e) { if (!e.Canceled) SaveSplit(); }
-        void Divider_KeyUp(object sender, KeyEventArgs e) { if (e.Key == Key.Left || e.Key == Key.Right) SaveSplit(); }
+        internal ColumnDefinition ListPane => Sections.ColumnFor(0);
 
         internal void Open(string path, bool remember = true)
         {
@@ -69,6 +64,11 @@ namespace Spacetide.UI.Views
             if (remember && Folder != null) _back.Push(Folder);
             Folder = path;
             ScanLocations.SetTarget(path);
+            Reload();
+        }
+
+        void Reload()
+        {
             _read?.Cancel();
             _revision = 0;
             _listedOnce = _ready = false;
@@ -110,7 +110,7 @@ namespace Spacetide.UI.Views
                 {
                     if (path == _scan.Target && _scan.Parts.Length > 1) return Locations(out complete, out locationStatus);
                     if (part == null || part.Unavailable) return null;
-                    var finished = part.Ready;
+                    var finished = IgnoredPaths.Current.Apply(part.Ready);
                     if (finished != null)
                     {
                         node = finished.FindByPath(path);
@@ -134,6 +134,7 @@ namespace Spacetide.UI.Views
                         preview.VolumeTotalBytes = part.Volume.TotalBytes;
                         preview.VolumeFreeBytes = part.Volume.FreeBytes;
                     }
+                    preview = IgnoredPaths.Current.Apply(preview);
                     if (preview != null) OrderPreview(preview, complete);
                     return preview;
                 }, read.Token);
@@ -196,8 +197,9 @@ namespace Spacetide.UI.Views
             var capacities = new Dictionary<int, (long, long)>();
             foreach (var p in _scan.Parts)
             {
+                if (IgnoredPaths.Current.Hides(p.Path)) continue;
                 int id = b.AddNode(root, p.Path, NodeFlags.Directory);
-                var done = p.Ready;
+                var done = IgnoredPaths.Current.Apply(p.Ready);
                 var volume = p.Volume;
                 bool whole = DirectoryScanner.IsVolumeRoot(p.Path, volume);
                 var progress = p.Progress;

@@ -193,7 +193,7 @@ namespace Spacetide.UI.Views
                 bool pages = expected.Length == largePage;
                 for (int start = 0; start < expected.Length; start += MaxRows)
                 {
-                    if (start > 0) Page_Click(NextPage, null);
+                    if (start > 0) Pages.Next.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
                     int take = Math.Min(MaxRows, expected.Length - start);
                     pages &= _shown.Count == MaxRows && _shown.Take(take).Select(Identity).SequenceEqual(expected.Skip(start).Take(take));
                 }
@@ -343,10 +343,10 @@ namespace Spacetide.UI.Views
                 int pageSize = MaxRows;
                 MaxRows = 5;
                 Rebuild();
-                Page_Click(NextPage, null);
+                Pages.Next.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
                 int done = _sources.Sum(s => s.CheckedCount), total = _sources.Sum(s => s.Candidates.Count + s.Gone.Count);
                 bool progress = _main.ActivityTotal.Text == "1 recovery task on 1 active drive" &&
-                    PageNumber.Text == "Page 2" && !ScanTable.IsVisible && !DiscoveryProgress.IsVisible &&
+                    Pages.Range.Text == "Page 2" && !ScanTable.IsVisible && !DiscoveryProgress.IsVisible &&
                     CheckProgress.IsVisible && !CheckProgress.IsIndeterminate && CheckHeading.Text.Contains("all pages") &&
                     CheckCounts.Text.Contains($"{done:N0} of {total:N0}") && CheckProgress.Value == done / (double)total;
                 await _main.Capture(Path.Combine(folder, "checking-page-two.png"));
@@ -406,7 +406,8 @@ namespace Spacetide.UI.Views
                 bool compact = ScanTable.Visibility == Visibility.Collapsed && _shown.Count > 0 && List.IsEnabled;
                 _main.ShowView("about");
                 var activity = _main.ToolActivities.Children.OfType<Controls.ToolActivity>().Single(row => row.Key == "recover");
-                var link = ((System.Windows.Controls.DockPanel)activity.Child).Children.OfType<System.Windows.Controls.Button>().First();
+                var link = MainWindow.Descendants<System.Windows.Controls.Button>(activity)
+                    .Single(b => Equals(b.Content, "Recover"));
                 compact &= activity.IsVisible;
                 link.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
                 compact &= _main.ViewHost.Content == this && activity.IsVisible && _main.BusyOverlay.Visibility != Visibility.Visible;
@@ -416,7 +417,9 @@ namespace Spacetide.UI.Views
                 UpdateLayout();
                 var last = _runs.Last().DriveButton;
                 double lastBottom = last.TranslatePoint(new Point(0, last.ActualHeight), DriveScroll).Y;
+                double panelBottom = last.TranslatePoint(new Point(0, last.ActualHeight), SearchTools).Y;
                 bool bounded = DriveScroll.ActualHeight <= DriveScroll.MaxHeight && DriveScroll.ScrollableHeight > 0 &&
+                    panelBottom >= last.ActualHeight && panelBottom <= SearchTools.ActualHeight + 1 &&
                     lastBottom > 0 && lastBottom <= DriveScroll.ActualHeight + 1 && List.ActualHeight >= 75;
                 await Task.Delay(180);
                 await _main.Capture(image);

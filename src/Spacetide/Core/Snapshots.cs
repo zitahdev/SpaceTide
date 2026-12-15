@@ -192,6 +192,8 @@ namespace Spacetide.Core
         {
             // nothing of SpaceTide's own goes on a drive while its deleted files are looked for (AppData.HoldWrites)
             if (t.LiveSession != null || AppData.WritesHeld) return null;
+            // A change to the ignore list must never look like data was deleted or added.
+            t = t.FullIndex;
             if (!t.IsSet)
                 return SavePart(t, t.Root, t.RootPath, taken);
             // A set: every folder in it goes on with its own history too - it is the same content as a scan of just

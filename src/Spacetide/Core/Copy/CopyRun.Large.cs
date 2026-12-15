@@ -58,40 +58,19 @@ namespace Spacetide.Core.Copy
                 if (_fat32 && size >= 4L << 30) { why = "It is too large for a FAT32 drive, which holds files of up to 4 GB."; return; }
                 if ((status = OpenFolder(_plan.To[d], out folder)) != 0) { why = "Its folder could not be opened: " + Message(status); return; }
 
-                // the name it gets at the end, and whether a file of that name gives way to it
+                // Never reuse a previous run's partial file or a user's file with the same suffix.
+                // Choose the final name atomically once all the data has been checked.
                 string final = NameThere(part, i) ?? name;
-                bool replace = false;
-                const uint look = FILE_READ_ATTRIBUTES | SYNCHRONIZE;
-                if (Create(folder, final, look, Native.FILE_SHARE_ALL, FILE_OPEN, FILE_SYNCHRONOUS_IO_NONALERT, 0, 0, out IntPtr there) == 0)
-                {
-                    bool older = Query(there, out OpenInfo its) && its.Modified < info.Modified;
-                    Native.NtClose(there);
-                    var clash = _plan.Clash;
-                    if (clash == CopyClash.ReplaceOlder) clash = older ? CopyClash.Replace : CopyClash.Skip;
-                    if (clash == CopyClash.Skip) { part.Result[i] = CopyPlan.Skipped; w.Skipped++; done = true; return; }
-                    if (clash == CopyClash.Replace) replace = true;
-                    else
-                    {
-                        Organize.Organizer.Split(final, out string stem, out string ext);
-                        for (int n = 2; ; n++)
-                        {
-                            final = stem + " (" + n + ")" + ext;
-                            if (Create(folder, final, look, Native.FILE_SHARE_ALL, FILE_OPEN, FILE_SYNCHRONOUS_IO_NONALERT, 0, 0, out there) != 0) break;
-                            Native.NtClose(there);
-                        }
-                    }
-                }
-
                 bool direct = _direct;
-                string unfinished = final.Length + PartEnding.Length <= 255 ? final + PartEnding : TempName();
+                string unfinished = TempName();
                 const uint options = FILE_SYNCHRONOUS_IO_NONALERT | FILE_NON_DIRECTORY_FILE | FILE_SEQUENTIAL_ONLY;
                 uint attributes = info.Attributes & Unfinished;
-                status = Create(folder, unfinished, TargetAccess, Native.FILE_SHARE_READ, FILE_OVERWRITE_IF,
+                status = Create(folder, unfinished, TargetAccess, Native.FILE_SHARE_READ, FILE_CREATE,
                     options | (direct ? FILE_NO_INTERMEDIATE_BUFFERING : 0), attributes, size, out target);
                 if (status == STATUS_INVALID_PARAMETER && direct)
                 {
                     direct = false;
-                    status = Create(folder, unfinished, TargetAccess, Native.FILE_SHARE_READ, FILE_OVERWRITE_IF, options, attributes, size, out target);
+                    status = Create(folder, unfinished, TargetAccess, Native.FILE_SHARE_READ, FILE_CREATE, options, attributes, size, out target);
                 }
                 if (status != 0) { why = "The copy could not be made: " + Message(status); return; }
                 if (_verify && Reopen(target, out reread) != 0 &&
@@ -109,10 +88,11 @@ namespace Spacetide.Core.Copy
                 }
                 if (why != null) return;
                 Close(ref reread);
-                if (_flushEach || _o.Move && !direct && _volume == IntPtr.Zero) Flush(target, dataOnly: !_flushEach);
+                if ((why = FinishWrite(target, direct)) != null) return;
                 if (SetBasic(target, info.Created, info.Modified, 0) != 0) w.DatesLeft++;
-                if ((status = MoveTo(target, folder, final, replace)) != 0)
-                { why = "The finished copy could not be given its name: " + Message(status); return; }
+                status = Publish(d, target, folder, final, info.Modified, ClashFor(part, i), out bool skip);
+                if (skip) { part.Result[i] = CopyPlan.Skipped; w.Skipped++; return; }
+                if (status != 0) { why = "The finished copy could not be given its name: " + Message(status); return; }
                 if ((info.Attributes & Native.FILE_ATTRIBUTE_READONLY) != 0) SetBasic(target, 0, 0, info.Attributes & Settable);
                 part.Size[i] = size;
                 part.Modified[i] = info.Modified;
@@ -127,7 +107,7 @@ namespace Spacetide.Core.Copy
                 if (!done)
                 {
                     if (target != IntPtr.Zero) Unlink(target, 0);
-                    if (why != Stopped) Fail(w, d, part, i, why ?? "It was not copied.");
+                    if (why != Stopped && part.Result[i] != CopyPlan.Skipped) Fail(w, d, part, i, why ?? "It was not copied.");
                 }
                 w.Bytes = before + planned;
                 Close(ref target);
@@ -298,7 +278,7 @@ namespace Spacetide.Core.Copy
             if (behind && Interlocked.Read(ref compared) != size) return NotTheSame;
             if (sums != null)
             {
-                if (!direct) Flush(target, dataOnly: true);
+                if (!direct && (why = Flush(target, dataOnly: true)) != null) return why;
                 for (long k = 0; k < pieces; k++)
                 {
                     why = Reread(w, reread, (byte*)w.Pool[LargeBuffers], k, size, sums);

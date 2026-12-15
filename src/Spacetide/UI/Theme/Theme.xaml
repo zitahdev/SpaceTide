@@ -145,7 +145,7 @@
         <Border x:Name="Pill" Padding="5,0" CornerRadius="{DynamicResource Radius5}" Margin="6,0,0,0" Height="16" VerticalAlignment="Center"
                 Background="{DynamicResource Track}" TextElement.Foreground="{DynamicResource Text2}" ToolTip="Waiting for this location’s scan to start.">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                <Path x:Name="Mark" Data="{StaticResource IcClock}" Width="10" Height="10" Stretch="Uniform"
+                <Path x:Name="Mark" Data="{DynamicResource IcClock}" Width="10" Height="10" Stretch="Uniform"
                       Fill="{Binding (TextElement.Foreground), ElementName=Pill}" />
                 <Control x:Name="RunningMark" Style="{StaticResource TaskIndicator}" Width="10" Height="10" Visibility="Collapsed" />
                 <TextBlock Text="{Binding}" FontSize="10.5" FontWeight="SemiBold" Margin="4,0,0,0" VerticalAlignment="Center"
@@ -614,6 +614,8 @@
     <!-- Navigation rail item -->
     <Style x:Key="NavItem" TargetType="RadioButton">
         <Setter Property="Foreground" Value="{DynamicResource Text2}" />
+        <!-- The icon follows the text unless a sidebar color is selected. The row has its own surface. -->
+        <Setter Property="Background" Value="{Binding Foreground, RelativeSource={RelativeSource Self}}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocusMark}" />
         <Setter Property="Margin" Value="{DynamicResource NavMargin}" />
@@ -636,13 +638,13 @@
                                         <Control x:Name="WorkRing" Style="{StaticResource TaskIndicator}" Width="12" Height="12" VerticalAlignment="Center" />
                                         <Path x:Name="PauseMark" Style="{StaticResource TaskPausedMark}" Visibility="Collapsed" />
                                         <Path x:Name="QueueClock" Width="12" Height="12" Stretch="Uniform" VerticalAlignment="Center"
-                                              Fill="{DynamicResource Text2}" Data="{StaticResource IcHistory}" Visibility="Collapsed" />
+                                              Fill="{DynamicResource Text2}" Data="{DynamicResource IcHistory}" Visibility="Collapsed" />
                                         <TextBlock x:Name="BadgeNumber" FontSize="11" Margin="4,0,0,0" FontWeight="SemiBold"
                                                    Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=(ui:Loading.Pending)}" />
                                     </StackPanel>
                                 </Border>
                                 <Path x:Name="Ic" Data="{TemplateBinding Tag}" Width="17" Height="17" Stretch="Uniform"
-                                      Fill="{TemplateBinding Foreground}" VerticalAlignment="Center" />
+                                      Fill="{TemplateBinding Background}" VerticalAlignment="Center" />
                                 <!-- a narrow sidebar cuts a long name short rather than off -->
                                 <ContentPresenter x:Name="NavLabel" Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
                                     <ContentPresenter.Resources>
@@ -793,7 +795,7 @@
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <Path x:Name="Glass" Data="{StaticResource IcSearch}" Width="14" Height="14" Stretch="Uniform"
+                            <Path x:Name="Glass" Data="{DynamicResource IcSearch}" Width="14" Height="14" Stretch="Uniform"
                                   Fill="{DynamicResource Muted}" Margin="13,0,4,0" VerticalAlignment="Center" />
                             <TextBlock x:Name="Hint" Grid.Column="1" Text="{TemplateBinding Tag}" Style="{StaticResource InputHint}"
                                        Margin="{TemplateBinding Padding}" Padding="2,0,0,0" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
@@ -1315,7 +1317,9 @@
                         </Border>
                         <Border Background="{DynamicResource Elevated}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
                                 CornerRadius="{DynamicResource Radius10}" Padding="5" RenderOptions.ClearTypeHint="Enabled">
-                            <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle" MinWidth="200" />
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                                <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle" MinWidth="200" />
+                            </ScrollViewer>
                         </Border>
                     </Grid>
                 </ControlTemplate>
@@ -1325,12 +1329,13 @@
     <Style TargetType="MenuItem">
         <Setter Property="Foreground" Value="{DynamicResource Text}" />
         <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Padding" Value="10,7" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="MenuItem">
                     <Grid Background="Transparent">
                         <Border x:Name="Bd" Style="{StaticResource MenuRowHighlight}" />
-                        <Grid Margin="10,7">
+                        <Grid Margin="{TemplateBinding Padding}">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="26" />
                                 <ColumnDefinition Width="*" />
@@ -1339,11 +1344,18 @@
                             <ContentPresenter x:Name="ItemIcon" ContentSource="Icon" VerticalAlignment="Center" HorizontalAlignment="Left" Width="16" Height="16" />
                             <Path x:Name="Checkmark" Data="{StaticResource IcCheck}" Width="15" Height="15" Stretch="Uniform"
                                   Fill="{DynamicResource Accent}" HorizontalAlignment="Left" Visibility="Collapsed" />
-                            <ContentPresenter Grid.Column="1" ContentSource="Header" RecognizesAccessKey="True" VerticalAlignment="Center" />
-                            <TextBlock Grid.Column="2" Text="{TemplateBinding InputGestureText}" Foreground="{DynamicResource Muted}" Margin="24,0,0,0" FontSize="12" />
+                            <ContentPresenter Grid.Column="1" ContentSource="Header" RecognizesAccessKey="True" VerticalAlignment="Center">
+                                <!-- Let the generated label inherit the menu's type size instead of the page text style. -->
+                                <ContentPresenter.Resources>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
+                                    </Style>
+                                </ContentPresenter.Resources>
+                            </ContentPresenter>
+                            <TextBlock Grid.Column="2" Text="{TemplateBinding InputGestureText}" Foreground="{DynamicResource Muted}" Margin="24,0,0,0" FontSize="12" VerticalAlignment="Center" />
                             <Path x:Name="SubmenuArrow" Grid.Column="2" Data="{StaticResource IcChevronRight}" Width="9" Height="9"
                                   Stretch="Uniform" Fill="{DynamicResource Text2}" HorizontalAlignment="Right" Visibility="Collapsed" />
-                            <Popup x:Name="PART_Popup" Placement="Right" PlacementTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                            <c:MenuPopup x:Name="PART_Popup" Submenu="True" PlacementTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
                                    IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}" AllowsTransparency="True" Focusable="False">
                                 <!-- clear of the menu it opens from by the gap of ButtonMenu: the menu's padding and border
                                      (5 + 1), then 6; on both sides, for when there is no room on the right and it opens
@@ -1353,10 +1365,12 @@
                                 <Border Padding="12,0,12,0" Background="#01000000">
                                     <Border Background="{DynamicResource Elevated}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
                                             CornerRadius="{DynamicResource Radius8}" Padding="4" MinWidth="130">
-                                        <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle" />
+                                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                                            <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle" />
+                                        </ScrollViewer>
                                     </Border>
                                 </Border>
-                            </Popup>
+                            </c:MenuPopup>
                         </Grid>
                     </Grid>
                     <ControlTemplate.Triggers>
@@ -1437,15 +1451,28 @@
         </Setter>
     </Style>
     <Style TargetType="Separator">
+        <Setter Property="Padding" Value="6,4" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Separator">
-                    <Rectangle Height="1" Fill="{DynamicResource BorderBrush}" Margin="6,4" />
+                    <Rectangle Height="1" Fill="{DynamicResource BorderBrush}" Margin="{TemplateBinding Padding}" />
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
     </Style>
     <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}" TargetType="Separator" BasedOn="{StaticResource {x:Type Separator}}" />
+    <!-- Keep the long list of tree and chart commands compact without shrinking toolbar dropdowns. -->
+    <Style x:Key="ExploreCommands" TargetType="ContextMenu" BasedOn="{StaticResource {x:Type ContextMenu}}">
+        <Setter Property="FontSize" Value="12" />
+        <Style.Resources>
+            <Style TargetType="MenuItem" BasedOn="{StaticResource {x:Type MenuItem}}">
+                <Setter Property="Padding" Value="6,2" />
+            </Style>
+            <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}" TargetType="Separator" BasedOn="{StaticResource {x:Type Separator}}">
+                <Setter Property="Padding" Value="6,2" />
+            </Style>
+        </Style.Resources>
+    </Style>
     <Style x:Key="ToolTipFrame" TargetType="Border">
         <Setter Property="Background" Value="{DynamicResource Elevated}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
@@ -1601,6 +1628,55 @@
         </Style.Triggers>
     </Style>
 
+    <Style x:Key="SectionGrip" TargetType="c:SectionHandle">
+        <Setter Property="Cursor" Value="SizeAll" />
+        <Setter Property="Focusable" Value="True" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Background" Value="{DynamicResource AccentSoft}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="c:SectionHandle">
+                    <Border x:Name="Outline" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource Accent}"
+                            BorderThickness="1" CornerRadius="{DynamicResource Radius9}">
+                        <Border x:Name="Chip" Background="{DynamicResource Elevated}" BorderBrush="{DynamicResource Accent}" BorderThickness="1"
+                                CornerRadius="{DynamicResource Radius9}" Padding="14,7" Margin="4" HorizontalAlignment="Center"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock x:Name="Arrows" Text="{TemplateBinding Directions}" FontFamily="Segoe UI Symbol"
+                                           FontSize="17" Foreground="{DynamicResource Accent2}" VerticalAlignment="Center" />
+                                <TextBlock x:Name="Caption" Text="{TemplateBinding Tag}" Foreground="{DynamicResource Text}" FontWeight="SemiBold"
+                                           VerticalAlignment="Center" Margin="9,0,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Tag" Value="All charts">
+                            <!-- Only the central label takes input. The other charts and their dividers remain reachable. -->
+                            <Setter TargetName="Outline" Property="Background" Value="{x:Null}" />
+                            <Setter TargetName="Chip" Property="Background" Value="{DynamicResource ButtonFill}" />
+                            <Setter TargetName="Caption" Property="Foreground" Value="{DynamicResource ButtonInk}" />
+                            <Setter TargetName="Arrows" Property="Foreground" Value="{DynamicResource ButtonInk}" />
+                            <Setter TargetName="Chip" Property="Padding" Value="22,11" />
+                            <Setter TargetName="Chip" Property="BorderThickness" Value="2" />
+                            <Setter TargetName="Caption" Property="FontSize" Value="15" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Chip" Property="Background" Value="{DynamicResource Accent}" />
+                            <Setter TargetName="Arrows" Property="Foreground" Value="{DynamicResource PrimaryInk}" />
+                            <Setter TargetName="Caption" Property="Foreground" Value="{DynamicResource PrimaryInk}" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Chip" Property="Background" Value="{DynamicResource Accent}" />
+                            <Setter TargetName="Arrows" Property="Foreground" Value="{DynamicResource PrimaryInk}" />
+                            <Setter TargetName="Caption" Property="Foreground" Value="{DynamicResource PrimaryInk}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
     <Style TargetType="GridSplitter">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="ShowsPreview" Value="False" />
@@ -1608,7 +1684,9 @@
             <Setter.Value>
                 <ControlTemplate TargetType="GridSplitter">
                     <Grid Background="Transparent">
-                        <Border x:Name="Grip" CornerRadius="{DynamicResource Radius3}" Width="3" Height="40" Background="{DynamicResource Line}" />
+                        <Border Width="1" Background="{TemplateBinding Background}" />
+                        <Border x:Name="Grip" CornerRadius="{DynamicResource Radius3}" Width="3" Height="40"
+                                Background="{DynamicResource Muted}" Opacity="0.7" />
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="Width" Value="16"><Setter TargetName="Grip" Property="Width" Value="4" /></Trigger>
@@ -1619,9 +1697,19 @@
                         </Trigger>
                         <Trigger Property="Height" Value="16"><Setter TargetName="Grip" Property="Height" Value="4" /></Trigger>
                         <Trigger Property="Height" Value="24"><Setter TargetName="Grip" Property="Height" Value="6" /></Trigger>
-                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Grip" Property="Background" Value="{DynamicResource Accent}" /></Trigger>
-                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Grip" Property="Background" Value="{DynamicResource Accent}" /></Trigger>
-                        <Trigger Property="IsDragging" Value="True"><Setter TargetName="Grip" Property="Background" Value="{DynamicResource Accent}" /></Trigger>
+                        <Trigger Property="Height" Value="32"><Setter TargetName="Grip" Property="Height" Value="6" /></Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Grip" Property="Background" Value="{DynamicResource Accent}" />
+                            <Setter TargetName="Grip" Property="Opacity" Value="1" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Grip" Property="Background" Value="{DynamicResource Accent}" />
+                            <Setter TargetName="Grip" Property="Opacity" Value="1" />
+                        </Trigger>
+                        <Trigger Property="IsDragging" Value="True">
+                            <Setter TargetName="Grip" Property="Background" Value="{DynamicResource Accent}" />
+                            <Setter TargetName="Grip" Property="Opacity" Value="1" />
+                        </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -1681,6 +1769,69 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.5" /></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="DatePicker">
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Height" Value="32" />
+        <!-- Keep the editable WPF field and the same six-unit gap as other menus. -->
+        <Setter Property="CalendarStyle">
+            <Setter.Value>
+                <Style TargetType="Calendar">
+                    <Setter Property="Focusable" Value="False" />
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Calendar">
+                                <!-- Skip WPF's initial move to the first arrow. The navigator focuses the day directly. -->
+                                <Border Margin="0,6" Padding="12,10" CornerRadius="{DynamicResource Radius12}" RenderOptions.ClearTypeHint="Enabled"
+                                        KeyboardNavigation.TabNavigation="None" BorderThickness="1"
+                                        BorderBrush="{DynamicResource FieldLine}" Background="{DynamicResource Panel}">
+                                    <c:DateNavigator KeyboardNavigation.TabNavigation="Cycle" />
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DatePicker">
+                    <Grid x:Name="PART_Root">
+                        <Border x:Name="Frame" CornerRadius="{DynamicResource Radius6}" BorderThickness="1" BorderBrush="{DynamicResource FieldLine}" Background="{DynamicResource SegmentHostBg}">
+                            <DockPanel Margin="8,0,2,0">
+                                <Button x:Name="PART_Button" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Padding="5" Focusable="False"
+                                        AutomationProperties.Name="Open calendar">
+                                    <Path Data="{DynamicResource IcCalendar}" Stretch="Uniform" Width="15" Height="15" Fill="{DynamicResource Text2}" />
+                                </Button>
+                                <DatePickerTextBox x:Name="PART_TextBox" VerticalContentAlignment="Center" FocusVisualStyle="{x:Null}"
+                                                   Foreground="{DynamicResource Text}" CaretBrush="{DynamicResource Text}">
+                                    <DatePickerTextBox.Template>
+                                        <ControlTemplate TargetType="DatePickerTextBox">
+                                            <Grid>
+                                                <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center" />
+                                                <TextBlock x:Name="Hint" Text="Select date" Style="{StaticResource InputHint}" VerticalAlignment="Center"
+                                                           Visibility="Collapsed" />
+                                            </Grid>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="Text" Value=""><Setter TargetName="Hint" Property="Visibility" Value="Visible" /></Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </DatePickerTextBox.Template>
+                                </DatePickerTextBox>
+                            </DockPanel>
+                        </Border>
+                        <c:MenuPopup x:Name="PART_Popup" PlacementTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                               StaysOpen="False" AllowsTransparency="True" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource AccentHover}" /></Trigger>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource FocusOutline}" /></Trigger>
+                        <Trigger Property="IsDropDownOpen" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource FocusOutline}" /></Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>

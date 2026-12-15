@@ -7,18 +7,18 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <!-- what the page is for, and where the files come from -->
         <StackPanel>
             <TextBlock Text="Rename" Style="{StaticResource H1}" />
-            <TextBlock Text="Add files or folders, then choose rules and review the new names before confirming."
+            <TextBlock Text="Add files or folders, choose how to change their names, then review the results before confirming."
                        Style="{StaticResource Sub}" Margin="0,4,0,0" />
         </StackPanel>
 
         <!-- the files: the name now with what goes struck out, the new name with what comes marked -->
-        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,16,0,0" Padding="0">
+        <c:SectionGrid x:Name="Sections" Section="rename" Labels="File list|Rename rules" ResizeIndex="1" Grid.Row="1" Margin="0,16,0,0">
+        <Border Style="{StaticResource Card}" Padding="0">
             <Grid>
                 <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
                 <DockPanel x:Name="FileTools" Margin="12,10">
@@ -89,14 +89,18 @@
                         </Style>
                     </Border.Style>
                     <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <Button x:Name="ClearBtn" Grid.Column="2" Style="{StaticResource ClearList}" Click="Clear_Click"
+                        <Button x:Name="ClearBtn" Grid.Column="1" Margin="8,0,0,0" Style="{StaticResource ClearList}" Click="Clear_Click"
                                 HorizontalAlignment="Right" Visibility="{Binding Visibility, ElementName=List}" />
-                        <c:ResultPager x:Name="Pages" Grid.Column="1" VerticalAlignment="Center" Margin="8,0"
+                        <c:ResultPager x:Name="Pages" Grid.Column="2" Margin="16,0,0,0"
                                        ToolTip="Rename applies to matching items across all pages." />
                         <StackPanel VerticalAlignment="Center">
                             <TextBlock x:Name="Summary" Style="{StaticResource ListSummary}" />
@@ -113,13 +117,16 @@
                                 </TextBlock.Style>
                             </TextBlock>
                         </StackPanel>
+                        <TextBlock x:Name="ReadReason" Grid.Row="1" Grid.ColumnSpan="3" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource Text2}" FontSize="12.5" Visibility="Collapsed"
+                                   Margin="0,3,0,1" AutomationProperties.LiveSetting="Polite" />
                     </Grid>
                 </Border>
             </Grid>
         </Border>
 
-        <Border Grid.Row="2" Style="{StaticResource Card}" Margin="0,12,0,0" Padding="12,10" PreviewKeyDown="RuleCard_KeyDown">
-            <Grid>
+        <Border Style="{StaticResource Card}" Padding="14,12" PreviewKeyDown="RuleCard_KeyDown" SizeChanged="Page_SizeChanged">
+            <Grid x:Name="RuleContent" VerticalAlignment="Top" SizeChanged="Page_SizeChanged">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
@@ -130,13 +137,32 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <StackPanel x:Name="RuleCard" Grid.ColumnSpan="2">
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="3*" MinWidth="412" />
+                            <ColumnDefinition Width="2*" />
+                        </Grid.ColumnDefinitions>
+                        <DockPanel Margin="0,0,12,0" LastChildFill="False">
+                            <TextBlock Text="Rename rules" Style="{StaticResource H3}" VerticalAlignment="Center" />
+                            <Border x:Name="RuleBadge" Style="{StaticResource Badge}" Margin="10,0,0,0">
+                                <TextBlock x:Name="RuleCount" Foreground="{DynamicResource Accent2}" />
+                            </Border>
+                            <Button x:Name="RuleGuide" Content="Guide to rules and variables" Click="RuleGuide_Click"
+                                    Style="{StaticResource LinkButton}" Margin="16,0,0,0" VerticalAlignment="Center" />
+                        </DockPanel>
+                        <DockPanel Grid.Column="1" VerticalAlignment="Center" SizeChanged="Example_SizeChanged">
+                            <TextBlock x:Name="ExampleLabel" VerticalAlignment="Center" Foreground="{DynamicResource Muted}" Margin="0,0,10,0" />
+                            <TextBlock x:Name="ExampleName" VerticalAlignment="Center" Foreground="{DynamicResource Text}" FontWeight="SemiBold"
+                                       TextTrimming="CharacterEllipsis" />
+                        </DockPanel>
+                    </Grid>
                     <DockPanel x:Name="RuleWarning" Visibility="Collapsed" Margin="0,0,0,6" SizeChanged="Page_SizeChanged">
                         <Button x:Name="FixRule" Style="{StaticResource LinkButton}" Foreground="{DynamicResource DangerText}"
                                 Click="FixRule_Click" Margin="0,0,10,0" VerticalAlignment="Center" />
                         <TextBlock x:Name="RuleProblem" Foreground="{DynamicResource DangerText}" VerticalAlignment="Center"
                                    AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" MaxHeight="38" TextTrimming="CharacterEllipsis" />
                     </DockPanel>
-                    <StackPanel x:Name="RuleDetails" Margin="0,0,0,8">
+                    <StackPanel x:Name="RuleDetails" Margin="0,0,0,12">
                         <ListBox x:Name="RuleList" SelectionChanged="RuleList_SelectionChanged" MaxHeight="98" Padding="0"
                                  ScrollViewer.CanContentScroll="True" ScrollViewer.VerticalScrollBarVisibility="Auto" VirtualizingPanel.VirtualizationMode="Recycling"
                                  AutomationProperties.Name="Rename rules in order" KeyboardNavigation.TabNavigation="Once">
@@ -190,18 +216,21 @@
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
                         </ListBox>
-                        <Grid x:Name="RuleRows" Margin="0,8,0,0">
+                        <DockPanel Margin="0,12,0,7">
+                            <TextBlock x:Name="Editing" VerticalAlignment="Top" Margin="0,0,14,0" FontWeight="SemiBold" />
+                            <TextBlock x:Name="RulePurpose" VerticalAlignment="Top" Foreground="{DynamicResource Text2}"
+                                       TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="38" />
+                        </DockPanel>
+                        <Grid x:Name="RuleRows">
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock x:Name="Editing" VerticalAlignment="Top" Margin="0,10,12,0" FontWeight="SemiBold" />
-                            <ScrollViewer x:Name="EditorScroll" Grid.Column="1" MaxHeight="76" VerticalScrollBarVisibility="Auto" SizeChanged="Page_SizeChanged"
+                            <ScrollViewer x:Name="EditorScroll" MaxHeight="76" VerticalScrollBarVisibility="Auto" SizeChanged="Page_SizeChanged"
                                           HorizontalScrollBarVisibility="Disabled">
                                 <WrapPanel x:Name="EditorFields" />
                             </ScrollViewer>
-                            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Top" Margin="4,1,0,0">
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="4,1,0,0">
                                 <Button x:Name="Earlier" Style="{StaticResource IconButton}" Height="35" Width="32" Click="Earlier_Click"
                                         AutomationProperties.Name="Move rule up" ToolTip="Move up (Alt+Up). Hold Ctrl to move to the top.">
                                     <Path Data="{StaticResource IcArrowUp}" Width="12" Height="12" Stretch="Uniform" Fill="{DynamicResource Text2}" />
@@ -215,12 +244,15 @@
                                 </Button>
                                 <Button x:Name="CopyRule" Style="{StaticResource IconButton}" Height="35" Width="32" Click="CopyRule_Click"
                                         AutomationProperties.Name="Duplicate rule" ToolTip="Insert a copy below this rule.">
-                                    <Path Data="{StaticResource IcCopy}" Width="14" Height="14" Stretch="Uniform" Fill="{DynamicResource Text2}" />
+                                    <Path Data="{DynamicResource IcCopy}" Width="14" Height="14" Stretch="Uniform" Fill="{DynamicResource Text2}" />
                                 </Button>
                                 <Button x:Name="RemoveRule" Content="Remove rule" Click="RemoveRule_Click" Margin="6,0,0,0" Height="35"
                                         ToolTip="Remove the selected rule. To pause it, use its switch." />
                             </StackPanel>
                         </Grid>
+                        <TextBlock x:Name="VariableGuide" Foreground="{DynamicResource Text2}" Margin="0,7,0,0"
+                                   Visibility="Collapsed" TextWrapping="Wrap" MaxHeight="42" TextTrimming="CharacterEllipsis"
+                                   SizeChanged="Page_SizeChanged" />
                     </StackPanel>
                 </StackPanel>
                 <Grid Grid.Row="1" MinHeight="{DynamicResource FieldHeight}" IsEnabled="{Binding IsEnabled, ElementName=RuleCard}">
@@ -236,21 +268,14 @@
                                 ToolTip="Save the selected rule or the full sequence for later." />
                         <Button x:Name="ClearRules" Content="Clear rules" Margin="8,0,0,0" Click="ClearRules_Click"
                                 ToolTip="Remove all rules and keep the items in the preview." />
-                        <Border x:Name="RuleBadge" Style="{StaticResource Badge}" Margin="12,0,0,0">
-                            <TextBlock x:Name="RuleCount" Foreground="{DynamicResource Accent2}" FontSize="12" />
-                        </Border>
                     </WrapPanel>
-                    <DockPanel Grid.Column="1" Margin="12,0,2,0" VerticalAlignment="Center" SizeChanged="Example_SizeChanged">
-                        <Button x:Name="FoldRules" DockPanel.Dock="Right" Style="{StaticResource IconButton}"
+                    <TextBlock x:Name="StartHint" Grid.Column="1" Margin="12,0,0,0" Style="{StaticResource Caption}"
+                               VerticalAlignment="Center" Text="Try a preset for dates, numbering or name cleanup." TextWrapping="Wrap" />
+                    <Button x:Name="FoldRules" Grid.Column="1" HorizontalAlignment="Right" Margin="8,0,0,0" Style="{StaticResource IconButton}"
                                 Click="FoldRules_Click" ToolTip="Hide rule details" AutomationProperties.Name="Hide rule details">
-                            <Path x:Name="FoldIcon" Data="{StaticResource IcChevronUp}" Width="12" Height="12"
-                                  Stretch="Uniform" Fill="{DynamicResource Text2}" />
-                        </Button>
-                        <TextBlock x:Name="ExampleLabel" VerticalAlignment="Center" Foreground="{DynamicResource Muted}"
-                                   Margin="0,0,10,0" />
-                        <TextBlock x:Name="ExampleName" VerticalAlignment="Center" Foreground="{DynamicResource Text2}"
-                                   TextTrimming="CharacterEllipsis" Margin="0,0,8,0" />
-                    </DockPanel>
+                        <Path x:Name="FoldIcon" Data="{StaticResource IcChevronUp}" Width="12" Height="12"
+                              Stretch="Uniform" Fill="{DynamicResource Text2}" />
+                    </Button>
                 </Grid>
                 <WrapPanel x:Name="ActionsBar" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right" SizeChanged="Page_SizeChanged">
                     <StackPanel x:Name="ClashChoice" Orientation="Horizontal" Margin="0,0,8,0" VerticalAlignment="Center">
@@ -266,5 +291,6 @@
                 </WrapPanel>
             </Grid>
         </Border>
+        </c:SectionGrid>
     </Grid>
 </UserControl>

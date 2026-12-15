@@ -220,7 +220,7 @@ namespace Spacetide.UI.Views
         /// <param name="firstPage">Start on the first page after changing the order.</param>
         async void Change(Func<RenameList, CancellationToken, RenameList> work, bool sameFiles = false, bool sorted = false, bool firstPage = false)
         {
-            using var loading = Loading.Begin(this, "Listing items to rename");
+            using var loading = Loading.Begin(this, "Listing names, sizes and Windows dates", delayBar: true);
             var before = _lastChange;
             var done = new TaskCompletionSource<bool>();
             _lastChange = done.Task;
@@ -230,7 +230,7 @@ namespace Spacetide.UI.Views
             try
             {
                 var from = _list;
-                var next = await Task.Run(() => work(from, CancellationToken.None));
+                var next = await Task.Run(() => FilterIgnored(work(from, CancellationToken.None)));
                 if (!_running && !ReferenceEquals(next, from))
                 {
                     if (!sameFiles && !sorted) _sort.Set(null, false);
@@ -247,11 +247,37 @@ namespace Spacetide.UI.Views
             }
         }
 
+        internal void ExclusionsChanged()
+        {
+            if (!_running && _list.Count > 0 && IgnoredPaths.Current.Active)
+                Change((list, ct) => list, sorted: true);
+        }
+
+        static RenameList FilterIgnored(RenameList list)
+        {
+            var rules = IgnoredPaths.Current;
+            if (!rules.Active || list.Count == 0) return list;
+            var excluded = new List<int>();
+            var folders = list.Folders.Select(f => (All: rules.Hides(f.Path), Some: rules.Below(f.Path))).ToArray();
+            if (!folders.Any(folder => folder.All || folder.Some)) return list;
+            for (int i = 0; i < list.Count; i++)
+            {
+                var folder = folders[list.Folder[i]];
+                if (folder.All || folder.Some && rules.Block(list.PathOf(i), list.IsDirectory(i)) != null) excluded.Add(i);
+            }
+            return list.Without(excluded);
+        }
+
         void SetList(RenameList list, bool sameFiles)
         {
             int oldCount = _list.Count;
             _list = list;
-            if (oldCount == 0 || list.Count == 0) SizeRules();
+            if (oldCount == 0 || list.Count == 0)
+            {
+                // Leave space for the tag explanation and preview rows when the list has files.
+                Sections.SetListMinimum(list.Count > 0 ? 206 : 145);
+                SizeRules();
+            }
             _result = false;
             List.Visibility = list.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
             EmptyPreview.Visibility = list.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -278,6 +304,7 @@ namespace Spacetide.UI.Views
         async void FilterFiles(bool firstPage = true)
         {
             if (_running) return;
+            _tagsCts?.Cancel();
             if (firstPage) _pageOffset = 0;
             _filterEdit?.Cancel();
             using var edit = _filterEdit = new CancellationTokenSource();

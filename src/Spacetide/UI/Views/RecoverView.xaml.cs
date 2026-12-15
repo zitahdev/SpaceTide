@@ -194,6 +194,15 @@ namespace Spacetide.UI.Views
                 _searchDelay.Took(clock.ElapsedMilliseconds);
             });
             InitializeComponent();
+            Pages.Turn += TurnPage;
+            Pages.Previous.ToolTip = "Previous page of matching files";
+            Pages.Next.ToolTip = "Next page of matching files";
+            BrowseArea.SetListMinimum(96); // Keep the list header and several files visible alongside the damage map.
+            BrowseArea.ExtraContentHeight = () => Math.Max(0, DriveProgress.DesiredSize.Height - DriveScroll.DesiredSize.Height);
+            ScanTable.IsVisibleChanged += (s, e) => FitDriveDetails();
+            DriveProgress.SizeChanged += (s, e) => FitDriveDetails();
+            SearchTools.SizeChanged += (s, e) => FitDriveDetails();
+            BrowseArea.SizeChanged += (s, e) => FitDriveDetails();
             PathCopy.Attach<RecoverRow>(List, row => row.OriginalPath());
             _columns = new GridColumns(List, "recover")
                 .Add(NameColumn, "name", min: 180, max: 380, texts: () => _shown.Select(r => r.Name), pad: 22 + 28)
@@ -638,6 +647,11 @@ namespace Spacetide.UI.Views
             }
         }
 
+        internal void ExclusionsChanged()
+        {
+            if (_sources.Length > 0) Rebuild();
+        }
+
         void BuildResults(Func<string, bool> filter)
         {
 #if TESTS
@@ -656,7 +670,8 @@ namespace Spacetide.UI.Views
                 foreach (var source in VisibleSources)
                 foreach (var item in source.Bin.Items)
                 {
-                    if (!item.Present || !InDateRange(item.RecycledAt) || !source.Includes(item.Original)) continue;
+                    if (!item.Present || !InDateRange(item.RecycledAt) || !source.Includes(item.Original) ||
+                        IgnoredPaths.Current.Block(item.Original, item.IsFolder) != null) continue;
                     string name = System.IO.Path.GetFileName(item.Original.TrimEnd('\\'));
                     if (filter != null && !filter(name)) continue;
                     var row = RowOf(name, item.Size, item.RecycledAt, item.RecycledAt > 0 ? "recycled " + Format.Age(item.RecycledAt) : "Unknown", "Moved to the Recycle Bin " + DeletedFiles.Day(item.RecycledAt, true),
@@ -678,19 +693,19 @@ namespace Spacetide.UI.Views
             ShowRows(rows);
         }
 
-        void Page_Click(object sender, RoutedEventArgs e)
+        void TurnPage(int direction)
         {
             if (_simpleRows != null)
             {
-                int offset = _simpleOffset + (sender == NextPage ? MaxRows : -MaxRows);
+                int offset = _simpleOffset + direction * MaxRows;
                 if (offset < 0 || offset >= _simpleRows.Count) return;
                 _simpleOffset = offset;
                 ShowSimpleResults(_simpleRows);
             }
             else
             {
-                if (sender == NextPage && _nextPage != null) _pageStarts.Push(_nextPage);
-                else if (sender == PreviousPage && _pageStarts.Count > 0) _pageStarts.Pop();
+                if (direction > 0 && _nextPage != null) _pageStarts.Push(_nextPage);
+                else if (direction < 0 && _pageStarts.Count > 0) _pageStarts.Pop();
                 else return;
                 Rebuild(true);
             }
@@ -1333,14 +1348,14 @@ namespace Spacetide.UI.Views
                 MaxRows = 3;
                 Rebuild();
                 var visited = new List<int>(_shown.Select(r => r.Key));
-                while (NextPage.IsEnabled && visited.Count <= expectedOrder.Length)
+                while (Pages.Next.IsEnabled && visited.Count <= expectedOrder.Length)
                 {
-                    NextPage.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    Pages.Next.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     visited.AddRange(_shown.Select(r => r.Key));
                 }
-                bool paged = expectedOrder.Length == 16 && !NextPage.IsEnabled && _shown.Count == 1 &&
+                bool paged = expectedOrder.Length == 16 && !Pages.Next.IsEnabled && _shown.Count == 1 &&
                              visited.SequenceEqual(expectedOrder) && _shown[0].Found == 0;
-                PreviousPage.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Pages.Previous.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 paged &= _shown.Select(r => r.Key).SequenceEqual(expectedOrder.Skip(12).Take(3));
                 Search.Text = "recent.txt";
                 _searchDelay.Stop();

@@ -24,11 +24,19 @@ namespace Spacetide.Core
             return Matches(new ManagedCharLetters(s), start, len, q, ref entry);
         }
 
+        // A folder listing already owns the name. Match it in place and leave unmeasured
+        // folder sizes unknown instead of treating a folder as an empty file.
+        internal static bool Matches(string name, Query q, long size, long modified, string parent, bool folder)
+        {
+            var entry = new Entry { Known = true, Size = folder ? -1 : size, Modified = modified, In = parent, IsFolder = folder };
+            return Matches(new StringLetters(name), 0, name.Length, q, ref entry);
+        }
+
         static bool Matches<T>(T s, int start, int len, Query q, ref Entry entry) where T : struct, ILetters
         {
             if (q.IsRegex)
             {
-                try { return q.Problem == null && (!entry.Known || q.SizeMatches(entry.Size)) && q.Regex.IsMatch(s.Text(start, len)); }
+                try { return q.Problem == null && (!q.HasRegexSize || !entry.Known || q.SizeMatches(entry.Size)) && q.Regex.IsMatch(s.Text(start, len)); }
                 catch (RegexMatchTimeoutException) { return false; }
             }
             return q.Problem == null && (q.Extra == null || Passes(q.Extra, ref entry, s, start, len)) && NameHolds(s, start, len, q);

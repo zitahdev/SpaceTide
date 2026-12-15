@@ -155,6 +155,16 @@ namespace Spacetide.UI.Views
             RebuildTree();
         }
 
+        internal void SetTreeDetails(bool? free = null, bool? unaccounted = null, bool? links = null)
+        {
+            var s = Settings.Current;
+            s.TreeFreeSpace = free ?? s.TreeFreeSpace;
+            s.TreeUnaccounted = unaccounted ?? s.TreeUnaccounted;
+            s.TreeHardLinks = links ?? s.TreeHardLinks;
+            s.Save();
+            RebuildTree();
+        }
+
         void FormatChanged()
         {
             Format.DisplayUnit = Settings.Current.DisplayUnit;
@@ -213,6 +223,14 @@ namespace Spacetide.UI.Views
             var settings = Settings.Current;
             var menu = new ContextMenu();
             AddDisplayChoices(menu.Items, true);
+            menu.Items.Add(new Separator());
+            Choice(menu.Items, "Show free space", () => SetTreeDetails(free: !settings.TreeFreeSpace), settings.TreeFreeSpace)
+                .ToolTip = "Include available space in the size and percentages of each whole drive. Choose Size on disk.";
+            Choice(menu.Items, "Show unaccounted space", () => SetTreeDetails(unaccounted: !settings.TreeUnaccounted), settings.TreeUnaccounted)
+                .ToolTip = "Show space in use outside the files in a completed, unfiltered drive scan. Choose Size on disk.";
+            Choice(menu.Items, "Show hard links", () => SetTreeDetails(links: !settings.TreeHardLinks), settings.TreeHardLinks)
+                .ToolTip = "Mark files with multiple names and list their paths together. Their space is counted once.";
+            menu.Items.Add(new Separator());
             menu.Items.Add(FiltersMenu());
             if (settings.Simple) AddExportSubmenu(menu.Items);
             if (_kind == ChartKind.Treemap) menu.Items.Add(TreemapOptionsMenu());

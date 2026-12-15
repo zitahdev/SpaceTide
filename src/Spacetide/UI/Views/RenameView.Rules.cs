@@ -4,7 +4,6 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Threading;
 using Spacetide.Core.Organize;
@@ -30,6 +29,18 @@ namespace Spacetide.UI.Views
         };
 
         const double RowHeight = 35;
+        static string Purpose(RuleKind kind) => kind switch
+        {
+            RuleKind.Replace => "Find part of a name and type its replacement. Leave the second box empty to remove the match.",
+            RuleKind.Add => "Keep the name and add the same text to every item. Include any spaces you want.",
+            RuleKind.Remove => "Trim a fixed number of characters. Removing the first 4 turns IMG_1234 into 1234.",
+            RuleKind.Number => "Add a sequence in list order. For 001, 002, 003, set Digits to 3 in Options.",
+            RuleKind.Date => "Keep the name and add a date. Choose its position and where the date comes from.",
+            RuleKind.Case => "Change capitalization. Title Case turns summer trip into Summer Trip.",
+            RuleKind.Extension => "Change the ending of a file name, such as .jpeg to .jpg. The file contents stay the same.",
+            RuleKind.Tidy => "Clean up names in one step. Copy of Summer_trip (2) becomes Summer trip.",
+            _ => "Type { for suggestions. Keep {name} to include the current name. Extensions stay."
+        };
         static int _segments;
         static readonly HashSet<Rule> OptionsOpen = new HashSet<Rule>();
         Rule _editing;
@@ -82,25 +93,33 @@ namespace Spacetide.UI.Views
             if (index < 0 || index >= Rules.Count)
             {
                 _editing = null;
+                _suggestions?.Close();
+                _suggestions = null;
                 _fitFields = null;
                 EditorFields.Children.Clear();
+                UpdateGuide();
                 return;
             }
             var item = (RuleItem)RuleList.SelectedItem;
             Earlier.IsEnabled = index > 0;
             Later.IsEnabled = index < Rules.Count - 1;
-            Editing.Text = $"Rule {item.Number}";
+            Editing.Text = $"Rule {item.Number} · {item.Kind}";
+            RulePurpose.Text = Purpose(item.Rule.Kind);
+            RulePurpose.ToolTip = RulePurpose.Text;
             Editing.ToolTip = $"Editing rule {item.Number} ({item.Kind})";
             if (_editing == item.Rule) return;
+            _suggestions?.Close();
+            _suggestions = null;
             _editing = item.Rule;
             _fitFields = null;
             EditorFields.Children.Clear();
             EditorScroll.ScrollToTop();
             Fill(EditorFields, _editing);
+            UpdateGuide();
             _fitFields?.Invoke(EditorScroll.ActualWidth);
         }
 
-        void AddStep_Click(object sender, RoutedEventArgs e) => ButtonMenu.Toggle(AddStep, RuleMenu, PlacementMode.Top);
+        void AddStep_Click(object sender, RoutedEventArgs e) => ButtonMenu.Toggle(AddStep, RuleMenu);
 
         ContextMenu RuleMenu()
         {
@@ -120,7 +139,7 @@ namespace Spacetide.UI.Views
             return menu;
         }
 
-        void Presets_Click(object sender, RoutedEventArgs e) => ButtonMenu.Toggle(Presets, () => PresetMenu(Presets), PlacementMode.Top);
+        void Presets_Click(object sender, RoutedEventArgs e) => ButtonMenu.Toggle(Presets, () => PresetMenu(Presets));
 
         void ClearRules_Click(object sender, RoutedEventArgs e)
         {
@@ -157,6 +176,8 @@ namespace Spacetide.UI.Views
         {
             _folded = folded;
             RuleDetails.Visibility = !folded && Rules.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            Sections.EnableResize(!folded && Rules.Count > 1);
+            StartHint.Visibility = Rules.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
             FoldIcon.Data = Visuals.Icon(folded ? "IcChevronDown" : "IcChevronUp");
             string label = folded ? "Show rule details" : "Hide rule details";
             FoldRules.ToolTip = label;
@@ -328,9 +349,9 @@ namespace Spacetide.UI.Views
                     break;
                 case RuleKind.Date:
                     Choice(r.AtEnd, v => r.AtEnd = v, ("Before name", false), ("After name", true));
+                    Choice(r.Of, v => r.Of = v, ("Modified", DateOf.Changed), ("Created", DateOf.Made), ("Date taken", DateOf.Taken));
                     optional = true;
-                    inUse = () => (r.Of != DateOf.Changed ? 1 : 0) + (r.Text != "yyyy-MM-dd" ? 1 : 0) + (r.With != " " ? 1 : 0);
-                    Choice(r.Of, v => r.Of = v, ("Last changed", DateOf.Changed), ("Created", DateOf.Made), ("Taken", DateOf.Taken));
+                    inUse = () => (r.Text != "yyyy-MM-dd" ? 1 : 0) + (r.With != " " ? 1 : 0);
                     Field("Format", Editor(r.Text, 130, "yyyy-MM-dd", t => r.Text = t, "yyyy-MM-dd gives 2024-07-15. yyyyMMdd HH.mm.ss gives 20240715 14.32.07. " +
                         "Taken uses the date recorded in a photo or video. Files without that date keep their names."));
                     Field("Separator", Editor(r.With, 46, "", t => r.With = t, "Text between the date and the name."));
@@ -366,9 +387,12 @@ namespace Spacetide.UI.Views
                     Put(V.Text("Replace dots and underscores with spaces. Remove copy markers such as \"Copy of\" and \" (2)\".", "Sub"));
                     break;
                 case RuleKind.Name:
-                    var template = Box(r.Text, 280, "{name}", t => r.Text = t, "The new name without the extension, which stays");
+                    var template = Box(r.Text, 280, "Type text or insert a variable", t => r.Text = t, "Type text and insert variables where you want their values. File extensions stay.");
+                    AutomationProperties.SetName(template, "New name with variables");
+                    AutomationProperties.SetHelpText(template, "Select text to replace it or place the cursor where you want a variable. The extension stays.");
                     _fitFields = width => template.Width = Math.Max(240, Math.Min(600, width - 155));
                     template.CaretIndex = template.Text.Length;
+                    _suggestions = new VariableSuggestions(template);
                     Put(VariablePicker(template));
                     break;
             }
@@ -394,7 +418,7 @@ namespace Spacetide.UI.Views
                     AutomationProperties.SetName(optionsButton, label.Text);
                     optionsButton.ToolTip = on ? "Fold these away again" : r.Kind == RuleKind.Replace ? "Match case, include the extension or keep spaces"
                                  : r.Kind == RuleKind.Number ? "Set the number of digits, separator and numbering per folder"
-                                 : "Choose the date source, format and separator";
+                                 : "Choose the date format and separator";
                     if (on) OptionsOpen.Add(r);
                     else OptionsOpen.Remove(r);
                 }
@@ -403,57 +427,6 @@ namespace Spacetide.UI.Views
                 showOptions = () => { if (!open) Show(true); };
                 row.Children.Add(optionsButton);
             }
-        }
-
-        static Button VariablePicker(TextBox template)
-        {
-            var button = new Button
-            {
-                Content = "Insert variable…", ClickMode = ClickMode.Press, Height = RowHeight, FontSize = 12.5,
-                Padding = V.Space(left: 8, right: 8, bottom: 2),
-                ToolTip = "Insert a file detail at the cursor in the new name.",
-            };
-            button.Click += (s, e) => ButtonMenu.Toggle(button, () =>
-            {
-                int start = template.SelectionStart, length = template.SelectionLength;
-                var menu = new ContextMenu();
-                void Entries(ItemsControl parent, params (string Label, string Token, string Tip)[] entries)
-                {
-                    foreach (var (label, token, tip) in entries)
-                    {
-                        var item = new MenuItem { Header = label, InputGestureText = token, ToolTip = tip };
-                        item.Click += (sender, args) =>
-                        {
-                            template.Select(start, length);
-                            template.SelectedText = token;
-                            template.Select(start + token.Length, 0);
-                            template.Dispatcher.BeginInvoke(new Action(() => template.Focus()), DispatcherPriority.Input);
-                        };
-                        parent.Items.Add(item);
-                    }
-                }
-                Entries(menu,
-                    ("Current name", "{name}", "The name at this point in the rules, without the extension."),
-                    ("Number in list", "{n}", "For example, use {n:3} for 001."),
-                    ("Date last changed", "{date}", "For example, use {date:yyyy-MM} for 2024-07."),
-                    ("Folder name", "{folder}", "The name of the folder containing the file."),
-                    ("File kind", "{kind}", "For example, Images, Video or Documents."));
-                menu.Items.Add(new Separator());
-                var media = new MenuItem { Header = "Photos and videos" };
-                Entries(media,
-                    ("Date taken", "{taken}", "The recorded date. Use {taken:yyyy-MM-dd HH.mm.ss} to include the time."),
-                    ("Camera", "{camera}", "The camera model recorded in the photo."));
-                menu.Items.Add(media);
-                var tags = new MenuItem { Header = "Music and document tags" };
-                Entries(tags,
-                    ("Track number", "{track}", "The song's track number. Use {track:3} for 003."),
-                    ("Artist", "{artist}", "The song's artist."),
-                    ("Title", "{title}", "The title recorded in the file."),
-                    ("Album", "{album}", "The song's album."));
-                menu.Items.Add(tags);
-                return menu;
-            }, PlacementMode.Top);
-            return button;
         }
 
         static bool Slashed(string text) => text?.Length > 2 && text[0] == '/' && text[text.Length - 1] == '/';
