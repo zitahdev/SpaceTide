@@ -3633,6 +3633,21 @@ used 60 folders of 4 KiB files, warm source data, read-back verification and an 
 check of every output. On many-core PCs verified copies to NVMe can keep up to 24 files in
 flight instead of 16. The copy difference is small and the runs overlap.
 
+In a second set of three runs with 1.3.3, listing, planning and renaming 20,000 files
+in 20 folders took 1.017, 1.015, 1.033 s. Undo restored every original. On the same SSD,
+copying and verifying 10,000 files of 16 KiB took 0.67, 0.73, 0.66 s. With 20,000 files of
+50 bytes the medians were 0.94 s for SpaceTide with verification, 1.59 s for Robocopy
+and 20.23 s for Explorer. All nine output trees passed separate byte checks.
+The [README](../README.md#copy-speed) lists those runs. A generated two-million-record
+index took 346, 349, 348 ms (medians of three unbuffered reads per group after warm-up).
+The query “report final” found 1,764 names in 2.2, 2.3, 2.8 ms (best of five per group).
+
+For the signed Free build, the [four-app tests](benchmarks.md#process-memory) recorded
+a median peak working set of 394.9 MiB on the drive and 120.5 MiB on the folder. These
+peaks include five seconds after results. The older eight-second measurements below the
+1.3.2 heading used a different observation window. The folder still used more private
+commit than its peers. The published data includes both measures.
+
 ### Compiling ahead while idle
 
 A page, chart or tool used for the first time waited while .NET compiled its code, about half of what its first

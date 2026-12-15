@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.3
+
+- NTFS scans read fragmented allocation maps and reuse large index columns. On our 3.3 TB drive the new version scanned faster and used substantially less peak memory.
+- Opening a drive or folder starts the scan while the window loads. A finished folder opens directly in Explore.
+- Simple suffix searches such as `*.mp4` and rename previews with many duplicate names run faster.
+- Verified copies to NVMe drives can use more parallel workers on many-core PCs. Each copy still gets read back and checked.
+
 ## 1.3.2
 
 - Folders and drives opened from File Explorer go straight to Explore. Overview reads the other drives when you visit it.

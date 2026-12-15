@@ -4,16 +4,16 @@
 
 # SpaceTide
 
-[**250,000 files in 0.51 s. A 3.3 TB drive in 1.88 s.**](docs/benchmarks.md#desktop-scan-times) SpaceTide Free 1.3.2 had the shortest median time from launch to results in both tests on our PC.
+[**Fastest of four apps on our test PC**](docs/benchmarks.md#desktop-scan-times) · SpaceTide Free 1.3.3 reached results in **1.41 s** on a 3.3 TB drive and **0.50 s** on a folder of 250,000 files. It also had the lowest median peak working set in both tests.
 
-[**50,000 files scanned and exported to CSV in 149 ms vs. 394.5 ms for WizTree**](docs/benchmarks.md#scan-and-export) · Median of eight runs without elevation. Results vary by system and workload.
+[**50,000 files scanned and exported to CSV in 152 ms vs. 389 ms for WizTree**](docs/benchmarks.md#scan-and-export) · Median of eight runs without elevation. Results vary by system and workload.
 
 Explore a drive in **14 linked views**. Search as you type, track what grew, find duplicates,
 rename batches with undo and copy with read-back verification, all in one offline Windows app.
 
 [**New in 1.3.3**](docs/how-it-works.md#faster-scans-and-lower-memory-in-133) · Faster NTFS scans, lower peak memory, quicker wildcard searches and faster rename previews.
 
-[**20,000 small files copied and verified in 1.12 s**](#copy-speed) · [**20,000 files renamed in 1.52 s**](#desktop-benchmarks) · [**Under 90 MiB of private memory browsing a saved scan of 3 million entries**](docs/how-it-works.md#memory-while-browsing-a-large-scan)
+[**20,000 small files copied and verified in 0.94 s**](#copy-speed) · [**20,000 files renamed in 1.02 s**](#desktop-benchmarks) · [**Under 90 MiB of private memory browsing a saved scan of 3 million entries**](docs/how-it-works.md#memory-while-browsing-a-large-scan)
 
 [**Official website**](https://www.spacetide.app) · [**Get the app**](https://www.spacetide.app/#get) · [**What’s new in 1.3.3**](https://github.com/zitahdev/SpaceTide/releases/tag/v1.3.3) · [**Build from source**](#build-it-yourself) · [**User guide**](docs/user-guide.md)
 
@@ -36,9 +36,9 @@ during the transfer. All nine runs passed a separate byte-for-byte comparison af
 
 | Method | Run 1 | Run 2 | Run 3 | Median |
 | --- | ---: | ---: | ---: | ---: |
-| SpaceTide with verification | 1.15 s | 1.12 s | 1.06 s | **1.12 s** |
-| Robocopy `/E /MT:16` | 1.76 s | 1.78 s | 1.64 s | **1.76 s** |
-| File Explorer copy operation, window hidden | 24.09 s | 24.20 s | 23.40 s | **24.09 s** |
+| SpaceTide with verification | 1.28 s | 0.94 s | 0.91 s | **0.94 s** |
+| Robocopy `/E /MT:16` | 1.63 s | 1.59 s | 1.57 s | **1.59 s** |
+| File Explorer copy operation, window hidden | 20.18 s | 20.23 s | 20.66 s | **20.23 s** |
 
 [Desktop test setup](#desktop-benchmarks) · [Repeat the test](docs/benchmarks.md#run-it-yourself) · [More file sizes](docs/how-it-works.md#copying-and-moving-fast)
 
@@ -183,16 +183,17 @@ SpaceTide.exe --drives
 
 ## How it compares
 
-| From launch to results | 3.3 TB drive (admin) | 250,000 files (standard user) |
+| Median time and peak working set | 3.3 TB drive (admin) | 250,000 files (standard user) |
 | --- | ---: | ---: |
-| SpaceTide Free 1.3.2 | 1.88 s | 0.51 s |
-| WizTree 4.34 | 6.57 s | 1.02 s |
-| WinDirStat 2.9.3 | 7.35 s | 0.56 s |
-| TreeSize Free 4.8.1 | 23.61 s | 1.81 s |
+| SpaceTide Free 1.3.3 | 1.41 s · 394.9 MiB | 0.50 s · 120.5 MiB |
+| WizTree 4.34 | 6.60 s · 2,282.2 MiB | 1.02 s · 161.2 MiB |
+| WinDirStat 2.9.3 | 7.50 s · 2,062.9 MiB | 0.59 s · 124.1 MiB |
+| TreeSize Free 4.8.1 | 23.75 s · 428.4 MiB | 1.81 s · 133.8 MiB |
 
-Medians of four drive runs and eight folder runs per app on one Windows 11 desktop.
-WinDirStat finished 5 ms ahead in the last folder run. The two apps were close enough that the
-time to detect results in each window could affect their order.
+Medians from launch to results on one Windows 11 PC, with four drive runs and eight folder runs
+per app. Windows tracked the peak working set through five seconds after results. This includes
+shared and mapped pages. SpaceTide also had the lowest peak private commit on the drive and
+the highest on the folder. Detection delays can affect small time differences.
 [Method and measurements](docs/benchmarks.md#desktop-scan-times) · [Comparison charts](https://www.spacetide.app/#scan-times)
 
 [WizTree](https://diskanalyzer.com/) is free for personal use. Both tools can read the NTFS Master File Table
@@ -235,16 +236,16 @@ each tool is the better choice. Corrections are welcome.
 
 ## Desktop benchmarks
 
-We ran these tests and the [small-file comparison](#copy-speed) on December 14, 2026 with a developer build
+We ran these tests and the [small-file comparison](#copy-speed) on December 15, 2026 with the 1.3.3 developer build
 on Windows 11, a 16-core Ryzen 9 9950X3D and a Samsung 990 PRO NVMe SSD formatted as NTFS.
 The times below are medians from tests with generated data. [See the methods and individual runs](https://www.spacetide.app/#method).
 
 | Time | Workload |
 | ---: | --- |
-| **347 ms** | Scan a generated NTFS index with 2 million records. This measures the scan engine alone. |
-| **2.2 ms** | Find 1,764 matches for “report final” among 3 million names in memory. Each run used the fastest of five attempts. |
-| **1.52 s** | List, plan and rename 20,000 files across 20 folders, including 18.2 ms to plan the names. |
-| **0.70 s** | Copy and verify 10,000 files of 16 KiB each on the same SSD. |
+| **348 ms** | Scan a generated NTFS index with 2 million records. This measures the scan engine alone. |
+| **2.3 ms** | Find 1,764 matches for “report final” among 3 million names in memory. Each run used the fastest of five attempts. |
+| **1.02 s** | List, plan and rename 20,000 files across 20 folders, including 17.9 ms to plan the names. |
+| **0.67 s** | Copy and verify 10,000 files of 16 KiB each on the same SSD. |
 
 **Memory on a saved scan of 3 million entries.** In six runs through Explore, Search and Largest files,
 peak private working set was 85.1–88.5 MiB. Including shared and mapped pages, the median peak was 216.2 MiB

@@ -7,12 +7,12 @@ PC with a Ryzen 9 9950X3D. Each app started with the target path. We measured wa
 detected results in its window, including startup, prompts and the time to read the result.
 We discarded one warm-up per app and workload, rotated the order and kept every measured run.
 
-| From launch to results | 3.3 TB drive (admin) | 250,000 files (standard user) |
+| Median time and peak working set | 3.3 TB drive (admin) | 250,000 files (standard user) |
 | --- | ---: | ---: |
-| SpaceTide Free 1.3.2 | 1.88 s | 0.51 s |
-| WizTree 4.34 | 6.57 s | 1.02 s |
-| WinDirStat 2.9.3 | 7.35 s | 0.56 s |
-| TreeSize Free 4.8.1 | 23.61 s | 1.81 s |
+| SpaceTide Free 1.3.3 | 1.41 s · 394.9 MiB | 0.50 s · 120.5 MiB |
+| WizTree 4.34 | 6.60 s · 2,282.2 MiB | 1.02 s · 161.2 MiB |
+| WinDirStat 2.9.3 | 7.50 s · 2,062.9 MiB | 0.59 s · 124.1 MiB |
+| TreeSize Free 4.8.1 | 23.75 s · 428.4 MiB | 1.81 s · 133.8 MiB |
 
 The drive test used administrator rights on a live NTFS system volume with about five million files
 on a Crucial T705. The folder test used ordinary permissions on a Samsung 990 PRO with 5,100
@@ -20,27 +20,52 @@ subfolders and 250,000 generated 4 KiB files. The measurements above are medians
 runs and eight folder runs per app. The filesystem cache was warm. SpaceTide Free started with
 a new data directory each time.
 
-The 1.3.1 folder median was 3.03 s. Faster startup and a more responsive window let the accessibility
-reader see results earlier in 1.3.2. We checked the other apps using window images. The signals and
-polling delays differ, and small differences may fall within that uncertainty. WinDirStat finished
-5 ms ahead in folder round 8. Hardware, permissions and workloads can change the order.
+SpaceTide Free was fastest by median launch-to-results time in both tests. The previous
+release took 1.88 s on the drive and 0.51 s on the folder in [an earlier test](https://www.spacetide.app/scan-times-2026-12-15.csv).
+We used Windows accessibility text for SpaceTide and window images for the other apps.
+The different signals and polling delays can affect small differences, especially on the folder.
+Hardware, background activity and permissions can change the order.
 
-SpaceTide Free's own drive timer reported a median 1.50 s. WizTree's reported 4.58 s.
-Built-in timers may start and stop at different points. Drive capacity describes the volume, not the
-number of bytes read.
+SpaceTide Free's own drive timer reported a median 1.20 s. WizTree's reported 4.59 s.
+Built-in timers may start and stop at different points. Drive capacity describes the volume.
+The apps read filesystem metadata.
 
-[All 48 runs (CSV)](https://www.spacetide.app/scan-times-2026-12-15.csv) · [Test method](https://www.spacetide.app/scan-method-2026-12-15.txt)
+### Process memory
+
+These are medians in MiB. Windows tracked each app's peak from launch until five seconds after
+we detected results. The other two columns show memory at that five-second mark. Each metric
+has its own median.
+
+| App | Test | Peak working set | Working set at +5 s | Peak private commit | Private commit at +5 s |
+| --- | --- | ---: | ---: | ---: | ---: |
+| SpaceTide Free 1.3.3 | Drive | 394.9 | 14.8 | 250.6 | 147.5 |
+| SpaceTide Free 1.3.3 | Folder | 120.5 | 12.3 | 155.2 | 141.9 |
+| WizTree 4.34 | Drive | 2,282.2 | 2,282.1 | 2,261.8 | 2,261.7 |
+| WizTree 4.34 | Folder | 161.2 | 158.1 | 133.7 | 130.7 |
+| WinDirStat 2.9.3 | Drive | 2,062.9 | 40.5 | 2,043.8 | 1,092.7 |
+| WinDirStat 2.9.3 | Folder | 124.1 | 12.3 | 103.0 | 72.6 |
+| TreeSize Free 4.8.1 | Drive | 428.4 | 418.3 | 381.9 | 371.4 |
+| TreeSize Free 4.8.1 | Folder | 133.8 | 128.9 | 87.0 | 82.6 |
+
+The working set counts resident pages, including shared libraries and mapped files. Private
+commit counts memory Windows has agreed to back for the process. The measures overlap.
+SpaceTide maps large columns to temporary files and releases cold pages after scanning.
+Windows may still cache them. SpaceTide had the lowest median peak working set on both workloads.
+On the folder, its individual peaks ranged from 111.0 to 131.5 MiB. WinDirStat used less in four
+of the eight rounds. All three other apps had lower median peak private commit on the folder.
+
+[All 48 runs (CSV)](https://www.spacetide.app/scan-times-1.3.3.csv) · [Test method](https://www.spacetide.app/scan-method-1.3.3.txt)
 
 ## Scan and export
 
-The full version of SpaceTide took 38% of WizTree’s time to scan and export this folder on this PC.
+The full version of SpaceTide took 39% of WizTree’s time to scan and export this folder on this PC.
 Both programs ran without administrator rights on the same NTFS folder, with a warm filesystem cache. Each number includes process startup, scanning, CSV writing
 and exit. This measures the entire command, not an isolated scan of the NTFS file table.
 
 | Windows app | Elapsed milliseconds in order | Median |
 | --- | --- | ---: |
-| SpaceTide 1.3.2 | 157, 147, 152, 149, 152, 148, 149, 149 | **149 ms** |
-| WizTree 4.34 | 397, 397, 393, 393, 377, 396, 396, 382 | **394.5 ms** |
+| SpaceTide 1.3.3 | 152, 151, 151, 157, 153, 155, 152, 151 | **152 ms** |
+| WizTree 4.34 | 383, 390, 389, 392, 384, 392, 389, 380 | **389 ms** |
 
 To repeat it, create 100 subfolders, each with 500 files named image-1.jpg through image-500.jpg,
 each containing 100 zero bytes. Use an empty output folder outside that tree. Run each command once
