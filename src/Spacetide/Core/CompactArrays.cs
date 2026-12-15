@@ -197,7 +197,7 @@ namespace Spacetide.Core
             }
         }
 
-        internal static CompactLongs From(long* src, int count, NativeArray<uint> dstLo)
+        internal static CompactLongs From(long* src, int count, NativeArray<uint> dstLo, NativeGrowBuffer<long> source = null)
         {
             if (count == 0) return new CompactLongs(dstLo, null, 0);
             if (count < 65536)
@@ -231,6 +231,7 @@ namespace Spacetide.Core
                     if (TryEncodeInline(v, out uint raw)) lo[i] = raw;
                     else (local ??= new List<(int, long)>()).Add((i, v));
                 }
+                source?.ReleasePages(range.Item1, range.Item2 - range.Item1);
                 return local;
             }, local => { if (local != null) parts.Add(local); });
             if (parts.IsEmpty) return new CompactLongs(dstLo, null, 0);

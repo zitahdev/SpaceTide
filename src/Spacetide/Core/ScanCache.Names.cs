@@ -67,6 +67,9 @@ namespace Spacetide.Core
                         // the letters are read through a pointer: a name of a damaged saved scan must lie in them
                         if (at < 0 ? (long)~at + k > wideLen : (long)at + k > namesLen)
                             throw new InvalidDataException("A name lies outside the scan's letters.");
+                        // Millions of unused MFT slots can otherwise all enter one hash bucket.
+                        // Empty names consume no letters and need no deduplication.
+                        if (bits > 0 && k == 0) { first[i] = i; continue; }
                         ulong h = 14695981039346656037;
                         if (at >= 0)
                         {
@@ -105,7 +108,8 @@ namespace Spacetide.Core
                             int* first = (int*)firstInt;
                             int* byGroup = (int*)byGroupInt;
                             for (int i = From(part), end = From(part + 1); i < end; i++)
-                                byGroup[inGroup[part * groups + (int)((uint)first[i] >> shift)]++] = i;
+                                if ((i < count ? nameLen[i] : extraLen[i - count]) != 0)
+                                    byGroup[inGroup[part * groups + (int)((uint)first[i] >> shift)]++] = i;
                         });
                     }
 
@@ -212,7 +216,8 @@ namespace Spacetide.Core
                                 continue;
                             }
                             if (first[i] < 0) continue;
-                            first[i] = at;
+                            // Empty names share offset zero, even across worker partitions.
+                            first[i] = len == 0 ? 0 : at;
                             if (len > 0) Buffer.MemoryCopy(src + start, dst + at, len, len);
                             at += len;
                         }

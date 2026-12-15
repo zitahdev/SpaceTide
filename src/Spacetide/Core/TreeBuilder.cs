@@ -33,28 +33,27 @@ namespace Spacetide.Core
         const int MaxNameChars = 0x7FFFFFC7; // keeps compatibility with saved name offsets
         const int MaxWideChars = 0x3FFFFFDF; // ~1G chars
 
-        public TreeBuilder(int nodeCapacity, int nameCapacity, bool trackFileIds)
+        public TreeBuilder(int nodeCapacity, int nameCapacity, bool trackFileIds, bool mapColumns = false)
         {
             _cap = Math.Max(16, nodeCapacity);
             int nameCap = Math.Max(4096, nameCapacity);
-            // Temporary scan buffers are disposed deterministically inside FileTree.Build; keep them on fast
-            // 64-bit VirtualAlloc with generous MEM_RESERVE ranges (zero RAM/commit until committed) so even
-            // 50M+ file drives never pay NTFS temp-file fault overhead or copy-on-grow during scanning.
+            // A large MFT has a known record count. Map its cold columns once so we can hand
+            // them to the tree directly. Unknown lengths grow in reserved address space.
             bool small = _cap < 4096;
             long node4Reserve = small ? (1L << 20) : (512L << 20);
             long node8Reserve = small ? (2L << 20) : (1024L << 20);
             long node2Reserve = small ? (512L << 10) : (256L << 20);
             long nameReserve = nameCap < 65536 ? (4L << 20) : (2048L << 20);
             long wideReserve = small ? (64L << 10) : (64L << 20);
-            Parent = new NativeGrowBuffer<int>(_cap, node4Reserve, preferFileBacked: false);
-            Size = new NativeGrowBuffer<long>(_cap, node8Reserve, preferFileBacked: false);
-            Alloc = new NativeGrowBuffer<long>(_cap, node8Reserve, preferFileBacked: false);
-            Modified = new NativeGrowBuffer<long>(_cap, node8Reserve, preferFileBacked: false);
-            NameStart = new NativeGrowBuffer<int>(_cap, node4Reserve, preferFileBacked: false);
+            Parent = new NativeGrowBuffer<int>(_cap, node4Reserve, preferFileBacked: mapColumns);
+            Size = new NativeGrowBuffer<long>(_cap, node8Reserve, preferFileBacked: mapColumns);
+            Alloc = new NativeGrowBuffer<long>(_cap, node8Reserve, preferFileBacked: mapColumns);
+            Modified = new NativeGrowBuffer<long>(_cap, node8Reserve, preferFileBacked: mapColumns);
+            NameStart = new NativeGrowBuffer<int>(_cap, node4Reserve, preferFileBacked: mapColumns);
             NameLen = new NativeGrowBuffer<ushort>(_cap, node2Reserve, preferFileBacked: false);
             Flags = new NativeGrowBuffer<NodeFlags>(_cap, node4Reserve, preferFileBacked: false);
             if (trackFileIds) FileId = new NativeGrowBuffer<long>(_cap, node8Reserve, preferFileBacked: false);
-            Names = new NativeGrowBuffer<byte>(nameCap, nameReserve, preferFileBacked: false);
+            Names = new NativeGrowBuffer<byte>(nameCap, nameReserve, preferFileBacked: mapColumns);
             WideNames = new NativeGrowBuffer<char>(64, wideReserve, preferFileBacked: false);
             _nameCap = Names.Capacity;
             _wideCap = WideNames.Capacity;

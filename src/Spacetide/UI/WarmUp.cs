@@ -50,7 +50,9 @@ namespace Spacetide.UI
             {
                 foreach (var method in Methods(type))
                 {
-                    if (method.IsStatic) continue;
+                    if (method.IsStatic || method.Name.EndsWith("_Click", StringComparison.Ordinal) ||
+                        method.Name.StartsWith("get_", StringComparison.Ordinal) ||
+                        method.Name.StartsWith("set_", StringComparison.Ordinal)) continue;
                     try { RuntimeHelpers.PrepareMethod(method.MethodHandle); }
                     catch { }   // leave it for the runtime when first called
                 }
@@ -110,6 +112,9 @@ namespace Spacetide.UI
                 }
                 _methods = null;
                 Done = true;
+                // Drop the reflection list and cold compiler pages after the last slice.
+                if (System.Windows.Application.Current?.MainWindow is MainWindow window &&
+                    !window.IsClosed && !AppState.I.IsScanning) window.TidyUpLater();
             }
             finally
             {

@@ -101,6 +101,7 @@ namespace Spacetide.UI
                 IsClosed = true;
                 CloseActivityList();
                 AppState.I.FolderChanged -= BrowseFolderChanged;
+                if (Opening?.FirstLayout == null) Opening?.Stop.Cancel();
                 _scanCts?.Cancel();
                 _progress?.Pause?.Set(false);   // a check carries on without the window, as it did before it was paused
                 foreach (var row in ToolActivities.Children.OfType<Controls.ToolActivity>()) row.Release();   // and so does other work
@@ -125,7 +126,8 @@ namespace Spacetide.UI
             Theme.Changed += Recolor;   // Windows switched between light and dark while the app follows it
             AppState.I.TreeChanged += UpdateStatus;
             AppState.I.DataChanged += UpdateStatus;
-            AppState.I.LoadAppsAsync();
+            if (string.IsNullOrEmpty(_startupScan) || Settings.Disabled) AppState.I.LoadAppsAsync();
+            else Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(AppState.I.LoadAppsAsync));
             ApplyMemoryUse();
             ShowAccessStatus(Elevation.IsAdministrator);
             UpdateStatus();
@@ -198,7 +200,14 @@ namespace Spacetide.UI
             }
             else if (!string.IsNullOrEmpty(scan))
             {
-                StartScan(scan);
+                if (Opening == null) StartScan(scan);
+                else
+                {
+                    var opening = Opening;
+                    Opening = null;
+                    opening.FirstLayout ??= opening.Scan.Status == TaskStatus.RanToCompletion
+                        ? ShowFinishedScan(opening) : StartScanAsync(scan, opening: opening);
+                }
                 if (ViewHost.Content == null && !IsClosed) ShowView("home");
             }
             else if (!Settings.Disabled && Settings.Current.ReopenLastScan)

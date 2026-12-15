@@ -421,7 +421,53 @@ namespace Spacetide.UI
             if (view == "explore" && ViewHost.Content is ExploreView explore) explore.ExpandCurrentFolder();
         }
 
-        async Task StartScanAsync(string path, ScanMethod method = ScanMethod.Auto, string restoreFolder = null, string restoreSelection = null, bool forceFull = false, string resultView = null, string fullScanReason = null, LiveScan switching = null, bool sharedFolder = false)
+        // A single explicit path is known after the settings, permissions and instance checks.
+        // Start its normal foreground job while WPF loads the theme and constructs the window.
+        // Sets wait for the window so their per-location history hooks are attached first.
+        internal sealed class OpeningScan
+        {
+            internal readonly ScanOptions Options;
+            internal readonly ScanProgress Progress;
+            internal readonly CancellationTokenSource Stop = new CancellationTokenSource();
+            internal readonly Task<FileTree> Scan;
+            internal Task FirstLayout;
+            internal readonly System.Diagnostics.Stopwatch Clock = System.Diagnostics.Stopwatch.StartNew();
+
+            internal OpeningScan(string path)
+            {
+                ScanEngine.DeferTidyUp = true;
+                Options = Settings.Current.ScanOptionsFor(path);
+                Options.UseSavedDriveIndex = Settings.Current.ReopenLastScan;
+                Progress = new ScanProgress { Live = new LiveScan(path), Pause = new WorkPause() };
+                Scan = Task.Run(() => ScanEngine.Scan(Options, Progress, Stop.Token));
+            }
+        }
+
+        internal OpeningScan Opening;
+
+        // A small folder may already be complete before Loaded. Show its tree once, with
+        // no temporary scan shell, progress timer or redundant directory enumeration.
+        internal async Task ShowFinishedScan(OpeningScan opening)
+        {
+            var tree = await opening.Scan;
+            opening.Stop.Dispose();
+            opening.Progress.Live.Clear();
+            // Release cold enumeration and startup pages before laying out the chart.
+            tree.TrimWorkingSet();
+            TrimWorkingSet();
+            QueueScanHistory(tree);
+            AppState.I.SetTree(tree);
+            ShowScanLocation("explore", tree, opening.Options.Path);
+            string reason = opening.Options.Method == ScanMethod.Enumerate ? "Fast scan is switched off" : null;
+            Toast($"Scanned {tree.Files[tree.Root]:N0} files in {Format.Duration(tree.Elapsed)}" +
+                ScanKindNote(tree, reason) + MissingNote(tree));
+            await Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle);
+            if (IsClosed || !ReferenceEquals(AppState.I.Tree, tree)) return;
+            RememberScan(tree);
+            await TidyAfterSave(false);
+        }
+
+        async Task StartScanAsync(string path, ScanMethod method = ScanMethod.Auto, string restoreFolder = null, string restoreSelection = null, bool forceFull = false, string resultView = null, string fullScanReason = null, LiveScan switching = null, bool sharedFolder = false, OpeningScan opening = null)
         {
             if (AppState.I.IsScanning && !_oneAtATime)
             {
@@ -438,12 +484,15 @@ namespace Spacetide.UI
             if (!await turn.Ready || IsClosed) return;
             bool openResults = !HoldingResults && (!queued || (_current == requestedFrom && _locationRequest == locationRequest));
             ScanError.Visibility = Visibility.Collapsed;
-            var clock = System.Diagnostics.Stopwatch.StartNew();
+            var clock = opening?.Clock ?? System.Diagnostics.Stopwatch.StartNew();
             BackgroundTasks.YieldToUser();   // and so does a check of another scan running without the window
-            var opts = Settings.Current.ScanOptionsFor(path, method == ScanMethod.Auto ? (ScanMethod?)null : method);
-            opts.UseSavedDriveIndex = !forceFull && method == ScanMethod.Auto && Settings.Current.ReopenLastScan;
-            opts.LimitToFolder = resultView == "changes" || resultView == "clean" || (resultView == "explore" && restoreFolder != null) ||
-                (restoreFolder != null && string.Equals(AppState.I.Tree?.RootPath, path, StringComparison.OrdinalIgnoreCase));
+            var opts = opening?.Options ?? Settings.Current.ScanOptionsFor(path, method == ScanMethod.Auto ? (ScanMethod?)null : method);
+            if (opening == null)
+            {
+                opts.UseSavedDriveIndex = !forceFull && method == ScanMethod.Auto && Settings.Current.ReopenLastScan;
+                opts.LimitToFolder = resultView == "changes" || resultView == "clean" || (resultView == "explore" && restoreFolder != null) ||
+                    (restoreFolder != null && string.Equals(AppState.I.Tree?.RootPath, path, StringComparison.OrdinalIgnoreCase));
+            }
             FileTree previous = null;
             if (!forceFull && method == ScanMethod.Auto)
             {
@@ -473,7 +522,7 @@ namespace Spacetide.UI
             _checkCancel = null;
             AppState.I.IsScanning = true;
             var finished = _foregroundFinished = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
-            _scanCts = new CancellationTokenSource();
+            _scanCts = opening?.Stop ?? new CancellationTokenSource();
             var displayed = AppState.I.Tree;
             var original = displayed?.LiveSession == null ? displayed : _beforeSwitch;
             string originalScope = original == displayed ? original?.GetPath(AppState.I.ExploreRoot) : _beforeSwitchScope;
@@ -483,7 +532,7 @@ namespace Spacetide.UI
             string originalSelection = original == displayed ? original?.GetPath(AppState.I.Selected) : originalFolder;
             int originalVersion = original?.Version ?? 0;
             string originalPage = _current;
-            _progress = new ScanProgress { Live = switching ?? CreateLiveScan(path), Pause = new WorkPause() };
+            _progress = opening?.Progress ?? new ScanProgress { Live = switching ?? CreateLiveScan(path), Pause = new WorkPause() };
             // Reuse results for previously indexed drives while a wider scope is filling in.
             foreach (var part in _progress.Live.Parts)
                 foreach (var indexed in AppState.I.Trees.Values.OrderByDescending(t => t.ScannedAt))
@@ -532,8 +581,8 @@ namespace Spacetide.UI
                 _browseLive = openResults;
                 progress.Live.FolderRequested = folder => _ = RequestLiveFolder(folder);
                 string start = restoreFolder ?? progress.Live.Target;
-                var firstListing = same || !openResults ? Task.CompletedTask : RequestLiveFolder(start);
-                var scanning = Task.Run(() => ScanEngine.Scan(opts, progress, token));
+                var firstListing = same || !openResults || opening?.Scan.IsCompleted == true ? Task.CompletedTask : RequestLiveFolder(start);
+                var scanning = opening?.Scan ?? Task.Run(() => ScanEngine.Scan(opts, progress, token));
                 bool restoreWhenListed = restoreFolder != null && _liveTree.FindByPath(restoreFolder) < 0;
                 if (openResults)
                 {
@@ -649,7 +698,8 @@ namespace Spacetide.UI
             {
                 RememberScan(done);
                 if (done.IsSet) Settings.Current.RememberSet(done.Target);   // its card on Overview, to scan it again
-                TidyUpLater();
+                if (opening == null) TidyUpLater();
+                else await TidyAfterSave(false);
             }
         }
 
@@ -712,18 +762,23 @@ namespace Spacetide.UI
         /// </summary>
         internal void TidyUpLater(FileTree history = null)
         {
-            _compactPending = true;
             if (history != null) QueueScanHistory(history);
+            _ = TidyAfterSave(true);
+        }
+
+        Task TidyAfterSave(bool debounce)
+        {
+            _compactPending = true;
             int seq = Interlocked.Increment(ref _tidySeq);
             var saving = _saving;
             Task historyWrites;
             lock (_historyLock) historyWrites = _historyWrites;
             var trees = SnapshotTrees();
-            Task.Run(async () =>
+            return Task.Run(async () =>
             {
                 try { if (saving != null) await saving; } catch { }
                 try { if (historyWrites != null) await historyWrites; } catch { }
-                await Task.Delay(500);
+                if (debounce) await Task.Delay(500);
                 if (seq != Volatile.Read(ref _tidySeq) || AppState.I.IsScanning) return;
                 _compactPending = false;
                 TrimAndCollect(trees);

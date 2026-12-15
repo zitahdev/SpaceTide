@@ -325,6 +325,12 @@ namespace Spacetide.Core
             string rankedWord = ranked && q.Words.Length == 1 && q.Patterns.Length == 0 && (q.Whole == q.Words[0] || q.Whole.Length == 0)
                 ? q.Words[0] : null;
             var previousNames = PreviousRegexNames(t, nameText, regexRanks, compile);
+            // A single literal suffix needs only the last characters. Test it directly
+            // before entering the general wildcard matcher or doing relevance work.
+            string suffix = q.Words.Length == 0 && q.Patterns.Length == 1 && extra == null &&
+                q.Patterns[0].Length > 1 && q.Patterns[0][0] == '*' &&
+                q.Patterns[0].IndexOf('*', 1) < 0 && q.Patterns[0].IndexOf('?') < 0
+                ? q.Patterns[0].Substring(1) : null;
             bool isRegex = q.Regex != null;
             bool eagerRegex = isRegex && fastRegex == null && repeated == null;
             var workers = new ConcurrentBag<SearchWorker>();
@@ -405,6 +411,15 @@ namespace Spacetide.Core
                     }
 
                     int start = nameStart[node], length = nameLen[node];
+                    if (suffix != null && start >= 0 && (length == 0 || names[start] != '*'))
+                    {
+                        if (length < suffix.Length) continue;
+                        int pos = start + length;
+                        int k = suffix.Length;
+                        while (k > 0 && Rename.NameComparer.Fold(names[pos - 1]) == suffix[k - 1]) { pos--; k--; }
+                        if (k == 0) worker.Add(ranked ? node | (3 << RankShift) : node);
+                        continue;
+                    }
                     entry.Node = node;
                     int found = start >= 0 ? NameRank(names, start, length, query, extra, ref entry, rankedWord, ranked)
                         : NameRank(wide, ~start, length, query, extra, ref entry, rankedWord, ranked);

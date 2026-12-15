@@ -105,6 +105,8 @@ namespace Spacetide.Core.Scanning
             return result.IsCompleted;
         }
 
+        int _releasedRecords;
+
         void ParseChunk(Worker w, Chunk c, byte* buf, bool queried = false)
         {
 #if TESTS
@@ -170,6 +172,20 @@ namespace Spacetide.Core.Scanning
                 }
             }
             CommitNames(w, first, count);
+            // Retire complete spans rather than four system calls per small queued read.
+            if (_b.Modified.Mapped)
+            {
+                // Some ranges are entirely unused. Advance by record position even across gaps.
+                int from = Volatile.Read(ref _releasedRecords);
+                int to = (first - (1 << 15)) & ~((1 << 14) - 1);
+                if (to > from && Interlocked.CompareExchange(ref _releasedRecords, to, from) == from)
+                {
+                    _b.Modified.ReleasePages(from, to - from);
+                    _b.Size.ReleasePages(from, to - from);
+                    _b.Alloc.ReleasePages(from, to - from);
+                    _b.NameStart.ReleasePages(from, to - from);
+                }
+            }
             _p.Records?.Publish(first, count);
 #if TESTS
             _p.Live?.ChunkPublishedForTest?.Invoke();
@@ -191,6 +207,9 @@ namespace Spacetide.Core.Scanning
                 try
                 {
                     _b.CopyNamesFrom(w.NameBuf, 0, start, w.NameLen);
+                    const int mask = (1 << 18) - 1;
+                    int from = start & ~mask, end = (start + w.NameLen) & ~mask;
+                    if (end > from) _b.Names.ReleasePages(from, end - from);
                     if (w.WideLen > 0) _b.CopyWideFrom(w.WideBuf, 0, wide, w.WideLen);
                 }
                 finally { _b.EndWrite(); }

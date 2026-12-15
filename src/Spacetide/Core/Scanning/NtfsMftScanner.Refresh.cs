@@ -208,6 +208,9 @@ namespace Spacetide.Core.Scanning
                             dirAlloc.SetParallel(i, alloc[r]);
                             dTime[i++] = time[r];
                         }
+                        sizeBuf.ReleasePages(start, end - start);
+                        allocBuf.ReleasePages(start, end - start);
+                        timeBuf.ReleasePages(start, end - start);
                     });
                     dirSize.TrimOverflow();
                     dirAlloc.TrimOverflow();

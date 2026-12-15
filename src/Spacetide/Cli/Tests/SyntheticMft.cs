@@ -771,6 +771,13 @@ namespace Spacetide.Cli
                 if (!ok) failures++;
             }
 
+            var map = NtfsMftScanner.ReadTestBitmap(1, 0);
+            Ok(map != null && map.Length == 1024 && map[0] == 3 && map[512] == 5,
+                "separate allocation map extents are read in logical order");
+            Ok(NtfsMftScanner.ReadTestBitmap(0) == null && NtfsMftScanner.ReadTestBitmap(1) == null &&
+                NtfsMftScanner.ReadTestBitmap(0, 0) == null && NtfsMftScanner.ReadTestBitmap(0, 2) == null,
+                "gapped, overlapping or incomplete allocation maps never hide records");
+
             var pool = new TreeBuilder(16, 4096, false);
             int estimates = 0;
             pool.EstimateNameCapacity = needed => { estimates++; return needed / 2; };

@@ -242,7 +242,7 @@ namespace Spacetide.Core
                 _bytes.Add(bytes);
             }
 
-            public void WriteAll(Stream s, SavedIndex old)
+            public void WriteAll(Stream s, SavedIndex old, FileTree mapped = null)
             {
                 // flatten to blocks
                 var blockArray = new List<int>();
@@ -334,7 +334,10 @@ namespace Spacetide.Core
                     for (int k = 0; k < blocks; k++, block++)
                     {
                         if (block >= waveEnd)
+                        {
+                            if (block != 0) mapped?.TrimWorkingSet();
                             CompressWave(block, Math.Min(n, block + waveSize));
+                        }
                         var entry = Index.Arrays[a][k];
                         var payload = packed[block - waveStart];
                         if (payload != null)
@@ -539,8 +542,11 @@ namespace Spacetide.Core
                 for (int i = 0; i < links; i++) { extraStart[i] = lp[i].Start; extraLen[i] = lp[i].Len; }
                 for (int i = 0; i < exchanged; i++) { extraStart[links + i] = ep[i].Start; extraLen[links + i] = ep[i].Len; }
             }
+            bool mapped = t.Count >= 2_000_000 && t.Parent.Owner != t._arena && t.Parent.Owner?.FileBacked == true;
+            if (mapped) t.TrimWorkingSet();
             using (var shared = ShareNames(t.Names, t.WideNames, t.NameStart, t.NameLen, n, extraStart, extraLen))
             {
+                if (mapped) t.TrimWorkingSet();
                 int names = shared.Names.Length, wide = shared.Wide.Length;
                 string magic = Magic;
                 char[] twoBytes = null;
@@ -682,7 +688,7 @@ namespace Spacetide.Core
                                 set.Add(t.FileId.Seq, 2L * n);
                             }
                             var old = _previous;
-                            set.WriteAll(fs, old != null && string.Equals(t.Target, old.Target, StringComparison.OrdinalIgnoreCase) ? old : null);
+                            set.WriteAll(fs, old != null && string.Equals(t.Target, old.Target, StringComparison.OrdinalIgnoreCase) ? old : null, mapped ? t : null);
                             freshlyWritten = set.Index;
                         }
                     }

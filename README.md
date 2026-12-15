@@ -8,12 +8,14 @@
 
 [**50,000 files scanned and exported to CSV in 149 ms vs. 394.5 ms for WizTree**](docs/benchmarks.md#scan-and-export) · Median of eight runs without elevation. Results vary by system and workload.
 
-SpaceTide is a fast, offline disk explorer for Windows. Browse the same drive in **14 linked views**,
-search as you type, compare scans over time and copy files with read-back verification.
+Explore a drive in **14 linked views**. Search as you type, track what grew, find duplicates,
+rename batches with undo and copy with read-back verification, all in one offline Windows app.
+
+[**New in 1.3.3**](docs/how-it-works.md#faster-scans-and-lower-memory-in-133) · Faster NTFS scans, lower peak memory, quicker wildcard searches and faster rename previews.
 
 [**20,000 small files copied and verified in 1.12 s**](#copy-speed) · [**20,000 files renamed in 1.52 s**](#desktop-benchmarks) · [**Under 90 MiB of private memory browsing a saved scan of 3 million entries**](docs/how-it-works.md#memory-while-browsing-a-large-scan)
 
-[**Official website**](https://www.spacetide.app) · [**Get the app**](https://www.spacetide.app/#get) · [**What’s new in 1.3.2**](https://github.com/zitahdev/SpaceTide/releases/tag/v1.3.2) · [**Build from source**](#build-it-yourself) · [**User guide**](docs/user-guide.md)
+[**Official website**](https://www.spacetide.app) · [**Get the app**](https://www.spacetide.app/#get) · [**What’s new in 1.3.3**](https://github.com/zitahdev/SpaceTide/releases/tag/v1.3.3) · [**Build from source**](#build-it-yourself) · [**User guide**](docs/user-guide.md)
 
 ![Windows 7 SP1 to 11](https://img.shields.io/badge/Windows-7%20SP1%20to%2011-0078D4)
 [![License: FSL-1.1-MIT](https://img.shields.io/badge/license-FSL--1.1--MIT-green)](LICENSE.md)

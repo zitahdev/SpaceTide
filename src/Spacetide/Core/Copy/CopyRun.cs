@@ -285,7 +285,14 @@ namespace Spacetide.Core.Copy
             else if (slowSource) { workers = 4; large = 1; }
             else if (removable) { workers = 2; large = 1; }
             else if (network) { workers = 8; large = 2; }
-            else { workers = Math.Max(4, Math.Min(cores, 16)); large = 2; }
+            else
+            {
+                // Verified copies wait on a second read. Keep the NVMe queue busy on
+                // many-core PCs without increasing concurrency on slower destinations.
+                int limit = _verify && target.BusType == "NVMe" && target.SeekPenalty == false ? 24 : 16;
+                workers = Math.Max(4, Math.Min(cores, limit));
+                large = 2;
+            }
             if (_o.Threads > 0) workers = Math.Min(_o.Threads, 64);
             if (_o.LargeAtOnce >= 0) large = Math.Min(_o.LargeAtOnce, 8);
             if (_plan.Files < workers * 4) workers = (int)Math.Max(1, Math.Min(workers, _plan.Files));

@@ -435,6 +435,12 @@ namespace Spacetide.UI
             }
             // one save at a time, in the order they were asked for
             var before = _saving;
+            // On large drives, finish the history walk before the cache builds its name table.
+            // This also leaves the history writer's buffers free for the saved scan.
+            if (tree.Count >= 2_000_000)
+            {
+                lock (_historyLock) before = before == null ? _historyWrites : Task.WhenAll(before, _historyWrites);
+            }
             _saving = Task.Run(() =>
             {
                 try

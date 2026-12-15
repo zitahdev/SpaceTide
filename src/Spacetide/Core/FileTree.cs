@@ -153,6 +153,11 @@ namespace Spacetide.Core
         {
             _fullIndex?.TrimWorkingSet();
             _arena?.TrimWorkingSet();
+            if (Parent?.Owner != _arena) Parent?.Owner?.TrimWorkingSet();
+            if (Modified?.Owner != _arena) Modified?.Owner?.TrimWorkingSet();
+            if (NameStart?.Owner != _arena) NameStart?.Owner?.TrimWorkingSet();
+            if (Names?.Owner != _arena) Names?.Owner?.TrimWorkingSet();
+            if (WideNames?.Owner != _arena) WideNames?.Owner?.TrimWorkingSet();
             var recentOwner = _dirRecent?.LoBuf?.Owner;
             if (recentOwner != null && recentOwner != _arena) recentOwner.TrimWorkingSet();
             if (_fullIndex == null) Mft?.TrimWorkingSet();
@@ -257,9 +262,10 @@ namespace Spacetide.Core
                 b.Parent[root] = -1;
                 long tValidate = sw.ElapsedMilliseconds;
 
-                // Live previews already have private buffers that no scanner can change. Keep their
-                // unchanged columns in place. Completed scans still pack everything into one mapping.
-                bool move = !preferFileBacked && n >= 100_000;
+                // Transfer unchanged columns from private previews or mapped MFT builders.
+                // Keep ordinary growable scratch allocations out of long-lived trees.
+                bool move = (!preferFileBacked && n >= 100_000) ||
+                    (b.Parent.Mapped && b.NameStart.Mapped && b.Modified.Mapped && b.Names.Mapped);
                 int count = n, namesLength = b.NamesLength, wideLength = b.WideLength;
                 int numChunks = (count + 63) >> 6;
                 int juncWords = hasJunction != 0 ? ((count + 31) >> 5) : 0;
@@ -338,8 +344,8 @@ namespace Spacetide.Core
                     if (move)
                     {
                         Parallel.Invoke(
-                            () => size = CompactLongs.From(rawSize.Ptr, count, sizeLo),
-                            () => alloc = CompactLongs.From(rawAlloc.Ptr, count, allocLo),
+                            () => size = CompactLongs.From(rawSize.Ptr, count, sizeLo, rawSize),
+                            () => alloc = CompactLongs.From(rawAlloc.Ptr, count, allocLo, rawAlloc),
                             () => nameLen = CompactLengths.From(rawNameLen.Ptr, count, nameLenLo),
                             () => { if (rawFileId != null) fileId = CompactFileIds.From(rawFileId.Ptr, count, fileIdLo, fileIdSeq); });
                     }
@@ -485,6 +491,7 @@ namespace Spacetide.Core
                 ChildList = childList, ChildListLength = total,
             };
             t.AttachDirMaps(dirIndex, dirFiles, dirDirs, dirChildStart, dirChildCount, dirRecent);
+            if (parent.Owner != arena) parent.Owner?.TrimWorkingSet();
             long tChildren = sw.ElapsedMilliseconds;
 
             // 3. Directory-only BFS order from the root (leaves have no children and never need bottom-up aggregation),
@@ -721,6 +728,7 @@ namespace Spacetide.Core
             t.RecentCutoff = cutoff;
             t.Version++;
             long tTotals = sw.ElapsedMilliseconds;
+            if (mod.Owner != arena) mod.Owner?.TrimWorkingSet();
             t.SortChildren(metric);
             string indexTime = overlap ? $"trim and children {tChildren - tValidate} ms" :
                 $"trim {tTrim - tValidate} ms, children {tChildren - tTrim} ms";

@@ -3587,6 +3587,52 @@ Both peaks fell. At eight seconds the working set increased by 6.5 MiB on the dr
 the folder. Private commit at that point increased by 11.4 MiB on the drive and fell by 9.2 MiB on
 the folder.
 
+### Faster scans and lower memory in 1.3.3
+
+The NTFS allocation map for the file table can live in several records. SpaceTide reads the
+pieces in logical order, checks their ownership, bounds and continuity and falls back to the
+full table if the map is incomplete. On the test system drive, that reduced index reads from
+8.96 to 5.87 GiB. The drive still held about five million files.
+
+For a large table on an SSD, the builder keeps several columns in temporary file mappings.
+The final tree takes ownership of unchanged columns. As readers, the refresh index and the
+cache writer finish each range they let Windows reclaim its pages. The names table skips
+empty slots and gives them the same zero offset. On a large scan, history finishes before
+the cache builds its name table. These changes reduce private allocations and avoid keeping
+two copies of large columns resident. Mapped pages can remain in the Windows file cache.
+
+A single path opened from Explorer can start scanning while WPF builds the window. A folder
+that finishes in that interval goes straight to its final tree. SpaceTide releases cold pages
+between enumeration and rendering, restores graphics acceleration on input or after startup,
+and reclaims idle compiler memory after the final warm-up slice. A working set can grow again
+as the user browses. Returning pages to Windows does not free an equal amount of private commit.
+
+On 15 December 2026 we alternated the 1.3.2 and 1.3.3 developer builds on Windows 11 Pro,
+a Ryzen 9 9950X3D and two NTFS SSDs. The drive test used a Crucial T705 with administrator
+rights, a new data directory per launch and `--scan-test`. The developer hook times the
+scan and paint within the app. See [desktop scan times](benchmarks.md#desktop-scan-times)
+for separate measurements of the signed products from process launch.
+
+| Median of three runs per build | 1.3.2 | 1.3.3 |
+| --- | ---: | ---: |
+| Drive scan engine | 1,509 ms | 1,122 ms |
+| Drive results painted | 1,648 ms | 1,266 ms |
+| Peak working set | 1,076.5 MiB | 394.5 MiB |
+| Peak private commit | 724.9 MiB | 262.9 MiB |
+| Saved 250,000-file folder ready | 376 ms | 362 ms |
+| Search for `*.mp4` in 3 million names | 2.2 ms | 1.7 ms |
+| Plan 500,000 conflicting names | 125.7 ms | 71.5 ms |
+| Copy and verify 6,000 files | 14,539 files/s | 14,897 files/s |
+
+The folder and file tools used a Samsung 990 PRO. The search times are the medians of three
+best-of-five tests, each finding 67,617 files. A literal wildcard suffix can compare from the
+end of a one-byte name. Other patterns keep the general matcher. Rename creates a numbered
+name in one string and avoids copying an extension already in the requested case. The planning
+test uses 50 folders and measures conflict resolution before any disk changes. The copy test
+used 60 folders of 4 KiB files, warm source data, read-back verification and an independent
+check of every output. On many-core PCs verified copies to NVMe can keep up to 24 files in
+flight instead of 16. The copy difference is small and the runs overlap.
+
 ### Compiling ahead while idle
 
 A page, chart or tool used for the first time waited while .NET compiled its code, about half of what its first

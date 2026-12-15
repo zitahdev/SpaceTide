@@ -156,6 +156,8 @@ namespace Spacetide
             string scan = transfer || trayStart ? null : UI.MainWindow.ScanArgument(e.Args);
             bool directScan = !Unattended && !string.IsNullOrEmpty(scan) && !Has("--recover-locations");
             if (directScan) UI.WarmUp.PrepareScan();
+            var opening = directScan && !diagnostic && !Core.ScanSet.IsSet(scan)
+                ? new UI.MainWindow.OpeningScan(scan) : null;
 
             // Start loading the saved scan on a background thread now so disk I/O and decompression overlap with
             // theme loading, window creation and the first frame instead of waiting until MainWindow.Loaded fires.
@@ -232,13 +234,38 @@ namespace Spacetide
                 // first layout is idle, return to WPF's usual acceleration for browsing and animation.
                 var rendering = System.Windows.Media.RenderOptions.ProcessRenderMode;
                 if (directScan) System.Windows.Media.RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
-                var window = new UI.MainWindow(e.Args, scan);
+                var window = new UI.MainWindow(e.Args, scan) { Opening = opening };
                 MainWindow = window;
                 ShutdownMode = ShutdownMode.OnMainWindowClose;
+                if (opening?.Scan.Status == TaskStatus.RanToCompletion)
+                    opening.FirstLayout = window.ShowFinishedScan(opening);
                 window.Show();
                 if (directScan)
-                    Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle,
-                        new Action(() => System.Windows.Media.RenderOptions.ProcessRenderMode = rendering));
+                {
+                    // Do not hold both the scanner's temporary buffers and the hardware
+                    // renderer's surfaces during startup. Interaction always takes priority.
+                    void Restore(object sender, EventArgs args)
+                    {
+                        window.PreviewMouseDown -= Restore;
+                        window.PreviewKeyDown -= Restore;
+                        window.PreviewMouseWheel -= Restore;
+                        window.Closed -= Restore;
+                        System.Windows.Media.RenderOptions.ProcessRenderMode = rendering;
+                    }
+                    window.PreviewMouseDown += Restore;
+                    window.PreviewKeyDown += Restore;
+                    window.PreviewMouseWheel += Restore;
+                    window.Closed += Restore;
+                    Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(async () =>
+                    {
+                        try
+                        {
+                            if (opening?.FirstLayout is Task layout && await Task.WhenAny(layout, Task.Delay(3000)) == layout)
+                                await layout;
+                        }
+                        finally { Restore(null, EventArgs.Empty); }
+                    }));
+                }
             }
             UI.BackgroundTasks.Apply();   // the icon, the scheduled checks and the start with Windows, as the settings say
             _instance?.Listen();

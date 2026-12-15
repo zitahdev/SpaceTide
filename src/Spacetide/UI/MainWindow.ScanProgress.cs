@@ -224,6 +224,13 @@ namespace Spacetide.UI
                 scan.ApplyEdits(tree);
                 _liveTree = tree;
                 state.SetTree(tree, folder, selection);
+                // A freshly listed folder is already a live preview. Give the MFT reader
+                // one normal publication interval before copying its partially built index.
+                if (focus != null && scan.Parts.Length == 1 && scan.Parts[0].Progress?.Records != null)
+                {
+                    _publishedReady = 0;
+                    _publishedEntries = 0;
+                }
                 if (old != null && old != tree && old.LiveSession == scan) old.TrimWorkingSet();
                 ActivateLivePage();
                 UpdateStatus();

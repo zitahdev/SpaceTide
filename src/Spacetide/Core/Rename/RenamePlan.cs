@@ -75,6 +75,32 @@ namespace Spacetide.Core.Rename
         /// fast as 32, and 2 half as fast.</summary>
         static readonly int Threads = Math.Min(8, Environment.ProcessorCount);
 
+        // Build only the final string, even if thousands of files need the same suffix.
+        // The original name has already passed BadName (at most 255 characters).
+        static unsafe string NumberedName(string name, int dot, int number)
+        {
+            char* text = stackalloc char[name.Length + 13];
+            int end = dot;
+            text[end++] = ' ';
+            text[end++] = '(';
+            int start = end;
+            do
+            {
+                text[end++] = (char)('0' + number % 10);
+                number /= 10;
+            } while (number != 0);
+            for (int lo = start, hi = end - 1; lo < hi; lo++, hi--)
+            {
+                char c = text[lo];
+                text[lo] = text[hi];
+                text[hi] = c;
+            }
+            text[end++] = ')';
+            for (int i = 0; i < dot; i++) text[i] = name[i];
+            for (int i = dot; i < name.Length; i++) text[end++] = name[i];
+            return new string(text, 0, end);
+        }
+
 #if TESTS
         /// <summary>The developer copy's benchmark: where the time of the last plan went.</summary>
         internal static string LastPhases = "";
@@ -338,14 +364,14 @@ namespace Spacetide.Core.Rename
                 }
                 if (clash == ClashMode.AddNumber)
                 {
-                    string stem = want.Name, ext = "";
-                    if (!List.IsDirectory(i)) Organizer.Split(want.Name, out stem, out ext);
+                    int dot = List.IsDirectory(i) ? -1 : want.Name.LastIndexOf('.');
+                    if (dot <= 0) dot = want.Name.Length;
                     // a thousand files given one name each go on from the number of the one before, not from (2) again
                     if (!(lastNumber ??= new Dictionary<NameKey, int>(NameKeys.Instance)).TryGetValue(want, out int from)) from = 1;
                     for (int k = from + 1; k - from < 1000000; k++)
                     {
                         // never a name another file is about to leave: a numbered name does not wait for anything
-                        var numbered = new NameKey(stem + " (" + k + ")" + ext);
+                        var numbered = new NameKey(NumberedName(want.Name, dot, k));
                         if (Stays(numbered) || claimed.ContainsKey(numbered) || leaving.ContainsKey(numbered)) continue;
                         if (Organizer.BadName(numbered.Name) != null) break;
                         NewName[i] = numbered.Name;

@@ -263,7 +263,15 @@ namespace Spacetide.Core.Scanning
                     }
                 }
             }
-            _b = new TreeBuilder(nodes, sampleNames ? 4 << 20 : nameChars, trackFileIds: false);
+            bool mapColumns = _image == null && _records >= 2_000_000 && vol.SeekPenalty == false;
+            if (mapColumns)
+            {
+                // Include room for aliases before mapping. An unusually high link count can
+                // still grow the columns through ReserveNodesExact after the readers finish.
+                nodes = Math.Max(nodes, _records + Math.Min(_records / 16, int.MaxValue - 1024 - _records));
+                sampleNames = false;
+            }
+            _b = new TreeBuilder(nodes, sampleNames ? 4 << 20 : nameChars, trackFileIds: false, mapColumns: mapColumns);
             try
             {
                 if (sampleNames)
@@ -358,13 +366,25 @@ namespace Spacetide.Core.Scanning
                 // having drifted apart already when the gap was measured.
                 if (keepState && _readErrors == 0 && (history != null || _image != null)) state = Capture(links);
                 tState = sw.ElapsedMilliseconds - tState;
+                if (mapColumns)
+                {
+                    state?.TrimWorkingSet();
+                    _b.Parent.ReleasePages();
+                }
                 int linkNames = ResolveLinks(links, state);
                 long tNames = sw.ElapsedMilliseconds - tLayout - tRead;
                 int inUse = CheckNamesAndParents(vol.Root, state);
                 long tLink = sw.ElapsedMilliseconds - tLayout - tRead;
                 Hint(vol.Root, _b.Count + 1, _b.NamesLength);
 
+                if (mapColumns)
+                {
+                    _b.Modified.ReleasePages();
+                    _b.Names.ReleasePages();
+                    _b.NameStart.ReleasePages();
+                }
                 var tree = BuildTree(vol.Root, metric, recentDays);
+                if (mapColumns) tree.TrimWorkingSet();
 
                 sw.Stop();
                 long tBuild = sw.ElapsedMilliseconds - tLayout - tRead - tLink;

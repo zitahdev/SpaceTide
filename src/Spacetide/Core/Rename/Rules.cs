@@ -502,10 +502,16 @@ namespace Spacetide.Core.Rename
                         else
                         {
                             // (most are in the case asked for already: no new string then)
-                            string now = ext ?? (dot < name.Length ? name.Substring(dot) : "");
-                            bool same = true;
-                            foreach (char c in now) same &= (r.Case == CaseMode.Upper ? char.ToUpperInvariant(c) : char.ToLowerInvariant(c)) == c;
-                            if (!same) ext = r.Case == CaseMode.Upper ? now.ToUpperInvariant() : now.ToLowerInvariant();
+                            string current = ext ?? name;
+                            bool upper = r.Case == CaseMode.Upper;
+                            for (int i = ext == null ? dot : 0; i < current.Length; i++)
+                            {
+                                char c = current[i];
+                                if ((upper ? char.ToUpperInvariant(c) : char.ToLowerInvariant(c)) == c) continue;
+                                string now = ext ?? name.Substring(dot);
+                                ext = upper ? now.ToUpperInvariant() : now.ToLowerInvariant();
+                                break;
+                            }
                         }
                         break;
                     case RuleKind.Tidy:

@@ -139,27 +139,76 @@ namespace Spacetide.Core.Scanning
                 if (*(uint*)buf != FILE_SIGNATURE) throw new ScanException("MFT record 0 has no FILE signature.");
 
                 _mftExtents = new List<Extent>();
-                byte* bitmapAttr = null;
+                var bitmap = new BitmapParts();
                 byte* attrList = null;
                 ForEachAttribute(buf, (a, type) =>
                 {
                     if (type == AT_DATA && a[9] == 0 && a[8] != 0 && *(long*)(a + 0x10) == 0) _mftExtents.AddRange(DecodeRuns(a, 0));
-                    else if (type == AT_BITMAP && a[9] == 0) bitmapAttr = a;
+                    else if (type == AT_BITMAP && a[9] == 0) bitmap.Add(a);
                     else if (type == AT_ATTRIBUTE_LIST) attrList = a;
                 });
                 if (_mftExtents.Count == 0) throw new ScanException("Could not locate the $MFT data runs.");
 
                 // A very fragmented $MFT keeps further run lists in extension records listed by $ATTRIBUTE_LIST.
-                if (attrList != null) ReadMftAttributeList(h, attrList, ref bitmapAttr);
+                if (attrList != null) ReadMftAttributeList(h, attrList, bitmap, *(ushort*)(buf + 0x10));
                 _mftExtents.Sort((x, y) => x.Vcn.CompareTo(y.Vcn));
 
-                if (bitmapAttr != null) _bitmap = ReadAttributeValue(h, bitmapAttr);
-                if (_bitmap != null && _bitmap.Length * 8L < _records) _records = _bitmap.Length * 8;
+                _bitmap = bitmap.Read(this, h, vd.TotalClusters);
             }
             finally { AlignedFree(mem); }
         }
 
-        void ReadMftAttributeList(SafeFileHandle h, byte* attrList, ref byte* bitmapAttr)
+        // NTFS can put separate stretches of $MFT::$BITMAP in several extension records.
+        // Decode each while its record is pinned. Never skip a record based on a partial map.
+        sealed class BitmapParts
+        {
+            readonly List<Extent> _runs = new List<Extent>();
+            long _size;
+            byte[] _resident;
+            bool _invalid;
+
+            internal void Add(byte* a)
+            {
+                uint length = *(uint*)(a + 4);
+                if (a[8] == 0 && length >= 24 && _resident == null)
+                {
+                    uint size = *(uint*)(a + 16);
+                    int offset = *(ushort*)(a + 20);
+                    if (offset < 24 || (long)offset + size > length) { _invalid = true; return; }
+                    _resident = new byte[size];
+                    Marshal.Copy((IntPtr)(a + offset), _resident, 0, (int)size);
+                    return;
+                }
+                if (length < 64 || a[8] != 1 || *(ushort*)(a + 32) < 64) { _invalid = true; return; }
+                long low = *(long*)(a + 0x10);
+                if (low == 0) _size = *(long*)(a + 0x30);
+                int before = _runs.Count;
+                DecodeRuns(a, low, _runs);
+                if (before == _runs.Count) { _invalid = true; return; }
+                var last = _runs[_runs.Count - 1];
+                if (last.Vcn + last.Clusters - 1 != *(long*)(a + 0x18)) _invalid = true;
+            }
+
+            internal byte[] Read(NtfsMftScanner scanner, SafeFileHandle h, long clusters)
+            {
+                if (_invalid || clusters <= 0 || clusters > long.MaxValue / scanner._clusterSize) return null;
+                long required = (scanner._records + 7L) / 8;
+                if (_resident != null) return _runs.Count == 0 && _resident.Length >= required ? _resident : null;
+                if (_size < required || _size > (512L << 20)) return null;
+                _runs.Sort((x, y) => x.Vcn.CompareTo(y.Vcn));
+                long next = 0;
+                foreach (var run in _runs)
+                {
+                    if (run.Vcn != next || run.Lcn < 0 || run.Clusters > clusters - run.Lcn ||
+                        run.Clusters > clusters - next) return null;
+                    next += run.Clusters;
+                }
+                if (next < RoundUp(_size, scanner._clusterSize) / scanner._clusterSize) return null;
+                return scanner.ReadRuns(h, _runs, _size);
+            }
+        }
+
+        void ReadMftAttributeList(SafeFileHandle h, byte* attrList, BitmapParts bitmap, ushort sequence)
         {
             byte[] list = ReadAttributeValue(h, attrList);
             if (list == null) return;
@@ -191,7 +240,8 @@ namespace Spacetide.Core.Scanning
                     if (!ReadStream(h, _mftExtents, clusterOfs, readLen, buf)) continue;
                     byte* recp = buf + (streamOfs - clusterOfs);
                     if (!ApplyFixups(recp)) continue;
-                    byte* bm = null;
+                    bool ownsBitmap = *(uint*)recp == FILE_SIGNATURE && (*(ushort*)(recp + 0x16) & 1) != 0 &&
+                        *(ulong*)(recp + 0x20) == (ulong)sequence << 48;
                     ForEachAttribute(recp, (a, type) =>
                     {
                         if (type == AT_DATA && a[9] == 0 && a[8] != 0)
@@ -199,16 +249,8 @@ namespace Spacetide.Core.Scanning
                             long low = *(long*)(a + 0x10);
                             if (low != 0) _mftExtents.AddRange(DecodeRuns(a, low));
                         }
-                        else if (type == AT_BITMAP && a[9] == 0) bm = a;
+                        else if (ownsBitmap && type == AT_BITMAP && a[9] == 0) bitmap.Add(a);
                     });
-                    // The bitmap attribute pointer must stay valid, so copy the attribute out if found here.
-                    if (bm != null && bitmapAttr == null)
-                    {
-                        uint alen = *(uint*)(bm + 4);
-                        IntPtr copy = Marshal.AllocHGlobal((int)alen);
-                        Buffer.MemoryCopy(bm, (void*)copy, alen, alen);
-                        bitmapAttr = (byte*)copy; // small, intentionally kept for the scan's lifetime
-                    }
                 }
             }
             finally { AlignedFree(mem); }
@@ -228,8 +270,14 @@ namespace Spacetide.Core.Scanning
             long size = *(long*)(a + 0x30);
             if (size <= 0 || size > 512L * 1024 * 1024) return null;
             var runs = DecodeRuns(a, *(long*)(a + 0x10));
+            return ReadRuns(h, runs, size);
+        }
+
+        byte[] ReadRuns(SafeFileHandle h, List<Extent> runs, long size)
+        {
             int readLen = (int)RoundUp(size, _clusterSize);
             IntPtr mem = AlignedAlloc(readLen);
+            if (mem == IntPtr.Zero) return null;
             try
             {
                 if (!ReadStream(h, runs, 0, readLen, (byte*)mem)) return null;

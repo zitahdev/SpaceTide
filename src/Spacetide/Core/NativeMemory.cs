@@ -401,6 +401,17 @@ namespace Spacetide.Core
         readonly bool _preferFileBacked;
 
         internal T* Ptr => _ptr;
+        internal bool Mapped => _fileArena != null;
+
+        internal void ReleasePages() => _fileArena?.TrimWorkingSet();
+
+        // The caller holds the builder's read lock or owns a fixed-size column. The mapping
+        // stays valid and live previews can still read every completed range.
+        internal void ReleasePages(int start, int count)
+        {
+            if (_fileArena != null && count > 0)
+                Native.VirtualUnlock((IntPtr)(_ptr + start), (UIntPtr)((ulong)count * (ulong)sizeof(T)));
+        }
         public int Capacity => _capacity;
         public int Length => _capacity;
 
@@ -548,8 +559,7 @@ namespace Spacetide.Core
             NativeArray<T>.CopyMemory(_ptr, dst, (long)count * sizeof(T));
         }
 
-        // A live preview already owns a private copy of these bytes. Hand ownership to its immutable
-        // column so disposing the builder frees only the temporary columns.
+        // Hand ownership to an immutable column. Disposing the builder frees only the temporary columns.
         internal NativeArray<T> Detach(int length)
         {
             if ((uint)length > (uint)_capacity) throw new ArgumentOutOfRangeException(nameof(length));
