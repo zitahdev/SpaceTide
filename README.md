@@ -15,7 +15,7 @@ rename batches with undo and copy with read-back verification, all in one offlin
 
 [**20,000 small files copied and verified in 0.94 s**](#copy-speed) · [**20,000 files renamed in 1.02 s**](#desktop-benchmarks) · [**Under 90 MiB of private memory browsing a saved scan of 3 million entries**](docs/how-it-works.md#memory-while-browsing-a-large-scan)
 
-[**Official website**](https://www.spacetide.app) · [**Get the app**](https://www.spacetide.app/#get) · [**What’s new in 1.4.0**](https://github.com/zitahdev/SpaceTide/releases/tag/v1.4.0) · [**Build from source**](#build-it-yourself) · [**User guide**](docs/user-guide.md)
+[**Official website**](https://www.spacetide.app) · [**Get the app**](https://www.spacetide.app/get) · [**What’s new in 1.4.0**](https://github.com/zitahdev/SpaceTide/releases/tag/v1.4.0) · [**Build from source**](#build-it-yourself) · [**User guide**](docs/user-guide.md)
 
 ![Windows 7 SP1 to 11](https://img.shields.io/badge/Windows-7%20SP1%20to%2011-0078D4)
 [![License: FSL-1.1-MIT](https://img.shields.io/badge/license-FSL--1.1--MIT-green)](LICENSE.md)
@@ -211,7 +211,7 @@ shared and mapped pages. On the folder, SpaceTide Free’s peak private commit f
 in 1.3.3 to **86.5 MiB**. SpaceTide had the lowest median peak private commit in both tests.
 On the folder the peak was only 0.4 MiB below TreeSize Free. Five seconds after results,
 WinDirStat held less private memory than SpaceTide (72.7 vs. 82.2 MiB). Detection delays can affect small time differences.
-[Method and measurements](docs/benchmarks.md#desktop-scan-times) · [Comparison charts](https://www.spacetide.app/#scan-times)
+[Method and measurements](docs/benchmarks.md#desktop-scan-times) · [Comparison charts](https://www.spacetide.app/benchmarks#scan-times)
 
 [WizTree](https://diskanalyzer.com/) is free for personal use. Both tools can read the NTFS Master File Table
 directly and show a treemap. [WizTree’s duplicate search](https://diskanalyzer.com/guide) matches names and sizes,
@@ -230,7 +230,7 @@ keeps a history of your scans, so you can trace a full drive back to whatever gr
 | Price | $10 once, or build it yourself | Free | Free | Annual, or perpetual for Personal |
 
 ✅ included · ◐ limited · ❌ not included. Competitor details are from their own websites, checked on
-1 December 2026. The [comparison pages](https://www.spacetide.app/#disk-comparison) list the sources and say where
+1 December 2026. The [comparison pages](https://www.spacetide.app/compare) list the sources and say where
 each tool is the better choice. Corrections are welcome.
 
 <details>
@@ -255,7 +255,7 @@ each tool is the better choice. Corrections are welcome.
 
 We ran these tests and the [small-file comparison](#copy-speed) on December 15, 2026 with the 1.3.3 developer build
 on Windows 11, a 16-core Ryzen 9 9950X3D and a Samsung 990 PRO NVMe SSD formatted as NTFS.
-The times below are medians from tests with generated data. [See the methods and individual runs](https://www.spacetide.app/#method).
+The times below are medians from tests with generated data. [See the methods and individual runs](https://www.spacetide.app/benchmarks#method).
 
 | Time | Workload |
 | ---: | --- |
@@ -287,9 +287,9 @@ Please report mistranslations with the language and page name, leaving out perso
 
 ## Get SpaceTide
 
-Ready-to-run downloads come from **[www.spacetide.app](https://www.spacetide.app/#get)**:
+Ready-to-run downloads come from **[www.spacetide.app](https://www.spacetide.app/get)**:
 
-- **[SpaceTide Free](https://www.spacetide.app/#get).** Scan your own drives with every chart, Search, Largest files, duplicates, Drive health and scan
+- **[SpaceTide Free](https://www.spacetide.app/get).** Scan your own drives with every chart, Search, Largest files, duplicates, Drive health and scan
   history, to see what grew. Rename or restore up to 10 items per run, copy or move up to 10 files
   (1 GB total), and delete or clean up to 1 GB per run. NTFS compression, decompression and sparse file
   operations have the same 10-file, 1 GB limit. Whole-folder moves and Explorer transfers require the full app.
