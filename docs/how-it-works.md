@@ -5947,7 +5947,35 @@ separated by a tab. Keep the same keys across files. The build checks them, sort
 keys once and each set of values separately. The English code path reads no tables. A localized launch reads just
 the keys and one value stream into a dictionary before building the window. Language selection does not change
 the scanner or its data format. Dynamic messages without translations fall back to English.
-The 24 packs and shared keys take 654,447 bytes for 1,981 entries. The unsigned Release executable grew from 3,097,600 to 3,772,416 bytes on the same build machine.
+The build writes an empty line when the translated value equals the key. Reusing that key on read reduced
+the 24 packs and shared index from 654,447 to 631,113 bytes for 1,981 entries. On the same build machine the
+unsigned Release executable was 3,097,600 bytes before localization, 3,772,416 with all labels stored and
+3,748,864 with unchanged labels stored once.
+
+### Clearing a drive in Rename
+
+Run the developer copy with `--no-elevate --offscreen --view rename --action "memory:C:\." --render empty.png`.
+This reads the accessible files and folders recursively, builds the preview, clicks **Clear list** and reports
+process totals to `empty.png.rename.txt`. It never applies a rename. The test captures the empty page only.
+
+Two alternating pairs on the live Windows system drive, about 5.79 million rows each, used the same build
+settings and directory. The number of entries varied slightly as other programs were using the drive.
+These are private bytes committed to the process, not the working set reported by Task Manager.
+
+| Measurement | Before | After |
+|---|---:|---:|
+| List and preview (s) | 10.56 / 8.16 | 7.99 / 7.93 |
+| Clear list to empty page (ms) | 4 / 5 | 8 / 6 |
+| Private memory with rows (MiB) | 2,014.8 / 2,045.2 | 2,039.7 / 2,037.9 |
+| Private memory four seconds after clearing (MiB) | 2,019.6 / 2,049.9 | 135.4 / 135.3 |
+| Managed heap four seconds after clearing (MiB) | 1,700.1 / 1,698.7 | 8.6 / 8.6 |
+
+Before the change, a diagnostic collection **after** the idle measurement brought private memory down to
+137.7 / 134.3 MiB. The list was no longer reachable, but little was being allocated to trigger collection.
+When at least 100,000 rows leave an empty list, Rename now schedules the existing post-scan cleanup once the
+preview has finished. Smaller lists keep the usual garbage collection schedule. Loading the drive still
+takes about 2 GiB on this PC. Disk caching affects the timings, so these runs measure memory recovery
+without establishing a scan speed improvement.
 
 ### 1.3 file operations and scan cache
 

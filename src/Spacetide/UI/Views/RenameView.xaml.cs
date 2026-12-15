@@ -48,7 +48,7 @@ namespace Spacetide.UI.Views
         int _pageSize = Settings.Current.PageSize(PagedList.Rename), _pageOffset;
         Task _lastChange = Task.FromResult(true);   // changes of the list happen one after the other, in the order asked for
         int _changing;
-        bool _planning, _planAgain, _running, _result;
+        bool _planning, _planAgain, _running, _result, _tidyAfterPreview;
         string _lastLog;                // the last run made here, while it can be undone
         bool _scanStale;                // files of the scan on screen were renamed: it is brought up to date when the page is left
         CancellationTokenSource _run;
@@ -365,7 +365,15 @@ namespace Spacetide.UI.Views
                 RenameBtn.IsEnabled = false;
                 return;
             }
-            finally { _planning = false; }
+            finally
+            {
+                _planning = false;
+                if (_tidyAfterPreview && !_filtering)
+                {
+                    _tidyAfterPreview = false;
+                    if (_list.Count == 0) _main.TidyUpLater();
+                }
+            }
             ShowFooter();
         }
 

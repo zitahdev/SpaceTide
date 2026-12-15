@@ -271,6 +271,9 @@ namespace Spacetide.UI.Views
         void SetList(RenameList list, bool sameFiles)
         {
             int oldCount = _list.Count;
+            // A drive-sized list can leave gigabytes on the heap with no more allocations to trigger a
+            // collection. A preview still in flight holds the old arrays until it has finished.
+            if (oldCount >= 100000 && list.Count == 0) _tidyAfterPreview = true;
             _list = list;
             if (oldCount == 0 || list.Count == 0)
             {

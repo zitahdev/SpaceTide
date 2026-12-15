@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0
+
+- **Display language** follows Windows or a choice in Settings → General after a restart. The 24 preview translations work offline. Some messages remain in English.
+- **Rename** releases memory automatically after a large list is cleared. The developer copy can measure that workflow without renaming anything.
+- **Copy / Move** offers an optional pair of File Explorer commands, a compact transfer window and a move preview.
+- **Explore** can review NTFS compression, decompression and sparse file changes before applying them.
+- Adjust the layout of the workspace. The file tools share controls for adding, filtering and clearing items.
+
 ## 1.2.0
 
 - **Rename** opens with the file list first. Rules scroll separately above the toolbar. Save a custom rule or an ordered set with **Save preset…**. Press a menu button again to close it. If a rule fails, **Fix rule** opens the step that stopped the preview.

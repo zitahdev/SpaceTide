@@ -47,7 +47,9 @@
                 using (var writer = new StreamWriter(zip, new UTF8Encoding(false)))
                     foreach (string key in keys)
                     {
-                        writer.Write(code == "en" ? key : labels[key]);
+                        // Empty lines stand for unchanged labels, already present in the shared key stream.
+                        if (code == "en") writer.Write(key);
+                        else if (labels[key] != key) writer.Write(labels[key]);
                         writer.Write('\n');
                     }
             }

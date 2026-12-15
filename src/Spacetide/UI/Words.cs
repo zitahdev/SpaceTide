@@ -56,8 +56,9 @@ namespace Spacetide.UI
             {
                 string label = translated.ReadLine();
                 if (label == null) throw new InvalidDataException("Missing label in " + code);
-                labels.Add(key, label);
+                labels.Add(key, label.Length == 0 ? key : label);
             }
+            if (translated.ReadLine() != null) throw new InvalidDataException("Extra label in " + code);
             return labels;
         }
 

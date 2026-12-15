@@ -710,7 +710,7 @@ namespace Spacetide.UI
         /// compact the managed heap, unlock file-backed arenas, and trim cold pages from the process working set so
         /// post-scan RAM returns below baseline.
         /// </summary>
-        void TidyUpLater(FileTree history = null)
+        internal void TidyUpLater(FileTree history = null)
         {
             _compactPending = true;
             if (history != null) QueueScanHistory(history);

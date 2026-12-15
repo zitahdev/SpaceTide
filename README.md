@@ -218,8 +218,11 @@ each tool is the better choice. Corrections are welcome.
 peak private working set was 85.1–88.5 MiB. Including shared and mapped pages, the median peak was 216.2 MiB
 in three measured runs. Fresh scans and large file operations can use more. [See the measurements](docs/how-it-works.md#memory-while-browsing-a-large-scan).
 
-Results depend on the drive, workload and PC. More than 1,500
+Results depend on the drive, workload and PC. More than 1,600
 automated checks cover scanning, search, file changes and recovery. [Run them locally](CONTRIBUTING.md#testing-a-change).
+
+In two tests with about 5.79 million files and folders in Rename, **Clear list** reduced private memory from
+about 2 GiB to 135 MiB within four seconds. [Test setup and results](docs/how-it-works.md#clearing-a-drive-in-rename).
 
 ## Display language
 
@@ -238,8 +241,9 @@ Ready-to-run downloads come from **[www.spacetide.app](https://www.spacetide.app
 
 - **Free demo.** Scan your own drives with every chart, Search, Largest files, duplicates, Drive health and scan
   history, to see what grew. Rename or restore up to 10 items per run, copy or move up to 10 files
-  (1 GB total), and delete or clean up to 1 GB per run. Whole-folder moves require the full app.
-- **SpaceTide, $10 once.** The full app makes those changes without a limit and adds scheduled scans, exports and
+  (1 GB total), and delete or clean up to 1 GB per run. NTFS compression, decompression and sparse file
+  operations have the same 10-file, 1 GB limit. Whole-folder moves and Explorer transfers require the full app.
+- **SpaceTide, US$10 once.** The full app makes those changes without a limit and adds scheduled scans, exports and
   the command line. Every update is included. It comes as an installer or a portable ZIP, with a 30-day refund.
 
 SpaceTide starts with your own permissions and offers to restart as administrator, which Fast scan on supported drives
