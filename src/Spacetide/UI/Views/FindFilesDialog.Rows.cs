@@ -120,7 +120,7 @@ namespace Spacetide.UI.Views
 
         static string Counted(long count, string one, string many) => count == 1 ? "1 " + one : $"{count:N0} {many}";
 
-        readonly CheckBox _markAll = new CheckBox { Focusable = false, VerticalAlignment = VerticalAlignment.Center, ToolTip = "Mark every item on this page" };
+        readonly CheckBox _markAll = new CheckBox { Focusable = false, VerticalAlignment = VerticalAlignment.Center, ToolTip = Words.Get("Mark every item on this page") };
         GridViewColumn _where;
         bool _allMarked;
 
@@ -277,8 +277,8 @@ namespace Spacetide.UI.Views
             };
             _files.PreviewKeyDown += ListKey;
             _files.MouseDoubleClick += ListDoubleClick;
-            AutomationProperties.SetName(_files, "Files and folders");
-            AutomationProperties.SetName(_markAll, "Mark every item on this page");
+            AutomationProperties.SetName(_files, Words.Get("Files and folders"));
+            AutomationProperties.SetName(_markAll, Words.Get("Mark every item on this page"));
             _markAll.Click += (s, e) => Mark(_files.Items.Cast<Row>().ToArray(), !_allMarked);
             var grid = new GridView { AllowsColumnReorder = false };
             FrameworkElementFactory Label(string property, bool once = true, string style = null, string tip = null)
@@ -334,7 +334,7 @@ namespace Spacetide.UI.Views
             name.AppendChild(open);
             name.AppendChild(Label(nameof(Row.Name)));
 
-            var title = Column("Name", 250, name);
+            var title = Column(Words.Get("Name"), 250, name);
             var size = Column("Size", 96, Label(nameof(Row.Size)));
             _where = Column("Contains", 170, Label(nameof(Row.Where), tip: nameof(Row.WhereTip)));
             var status = Column("Status", 130, Label(nameof(Row.Note), once: false, style: "Caption"));

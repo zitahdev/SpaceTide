@@ -215,8 +215,8 @@ namespace Spacetide.UI.Controls
         {
             bool valid = int.TryParse(YearNumber.Text, NumberStyles.None, CultureInfo.CurrentCulture, out int year) && year >= 1 && year <= 9999;
             Go.IsEnabled = valid && HasDates(new DateTime(year, 1, 1), true);
-            Go.ToolTip = Go.IsEnabled ? null : !valid ? "Enter a year from 1 to 9999." :
-                _scans != null ? "No saved scans in this year." : "This year is outside the date range.";
+            Go.ToolTip = Go.IsEnabled ? null : !valid ? Words.Get("Enter a year from 1 to 9999.") :
+                _scans != null ? Words.Get("No saved scans in this year.") : Words.Get("This year is outside the date range.");
         }
 
         void JumpToYear(object sender, RoutedEventArgs e)

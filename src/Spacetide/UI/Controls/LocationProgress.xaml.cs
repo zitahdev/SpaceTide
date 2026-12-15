@@ -47,7 +47,7 @@ namespace Spacetide.UI.Controls
                 if (label.Length == 0) label = method;
                 else if (method.Length != 0 && method != label) mixed = true;
             }
-            if (mixed) label = "Mixed scan methods";
+            if (mixed) label = Words.Get("Mixed scan methods");
             Summary.Text = (label.Length == 0 ? "" : label + " · ") + $"{finished:N0} of {scan.Parts.Length:N0} locations finished";
             if (_rows != null && Rows.Visibility == Visibility.Visible)
                 foreach (var row in _rows) row.Update();

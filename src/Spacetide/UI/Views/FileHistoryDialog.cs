@@ -17,7 +17,7 @@ namespace Spacetide.UI.Views
         internal static Button Link(Window owner)
         {
             var link = V.Button(Title, (s, e) => Show(owner), "LinkButton");
-            link.ToolTip = "File changes made by SpaceTide on this PC";
+            link.ToolTip = Words.Get("File changes made by SpaceTide on this PC");
             link.VerticalAlignment = VerticalAlignment.Center;
             link.SetResourceReference(FrameworkElement.FocusVisualStyleProperty, SystemParameters.FocusVisualStyleKey);
             return link;
@@ -35,12 +35,12 @@ namespace Spacetide.UI.Views
                 panel.Children.Add(child);
             }
             Dock(Dialogs.Header(Title, window.Close), System.Windows.Controls.Dock.Top);
-            Dock(V.Text("File changes made by SpaceTide on this PC, newest first.", "Sub"), System.Windows.Controls.Dock.Top);
+            Dock(V.Text(Words.Get("File changes made by SpaceTide on this PC, newest first."), "Sub"), System.Windows.Controls.Dock.Top);
             var filters = new DockPanel { Margin = V.Space(top: 10, bottom: 8) };
-            var removed = new ToggleSwitch { Content = "Removed only", VerticalAlignment = VerticalAlignment.Center, Margin = V.Space(left: 12) };
+            var removed = new ToggleSwitch { Content = Words.Get("Removed only"), VerticalAlignment = VerticalAlignment.Center, Margin = V.Space(left: 12) };
             DockPanel.SetDock(removed, System.Windows.Controls.Dock.Right);
             filters.Children.Add(removed);
-            var find = new SearchBox { Tag = "Filter by name or path" };
+            var find = new SearchBox { Tag = Words.Get("Filter by name or path") };
             filters.Children.Add(find);
             Dock(filters, System.Windows.Controls.Dock.Top);
             Dock(Loading.BarFor(window), System.Windows.Controls.Dock.Top);
@@ -75,11 +75,11 @@ namespace Spacetide.UI.Views
                     menu.Items.Add(copy);
                 }
                 bool hasOther = !string.IsNullOrEmpty(entry.Other);
-                AddCopy(hasOther ? "Copy original path" : "Copy path", entry.Path);
-                if (hasOther) AddCopy(entry.OtherIsKeptCopy ? "Copy kept file path" : "Copy destination path", entry.Other);
-                PathCopy.AddIgnore(menu, () => new[] { entry.Path }, title: hasOther ? "Add original path to ignore list" : "Add to ignore list");
+                AddCopy(hasOther ? Words.Get("Copy original path") : Words.Get("Copy path"), entry.Path);
+                if (hasOther) AddCopy(entry.OtherIsKeptCopy ? Words.Get("Copy kept file path") : Words.Get("Copy destination path"), entry.Other);
+                PathCopy.AddIgnore(menu, () => new[] { entry.Path }, title: hasOther ? Words.Get("Add original path to ignore list") : Words.Get("Add to ignore list"));
                 if (hasOther) PathCopy.AddIgnore(menu, () => new[] { entry.Other },
-                    title: entry.OtherIsKeptCopy ? "Add kept file to ignore list" : "Add destination to ignore list");
+                    title: entry.OtherIsKeptCopy ? Words.Get("Add kept file to ignore list") : Words.Get("Add destination to ignore list"));
             };
             var message = V.Text("", "Sub");
             message.HorizontalAlignment = HorizontalAlignment.Center;
@@ -94,7 +94,7 @@ namespace Spacetide.UI.Views
             var pace = new TypingPace(180);
             async Task Load(bool reset, bool typing = false)
             {
-                using var loading = Loading.Begin(window, "Reading file history");
+                using var loading = Loading.Begin(window, Words.Get("Reading file history"));
                 pending?.Cancel();
                 using var current = new CancellationTokenSource();
                 pending = current;
@@ -104,7 +104,7 @@ namespace Spacetide.UI.Views
                 bool only = removed.IsChecked == true;
                 pages.IsEnabled = false;
                 var progressText = footer.Visibility == Visibility.Visible ? status : message;
-                progressText.Text = "Loading file changes…";
+                progressText.Text = Words.Get("Loading file changes…");
                 try
                 {
                     if (filter.Problem != null)
@@ -150,7 +150,7 @@ namespace Spacetide.UI.Views
                     }
                     else
                     {
-                        message.Text = filter.Problem != null ? filter.Problem : query.Length > 0 || only ? "No file changes match these filters."
+                        message.Text = filter.Problem != null ? filter.Problem : query.Length > 0 || only ? Words.Get("No file changes match these filters.")
                             : "No changes yet.\nFiles you move, rename, or remove with SpaceTide will appear here.";
                     }
                 }

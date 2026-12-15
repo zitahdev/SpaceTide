@@ -1,0 +1,1981 @@
+% of folder	% của thư mục
+% of location	% của vị trí
+% of parent	% của cha
++ Add a rule	+ Thêm quy tắc
+, is in a restore point.	, đang ở trong điểm khôi phục.
+1 active filter	1 bộ lọc hoạt động
+1 entry	1 mục
+1 hour	1 giờ
+1 item	1 mục
+1 item already checked or skipped	1 mục đã được kiểm tra hoặc bỏ qua
+1 item has its old name back	1 mục có tên cũ trở lại
+1 level	1 cấp
+1 month	1 tháng
+1 recovery task	1 nhiệm vụ khôi phục
+1 rule on	1 quy tắc
+1 search	1 search
+1 selected	1 đã chọn
+1 setting matches your search.	1 thiết lập phù hợp với tìm kiếm của bạn.
+1 test	1 test
+1 year	1 năm
+12 hours	12 giờ.
+24 hours	24 giờ.
+3 months	3 tháng
+6 hours	6 giờ.
+A balance between read speed and space saved.	Một sự cân bằng giữa tốc độ đọc và không gian được tiết kiệm.
+A band is as wide as what it leads to is large	Một dải rộng bằng những gì nó dẫn đến là lớn
+A circle's area is its size	Diện tích của một vòng tròn là kích thước của nó
+A drive can’t be renamed	Không thể đổi tên ổ đĩa
+A drive letter is required for the speed test.	Một chữ cái ổ đĩa được yêu cầu cho thử nghiệm tốc độ.
+A file that is already there is replaced if the one copied was changed more recently.	Một tập tin đã có được thay thế nếu tập tin được sao chép đã được thay đổi gần đây hơn.
+A file that is already there is replaced, once its copy is whole and checked.	Một tập tin đã có được thay thế, một khi bản sao của nó là toàn vẹn và được kiểm tra.
+A file that is already there stays as it is, and is not copied.	Một tập tin đã có ở đó vẫn như cũ, và không được sao chép.
+A file that is already there stays as it is, and is not copied. Run the same copy again to add only what is missing.	Một tập tin đã có ở đó vẫn như cũ, và không được sao chép. Chạy cùng một bản sao lại để chỉ thêm những gì thiếu.
+A folder is added with everything inside it.	Một thư mục được thêm vào với mọi thứ bên trong nó.
+A move always reads each copy back before its original is removed.	Một chuyển động luôn đọc lại mỗi bản sao trước khi bản gốc của nó được loại bỏ.
+A name, or a pattern such as *.jpg	Một tên, hoặc một mẫu như *. jpg
+A rename is in progress. Add these items when it finishes.	Một việc đổi tên đang diễn ra. Thêm các mục này khi nó hoàn tất.
+A scan changed. Check the items to add, then choose Add again.	Một bản quét đã thay đổi. Kiểm tra các mục cần thêm, rồi chọn Thêm lần nữa.
+A scan changed. Choose the locations again.	Một cuộc quét đã thay đổi. Chọn lại vị trí.
+A selected folder is unavailable. Choose the locations again.	Thư mục đã chọn không có sẵn. Hãy chọn lại vị trí.
+A shorter limit takes effect immediately. Future scans clear snapshots past that age.	Một giới hạn ngắn hơn có hiệu lực ngay lập tức. Future scans clear snapshots past that age.
+About	Giới thiệu
+Accent	Giọng nói
+Accent color	Màu nhấn mạnh
+Access	Truy cập
+Access rules for the selected item	Quy tắc truy cập cho mục đã chọn
+Action log	Bản ghi hành động
+Actions	Hành động
+Activity	Hoạt động
+Add	Thêm
+Add 1 item	Thêm 1 mục
+Add Copy with SpaceTide and Move with SpaceTide for one file or folder. On Windows 11, choose Show more options.	Thêm Sao chép với SpaceTide và Di chuyển bằng SpaceTide cho một tập tin hoặc thư mục. Trên Windows 11, chọn Hiện nhiều tùy chọn hơn.
+Add a number (2)	Add a number (2)
+Add a number to the name of the incoming file.	Thêm một con số vào tên tập tin nhập.
+Add a rule at the end.	Thêm một quy tắc vào cuối.
+Add a scan command to the right-click menu for folders and drives in your Windows account.	Thêm lệnh quét vào thực đơn nhấn phải cho thư mục và ổ đĩa trong tài khoản Windows của bạn.
+Add a sequence in list order. For 001, 002, 003, set Digits to 3 in Options.	Add a sequence in list order. For 001, 002, 003, set Digits to 3 in Options.
+Add all matching	Thêm tất cả những gì khớp
+Add another chart of this folder	Thêm biểu đồ khác của thư mục này
+Add chart	Thêm biểu đồ
+Add destination to ignore list	Thêm mục tiêu vào danh sách bỏ qua
+Add files or folders	Thêm tập tin hay thư mục
+Add files or folders, choose how to change their names, then review the results before confirming.	Thêm tập tin hoặc thư mục, chọn cách thay đổi tên của chúng, sau đó xem xét kết quả trước khi xác nhận.
+Add files or folders, choose where they go, then copy or move them. Each copy is read back from the drive and compared.	Thêm tập tin hay thư mục, chọn nơi chúng sẽ đi, sau đó sao chép hoặc di chuyển chúng. Mỗi bản sao sẽ được đọc lại từ ổ đĩa và so sánh.
+Add files or folders, then review the list and deletion method before confirming.	Thêm tập tin hoặc thư mục, sau đó xem lại danh sách và phương pháp xóa trước khi xác nhận.
+Add files or folders…	Thêm tập tin hay thư mục…
+Add files…	Thêm tập tin…
+Add folders	Thêm thư mục
+Add folders…	Thêm thư mục…
+Add items	Thêm mục
+Add items to Copy / Move	Thêm mục cần sao chép/ di chuyển
+Add items to Delete	Thêm mục để xoá
+Add items to Rename	Thêm mục để đổi tên
+Add items to copy or move	Thêm mục cần sao chép hoặc di chuyển
+Add items to preview new names	Thêm mục để xem thử tên mới
+Add items to review for deletion	Thêm mục để xem xét xóa
+Add kept file to ignore list	Thêm tập tin lưu để bỏ qua
+Add original path to ignore list	Thêm đường dẫn gốc vào danh sách bỏ qua
+Add path	Thêm đường dẫn
+Add preset rules after the current rules. Check the preview before renaming.	Thêm quy tắc mặc định sau quy tắc hiện tại. Kiểm tra xem trước trước khi đổi tên.
+Add this folder	Thêm thư mục này
+Add to Copy / Move…	Thêm vào mục Sao chép/ Di chuyển…
+Add to Delete…	Xoá…
+Add to ignore list	Thêm vào danh sách bỏ qua
+Add typed paths	Thêm đường dẫn đã gõ
+Adjust dividers ▾	Điều chỉnh các dấu phân cách ▾
+Adjust the grab area between columns and panes for all sections or for one section.	Điều chỉnh khu vực nắm giữa cột và hộp cho tất cả các phần hoặc cho một phần.
+Adjust the highlights and shadows across the tiles.	Điều chỉnh ánh sáng và bóng trên các gạch.
+Adjust the whole window with Ctrl and the mouse wheel or Ctrl +/−. Press Ctrl+0 to reset.	Điều chỉnh toàn bộ cửa sổ bằng Ctrl và bánh xe chuột hoặc Ctrl +/ −. Nhấn Ctrl+0 để đặt lại.
+Administrator rights needed	Cần quyền quản trị
+Advanced scan options	Tùy chọn quét cao cấp
+After a full scan, SpaceTide can check the Windows change journal when you refresh the results.	Sau khi quét đầy đủ, SpaceTide có thể kiểm tra nhật ký thay đổi Windows khi bạn cập nhật kết quả.
+After name	Sau tên
+After one full scan, SpaceTide can use the NTFS change journal to check only what changed.	Sau một lần quét đầy đủ, SpaceTide có thể sử dụng tạp chí thay đổi NTFS để kiểm tra chỉ những gì đã thay đổi.
+After the first day, only one snapshot per day will remain. After the first month, only one per week will remain. This permanently deletes the others.	Sau ngày đầu tiên, mỗi ngày chỉ còn lại một bức ảnh chụp. Sau tháng đầu tiên, chỉ còn một bức mỗi tuần. Việc này sẽ xoá vĩnh viễn những bức ảnh còn lại.
+Age	Tuổi
+All	Tất cả
+All changes	Tất cả thay đổi
+All charts	Mọi biểu đồ
+All drives	Tất cả ổ đĩa
+All files and folders	Mọi tập tin và thư mục
+All folders	Tất cả thư mục
+All items	Mọi mục
+All levels	Tất cả các cấp
+All listed paths will be included again.	Tất cả các đường dẫn đã liệt kê sẽ được bao gồm lại.
+All locations	Mọi vị trí
+All matches	Tất cả trùng khớp
+All readings	Tất cả đọc
+All results on every page with the current filters applied.	Tất cả kết quả trên mỗi trang với bộ lọc hiện tại được áp dụng.
+All rules	Tất cả luật lệ
+All runs	Tất cả chạy
+All scanned locations, files and folders, including entries hidden by view filters.	Tất cả các vị trí, tập tin và thư mục đã quét, bao gồm cả các mục ẩn bởi bộ lọc xem.
+All sections	Tất cả các phần
+All sources	Tất cả nguồn
+Allow	Cho phép
+Already in list	Đã có trong danh sách
+Already on this side	Đã ở bên này rồi.
+Alternate zeros and ones for six passes, then write random data on the seventh.	Alternate zeros and ones for six passes, then write random data on the seventh.
+Alternating (7 passes)	Lặp lại (7 lượt)
+Always shown. Choose what the tree measures with the button above it.	Luôn luôn hiển thị. Chọn cái cây đo bằng cái nút bên trên nó.
+Animate section swaps, page changes and notifications. Turn this off to show changes immediately.	Hoạt hình thay đổi phần, thay đổi trang và thông báo. Tắt để hiển thị thay đổi ngay lập tức.
+Animations	Di chuyển
+Another file uses part of its space. Reading the rest will show how much is left.	Một tập tin khác đang sử dụng một phần không gian của nó. Đọc phần còn lại sẽ cho thấy còn bao nhiêu không gian.
+Another folder	Thư mục khác
+Another location already includes one folder.	Một vị trí khác đã có một thư mục.
+Any right	Được rồi.
+Any time	Bất cứ lúc nào
+App	Ứng dụng
+Appearance	Bề ngoài
+Application	Ứng dụng
+Applies to the next scan you open.	Áp dụng cho bản scan tiếp theo bạn mở.
+Applies when the scan finishes.	Ứng dụng khi quét kết thúc.
+Apply	Ứng dụng
+Apply filter	Apply filter
+Apply size	Ứng dụng kích cỡ
+Apps	Ứng dụng
+Apps & games	Ứng dụng và trò chơi
+Apps from the Microsoft Store	Ứng dụng từ Microsoft Store
+Arrange chart shortcuts	Tạo biểu đồ
+Arrange chart shortcuts…	Tạo biểu đồ…
+Arrange charts	Tạo biểu đồ
+Arrange folder tree	Lập trình cây thư mục
+Arrange layout	Bố trí
+Arrange the folder tree and the chart	Lập trình cây thư mục và biểu đồ
+Ask Windows for permission at every launch, so Fast scan is ready without a restart.	Hỏi Windows về quyền cho phép mỗi khi khởi động, vì vậy quét nhanh sẵn sàng mà không cần khởi động lại.
+At least	Ít nhất
+Automatic	Tự động
+Automatic fits your screen. Compact fits more content. Large makes text and controls bigger.	Tự động phù hợp với màn hình của bạn. Khá nhỏ phù hợp với nhiều nội dung hơn. Lớn làm cho văn bản và các điều khiển lớn hơn.
+Automatic follows the Still setting for task icons. Other styles work independently.	Tự động tuân theo thiết lập Still cho biểu tượng nhiệm vụ. Các kiểu dáng khác hoạt động độc lập.
+Automatic picks a unit for each size. Choose a fixed unit to compare values across rows.	Tự động chọn đơn vị cho mỗi kích cỡ. Chọn đơn vị cố định để so sánh giá trị giữa các hàng.
+Automatic shows more digits for small numbers. Bytes are always whole.	Tự động hiển thị nhiều chữ số cho các số nhỏ. Byte luôn luôn là số nguyên.
+Automatic uses Fast scan on supported NTFS, FAT and exFAT drives as administrator. Otherwise it reads folder by folder.	Tự động sử dụng quét nhanh trên ổ đĩa NTFS, FAT và exFAT được hỗ trợ như là người quản trị. Nếu không, nó sẽ đọc từng thư mục một.
+Automatically checking examples	Tự động kiểm tra ví dụ
+Average	Trung bình
+Back	Lùi lại.
+Back to preview	Quay lại xem thử
+Back to the previous folder (Alt+Left)	Quay lại thư mục trước (Alt+Trái)
+Back to the previous pane (Alt+Left)	Quay lại hộp trước (Alt+Trái)
+Background drive check	Kiểm tra ổ nền
+Background work	Công việc nền
+Backup settings	Thiết lập sao lưu
+Balanced	Cân bằng
+Bands connect folders to their contents. Wider bands use more space.	Dải liên kết thư mục với nội dung của chúng. Dải rộng hơn sẽ dùng nhiều không gian hơn.
+Bar color	Màu thanh
+Bars	Cột
+Best match	Trùng hợp tốt nhất
+Bigger wins	Chiến thắng lớn hơn
+Blocks	Khối
+Bold large folders	Thư mục lớn đậm
+Both	Cả hai
+Browse scan	Xem xét quét
+Browse scans	Trình duyệt quét
+Browse…	Truy cập…
+Bubbles	Bong bóngName
+Build a new name	Tạo tên mới
+Build folder search queued	Tạo hàng đợi tìm kiếm thư mục
+Build folder search stopped.	Tìm kiếm thư mục xây dựng đã ngừng.
+By folder level	Theo cấp độ thư mục
+By kind	Theo loại
+By year	Theo năm
+By year and month	Theo năm và tháng
+CSV export stopped.	Xuất CSV dừng lại.
+Caches, temp files and build folders.	Bộ nhớ đệm, tập tin tạm thời và thư mục xây dựng.
+Cancel	Hủy
+Cancel tree expansion	Hủy mở rộng cây
+Change capitalization. Title Case turns summer trip into Summer Trip.	Thay đổi ký tự lớn.
+Change location…	Thay đổi vị trí…
+Change permissions	Thay đổi quyền
+Change the ending of a file name, such as .jpeg to .jpg. The file contents stay the same.	Thay đổi phần kết thúc của tên tập tin, chẳng hạn như . jpeg thành . jpg. Nội dung tập tin vẫn như cũ.
+Change tracking takes room in the drive's free space, where the deleted files are. Turn it on after you leave Recover.	Điều khiển thay đổi lấy chỗ trong không gian trống của ổ đĩa, nơi chứa các tập tin đã xoá. Bật nó sau khi bạn rời khỏi Phục hồi.
+Change tracking unavailable	Không thể thay đổi dấu vết
+Change-journal check stopped	Đã dừng kiểm tra Change- journal
+Changes	Thay đổi
+Changes over time	Thay đổi theo thời gian
+Changes save automatically.	Sửa đổi được lưu tự động.
+Changes shows history for the group and each location.	Changes hiển thị lịch sử cho nhóm và mỗi vị trí.
+Changes will appear when this location finishes scanning.	Sự thay đổi sẽ xuất hiện khi kết thúc quét vị trí này.
+Characters	Ký tự
+Chart	Đồ thị
+Chart image copied	Ảnh biểu đồ đã sao chép
+Chart labels	Tiêu đề biểu đồ
+Chart order	Thứ tự biểu đồ
+Chart settings	Thiết lập biểu đồ
+Chart shortcuts	Phím tắt biểu đồ
+Chart shortcuts, palettes and detail in Explore.	Chart shortcuts, palette và chi tiết trong Explore.
+Chart to customize	Biểu đồ để tùy chỉnh
+Charts	Biểu đồ
+Check	Kiểm tra
+Check drive health and test read and write speeds	Kiểm tra sức khỏe ổ đĩa và thử tốc độ đọc và ghi
+Check drive health, temperature and speed.	Kiểm tra sức khỏe ổ đĩa, nhiệt độ và tốc độ.
+Check for changes while SpaceTide is open or in the tray. A missed check runs once when the app reopens.	Kiểm tra thay đổi khi SpaceTide đang mở hoặc trong khay. Kiểm tra bị bỏ lỡ sẽ chạy một lần khi ứng dụng mở lại.
+Check now	Kiểm tra ngay
+Check saved scan	Kiểm tra quét đã lưu
+Check the Recycle Bin or look for permanently deleted files.	Kiểm tra thùng rác hoặc tìm tập tin đã xóa vĩnh viễn.
+Check the copies you want to change. One copy in each set stays.	Kiểm tra các bản sao bạn muốn thay đổi. Một bản sao trong mỗi tập sẽ được giữ lại.
+Check the custom size	Kiểm tra kích thước tùy chỉnh
+Check the last scan and saved groups from Overview. “Include all drives” also checks each drive separately.	Kiểm tra các nhóm quét và lưu cuối cùng từ Khái niệm chung. “Gồm tất cả ổ đĩa” cũng kiểm tra mỗi ổ đọc riêng biệt.
+Check the last scan for changes when SpaceTide opens. Press F5 to refresh at any time.	Kiểm tra xem có thay đổi nào không khi mở SpaceTide. Nhấn F5 để cập nhật bất cứ lúc nào.
+Check the path	Kiểm tra đường dẫn
+Check the rules	Kiểm tra luật
+Check the rules before applying the changes.	Kiểm tra quy tắc trước khi áp dụng thay đổi.
+Check the spelling, or try one of these:	Hãy kiểm tra chính tả, hoặc thử một trong những cách sau:
+Check this rule	Kiểm tra luật này
+Checking existing scans	Đang kiểm tra các bản quét hiện có
+Checking files	Đang kiểm tra tập tin
+Checking files and available space…	Đang kiểm tra tập tin và không gian sẵn có…
+Checking for blocks of zeros…	Checking for blocks of zeros…
+Checking for existing scan results…	Đang kiểm tra kết quả quét sẵn có…
+Checking installed app folders	Đang kiểm tra thư mục ứng dụng đã cài đặt
+Checking items to add	Đang kiểm tra mục cần thêm
+Checking items to rename	Đang kiểm tra mục để đổi tên
+Checking names for conflicts…	Đang kiểm tra tên để tránh xung đột…
+Checking paths	Đang kiểm tra đường dẫn
+Checking proposed moves	Đang kiểm tra các động tác đề xuất
+Checking saved results. Files, sizes, and charts may change as drives finish.	Đang kiểm tra kết quả đã lưu. Tập tin, kích thước và biểu đồ có thể thay đổi khi ổ đĩa kết thúc.
+Checking selected items...	Đang kiểm tra mục đã chọn...
+Checking selected locations	Đang kiểm tra vị trí đã chọn
+Checking the Recycle Bin	Kiểm tra thùng rác
+Checking the Windows change journal. You can keep using the current results.	Đang kiểm tra nhật ký thay đổi Windows. Bạn có thể tiếp tục sử dụng kết quả hiện tại.
+Checking where files will go	Đang kiểm tra vị trí tập tin
+Checking...	Đang kiểm tra...
+Checking…	Đang kiểm tra…
+Chomper	Chomper
+Choose Add next to the typed paths to put them among the items to add.	Chọn Thêm bên cạnh đường dẫn đã gõ để đặt chúng trong danh sách mục cần thêm.
+Choose Both to show the share of the location in front and the share of the parent folder behind it.	Chọn Cả hai để hiển thị sự chia sẻ của vị trí phía trước và sự chia sẵn của thư mục mẹ phía sau nó.
+Choose By folder level to edit the swatches. The first color represents the top folder.	Chọn Theo cấp độ thư mục để chỉnh sửa các mẫu. Màu đầu tiên đại diện cho thư mục trên cùng.
+Choose Find duplicates to search again with the new exclusions.	Chọn Tìm kiếm bản sao để tìm kiếm lại với các ngoại lệ mới.
+Choose Permanently deleted to search free space.	Chọn Xóa vĩnh viễn để tìm kiếm không gian trống.
+Choose Preview all names to check the remaining files and name conflicts. Rename stays disabled until the check finishes. Items missing a required value keep their names.	Chọn Xem trước tất cả tên để kiểm tra các tập tin còn lại và các mâu thuẫn tên. Thay tên vẫn bị tắt cho đến khi kiểm tra kết thúc. Các mục thiếu giá trị cần thiết giữ tên của chúng.
+Choose a category or extension to open its files in Largest files.	Chọn một danh mục hoặc phần mở rộng để mở tập tin trong Tập tin lớn nhất.
+Choose a chart or arrange shortcuts	Chọn biểu đồ hoặc sắp xếp phím tắt
+Choose a chart or arrange shortcuts (C shows the next chart)	Chọn biểu đồ hoặc sắp xếp phím tắt (C hiển thị biểu đồ tiếp theo)
+Choose a chart to preview and edit.	Chọn biểu đồ để xem trước và sửa.
+Choose a destination folder	Chọn thư mục đích
+Choose a drive in Windows to optimize it or change its schedule.	Chọn một ổ đĩa trong Windows để tối ưu hóa nó hoặc thay đổi lịch trình của nó.
+Choose a drive or folder for project build folders	Chọn ổ hoặc thư mục cho thư mục xây dựng dự án
+Choose a drive or folder to find project build folders.	Chọn ổ hay thư mục để tìm thư mục xây dựng dự án.
+Choose a drive to scan	Chọn ổ đĩa cần quét
+Choose a folder	Chọn thư mục
+Choose a folder and preview how its files will be grouped by type or date.	Chọn một thư mục và xem trước cách tập tin của nó sẽ được nhóm theo kiểu hoặc ngày.
+Choose a folder on another drive	Chọn thư mục trên ổ đĩa khác
+Choose a folder pattern using file names, kinds or dates.	Chọn một mẫu thư mục dùng tên tập tin, loại hay ngày.
+Choose a palette. Custom starts with the current colors.	Chọn một bảng màu. Tùy chỉnh bắt đầu với màu hiện tại.
+Choose a project folder…	Chọn thư mục dự án…
+Choose a ready local drive or folder	Chọn một ổ đĩa hoặc thư mục cục bộ sẵn sàng
+Choose a ready location above to see its changes. The combined comparison will appear when the scan finishes.	Chọn một vị trí sẵn sàng ở trên để xem những thay đổi của nó. Sự so sánh tổng hợp sẽ xuất hiện khi quét hoàn tất.
+Choose a scan after From.	Chọn một bản scan sau From.
+Choose a start scan, then select To to complete the range.	Chọn khởi chạy quét, sau đó chọn Đến để hoàn thành phạm vi.
+Choose a start scan. Select To when you want to edit the end.	Chọn điểm bắt đầu quét. Chọn Đến khi muốn chỉnh sửa điểm kết thúc.
+Choose at least one day to schedule a scan.	Chọn ít nhất một ngày để lập lịch quét.
+Choose columns, free space, unaccounted space, hard links, empty folders, filters and units	Chọn cột, không gian sạch, không gian không tính, liên kết cứng, thư mục rỗng, bộ lọc và đơn vị
+Choose comparison dates and manage saved scans	Chọn ngày so sánh và quản lý các bản quét đã lưu
+Choose drives or folders to scan, or open a drive below.	Chọn ổ hay thư mục cần quét, hoặc mở ổ bên dưới.
+Choose drives or folders to scan, then search their files and folders here.	Chọn ổ hay thư mục cần quét, rồi tìm tập tin và thư mục của chúng ở đây.
+Choose drives or folders to scan, then see their largest files here.	Chọn ổ hay thư mục cần quét, sau đó xem tập tin lớn nhất ở đây.
+Choose files to ignore	Chọn tập tin để bỏ qua
+Choose folders	Chọn thư mục
+Choose folders and drives	Chọn thư mục và ổ đĩa
+Choose folders and drives to scan together. Select Enable Fast scan on a drive below to scan large drives faster.	Chọn thư mục và ổ đĩa cần quét cùng lúc. Chọn Bật quét nhanh trên ổ đọc bên dưới để quét nhanh hơn trên ổ lớn.
+Choose folders to ignore	Chọn thư mục để bỏ qua
+Choose how light falls across file tiles.	Chọn cách ánh sáng chiếu qua các ô tập tin.
+Choose how tasks are scheduled	Chọn cách sắp xếp công việc
+Choose locations	Chọn vị trí
+Choose locations for Duplicates	Chọn vị trí cho bản sao
+Choose locations for Recover	Chọn vị trí để khôi phục
+Choose locations to search for permanently deleted files.	Chọn vị trí để tìm tập tin đã xoá vĩnh viễn.
+Choose locations…	Chọn vị trí…
+Choose month	Chọn tháng
+Choose search locations	Chọn vị trí tìm kiếm
+Choose size units and decimal places	Chọn đơn vị kích thước và dấu thập phân
+Choose source folders or drives.	Chọn thư mục hoặc ổ nguồn.
+Choose source locations	Chọn vị trí nguồn
+Choose source locations to preview each file and its destination.	Chọn vị trí nguồn để xem thử mỗi tập tin và mục đích của nó.
+Choose the color of the outline around the selected tile.	Chọn màu của đường viền xung quanh gạch đã chọn.
+Choose the columns of the folder tree (or right-click a column header)	Chọn cột của cây thư mục (hoặc nhấn phải vào đầu cột)
+Choose the date format and separator	Chọn định dạng ngày và dấu phân cách
+Choose the default color mode. A chart’s Explore menu can override it for that pane.	Chọn chế độ màu mặc định. Trình đơn Tìm kiếm của biểu đồ có thể thay thế nó cho hộp đó.
+Choose the folder the items go into.	Chọn thư mục mà các mục sẽ vào.
+Choose the four charts on the Explore toolbar and the order of the chart menu.	Chọn bốn biểu đồ trên thanh công cụ Khám phá và thứ tự của thực đơn biểu đồ.
+Choose the small icon beside a running task or drive.	Chọn biểu tượng nhỏ bên cạnh một nhiệm vụ hoặc ổ đĩa đang chạy.
+Choose what the chart colors represent	Chọn màu biểu đồ đại diện cho cái gì
+Choose what the folder tree measures	Chọn kích cỡ của cây thư mục
+Choose what to add from this folder	Chọn những gì cần thêm từ thư mục này
+Choose what to scan	Chọn thứ cần quét
+Choose where the items go	Chọn mục đi đâu
+Choose where they go.	Chọn nơi chúng đi.
+Choose where to look for duplicates	Chọn nơi tìm kiếm bản sao
+Choose which copy to keep and mark the others. Program files are skipped.	Chọn bản sao nào để giữ và đánh dấu những bản khác. Tập tin chương trình sẽ bị bỏ qua.
+Choose year	Chọn năm
+Choose...	Chọn...
+Classic	Cổ điển
+Classic dark	Đen cổ điển
+Classic layout	Bố trí cổ điển
+Classic treemap	Bản đồ cây cổ điển
+Clean selected	Xoá những gì đã chọn
+Clean selected items	Xoá mục đã chọn
+Clean the selected folders?	Dọn sạch thư mục đã chọn?
+Clean the selected items together	Dọn dẹp các mục đã chọn cùng một lúc
+Clean up names in one step. Copy of Summer_trip (2) becomes Summer trip.	Dọn dẹp tên trong một bước. Bản sao của Summer_trip (2) trở thành Summer trip.
+Cleanup	Dọn dẹp
+Cleanup preview	Xem trước dọn dẹp
+Clear	Sạch
+Clear (Esc)	Xoá (Esc)
+Clear date	Xoá ngày
+Clear filters	Xoá bộ lọc
+Clear list	Xóa danh sách
+Clear marks	Xoá dấu vết
+Clear recent searches on this PC	Xoá tìm kiếm gần đây trên máy tính này
+Clear recent searches?	Xoá tìm kiếm gần đây?
+Clear results	Xoá kết quả
+Clear rules	Luật rõ ràng.
+Clear searches	Xoá tìm kiếm
+Clear selection	Xoá sự chọn
+Clear speed test results?	Kết quả kiểm tra tốc độ rõ ràng?
+Clear the current selection	Xoá những gì đã chọn
+Clear the ignore list?	Xoá danh sách bỏ qua?
+Clear the search results and selection.	Xoá kết quả tìm kiếm và lựa chọn.
+Click the first column heading to group rows by status.	Nhấn vào tiêu đề cột đầu tiên để nhóm các hàng theo trạng thái.
+Close	Đóng
+Close (Esc)	Đóng (Esc)
+Close chart	Đóng biểu đồ
+Close message	Đóng thông điệp
+Close scan history	Đóng lịch sử quét
+Close this chart	Đóng biểu đồ này
+Close to refresh the scan.	Đóng để cập nhật quét.
+Closing the window stops scheduled checks. Turn on the system tray to keep checking and get low space warnings.	Đóng cửa sổ sẽ dừng việc kiểm tra theo lịch. Bật khay hệ thống để tiếp tục kiểm tra và nhận cảnh báo không gian trống thấp.
+Cloud file - not stored on this PC.	Tập tin đám mây - không lưu trên máy tính này.
+Cloud-only or compressed files here use much less space on disk than their size.	Các tập tin chỉ đám mây hoặc nén ở đây sử dụng ít không gian hơn trên đĩa so với kích thước của chúng.
+Collapse all	Thu gọn tất cả
+Color	Màu
+Color by file type	Color by file type
+Color by when items last changed	Màu theo thời điểm mục được thay đổi cuối cùng
+Colors, icons, layout, zoom and motion.	Màu sắc, biểu tượng, bố cục, phóng to và chuyển động.
+Columns	Cột
+Combining scan results	Đang kết hợp kết quả quét
+Compact	Đóng gói
+Compare bars with	So sánh thanh với
+Compare file size with the date last changed.	So sánh kích thước tập tin với ngày thay đổi cuối cùng.
+Compare files across folders and drives. Games and apps may need a copy at every path.	So sánh tập tin giữa các thư mục và ổ đĩa. Trò chơi và ứng dụng có thể cần một bản sao ở mỗi đường dẫn.
+Compare files and folders at one level by their share of space.	So sánh tập tin và thư mục ở một cấp bằng phần không gian của chúng.
+Compare folder sizes between scans or see which files changed recently.	So sánh kích thước thư mục giữa các lần quét hoặc xem những tập tin đã thay đổi gần đây.
+Compare folder sizes in columns, one per level.	So sánh kích thước thư mục theo cột, mỗi cấp một cột.
+Compare installed apps by size.	So sánh các ứng dụng cài đặt theo kích thước.
+Compare with earlier scans.	So sánh với ảnh chụp trước.
+Comparing completed locations	So sánh các vị trí đã hoàn thành
+Comparing saved scans	So sánh các bản quét đã lưu
+Comparing...	So sánh...
+Complete	Hoàn tất
+Completed	Hoàn tất
+Completed transfers are kept. Check the destination before retrying.	Đã hoàn thành việc chuyển đổi, được giữ lại. Kiểm tra mục tiêu trước khi thử lại.
+Compress	Bản nén
+Compressing…	Đang nén…
+Connection	Kết nối
+Containing folders	Có thư mục
+Contains	Có
+Contents	Nội dung
+Continue in background	Tiếp tục ở nền
+Copies	Sao chép
+Copy	Sao chép
+Copy / Move	Sao chép / Di chuyển
+Copy SDDL	Sao chép SDDL
+Copy and move in File Explorer	Sao chép và di chuyển trong Trình duyệt tập tin
+Copy as	Sao chép như
+Copy chart image	Sao chép ảnh biểu đồ
+Copy complete	Sao chép xong
+Copy destination path	Sao chép đường dẫn đích
+Copy extension	Sao chép phần mở rộng
+Copy kept file path	Sao chép đường dẫn tập tin được lưu
+Copy or move files fast, each copy read back and compared	Sao chép hoặc di chuyển tập tin nhanh, mỗi bản sao chép đọc lại và so sánh
+Copy original path	Sao chép đường dẫn gốc
+Copy path	Sao chép đường dẫn
+Copy paths	Sao chép đường dẫn
+Copy row	Sao chép hàng
+Copy the full Windows security descriptor (SDDL), including restrictions and conditional rules	Sao chép toàn bộ mô tả bảo mật Windows (SDDL), bao gồm cả giới hạn và luật điều kiện
+Copying	Đang sao chép
+Could not add this selection	Không thể thêm phần chọn này
+Could not be read without administrator rights - size may be incomplete.	Không thể đọc mà không có quyền quản trị - kích thước có thể chưa đầy đủ.
+Could not copy the security descriptor	Không thể sao chép mô tả bảo mật
+Could not delete preset	Không thể xoá mặc định
+Could not empty the Recycle Bin	Không thể rỗng thùng rác
+Could not export chart	Không thể xuất biểu đồ
+Could not export permissions	Không thể xuất quyền
+Could not export to CSV	Không thể xuất sang CSV
+Could not read	Không thể đọc
+Could not read the whole folder	Không thể đọc toàn bộ thư mục
+Could not read this folder	Không thể đọc thư mục này
+Could not save preset	Không thể lưu mặc định
+Could not save the ignore list. Your previous list is still in use.	Không thể lưu danh sách bỏ qua. Danh sách trước của bạn vẫn đang được sử dụng.
+Could not uninstall	Không thể gỡ cài đặt
+Could not verify	Không thể kiểm tra
+Couldn’t open Optimize Drives	Không thể mở Optimize Drives
+Couldn’t open this folder. Choose a different location.	Không thể mở thư mục này. Hãy chọn một vị trí khác.
+Count files in this folder and its subfolders	Đếm tập tin trong thư mục này và thư mục con của nó
+Count the bytes in each file	Đếm số byte trong mỗi tập tin
+Counting files by type	Đếm tập tin theo kiểu
+Counting files in the scan…	Đang đếm tập tin trong bản quét…
+Counting folder contents	Đang đếm nội dung thư mục
+Counting the items to add…	Đang đếm mục cần thêm…
+Counting…	Đang đếm…
+Create folders such as Images, Video and Documents.	Tạo thư mục như Hình ảnh, Video và Tài liệu.
+Create subfolders beside each file, without choosing another destination.	Tạo thư mục con bên cạnh mỗi tập tin, mà không chọn mục đích khác.
+Created	Đã tạo
+Creates folders such as Images, Video and Documents.	Tạo thư mục như Hình ảnh, Video và Tài liệu.
+Credits	Cảm ơn
+Current folders	Thư mục hiện tại
+Current path	Đường dẫn hiện tại
+Current step	Bước hiện tại
+Cushion	Đệm
+Custom	Tự chọn
+Custom minimum size	Cỡ tối thiểu tùy chỉnh
+Custom range	Độ rộng tùy chỉnh
+Custom size	Cỡ tự chọn
+Custom subfolders	Thư mục con tùy chỉnh
+Customize a chart	Tùy chỉnh biểu đồ
+Custom…	Tự chọn…
+Daily	Mỗi ngày
+Daily average	Trung bình hàng ngày
+Damaged sectors	Khu vực bị hư hại
+Dark	Đen
+Dark palette	Bảng màu tối
+Darken or lighten every tile. 100% shows the colors as chosen.	Đen hoặc sáng mỗi gạch. 100% hiển thị các màu như đã chọn.
+Data folder	Thư mục dữ liệu
+Date	Ngày
+Date and time	Ngày và giờ
+Date taken	Ngày chụp
+Date, time and number formats	Định dạng ngày, giờ và số
+Day and time	Ngày và giờ
+Day of the month	Ngày của tháng
+Days and time	Ngày và giờ
+Decimal places	Chữ thập phân
+Decompress	Nháp
+Decompressing…	Đang giải nén…
+Default	Mặc định
+Del removes rows from this list only. Ctrl+V adds copied files and folders.	Del chỉ gỡ bỏ các hàng từ danh sách này. Ctrl+V thêm các tập tin và thư mục đã sao chép.
+Delete	Xóa
+Delete a preset from all chart types. Any chart using it will return to its original colors.	Xoá một thiết lập sẵn từ tất cả các kiểu biểu đồ. Bất kỳ biểu đồ nào sử dụng nó sẽ trở lại màu gốc của nó.
+Delete all saved scans?	Xoá tất cả các bản quét đã lưu?
+Delete copies permanently?	Xoá vĩnh viễn bản sao?
+Delete history	Xoá lịch sử
+Delete older scans?	Xoá ảnh quét cũ?
+Delete permanently	Xóa vĩnh viễn
+Delete permanently...	Xoá vĩnh viễn...
+Delete permanently?	Xoá vĩnh viễn?
+Delete preset	Xoá mặc định
+Delete preset?	Xoá mặc định?
+Delete preset…	Xoá mặc định…
+Delete saved scans	Xoá các bản quét đã lưu
+Delete scan	Xoá quét
+Delete selected	Xoá đã chọn
+Delete selected build folders	Xoá thư mục xây dựng đã chọn
+Delete selected items	Xoá mục đã chọn
+Delete snapshots older than	Xoá ảnh chụp cũ hơn
+Delete the whole scan history?	Xoá toàn bộ lịch sử quét?
+Delete them	Xoá chúng đi.
+Delete this saved scan?	Xoá bản quét đã lưu này?
+Delete...	Xoá...
+Deleting build folders...	Đang xoá thư mục xây dựng...
+Deletion interrupted	Xoá bị gián đoạn
+Deletion stopped.	Xoá dừng.
+Deny	Chặn
+Deselect a copy on each volume where you want to create hard links.	Bỏ chọn một bản sao trên mỗi tập mà bạn muốn tạo liên kết cứng.
+Destination	Địa điểm
+Destination folder	Thư mục đích
+Device Manager	Quản lý thiết bịName
+Digits	Con số
+Disabled	Bỏ qua
+Disk sectors that were replaced or are hard to read.	Các khu vực đĩa đã được thay thế hoặc khó đọc.
+Disk space alerts	Báo động không gian đĩa
+Disk space, over time	Không gian đĩa, theo thời gian
+Dismiss	Bỏ qua
+Dismiss dialog	Bỏ hộp thoại
+Display language	Ngôn ngữ hiển thị
+Divider size	Cỡ phân cách
+DoD-style (3 passes)	Kiểu DoD (3 lượt)
+Done	Xong
+Double-click a file to show it in File Explorer	Nhấn đôi vào một tập tin để hiển thị nó trong trình duyệt tập tin
+Drag charts into order. The first four appear on the toolbar.	Kéo biểu đồ theo thứ tự. Bốn biểu đồ đầu tiên xuất hiện trên thanh công cụ.
+Drag onto another section to swap places, or use the arrow keys.	Kéo lên một phần khác để trao đổi vị trí, hoặc dùng phím mũi tên.
+Drag or use the arrow keys to resize. Double-click to restore sizes.	Kéo hoặc dùng phím mũi tên để thay đổi kích cỡ. Nhấn đôi để khôi phục kích cỡ.
+Drag the dot to where the light comes from. Glow and Cushion each keep their own.	Kéo chấm đến nơi ánh sáng đến, Glow và Cushion giữ lại chấm của mình.
+Drag the sidebar edge for a custom width. Double-click it to return to Standard.	Kéo rìa thanh bên để có bề rộng tùy chỉnh. Nhấn đôi để quay lại Mặc định.
+Drag to a side of Explore or press an arrow key to dock here.	Kéo đến một bên của Tìm kiếm hoặc nhấn phím mũi tên để đậu ở đây.
+Drag to resize the sidebar. Double-click for the standard width.	Kéo để thay đổi kích thước thanh bên. Nhấn đôi để lấy bề rộng chuẩn.
+Drag to resize the tree and charts. Double-click to restore the split.	Kéo để thay đổi kích thước cây và biểu đồ. Nhấn đôi để khôi phục sự chia tách.
+Draw a line between all tiles, in the color of your choice.	Vẽ một đường giữa tất cả các viên gạch, với màu mà bạn chọn.
+Draw folder slices. Files count toward their folder's size, and loose files share a Files here slice.	Vẽ các miếng thư mục. Tập tin được tính vào kích thước thư mục của chúng, và các tập tin lỏng chia sẻ một miếng Tập tin ở đây.
+Drive	Đường
+Drive details	Chi tiết ổ đĩa
+Drive free space in the chart	Đưa không gian trống vào biểu đồ
+Drive health	Tình trạng ổ đĩa
+Drive health check queued	Kiểm tra trạng thái ổ đĩa đang xếp hàng
+Drive health read stopped.	Đọc trạng thái ổ đĩa dừng lại.
+Drive health uses past results to compare a drive's speed over time.	Drive health sử dụng kết quả quá khứ để so sánh tốc độ của ổ đĩa theo thời gian.
+Drive label	Tên đĩa
+Drive scans can take longer. Restart to make Fast scan available on supported drives.	Việc quét ổ đĩa có thể mất nhiều thời gian hơn. Khởi động lại để có thể quét nhanh trên các ổ đọc được hỗ trợ.
+Drive speed test	Thử tốc độ ổ đĩa
+Drives	Ổ đĩa
+Drives and folders	Đĩa và thư mục
+Drop files and folders here.	Bỏ tập tin và thư mục vào đây.
+Drop files or folders here, or paste with Ctrl+V.	Kéo tập tin hay thư mục vào đây, hoặc dán bằng Ctrl+V.
+Duplicate files	Tập tin sao chép
+Duplicate names get a number.	Tên lặp lại sẽ có một con số.
+Duplicate rule	Lặp lại luật
+Duplicate search	Tìm kiếm lặp lại
+Duplicate search failed	Tìm kiếm sao chép thất bại
+Duplicates	Tệp trùng lặp
+Each bar shows a folder's contents. Click a bar to zoom in or its title to go up.	Mỗi thanh hiển thị nội dung của một thư mục. Nhấn vào thanh để phóng to hoặc tiêu đề của nó để nâng lên.
+Each folder is a circle containing its files and subfolders.	Mỗi thư mục là một vòng tròn chứa các tập tin và thư mục con của nó.
+Each square represents the same amount of space.	Mỗi hình vuông đại diện cho cùng một lượng không gian.
+Each swatch colors one folder level. Select it to change its color.	Mỗi mẫu sẽ tô màu một cấp độ thư mục. Chọn nó để thay đổi màu.
+Edit	Sửa
+Edit filters…	Sửa bộ lọc…
+Edit this group. The new group starts its own scan history.	Sửa nhóm này. Nhóm mới sẽ bắt đầu quét lịch sử riêng của nó.
+Editing From	Sửa từ
+Editing To	Đang sửa tới
+Eject	Rời ra
+Eject requested. Wait for Windows to confirm you can remove the media.	Đã yêu cầu rút ra. Chờ Windows xác nhận có thể gỡ bỏ phương tiện.
+Eject…	Đẩy ra…
+Elapsed time	Thời gian qua
+Elapsed time for this drive, excluding pauses. Drives run at the same time.	Thời gian đã qua cho ổ đĩa này, không tính thời gian tạm dừng. Các ổ đọc chạy cùng một lúc.
+Eligible size	Cỡ hợp lệ
+Emphasize folders at or above this share of the location, using the current size or file count.	Đặc trưng các thư mục nằm ở hoặc trên vị trí chia sẻ này, dùng kích thước hay số tập tin hiện tại.
+Empty Recycle Bin	Đổ thùng rác
+Empty folder	Thư mục rỗng
+Empty name	Tên rỗng
+Empty the Recycle Bin?	Lấp thùng rác?
+Emptying the Recycle Bin...	Đang đổ rác...
+Enable Fast scan	Bật quét nhanh
+Enable Fast scan…	Bật quét nhanh…
+Enable faster rescans in SpaceTide?	Cho phép quét lại nhanh hơn trong SpaceTide?
+Enable faster rescans…	Cho phép quét lại nhanh hơn…
+Enabled	Bật
+Enter 1 to 35 passes.	Nhập từ 1 đến 35 lượt.
+Enter a day from 1 to 31. Press Enter to save.	Nhập ngày từ 1 đến 31. Nhấn Enter để lưu.
+Enter a file or folder path.	Nhập đường dẫn tập tin hoặc thư mục.
+Enter a number of zero or more, such as 1.5. The size must be below 8 EB.	Enter a number of zero or more, such as 1.5. The size must be below 8 EB.
+Enter a subfolder pattern.	Nhập một mẫu thư mục con.
+Enter a valid size.	Nhập kích thước hợp lệ.
+Enter a year from 1 to 9999.	Nhập một năm từ 1 đến 9999.
+Enter part of a file or folder name. Use *.mp4 to find MP4 files.	Nhập một phần tên tập tin hoặc thư mục. Dùng *. mp4 để tìm tập tin MP4.
+Enter valid sizes with the minimum first.	Nhập kích thước hợp lệ với kích thước nhỏ nhất trước.
+Entries per page	Mục nhập trên trang
+Erased	Đã xoá
+Esc or F11 leaves full screen	Esc hoặc F11 rời toàn màn hình
+Estimated from a folder with a matching name.	Ước tính từ thư mục có tên tương ứng.
+Every scan	Mỗi lần quét
+Everyday files	Tập tin hàng ngày
+Everything else	Mọi thứ khác
+Example	Ví dụ
+Example file	Tập tin ví dụ
+Example folders	Thư mục ví dụ
+Examples only. Select a file to preview it.	Chỉ ví dụ. Chọn tập tin để xem trước.
+Examples: *.mp4, size:10mb..50mb, or date:2024-01..2024-06. Turn on .* for a regular expression.	Examples: *.mp4, size:10mb..50mb, or date:2024-01..2024-06. Turn on .* for a regular expression.
+Exclude files and folders throughout SpaceTide.	Ngoại trừ tập tin và thư mục trong SpaceTide.
+Execute or traverse	Thực hiện hoặc đi qua
+Existing files are skipped.	Các tập tin hiện có sẽ bị bỏ qua.
+Existing names are skipped.	Tên có sẵn sẽ bị bỏ qua.
+Exit	Rời
+Exit SpaceTide	Đóng SpaceTide
+Exit full screen (Esc)	Ra khỏi toàn màn hình (Esc)
+Expand	Mở rộng
+Expand or collapse folder	Mở hoặc đóng thư mục
+Expand the folder tree to a depth, or collapse all folders	Mở rộng cây thư mục đến một độ sâu, hoặc đóng tất cả thư mục
+Explicit	Đầy đủ
+Explore	Duyệt
+Explore charts	Khám phá biểu đồ
+Explore leaves out what the filters hide. Other pages show every file.	Tìm kiếm để lộ những gì bộ lọc ẩn. Các trang khác hiển thị tất cả các tập tin.
+Explore results	Khám phá kết quả
+Explore scan	Tìm kiếm quét
+Export	Xuất
+Export chart, current view or full scan	Xuất biểu đồ, xem hiện tại hoặc quét đầy đủ
+Export current view to CSV…	Xuất trình xem hiện tại sang CSV…
+Export full scan to CSV…	Xuất toàn bộ quét sang CSV…
+Export matching permission entries	Xuất nhập mục quyền tương ứng
+Export report…	Báo cáo xuất…
+Export stopped.	Xuất khẩu dừng lại.
+Exporting permissions	Đang xuất quyền
+Extension	Phần mở rộng
+Extensions	Phần mở rộng
+Extensions to replace	Phần mở rộng cần thay thế
+Extra wide	Rất rộng
+F5 uses the Windows change journal when available. Press Ctrl+F5 for a full scan.	F5 dùng bản ghi thay đổi Windows khi có. Nhấn Ctrl+F5 để quét đầy đủ.
+Failed	Lỗi
+Fast access	Truy cập nhanh
+Fast scan	Xem nhanh
+Fast scan is off	Tắt quét nhanh
+Fast scan is on	Xem nhanh đã bật
+Fast scan reads the drive's file index.	Fast scan đọc chỉ mục tập tin của ổ.
+Fast scan reminder	Nhắc nhở quét nhanh
+Faster rescans enabled	Bật quét lại nhanh hơn
+Fewer older scans	Ít scan cũ hơn
+Fewer options	Ít tùy chọn
+Fewer readings	Dọc
+Fewer tools	Ít công cụ
+File	Tập tin
+File Explorer shortcut	Phím tắt trình duyệt tập tin
+File Proportion	Tỷ lệ tập tin
+File action log	Bản ghi hành động tập tin
+File and folder paths	Đường dẫn tập tin và thư mục
+File change tracking is off on this drive. See how it speeds up your next scan.	Tắt việc theo dõi thay đổi tập tin trên ổ đĩa này. Xem nó làm tăng tốc độ quét tiếp theo.
+File changes made by SpaceTide on this PC	SpaceTide đã thay đổi tập tin trên máy tính này
+File changes made by SpaceTide on this PC, newest first.	Tập tin thay đổi bởi SpaceTide trên máy tính này, mới nhất trước.
+File changes missing from log	Sửa đổi tập tin bị thiếu trong bản ghi
+File compression	nén tập tin
+File count	Số tập tin
+File dates	Ngày của tập tin
+File or folder	Tập tin hoặc thư mục
+File size unavailable	Không có kích thước tập tin
+File sizes	Cỡ tập tin
+File sizes, dates and the number of results per page.	Cỡ tập tin, ngày và số kết quả trên mỗi trang.
+File types	Kiểu tập tin
+Files	Tập tin
+Files SpaceTide could not read or recover, including files with only a name left	Tập tin SpaceTide không thể đọc hay khôi phục, bao gồm cả các tập tin chỉ còn lại tên
+Files and folders	Tập tin và thư mục
+Files and folders in permission report	Tập tin và thư mục trong báo cáo quyền
+Files checked	Tập tin đã kiểm tra
+Files checked on searched drives	Tập tin đã kiểm tra trên ổ đĩa tìm kiếm
+Files inside	Tập tin bên trong
+Files only	Chỉ tập tin
+Files stay in place and keep their names and contents.	Các tập tin ở lại và giữ tên và nội dung của chúng.
+Filter by access, right or item status	Lọc theo quyền truy cập, quyền hoặc trạng thái mục
+Filter by account name or security ID (SID)	Lọc theo tên tài khoản hoặc mã bảo mật (SID)
+Filter by date, drive or recovery status	Lọc theo ngày, ổ đĩa hoặc trạng thái khôi phục
+Filter by installation location	Lọc theo vị trí cài đặt
+Filter by name or path	Lọc theo tên hoặc đường dẫn
+Filter by name, size, or date	Lọc theo tên, kích thước, hoặc ngày
+Filter by owner	Lọc theo chủ sở hữu
+Filter by size. For folders, this is the total size of their contents.	Lọc theo kích thước. Đối với thư mục, đây là tổng kích thước nội dung của chúng.
+Filter folders...	Thư mục lọc...
+Filter largest files	Lọc tập tin lớn nhất
+Filter listed names	Tên trong danh sách lọc
+Filter physical drives by volume	Lọc ổ vật lý theo âm lượng
+Filter results	Kết quả lọc
+Filter results by name	Lọc kết quả theo tên
+Filter the listed items by size. A folder’s size includes its contents.	Lọc các mục được liệt kê theo kích thước. Cỡ của thư mục bao gồm nội dung của nó.
+Filter the results by drive	Lọc kết quả theo ổ đĩa
+Filtered by	Lọc theo
+Filtering permissions	Đang lọc quyền
+Filtering renamed items	Đang lọc mục đổi tên
+Filters	Bộ lọc
+Filters apply when the scan finishes	Bộ lọc được áp dụng khi quét xong
+Filters change only what Explore shows. Other pages and the scan keep every file.	Bộ lọc chỉ thay đổi những gì Tìm kiếm cho thấy. Các trang khác và việc quét giữ tất cả tập tin.
+Filters hide nothing here	Bộ lọc không giấu gì ở đây
+Filters need fixing	Các bộ lọc cần sửa chữa
+Filters paused	Bộ lọc tạm dừng
+Find account or SID	Tìm tài khoản hoặc SID
+Find duplicates	Tìm bản sao
+Find duplicates in the selected locations (Enter).	Tìm tập sao chép trong vị trí đã chọn (Enter).
+Find duplicates in this folder	Tìm bản sao trong thư mục này
+Find files and folders by name (Ctrl+F).	Tìm tập tin và thư mục theo tên (Ctrl+F).
+Find part of a name and type its replacement. Leave the second box empty to remove the match.	Tìm một phần tên và gõ tên thay thế. Hãy để ô thứ hai trống để gỡ bỏ kết quả khớp.
+Find project build folders	Tìm thư mục xây dựng dự án
+Find text or pattern	Tìm văn bản hoặc mẫu
+Find the text only with the same capitals	Chỉ tìm văn bản có cùng chữ hoa
+Finding build folders	Đang tìm thư mục xây dựng
+Finding the largest files	Tìm tập tin lớn nhất
+Finish active tasks, then start waiting tasks one at a time.	Kết thúc các nhiệm vụ đang chạy, sau đó bắt đầu các nhiệm vụ chờ một lần.
+Finish arranging (Esc). SpaceTide saves changes automatically.	Kết thúc sắp xếp (Esc). SpaceTide tự động lưu các thay đổi.
+Finish the current file operation before adding more files.	Kết thúc thao tác tập tin hiện tại trước khi thêm thêm tập tin.
+Finished	Hoàn tất
+Finished with errors	Kết thúc với lỗi
+Finishing	Đang hoàn thành
+First day to include. Leave empty to include earlier dates.	Ngày đầu tiên cần bao gồm. Để trống để bao gồm các ngày trước đó.
+Flat	Phẳng
+Flow	Luồng
+Fold these away again	Gấp lại đi.
+Folder	Thư mục
+Folder cleanup	Dọn dẹp thư mục
+Folder contents reviewed	Nội dung thư mục đã được xem xét
+Folder highlights, proportion bars and filters.	Đặc trưng thư mục, thanh tỷ lệ và bộ lọc.
+Folder list	Danh sách thư mục
+Folder map	Bản đồ thư mục
+Folder map drive capacity	Cỡ ổ đĩa của bản đồ thư mục
+Folder map levels	Bản đồ các cấp thư mục
+Folder map options	Tùy chọn bản đồ thư mục
+Folder paths	Đường dẫn thư mục
+Folder shown in the chart	Thư mục hiển thị trên biểu đồ
+Folder totals from scan	Tổng thư mục từ quét
+Folder tree	Cây thư mục
+Folder unavailable	Không có thư mục
+Folders	Thư mục
+Folders inside	Thư mục bên trong
+Folders only	Chỉ thư mục
+Folders read at once	Thư mục đọc cùng một lúc
+Folders with the largest changes appear first. Select one to open it in Explore.	Thư mục có những thay đổi lớn nhất xuất hiện đầu tiên. Chọn một thư mục để mở nó trong Tìm kiếm.
+Follow Windows	Theo cửa sổ
+Follow Windows to use the same theme as your other apps.	Theo dõi Windows để sử dụng cùng một chủ đề như các ứng dụng khác.
+Follow the choice below the items to add.	Đi theo lựa chọn bên dưới các mục cần thêm.
+For a custom date range, type date:2024-01..2024-06 in the search field.	For a custom date range, type date:2024-01..2024-06 in the search field.
+For example, replace IMG with Trip, then add a number. Switch a rule off to compare, or use the arrows to change the order.	Ví dụ, thay thế IMG bằng Trip, sau đó thêm một con số. Tắt một quy tắc để so sánh, hoặc dùng mũi tên để thay đổi thứ tự.
+For frequently opened files that rarely change.	Đối với tập tin thường xuyên mở mà hiếm khi thay đổi.
+For moves to another drive, SpaceTide verifies each copy before deleting the original.	Đối với chuyển đổi sang ổ đĩa khác, SpaceTide kiểm tra mỗi bản sao trước khi xóa bản gốc.
+For older magnetic disks. Uses eight random passes and 27 shuffled recording patterns.	For older magnetic disks. Uses eight random passes and 27 shuffled recording patterns.
+For standard scans, Automatic chooses how many folders to read in parallel on each drive.	Đối với quét tiêu chuẩn, Tự động chọn bao nhiêu thư mục để đọc song song trên mỗi ổ đĩa.
+Format	Định dạng
+Found in the drive's records. Its folder and recovery information are being checked.	Tìm thấy trong hồ sơ của ổ đĩa. Thư mục và thông tin phục hồi đang được kiểm tra.
+Free space	Vùng trống
+Free up space	Giải phóng không gian
+Free-space search	Tìm kiếm không gian trống
+Free-space search stopped.	Tìm kiếm không gian trống dừng lại.
+Frequency	Tần số
+From	Từ
+From and To are outside the chart range.	Từ và Đến nằm ngoài phạm vi biểu đồ.
+From date	Từ ngày
+From each folder, add	Từ mỗi thư mục, thêm
+From end	Từ cuối
+From is outside the chart range.	Từ nằm ngoài phạm vi biểu đồ.
+From the other folders, add	Từ các thư mục khác, thêm
+From time	Từ thời gian
+Full control	Kiểm soát toàn bộ
+Full file or folder path	Đường dẫn đầy đủ của tập tin hoặc thư mục
+Full preview in progress	Xem thử đầy đủ đang tiến hành
+Full previews can skip unchanged photos without usable tags on local NTFS drives. SpaceTide saves only fingerprints of those files, without names, paths or photo contents.	Xem trước đầy đủ có thể bỏ qua những bức ảnh chưa thay đổi mà không có thẻ dùng được trên ổ NTFS cục bộ. SpaceTide chỉ lưu dấu vân tay của những tập tin đó, không có tên, đường dẫn hay nội dung ảnh.
+Full screen	Toàn màn hình
+Games	GameName
+Games from Steam, Battle.net, Epic, GOG, EA, Ubisoft Connect, Riot and the Xbox app	Trò chơi từ Steam, Battle.net, Epic, GOG, EA, Ubisoft Connect, Riot và ứng dụng Xbox
+Gathering files to move	Đang thu thập tập tin để di chuyển
+Gathering items to rename	Đang thu thập mục để đổi tên
+General	Chung
+Give each file extension a consistent color across folders	Cho mỗi phần mở rộng tập tin một màu nhất quán trong các thư mục
+Give each file or folder at this level a color. Items inside a folder inherit its hue.	Cho mỗi tập tin hay thư mục ở cấp độ này một màu. Các mục bên trong thư mục thừa hưởng màu của nó.
+Give individual files colors and use a muted color for folders.	Đặt màu cho từng tập tin riêng lẻ và sử dụng màu âm trầm cho thư mục.
+Glow	Ánh sáng
+Go	Đi đi
+Go to year	Đi đến năm
+Goes to	Đi đến
+Grew	To lên.
+Guide to rules and variables	Hướng dẫn các quy tắc và biến
+Gutmann (35 passes)	Gutmann (35 lượt đi)
+Hard link - this file's space is counted at its other location.	Liên kết cứng - không gian của tập tin này được tính tại vị trí khác.
+Hard links need a copy on the same drive	Các liên kết cứng cần có một bản sao trên cùng một ổ đĩa
+Hard links work within a single volume.	Các liên kết cứng hoạt động trong một tập duy nhất.
+Health readings are unavailable. This is common for USB drives, memory cards and drives connected through RAID.	Không có dữ liệu sức khỏe. Điều này phổ biến với ổ USB, thẻ nhớ và ổ được kết nối qua RAID.
+Held in .NET objects	Giữ trong đối tượng .NET
+Hidden	Ẩn
+Hidden files	Tập tin ẩn
+Hidden folders	Thư mục ẩn
+Hide activity details	Ẩn chi tiết hoạt động
+Hide drive details	Ẩn chi tiết ổ đĩa
+Hide empty folders	Ẩn thư mục rỗng
+Hide files by age	Ẩn tập tin theo tuổi
+Hide files by size	Ẩn tập tin theo kích cỡ
+Hide folder list and navigation	Ẩn danh sách thư mục và duyệt
+Hide hidden items	Ẩn mục ẩn
+Hide rule details	Ẩn chi tiết luật
+Hide sidebar (Ctrl+B)	Ẩn thanh bên (Ctrl+B)
+Hide system items	Ẩn mục hệ thống
+Higher: larger.  Further left: longer untouched	Cao hơn: lớn hơn. Xa hơn về phía trái: lâu hơn không bị tác động.
+Highest in the last 5 minutes	Cao nhất trong 5 phút qua
+History and data	Lịch sử và dữ liệu
+History on this PC	Lịch sử trên máy tính này
+Hold Ctrl to select multiple items.	Nhấn Ctrl để chọn nhiều mục.
+How drives are scanned	Cách quét ổ đĩa
+How scanning works	Xem cách quét
+If Fast scan is unavailable at startup, offer to restart as administrator or enable it.	Nếu Sử dụng quét nhanh không có sẵn khi khởi động, đề nghị khởi động lại với quyền quản trị hoặc bật nó.
+If a file is already there	Nếu tập tin đã tồn tại
+If a name is taken	Nếu một tên đã được chọn
+Ignore list	Danh sách bỏ qua
+Ignore list changed	Bỏ qua danh sách đã thay đổi
+Ignored paths	Đường dẫn bỏ qua
+In a restore point	Trong điểm khôi phục
+In shorter months, use the last day of the month.	Trong những tháng ngắn hơn, sử dụng ngày cuối cùng của tháng.
+In the Recycle Bin	Trong thùng rác
+Include all drives	Gồm tất cả ổ đĩa
+Include available space in the size and percentages of each whole drive when showing size on disk.	Cùng với không gian sẵn có trong kích cỡ và phần trăm của mỗi ổ khi hiển thị kích cỡ trên đĩa.
+Include available space in the size and percentages of each whole drive. Choose Size on disk.	Cụ thể không gian sẵn có trong kích thước và phần trăm của mỗi ổ đĩa. Chọn Cỡ trên đĩa.
+Include every ready local drive	Gồm tất cả các ổ cục bộ sẵn sàng
+Include extension	Gồm phần mở rộng
+Include one level	Gồm một cấp độ
+Include subfolders	Gồm các thư mục con
+Include the extension when matching. For photo.jpeg, $ then matches the end of .jpeg.	Gồm phần mở rộng khi tìm kiếm. Đối với photo. jpeg, $ sau đó tìm kiếm cuối của . jpeg.
+Included with a folder above	Gồm trong thư mục trên
+Index locations for duplicates	Địa điểm chỉ mục cho bản sao
+Inheritance	Thừa kế
+Inheritance disabled	Tắt kế thừa
+Inherited	Thừa kế
+Insert a copy below this rule.	Cài một bản sao dưới quy tắc này.
+Insert at the cursor or replace selected text	Chèn tại con trỏ hoặc thay thế văn bản đã chọn
+Insert variable…	Chuyển đổi…
+Inspect NTFS permissions	Kiểm tra quyền NTFS
+Install location	Cài đặt vị trí
+Installed	Cài đặt
+Installed app	Ứng dụng đã cài đặt
+Interface size	Cỡ giao diện
+Interval	Khoảng thời gian
+Item no longer available	Mục không còn sẵn
+Items	Mục
+Items return to their original locations. If a name is already in use, that item stays in the Recycle Bin.	Các mục sẽ trở lại vị trí ban đầu. Nếu tên đã được sử dụng, mục đó sẽ ở trong thùng rác.
+Items to add	Mục cần thêm
+Its disk file is not there	Tập tin đĩa của nó không có ở đó
+Its own memory in RAM, counted the way Task Manager’s Memory column counts it.	Bộ nhớ riêng của nó trong RAM, đếm theo cách cột Bộ nhắc của Task Manager đếm nó.
+Jump to year	Nhảy đến năm
+Junction / symbolic link - its target is counted where it really lives.	Junction / symbolic link - mục tiêu của nó được tính ở nơi nó thực sự sống.
+Just found: a .jpg of 4.59 MB, put together from 2 pieces	Chỉ vừa tìm thấy: một .jpg 4.59 MB, được ghép lại từ 2 mảnh
+Keep SpaceTide running in the system tray?	Lưu SpaceTide chạy trong khay hệ thống?
+Keep both	Giữ cả hai đi.
+Keep every scan, or keep all scans for 24 hours, then one per day for a month and one per week after that.	Giữ mỗi lần quét, hoặc giữ tất cả các bản quét trong 24 giờ, sau đó mỗi ngày một lần trong một tháng và mỗi tuần sau đó.
+Keep fewer of the older scans?	Giữ ít ảnh cũ hơn?
+Keep fewer rename and move runs?	Giảm số lần đổi tên và di chuyển?
+Keep fewer runs	Giữ ít chạy
+Keep fewer snapshots	Giữ ít ảnh chụp
+Keep folder structure	Giữ cấu trúc thư mục
+Keep in tray	Giữ trong khay
+Keep newest	Giữ mới nhất
+Keep oldest	Giữ cũ nhất
+Keep rename and move history	Giữ lịch sử đổi tên và di chuyển
+Keep results on this PC and open the last scan at startup.	Giữ kết quả trên máy tính này và mở bản quét cuối cùng khi khởi động.
+Keep running in the system tray	Tiếp tục chạy trong khay hệ thống
+Keep scanning	Tiếp tục quét
+Keep shortest path	Giữ đường dẫn ngắn nhất
+Keep spaces	Giữ khoảng trống
+Keep tasks running after the window closes and enable disk space alerts. Reopen from the icon by the clock.	Giữ nhiệm vụ chạy sau khi cửa sổ đóng và bật cảnh báo không gian đĩa. Mở lại từ biểu tượng theo chiều kim đồng hồ.
+Keep the details already read. No files will be renamed.	Giữ các chi tiết đã đọc. Không có tập tin nào sẽ được đổi tên.
+Keep the folder structure below the files' common parent.	Giữ cấu trúc thư mục bên dưới tập tin mẹ chung.
+Keep the ignore list, saved locations, results, history, searches, chart presets and the File Explorer shortcut.	Giữ danh sách bỏ qua, vị trí đã lưu, kết quả, lịch sử, tìm kiếm, mặc định biểu đồ và đường tắt File Explorer.
+Keep the name and add a date. Choose its position and where the date comes from.	Giữ tên và thêm một ngày. Chọn vị trí của nó và ngày từ đâu.
+Keep the name and add the same text to every item. Include any spaces you want.	Giữ tên và thêm cùng một văn bản cho mỗi mục. Có thể thêm bất kỳ khoảng trống nào bạn muốn.
+Keep the spaces the replacement leaves, including repeated spaces. Windows file names still cannot end in a space.	Giữ lại các khoảng trống để lại khi thay thế, bao gồm khoảng trời lặp lại. Tên tập tin Windows vẫn không thể kết thúc bằng khoảng trừ.
+Keeps every file name but stores the content only once (NTFS, same drive). Editing one copy changes all of them.	Giữ tên của từng tập tin nhưng chỉ lưu nội dung một lần (NTFS, cùng ổ đĩa). Sửa một bản sao thay đổi tất cả chúng.
+Kind	Con
+Kinds	Loại
+Kinds of files in this folder	Kiểu tập tin trong thư mục này
+Labels	Thẻ
+Language	Ngôn ngữ
+Large	To
+Larger blocks for files you read less often.	Khối lớn hơn cho tập tin bạn đọc ít hơn.
+Larger names show items that use more space.	Tên lớn hơn cho thấy các mục sử dụng nhiều không gian hơn.
+Larger than	To hơn
+Larger tiles show files that use more space.	Các ô lớn hơn cho thấy các tập tin sử dụng nhiều không gian hơn.
+Largest	To nhất
+Largest files	Tập tin lớn nhất
+Largest files in the Explore scan	Tập tin lớn nhất trong quét Tìm kiếm
+Largest files in this folder	Tập tin lớn nhất trong thư mục này
+Last 30 days	30 ngày qua
+Last 7 days	7 ngày qua
+Last 90 days	90 ngày qua
+Last change	Sửa đổi cuối
+Last change anywhere in the project	Thay đổi cuối cùng ở bất kỳ nơi nào trong dự án
+Last changed	Sửa đổi cuối
+Last day to include. Leave empty to include later dates.	Ngày cuối cùng để bao gồm. Để trống để bao gồm các ngày sau.
+Last hour	Giờ gần đây
+Last scan here	Xem lần cuối tại đây
+Later rules are skipped for this item. Edit or turn off this rule.	Quy tắc sau này sẽ bị bỏ qua cho mục này. Sửa hoặc tắt quy tắc này.
+Latest file	Tập tin gần đây nhất
+Layout	Bố trí
+Leave blank to include every name. Turn on .* to match a regular expression.	Để trống để bao gồm mọi tên. Bật .* để khớp với biểu thức chính quy.
+Leave folders with these names, and everything in them, out of Explore. A full path hides one folder. Separate patterns with semicolons.	Để các thư mục có tên như thế này và mọi thứ trong chúng ra khỏi Tìm kiếm. Đường dẫn đầy đủ ẩn một thư mục. Tách các mẫu bằng dấu phẩy.
+Leave out files and folders that Windows marks as hidden.	Bỏ qua các tập tin và thư mục mà Windows đánh dấu là ẩn.
+Leave out files and folders that Windows marks as system files.	Bỏ qua các tập tin và thư mục mà Windows đánh dấu là tập tin hệ thống.
+Leave out files below or above a size. Leave the size empty to show all sizes.	Bỏ qua các tập tin có kích thước lớn hơn hoặc nhỏ hơn một kích thước. Để rỗng kích thước để hiển thị tất cả kích thước
+Leave out files changed before or within a number of days. Leave it empty to show all.	Bỏ qua tập tin đã thay đổi trước hoặc trong một số ngày. Để rỗng để hiển thị tất cả.
+Leave out files with these names. In wildcard mode, use * for any text and ? for one character.	Bỏ qua các tập tin có tên như thế này. Trong chế độ ký tự đại diện, dùng * cho bất kỳ văn bản nào và? cho một ký tự.
+Leave the original where it is.	Để nguyên bản ở đó.
+Level colors	Màu cấp độ
+Levels	Tầng
+Life used	Sử dụng mạng sống
+Light	Ánh sáng
+Light or dark	Sáng hay tối
+Light palette	Bảng màu sáng
+Link duplicate copies	Liên kết sao chép
+Linux (WSL)	Linux (WSL)
+Linux freed this space, but its disk file has not shrunk.	Linux giải phóng không gian này, nhưng tập tin đĩa của nó không bị thu nhỏ.
+Listing files	Đang liệt kê tập tin
+Listing files...	Đang liệt kê tập tin...
+Listing names, sizes and Windows dates	Liệt kê tên, kích thước và ngày của Windows
+Listing names, sizes and Windows dates…	Đang liệt kê tên, kích thước và ngày Windows…
+Listing source files	Liệt kê tập tin nguồn
+Live scan	Xem trực tiếp
+Loading app icons	Đang tải biểu tượng ứng dụng
+Loading file changes…	Đang tải thay đổi tập tin…
+Loading folder contents…	Đang tải nội dung thư mục…
+Loading history…	Đang tải lịch sử…
+Loading scan history…	Đang tải lịch sử quét…
+Loading search locations	Đang tải vị trí tìm kiếm
+Loading the next page…	Đang tải trang tiếp theo…
+Location	Vị trí
+Location progress	Tiến trình vị trí
+Locations	Địa điểm
+Locations to check	Địa điểm cần kiểm tra
+Logical	Logic
+Logical size	Cỡ logic
+Look for deleted files	Tìm tập tin đã xoá
+Look for project build folders here	Tìm thư mục xây dựng dự án ở đây
+Look in	Nhìn vào.
+Look up permission account names	Tìm tên tài khoản quyền hạn
+Looking for local drives…	Đang tìm kiếm ổ cục bộ…
+Looking through the scan...	Xem qua bản scan...
+Looking up account names	Đang tìm kiếm tên tài khoản
+Looking up account names…	Đang tìm tên tài khoản…
+Looks complete	Có vẻ xong rồi.
+Low space only	Chỉ khoảng cách thấp
+Low space warning	Cảnh báo thiếu khoảng trống
+Lower	Thấp hơn
+Lower gives other apps more processor time. Scans may take longer.	Giảm sẽ cho các ứng dụng khác nhiều thời gian xử lý hơn. Việc quét có thể mất lâu hơn.
+Made up	Tạo ra.
+Mark	Mark.
+Mark every item on this page	Đánh dấu mọi mục trên trang này
+Mark extra copies	Đánh dấu bản sao thêm
+Mark extra copies using this rule. Program files are skipped.	Đánh dấu các bản sao thêm sử dụng quy tắc này. Tập tin chương trình sẽ bị bỏ qua.
+Mark files with multiple names and list their paths together. Their space is counted once.	Đánh dấu tập tin có nhiều tên và liệt kê đường dẫn của chúng cùng nhau. Khoảng trống của chúng được tính một lần.
+Mark files with several names and list their paths together. Space is counted once.	Đánh dấu tập tin với nhiều tên và liệt kê đường dẫn của chúng cùng nhau. Khoảng trống được tính một lần.
+Mark this copy for removal or replacement with a hard link	Đánh dấu bản sao này để gỡ bỏ hoặc thay thế bằng liên kết cứng
+Match	Trùng khớp
+Match all words in the name, or use a pattern such as *.jpg or IMG_20??*.	Trùng với tất cả các từ trong tên, hoặc sử dụng một mẫu như *.jpg hoặc IMG_20??*.
+Match case	Cùng chữ cái
+Match case, include the extension or keep spaces	Chọn chữ cái, bao gồm phần mở rộng hay giữ khoảng trống
+Match the text, use the accent color or give tools distinct colors.	Trùng với văn bản, dùng màu nhấn mạnh hoặc cho các công cụ màu sắc riêng biệt.
+Matches appear as the scan finds them.	Kết quả xuất hiện khi quét tìm thấy chúng.
+Matching files will appear here as they are found.	Tập tin tương ứng sẽ xuất hiện ở đây khi tìm thấy chúng.
+Matching rename variables	Đặt tên biến tương ứng
+Maximize	Phóng to
+Maximum	Tối đa
+Maximum size	Cỡ lớn nhất
+Maximum size unit	Đơn vị kích thước tối đa
+Measure again	Đo lại
+Measure app sizes	Đo kích thước ứng dụng
+Measure cleanup items	Đo các mục dọn dẹp
+Measure install locations	Đo vị trí cài đặt
+Measurement queued	Đang xếp hàng đo đạc
+Measuring cleanup items	Đang đo các mục dọn dẹp
+Measuring eligible files…	Đang đo tập tin phù hợp…
+Measuring installed apps	Đo các ứng dụng đã cài đặt
+Measuring remaining files	Đang đo số tập tin còn lại
+Measuring...	Đang đo...
+Medium	Trung bình
+Memory	Bộ nhớ
+Memory SpaceTide is using	SpaceTide đang sử dụng bộ nhớ
+Memory SpaceTide used in the last 5 minutes	Bộ nhớ SpaceTide được sử dụng trong 5 phút qua
+Memory use	Sử dụng bộ nhớ
+Method	Phương pháp
+Minimize	Thu nhỏ
+Minimum size	Cỡ tối thiểu
+Missing album	Tập ảnh thiếu
+Missing artist	Nghệ sĩ thiếu
+Missing camera model	Thiếu mô hình máy ảnh
+Missing date taken	Thiếu ngày chụp
+Missing title	Thiếu tiêu đề
+Missing track number	Thiếu số ca khúc
+Mixed scan methods	Phương pháp quét hỗn hợp
+Modified	Sửa đổi
+Monthly	Mỗi tháng
+More	Nhiều hơn
+More filters	Nhiều bộ lọc hơn
+More legend entries	Thêm mục ghi chú
+More room for the chart	Thêm chỗ cho biểu đồ
+More room for the tree	Nhiều chỗ hơn cho cây.
+More space	Thêm không gian
+More tools	Thêm công cụ
+Motion and status	Di chuyển và trạng thái
+Move	Di chuyển
+Move and sort files	Di chuyển và sắp xếp tập tin
+Move complete	Chuyển xong
+Move copies to the Recycle Bin?	Đưa các bản sao vào thùng rác?
+Move down	Di chuyển xuống
+Move down (Alt+Down). Hold Ctrl to move to the bottom.	Chuyển xuống (Alt+Dưới). Nhấn giữ Ctrl để di chuyển xuống dưới.
+Move files on this page…	Chuyển tập tin trên trang này…
+Move matching files…	Chuyển tập tin trùng khớp…
+Move or sort...	Di chuyển hoặc sắp xếp...
+Move rule down	Di chuyển quy tắc xuống
+Move rule up	Đưa quy tắc lên
+Move the selected chart down (Alt+Down)	Chuyển biểu đồ đã chọn xuống (Alt+Dưới)
+Move the selected chart up (Alt+Up)	Chuyển biểu đồ đã chọn lên (Alt+Up)
+Move to Recycle Bin	Chuyển vào thùng rác
+Move to Recycle Bin?	Đưa vào thùng rác?
+Move up	Lên!
+Move up (Alt+Up). Hold Ctrl to move to the top.	Di chuyển lên (Alt+Up). Nhấn giữ Ctrl để di chuyển lên trên.
+Move...	Di chuyển...
+Move…	Chuyển…
+Moving	Di chuyển
+Moving chomper	Chuyển động chomper
+Moving files	Đang di chuyển tập tin
+Moving files there would write them into the free space where the deleted files are. Recover what you need and leave Recover first, then move them.	Di chuyển tập tin vào đó sẽ ghi chúng vào không gian trống nơi tập tin bị xoá. Phục hồi những gì bạn cần và bỏ Phục hồa trước, sau đó di chuyển chúng.
+Moving to the Recycle Bin...	Đang di chuyển đến thùng rác...
+Multicolor	Nhiều màu
+Music and document tags	Thẻ nhạc và tài liệu
+My presets	Đặt sẵn của tôi
+My rules	Luật của tôi.
+NTFS file-system metadata (managed by Windows).	NTFS siêu dữ liệu hệ thống tập tin (được quản lý bởi Windows).
+NTFS permissions	Quyền NTFS
+Name	Tên
+Name cloud	Mây tên
+Name filter	Bộ lọc tên
+Name only	Chỉ tên
+Name or *.jpg	Tên hoặc *. jpg
+Names only	Chỉ tên
+Narrow	Ngắn
+Needs administrator rights.	Cần quyền quản trị.
+Nested folders by size, with a color for each level	Thư mục lồng theo kích thước, với màu cho mỗi cấp
+Neutral	Trung tính
+Never	Không bao giờ.
+New extension	Mở rộng mới
+New name	Tên mới
+New name with variables	Tên mới với các biến
+Newer than	Mới hơn
+Newest	Mới nhất
+Newest first	Mới nhất trước
+Next	Tiếp theo
+Next page of matching files	Trang tiếp theo của tập tin trùng khớp
+Next range	Dải tiếp theo
+Next scan for the selected endpoint (Right arrow)	Xem tiếp theo cho điểm kết thúc đã chọn (ngón mũi tên phải)
+No	Không.
+No Explore scan yet	Vẫn chưa quét Explorer
+No change	Không thay đổi
+No duplicates found	Không tìm thấy bản sao
+No earlier scans of this set of drives and folders.	Không có scan trước đây của tập hợp ổ và thư mục này.
+No earlier scans yet	Vẫn chưa quét trước
+No eligible files found here.	Không tìm thấy tập tin phù hợp ở đây.
+No eligible files in this selection	Không có tập tin phù hợp trong việc chọn này
+No explicit entries.	Không có mục rõ ràng.
+No file changes match these filters.	Không có thay đổi tập tin nào phù hợp với các bộ lọc này.
+No files changed.	Không có tập tin nào thay đổi.
+No files found	Không tìm thấy tập tin
+No files match this name filter.	Không có tập tin nào phù hợp với bộ lọc tên này.
+No files to move	Không có tập tin cần di chuyển
+No files to move or sort.	Không có tập tin cần di chuyển hay sắp xếp.
+No files were changed.	Không có tập tin nào được thay đổi.
+No filters are on.	Không có bộ lọc nào.
+No folder changed by 1 MB or more.	Không thư mục nào thay đổi 1 MB hay hơn.
+No folder matches these filters.	Không có thư mục nào phù hợp với các bộ lọc này.
+No folders selected	Không có thư mục nào được chọn
+No health issues reported.	Không có vấn đề sức khỏe được báo cáo.
+No ignored paths	Không bỏ qua đường dẫn
+No inherited entries.	Không có mục thừa kế.
+No installed apps found.	Không tìm thấy ứng dụng đã cài đặt.
+No items match these filters.	Không có mục nào phù hợp với bộ lọc này.
+No local drives are ready	Không có ổ cục bộ nào sẵn sàng
+No local drives are ready.	Không có ổ cục bộ nào sẵn sàng.
+No locations selected	Không có vị trí nào được chọn
+No matches yet	Chưa có kết quả
+No matching files to open.	Không có tập tin tương ứng để mở.
+No matching items	Không có mục tương ứng
+No matching variable. Try name, number or date.	Không có biến tương ứng. Thử tên, số hoặc ngày.
+No new paths to ignore. See Settings → Ignore list.	Không có đường dẫn mới để bỏ qua. Xem Thiết lập → Danh sách bỏ qua.
+No older scans.	Không có hình ảnh cũ.
+No physical drive matches the selected locations.	Không có ổ vật lý nào khớp với vị trí đã chọn.
+No renames or moves recorded yet.	Chưa ghi lại tên hay di chuyển.
+No rules	Không có quy tắc.
+No saved results	Không lưu kết quả
+No saved scans in this year.	Không có bản quét nào được lưu trong năm nay.
+No scans recorded yet.	Vẫn chưa ghi lại.
+No shell commands are available.	Không có lệnh shell sẵn sàng.
+No size is known for this app.	Không biết kích thước của ứng dụng này.
+No snapshots recorded yet.	Chưa ghi lại hình ảnh.
+No subfolders	Không có thư mục con
+No suggestions from the readings available for this drive.	Không có gợi ý nào từ các dữ liệu đọc cho ổ đĩa này.
+None	Không có
+Normal	Thông thường
+Not checked yet	Chưa kiểm tra
+Not enough room	Không đủ chỗ
+Not everything was removed	Không phải mọi thứ đều được gỡ bỏ
+Not set	Chưa đặt
+Nothing found	Không tìm thấy gì
+Nothing in this scan matches.	Không có gì trong bản scan này trùng khớp.
+Nothing is replaced: a copy whose name is taken gets a number after it.	Không có gì được thay thế: một bản sao có tên được lấy được một số sau đó.
+Nothing recorded yet	Chưa ghi lại gì hết
+Nothing scanned yet	Vẫn chưa quét được gì
+Nothing significant was written in this period.	Không có gì đáng kể được viết trong giai đoạn này.
+Nothing to add	Không có gì để nói nữa.
+Nothing to add yet. Check the notes under the items to add.	Chưa có gì để thêm. Kiểm tra ghi chú bên dưới các mục cần thêm.
+Nothing to clean	Không có gì để lau sạch.
+Nothing to compare with yet	Vẫn chưa có gì để so sánh.
+Nothing to show here	Không có gì để hiển thị ở đây
+Nothing was restored	Không có gì được khôi phục
+Now	Bây giờ
+Numbers follow the list: click a column header to sort it.	Số theo danh sách: nhấn vào đầu cột để sắp xếp.
+OK	Được rồi.
+Of location	Vị trí
+Of parent	của cha mẹ
+Off	Tắt
+Offer your last searches again on the Search page. Turn this off to stop keeping new ones.	Đưa ra lần nữa các kết quả tìm kiếm gần đây trên trang Tìm kiếm. Tắt tùy chọn này để ngừng giữ những kết quả mới.
+Older runs lose Undo when this limit is reached.	Các chạy cũ mất Undo khi giới hạn này được đạt.
+Older snapshots	Bức ảnh cũ
+Older than	Lớn hơn
+Older than 1 year	Lớn hơn 1 năm
+Older than 3 years	Lớn hơn 3 năm
+Older than 6 months	Lớn hơn 6 tháng
+On	Bật
+On disk	Trên đĩa
+On disk shows space used on the drive. Logical shows the full file size, including cloud-only content.	Trên đĩa hiển thị không gian được sử dụng trên ổ đĩa. Logical hiển thị kích thước tập tin đầy đủ, bao gồm nội dung chỉ trên đám mây.
+One level below the chart root	Một cấp dưới gốc biểu đồ
+One ring per folder level. Larger slices use more space.	Một vòng mỗi cấp thư mục. Các miếng lớn hơn sẽ dùng nhiều không gian hơn.
+Only files listed in this scan are included. Folder settings stay the same.	Chỉ các tập tin được liệt kê trong cuộc quét này mới được bao gồm. Thiết lập thư mục vẫn như cũ.
+Only files named	Chỉ tập tin có tên
+Only items with a known size can match a size filter. Choose Any size to include unmeasured folders.	Chỉ các mục có kích thước đã biết mới phù hợp với bộ lọc kích thước. Chọn bất kỳ kích thước nào để bao gồm các thư mục chưa đo.
+Only matching items are included. Enter words or a pattern, or turn on .* for a regular expression.	Chỉ các mục trùng khớp mới được bao gồm. Nhập các từ hoặc một mẫu, hoặc bật .* cho một biểu thức chính quy.
+Open	Mở
+Open Optimize Drives	Mở tối ưu ổ đĩa
+Open SpaceTide	Mở SpaceTide
+Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	Mở SpaceTide
+Open a chart before exporting it.	Mở biểu đồ trước khi xuất nó.
+Open calendar	Mở lịch
+Open current permissions and the option to copy the security descriptor	Mở quyền hiện tại và tùy chọn sao chép mô tả bảo mật
+Open folder	Mở thư mục
+Open folder in Rename	Mở thư mục trong Thay tên
+Open in Explorer	Mở trong Explorer
+Open in File Explorer	Mở trong trình duyệt tập tin
+Open in Rename	Mở trong Thay tên
+Open inspector	Mở trình kiểm tra
+Open its files in Rename	Mở tập tin trong Thay tên
+Open locations	Mở vị trí
+Open results	Mở kết quả
+Open saved results or scan the group again.	Mở kết quả đã lưu hoặc quét lại nhóm.
+Open the list of installed apps in Windows Settings	Mở danh sách các ứng dụng đã cài đặt trong Thiết lập Windows
+Open the selected files in Copy / Move to move or sort them.	Mở tập tin đã chọn trong Sao chép / Di chuyển để di chuyển hoặc sắp xếp chúng.
+Opening saved scan results	Đang mở kết quả quét đã lưu
+Opening scan results	Mở kết quả quét
+Opening the folder…	Đang mở thư mục…
+Optimize Drives	Tối ưu hóa ổ đĩa
+Optional local time, using the 24-hour clock.	Thời gian địa phương tùy chọn, sử dụng đồng hồ 24 giờ.
+Optional local time. Includes the entire minute.	Thời gian cục bộ tùy chọn. Bao gồm toàn bộ phút.
+Options	Tùy chọn
+Ordering the remaining files	Đang sắp xếp các tập tin còn lại
+Ordering the remaining search results	Xác định thứ tự kết quả tìm kiếm còn lại
+Original folder	Thư mục gốc
+Other variables	Các biến khác
+Overview	Tổng quan
+Overwrite and delete	Ghi đè và xóa
+Overwrite passes	Ghi đè
+Overwrite with random data	Ghi đè với dữ liệu ngẫu nhiên
+Overwrite with zeros	Overwrite with zeros
+Overwritten	Ghi đè
+Owner	Chủ sở hữu
+Owner name or SID	Tên hoặc SID của chủ sở hữu
+Parallel tasks	Tác vụ song song
+Parent folder	Thư mục mẹ
+Partial	Một phần
+Partial files	Tập tin một phần
+Partially saved	Lưu một phần
+Path	Đường dẫn
+Pause	Tạm dừng
+Pause filters	Ngừng bộ lọc
+Pause the scan	Ngừng quét
+Paused	Đã tạm dừng
+Paused. Explore shows everything.	Đã tạm dừng.
+Per folder	Theo thư mục
+Percentage	Phần trăm
+Percentage of the drive's rated write life used. It can still work past 100%.	Tỷ lệ phần trăm tuổi thọ ghi được sử dụng của ổ đĩa. Nó vẫn có thể hoạt động sau 100%.
+Percentage of the parent folder, using the last selected size measure	Tỷ lệ phần trăm của thư mục mẹ, dùng đơn vị kích thước được chọn cuối cùng
+Permanent deletion cannot be undone.	Không thể hoàn tác việc xóa vĩnh viễn.
+Permanently deleted	Xoá vĩnh viễn
+Permission entries	Mục quyền
+Permission report	Báo cáo quyền
+Permission report for selected items…	Báo cáo quyền cho mục đã chọn…
+Permission report…	Báo cáo quyền…
+Permissions	Quyền hạn
+Photo EXIF original date, then date digitized, or video creation time. A scan can record the scanning date.	Ngày gốc EXIF của ảnh, sau đó là ngày số hóa, hoặc thời gian tạo video. Một bản scan có thể ghi lại ngày scan.
+Photos	Ảnh
+Pick From or To, then click a scan dot or drag a marker.	Chọn Từ hoặc Đến, sau đó nhấn vào một chấm quét hoặc kéo một dấu đánh dấu.
+Pick a marked day	Chọn một ngày được đánh dấu
+Pick a value for each item. Insert at the cursor or replace the selected text.	Chọn một giá trị cho mỗi mục. Cắt ở con trỏ hoặc thay thế văn bản đã chọn.
+Pie	Bánh
+Place a shaded treemap below the tree. Each color represents a file extension, ranked by size.	Đặt một bản đồ cây có bóng dưới cây. Mỗi màu đại diện cho một phần mở rộng tập tin, xếp theo kích thước.
+Powered on	Bật
+Preparing examples…	Đang chuẩn bị ví dụ…
+Preparing folder review	Đang chuẩn bị xem xét thư mục
+Preparing preview…	Đang chuẩn bị xem thử…
+Preparing rename preview…	Đang chuẩn bị xem thử đổi tên…
+Preparing results	Đang chuẩn bị kết quả
+Preparing the full preview…	Đang chuẩn bị xem thử đầy đủ…
+Preparing the preview…	Đang chuẩn bị xem thử…
+Preparing to copy	Đang chuẩn bị sao chép
+Preparing to move	Chuẩn bị di chuyển
+Preset name	Tên đặt sẵn
+Preset saved in My presets.	Mục mặc định đã được lưu trong Mục mở đầu của tôi.
+Preset to delete	Đặt sẵn để xoá
+Presets…	Đặt sẵn…
+Press F5 to refresh your last scan.	Nhấn F5 để cập nhật bản quét cuối cùng.
+Press F5 to scan this location. Changes appear once it has two recorded scans.	Nhấn F5 để quét vị trí này. Sự thay đổi sẽ xuất hiện khi có hai lần quét được ghi lại.
+Press Find duplicates to try again.	Nhấn Tìm bản sao để thử lại.
+Preview	Xem thử
+Preview all names	Xem thử tất cả tên
+Preview and choose an animation for running tasks.	Xem thử và chọn hoạt hình cho các tác vụ đang chạy. Name
+Preview and rename multiple files	Xem trước và đổi tên nhiều tập tin
+Preview files by size	Xem thử tập tin theo kích thước
+Preview new names for the selected files and folders.	Xem thử tên mới cho tập tin và thư mục đã chọn.
+Preview new names for the selected files.	Xem thử tên mới cho tập tin đã chọn.
+Preview paused	Xem thử tạm dừng
+Preview paused. Edit or turn off this rule to continue.	Xem thử tạm dừng. Sửa hoặc tắt quy tắc này để tiếp tục.
+Preview the rules using the current file names	Xem thử quy tắc sử dụng tên tập tin hiện tại
+Preview while the amount of work is unknown	Xem trước khi không biết số lượng công việc
+Previous	Trước
+Previous page of matching files	Trang trước của tập tin khớp
+Previous range	Vùng trước
+Previous scan for the selected endpoint (Left arrow)	Xem trước cho điểm kết thúc đã chọn (ngón mũi tên trái)
+Progress bar preview	Xem thử thanh tiến trình
+Progress bars	Thanh tiến độ
+Project build folders	Thư mục xây dựng dự án
+Properties	Thuộc tính
+Protected	Bảo vệ
+Protected item	Mục được bảo vệ
+Pulse	Nhịp tim
+Put every match, on every page, among the items to add.	Đặt tất cả các kết quả, trên tất cả các trang, trong số các mục cần thêm.
+Put numbered months inside each year.	Đặt số tháng trong mỗi năm.
+Put the typed paths among the items to add.	Đặt đường dẫn đã gõ vào giữa các mục cần thêm.
+Putting files back	Đang đặt lại tập tin
+Putting items back...	Đang đặt lại...
+Putting the files back...	Để lại hồ sơ...
+Queued	Đang xếp hàng
+Queued tasks	Công việc xếp hàng
+Quoted paths	Đường dẫn được trích dẫn
+RECENT SEARCHES	Tìm kiếm gần đây
+Read	Đỏ
+Read drive health	Đọc trạng thái ổ đĩa
+Read duplicates directly from the drive	Đọc bản sao trực tiếp từ ổ đĩa
+Read each copy back from the drive and compare it with the original. A copy that differs is removed and reported.	Đọc lại mỗi bản sao từ ổ đĩa và so sánh nó với bản gốc. Một bản sao khác nhau sẽ được gỡ bỏ và báo cáo.
+Read once a second while the window shows. Turn off “Memory use” in Settings, under Appearance, to hide it.	Đọc một lần mỗi giây khi cửa sổ hiện ra. Tắt « Sử dụng bộ nhớ » trong Thiết lập, dưới Mặt ngoài, để ẩn nó.
+Read or list	Đọc hoặc liệt kê
+Read selected files first to check what can be recovered.	Đọc tập tin đã chọn trước để kiểm tra những gì có thể khôi phục.
+Read the remaining file details and check all names. You can review them before renaming.	Đọc chi tiết tập tin còn lại và kiểm tra tất cả tên tập tin. Bạn có thể xem xét chúng trước khi đổi tên.
+Read the whole file back and compare its contents before deleting it.	Đọc lại toàn bộ tập tin và so sánh nội dung của nó trước khi xóa nó.
+Reading Recycle Bin items	Đang đọc mục trong thùng rác
+Reading available drives	Đang đọc ổ sẵn có
+Reading drive health	Đang đọc trạng thái ổ đĩa
+Reading file headers	Đang đọc đầu tập tin
+Reading file history	Đang đọc lịch sử tập tin
+Reading file record	Đang đọc hồ sơ tập tin
+Reading file tags	Đọc thẻ tập tin
+Reading folder contents	Đang đọc nội dung thư mục
+Reading folder…	Đang đọc thư mục…
+Reading installed apps and games	Đọc các ứng dụng và trò chơi đã cài đặt
+Reading permissions	Quyền đọc
+Reading permissions and accounts	Quyền đọc và tài khoản
+Reading permissions…	Quyền đọc…
+Reading project folders	Đang đọc thư mục dự án
+Reading scan history	Đọc lịch sử quét
+Reading the drives...	Đang đọc ổ đĩa...
+Reading the full file index can take longer on a hard disk.	Đọc toàn bộ chỉ mục tập tin có thể mất nhiều thời gian hơn trên đĩa cứng.
+Reading the list of apps and games...	Đang đọc danh sách các ứng dụng và trò chơi...
+Reading the selected locations	Đang đọc vị trí đã chọn
+Reading undo history	Đang đọc lịch sử xóa bỏ
+Reads inside files once. Items missing a value keep their names.	Đọc trong tập tin một lần. Các mục thiếu giá trị giữ tên của chúng.
+Ready	Sẵn sàng.
+Ready to browse	Sẵn sàng duyệt
+Ready to compare files	Sẵn sàng so sánh tập tin
+Ready to restore	Sẵn sàng khôi phục
+Ready to scan	Sẵn sàng quét
+Ready, scanned	Sẵn sàng, đã quét.
+Recent	Gần đây
+Recent scan groups	Nhóm quét gần đây
+Recent searches	Tìm kiếm gần đây
+Recent searches cleared	Tìm kiếm gần đây đã được xoá
+Recent writes	Viết gần đây
+Recently written data	Dữ liệu viết gần đây
+Reclaimable space	Không gian có thể lấy lại
+Record every scan	Ghi lại mỗi lần quét
+Recorded drives and folders	Đĩa và thư mục ghi âm
+Records found	Tìm thấy ghi chép
+Recover	Khôi phục
+Recover is searching that drive	Phục hồi đang tìm kiếm ổ đĩa
+Recover is searching that drive. Choose a different drive for the CSV.	Phục hồi đang tìm kiếm ổ đĩa đó. Hãy chọn một ổ khác cho CSV.
+Recover is searching that drive. Finish recovery before moving files there.	Phục hồi đang tìm kiếm ổ đĩa đó. Kết thúc quá trình phục hồi trước khi di chuyển tập tin vào đó.
+Recovery status	Tình trạng khôi phục
+Recreate the folders below the files’ common parent at the destination.	Tái tạo các thư mục bên dưới tập tin mẹ chung ở mục đích.
+Recycle Bin	Thùng rác
+Recycle Bin emptied	Bộ rác đã được rỗngComment
+Recycle Bin left as it is	Bỏ thùng rác như cũ
+Recycle selected items	Tái sử dụng các mục đã chọn
+Refresh	Cập nhật
+Refresh changed folders	Cập nhật thư mục đã thay đổi
+Refresh health, temperature and free space for each drive	Cập nhật trạng thái, nhiệt độ và không gian trống cho mỗi ổ đĩa
+Refresh on startup	Cập nhật khi khởi động
+Refresh permissions	Cập nhật quyền
+Refresh readings	Cập nhật
+Refresh scan	Cập nhật scan
+Refresh scan results (F5). During a scan, choose whether to stop or restart. Ctrl+F5 runs a full scan.	Cập nhật kết quả quét (F5). Trong quá trình quét, chọn dừng hay khởi động lại. Ctrl+F5 chạy quét đầy đủ.
+Refreshing results	Đang cập nhật kết quả
+Refreshing saved results	Đang cập nhật kết quả đã lưu
+Regular expression	Biểu thức chính quy
+Remember recent searches	Nhớ tìm kiếm gần đây
+Remove	Xoá
+Remove all rules and keep the items in the preview.	Gỡ bỏ tất cả các quy tắc và giữ các mục trong xem thử.
+Remove compression	Xoá nén
+Remove duplicate copies	Xoá bản sao chép
+Remove from list	Bỏ khỏi danh sách
+Remove from recent searches	Xoá từ tìm kiếm gần đây
+Remove from selection	Xoá khỏi sự chọn
+Remove from the items to add	Xoá khỏi mục cần thêm
+Remove marked copies…	Xoá bản sao đã đánh dấu…
+Remove rule	Xoá luật
+Remove selected	Xoá những gì đã chọn
+Remove the selected rule. To pause it, use its switch.	Xoá quy tắc đã chọn. Để tạm dừng nó, dùng nút bật/ tắt của nó.
+Remove this filter	Xoá bộ lọc này
+Remove this group from Overview. Its scan history is kept.	Xoá nhóm này khỏi Khám phá. Lịch sử quét của nó sẽ được giữ lại.
+Removed from queue.	Bỏ khỏi hàng đợi.
+Removed only	Chỉ gỡ bỏ
+Removing the saved scan	Đang gỡ bỏ bản quét đã lưu
+Rename	Đổi tên
+Rename and move history	Đổi tên và di chuyển lịch sử
+Rename applies to matching items across all pages.	Đổi tên áp dụng cho các mục khớp trên tất cả các trang.
+Rename files on this page…	Đổi tên tập tin trên trang này…
+Rename is disabled until the check finishes.	Thay tên bị tắt cho đến khi kiểm tra hoàn tất.
+Rename matching files…	Đổi tên tập tin trùng khớp…
+Rename matching folders…	Đổi tên thư mục trùng khớp…
+Rename or move every file on this page.	Đổi tên hoặc di chuyển tất cả các tập tin trên trang này.
+Rename preview	Đổi tên xem thử
+Rename rules	Đổi tên luật
+Rename rules in order	Đổi tên quy tắc theo thứ tự
+Rename, move or export all matching files across every page.	Đổi tên, di chuyển hoặc xuất tất cả các tập tin tương ứng trên mỗi trang.
+Rename, move or export all matching results across every page.	Đổi tên, di chuyển hoặc xuất tất cả các kết quả khớp trên mọi trang.
+Reopen the latest results for each location without scanning again.	Mở lại kết quả mới nhất cho mỗi vị trí mà không cần quét lại.
+Replace	Thay thế
+Replace copies with hard links?	Thay thế bản sao bằng liên kết cứng?
+Replace extension	Thay thế phần mở rộng
+Replace it	Thay thế nó đi.
+Replace it if older	Thay thế nếu cũ hơn
+Replace list	Thay thế danh sách
+Replace preset	Thay thế mặc định
+Replace preset?	Thay thế mặc định?
+Replace with hard links	Thay thế bằng liên kết cứng
+Replacement text	Đoạn thay thế
+Report stopped.	Báo cáo dừng lại.
+Reselect child	Chọn lại con
+Reset	Đặt lại
+Reset app preferences, including the theme, scan schedule and run mode. The ignore list, saved locations, results, search history, chart presets and the File Explorer shortcut are kept.	Đặt lại các tùy chọn ứng dụng, bao gồm sắc thái, lịch quét và chế độ chạy. Danh sách bỏ qua, vị trí đã lưu, kết quả, lịch sử tìm kiếm, mặc định biểu đồ và đường tắt của Trình quản lý tập tin sẽ được giữ lại.
+Reset layout	Đặt lại bố cục
+Reset level colors	Đặt lại màu cấp độ
+Reset light direction	Đặt lại hướng ánh sáng
+Reset order	Đặt lại thứ tự
+Reset zoom	Đặt lại phóng to
+Reset zoom to 100%	Đặt lại phóng to lên 100%
+Resize panes horizontally	Thay đổi kích thước cửa sổ theo chiều dọc
+Resize panes vertically	Thay đổi kích cỡ cửa sổ theo chiều dọc
+Resize sidebar	Thay đổi kích cỡ thanh bên
+Restart SpaceTide as administrator to clean Windows Temp.	Khởi động lại SpaceTide với quyền quản trị viên để làm sạch Windows Temp.
+Restart SpaceTide to use the new language.	Khởi động lại SpaceTide để dùng ngôn ngữ mới.
+Restart as administrator	Khởi động lại với quyền quản trị
+Restart as administrator to read the drive’s file index directly.	Khởi chạy lại với quyền quản trị để đọc chỉ mục tập tin của ổ đĩa trực tiếp.
+Restart as administrator to scan the drive’s file index directly.	Khởi động lại với quyền quản trị để quét trực tiếp chỉ mục tập tin của ổ đĩa.
+Restart as administrator to search the drive for permanently deleted files.	Khởi chạy lại với quyền quản trị để tìm kiếm các tập tin bị xoá vĩnh viễn.
+Restart as administrator?	Khởi động lại với quyền quản trị?
+Restart as administrator…	Khởi động lại với quyền quản trị viên…
+Restart numbering in each folder	Bắt đầu lại đánh số trong mỗi thư mục
+Restore	Phục hồi
+Restore default lighting	Phục hồi ánh sáng mặc định
+Restore default settings	Phục hồi thiết lập mặc định
+Restore default settings?	Phục hồi thiết lập mặc định?
+Restore defaults	Phục hồi mặc định
+Restore files from the Recycle Bin until you empty it to free the space.	Phục hồi tập tin từ thùng rác cho đến khi bạn rỗng nó để giải phóng không gian.
+Restore into a folder on another drive	Phục hồi vào thư mục trên ổ khác
+Restore items from the Recycle Bin or look for deleted files	Phục hồi các mục từ thùng rác hoặc tìm kiếm các tập tin đã xoá
+Restore items to their original locations. Files deleted from removable or network drives may have skipped the Recycle Bin.	Phục hồi các mục đến vị trí ban đầu. Tập tin bị xoá từ ổ đĩa có thể tháo rời hoặc mạng có thể đã bỏ qua thùng rác.
+Restore the light, brightness, heights, grid and outline.	Trả lại ánh sáng, độ sáng, độ cao, lưới và đường viền.
+Restore the original locations. You can also undo later in Settings.	Phục hồi vị trí ban đầu. Bạn cũng có thể hủy sau đó trong Thiết lập.
+Restore the original names and locations of verified items.	Phục hồi tên và vị trí ban đầu của các mục xác thực.
+Restore the original names and locations? SpaceTide reports items it skips when they changed, moved again or their original name is taken.	Lấy lại tên và vị trí ban đầu? SpaceTide báo cáo các mục nó bỏ qua khi chúng thay đổi, di chuyển lại hoặc lấy tên ban đầu của chúng.
+Restore the original names. You can also undo later in Settings.	Phục hồi tên ban đầu. Bạn cũng có thể hủy sau đó trong Thiết lập.
+Restore this page’s original section order and sizes	Phục hồi trật tự và kích thước phần ban đầu của trang này
+Restore uncompressed storage. Requires free space.	Phục hồi lưu trữ chưa nén. Cần không gian sẵn có.
+Restore...	Phục hồi...
+Restored	Đã khôi phục
+Restoring original names	Đang khôi phục tên gốc
+Resume	Tiếp tục
+Resume the task to continue reading this location.	Tiếp tục công việc để tiếp tục đọc vị trí này.
+Retention and recorded locations	Bảo tồn và địa điểm ghi lại
+Retry undo	Hãy thử lại
+Return to the folder list (Esc)	Trở lại danh sách thư mục (Esc)
+Reuse scanned locations and read only missing ones. New or resized files can be missed. Matching content is checked now.	Sử dụng lại vị trí đã quét và chỉ đọc những vị trí thiếu. Có thể bỏ qua các tập tin mới hoặc thay đổi kích thước. Bây giờ sẽ kiểm tra nội dung tương ứng.
+Review and apply the names shown in the preview (Enter or Ctrl+Enter).	Xem lại và áp dụng tên được hiển thị trong xem trước (Enter hoặc Ctrl+Enter).
+Review deletion options…	Xem lại các tùy chọn xóa…
+Review destinations before moving. Protected files stay in place. Undo is available in Settings.	Kiểm tra mục tiêu trước khi di chuyển. Tập tin được bảo vệ vẫn ở vị trí của chúng. Hủy có sẵn trong Thiết lập.
+Review files inside the listed folders and their subfolders. The folders themselves stay in place.	Xem lại các tập tin bên trong thư mục và thư mục con của chúng. Các thư mục vẫn ở vị trí của chúng.
+Review marked copies before recycling or permanently deleting them. At least one copy in each set stays.	Xem lại các bản sao được đánh dấu trước khi tái sử dụng hoặc xoá vĩnh viễn chúng. Ít nhất một bản sao trong mỗi tập được giữ lại.
+Review move	Kiểm tra chuyển động
+Review move…	Kiểm tra chuyển động…
+Review selection…	Xem xét những gì đã chọn…
+Review stopped. No items added.	Đã dừng xem xét. Không có mục nào được thêm.
+Review temporary files and caches for this Windows installation.	Xem lại tập tin tạm thời và bộ nhớ đệm cho cài đặt Windows này.
+Review the build folders again	Kiểm tra lại thư mục xây dựng
+Review the paths before confirming (Enter).	Xem lại đường dẫn trước khi xác nhận (Enter).
+Review the results	Kiểm tra kết quả
+Review the selected files before recycling them (Del) or deleting them permanently (Shift+Del).	Xem lại các tập tin đã chọn trước khi tái sử dụng chúng (Del) hoặc xóa vĩnh viễn chúng (Shift+Del).
+Review the selection again	Kiểm tra lại những gì đã chọn
+Review the selection before moving it to the Recycle Bin (Del) or deleting it permanently (Shift+Del).	Xem lại những gì đã chọn trước khi di chuyển nó vào thùng rác (Del) hoặc xoá vĩnh viễn (Shift+Del).
+Review what will be removed.	Kiểm tra những gì sẽ được gỡ bỏ.
+Review, recycle or overwrite files in bulk	Xem lại, tái chế hoặc ghi đè tập tin một cách tập trung
+Reviewing current folder contents	Đang xem xét nội dung thư mục hiện tại
+Right	Bên phải
+Right-click a file or folder and choose “Add to ignore list”. Ignoring a path never deletes it.	Nhấn phải vào một tập tin hay thư mục và chọn « Thêm vào danh sách bỏ qua ». Bỏ qua một đường dẫn sẽ không bao giờ xoá nó.
+Rules that need details inside files automatically sample up to eight files and the selected file. Select a file to see its example.	Quy tắc cần chi tiết bên trong tập tin sẽ tự động lấy mẫu lên đến tám tập tin và tập tin đã chọn. Chọn một tập tin để xem ví dụ của nó.
+Run SpaceTide as administrator to include items marked ADMIN in the cleanup estimate.	Chạy SpaceTide với quyền quản trị viên để bao gồm các mục được đánh dấu ADMIN trong ước tính dọn dẹp.
+Run independent tasks together or one at a time. File changes always run one at a time.	Chạy các tác vụ độc lập cùng nhau hoặc một lúc một. Các thay đổi tập tin luôn luôn chạy một lúc một lần.
+Run on the selected days at this PC's local time.	Chạy vào những ngày đã chọn theo giờ địa phương của máy tính này.
+Running as administrator	Chạy với quyền quản trị
+Running with standard permissions	Chạy với quyền mặc định
+SUGGESTED CLEANUP ESTIMATE	Ước tính dọn dẹp được đề nghị
+Same as the other folders	Giống như các thư mục khác
+Sample	Mẫu
+Sampling	Mẫu
+Save	Lưu
+Save PNG…	Lưu PNG…
+Save a chart image or export the current view or full scan to CSV	Lưu ảnh biểu đồ hoặc xuất xem hiện tại hoặc quét đầy đủ sang CSV
+Save a snapshot of folder sizes after each scan so you can compare them on the Changes page.	Lưu ảnh chụp kích thước thư mục sau mỗi lần quét để có thể so sánh chúng trên trang Thay đổi.
+Save and reopen scans	Lưu và mở lại
+Save every file and folder in all scanned locations, regardless of the view or filters.	Lưu tất cả tập tin và thư mục trong tất cả các vị trí quét, bất kể xem hay bộ lọc.
+Save high-resolution PNG (2×)…	Lưu PNG độ phân giải cao (2x)…
+Save preset	Lưu định sẵn
+Save preset…	Lưu định sẵn…
+Save recovered files to a drive outside this selection.	Lưu tập tin phục hồi vào một ổ đĩa ngoài sự chọn này.
+Save the selected rule or the full sequence for later.	Lưu quy tắc đã chọn hoặc toàn bộ chuỗi để sau.
+Saved locations	Địa điểm đã lưu
+Saved scan deleted	Xem lại đã xóa
+Saved scan results	Kết quả quét đã lưu
+Saved scans deleted	Sơ đồ đã xóa
+Saved scans, undo history and other data on this PC.	Sử dụng máy tính này để quét, xóa lịch sử và dữ liệu khác.
+Saving chart image	Đang lưu ảnh biểu đồ
+Scan	Quét
+Scan This PC	Quét máy tính này
+Scan a drive or folder to explore its files by size.	Xem xét một ổ đĩa hoặc thư mục để khám phá các tập tin theo kích thước.
+Scan a drive or folder, then scan it again to compare folder sizes.	Skan một ổ hoặc thư mục, sau đó scan lại để so sánh kích thước thư mục.
+Scan a drive to see which kinds of files take the most space.	Xem xét một ổ đĩa để xem loại tập tin nào chiếm nhiều không gian nhất.
+Scan again	Xem lại
+Scan all drives together	Xem tất cả ổ đĩa cùng một lúc
+Scan and open	Skan và mở
+Scan changed	Xem lại thay đổi
+Scan history	Xem lịch sử
+Scan history deleted	Lịch sử quét đã bị xoá
+Scan history is turned off in Settings.	Lịch sử quét đã bị tắt trong Cài đặt.
+Scan in progress	Xem thử
+Scan in progress. Files, sizes, and charts are still updating.	Xem xét đang tiến hành. Tập tin, kích thước và biểu đồ vẫn đang được cập nhật.
+Scan locations	Xem vị trí
+Scan locations…	Xem vị trí…
+Scan method	Phương pháp quét
+Scan method and performance	Phương pháp quét và hiệu suất
+Scan priority	Ưu tiên quét
+Scan progress	Xem tiến độ
+Scan refresh	Skan refresh
+Scan schedule	Thời gian quét
+Scan speed, refresh and access to files.	Tốc độ quét, cập nhật và truy cập vào tập tin.
+Scan stopped	Xem lại đã dừng
+Scan the selected locations to measure installed apps on disk.	Xem xét các vị trí đã chọn để đo các ứng dụng đã cài đặt trên đĩa.
+Scan time	Thời gian quét
+Scan times	Thời gian quét
+Scanning	Đang quét
+Scanning folders	Đang quét thư mục
+Scanning location	Đang quét vị trí
+Scans and storage	Sử dụng và lưu trữ
+Scans older than the new limit are deleted now. This cannot be undone.	Các bản quét cũ hơn giới hạn mới sẽ bị xoá ngay bây giờ. Không thể xoá lại.
+Scans read folder by folder, which takes longer. Turn Fast scan on to read supported drives directly.	Xem thử đọc từng thư mục một, tốn nhiều thời gian hơn. Bật Xem thăm nhanh để đọc trực tiếp các ổ đĩa được hỗ trợ.
+Scans show up here from the next one on.	Scanner sẽ xuất hiện ở đây từ lần tiếp theo.
+Scatter	Phân tán
+Scheduled scans	Xem thử theo lịch
+Scope	Phạm vi
+Search	Tìm kiếm
+Search a scan, browse or paste paths.	Tìm kiếm, lướt hoặc dán đường dẫn.
+Search apps by name or publisher	Tìm kiếm ứng dụng theo tên hoặc nhà xuất bản
+Search by name	Tìm kiếm theo tên
+Search by name or publisher…	Tìm theo tên hoặc nhà xuất bản…
+Search by name, size, or date	Tìm theo tên, kích thước, hoặc ngày
+Search every folder below the open one.	Tìm kiếm mọi thư mục dưới thư mục mở.
+Search for	Tìm
+Search for files and folders	Tìm tập tin và thư mục
+Search free space	Tìm kiếm không gian trống
+Search interrupted	Tìm kiếm bị gián đoạn
+Search paused	Tìm kiếm tạm dừng
+Search progress and locations of files found	Thực hiện tìm kiếm và vị trí của các tập tin tìm thấy
+Search scanned files and folders by name (Ctrl+F)	Tìm tập tin và thư mục đã quét theo tên (Ctrl+F)
+Search settings	Thiết lập tìm kiếm
+Search settings (Ctrl+F)	Thiết lập tìm kiếm (Ctrl+F)
+Search stopped	Tìm dừng lại
+Search stopped.	Tìm kiếm dừng lại.
+Search suggests these terms when its search box is empty.	Tìm kiếm gợi ý các thuật ngữ này khi hộp tìm kiếm của nó trống.
+Search the Explore scan	Tìm kiếm quét Tìm hiểu
+Search this location	Tìm kiếm vị trí này
+Search...	Tìm...
+Searching drives	Đang tìm kiếm ổ đĩa
+Searching file names	Đang tìm tên tập tin
+Searching for deleted files	Đang tìm tập tin đã xoá
+Searching for duplicates	Đang tìm kiếm bản sao
+See all extensions and sizes in this folder	Xem tất cả các phần mở rộng và kích thước trong thư mục này
+See what changed	Xem cái gì thay đổi
+See what uses space on your drives.	Xem những gì đang sử dụng không gian trên ổ đĩa của bạn.
+See which folders contain recently changed files, even on your first scan.	Xem thư mục nào chứa các tập tin đã thay đổi gần đây, ngay cả khi quét lần đầu.
+See which folders use the most space.	Xem thư mục nào dùng nhiều không gian nhất.
+Select Find duplicates to compare files in these locations.	Chọn Tìm tập tin sao chép để so sánh các tập tin trong các vị trí này.
+Select a swatch to edit its color.	Chọn một mẫu để chỉnh sửa màu.
+Select a whole drive and use Look for deleted files first. Files found in free space have no original folder.	Chọn toàn bộ ổ đĩa và sử dụng Tìm tập tin bị xoá trước. Tập tin tìm thấy trong không gian sạch không có thư mục gốc.
+Select date	Chọn ngày
+Select folders	Chọn thư mục
+Select items to clean together, or use the button beside an item.	Chọn các mục để dọn dẹp cùng nhau, hoặc dùng nút bên cạnh một mục.
+Select none	Chọn không
+Select one or more drives or folders above.	Chọn một hoặc nhiều ổ đĩa hoặc thư mục ở trên.
+Select parent	Chọn cha
+Select suggested	Chọn gợi ý
+Select text to replace it or place the cursor where you want a variable. The extension stays.	Chọn văn bản muốn thay thế hoặc đặt con trỏ ở vị trí bạn muốn biến. Phần mở rộng vẫn còn.
+Select this item in File Explorer	Chọn mục này trong Trình duyệt tập tin
+Select this rule to edit it or turn it off.	Chọn quy tắc này để chỉnh sửa hoặc tắt nó.
+Select to preview	Chọn để xem thử
+Select untouched 3+ months	Chọn chưa chạm 3+ tháng
+Select up to 65,535 items at a time.	Chọn tối đa 65.535 mục một lúc.
+Selected drives	Đĩa đã chọn
+Selected folders	Thư mục đã chọn
+Selected items	Mục đã chọn
+Selecting this row includes the entire Temp location. Use Choose folders to select specific folders.	Chọn hàng này bao gồm toàn bộ vị trí tạm. Dùng Chọn thư mục để chọn thư mục cụ thể.
+Sentence case	Tên câu
+Separate paths with semicolons or new lines (Shift+Enter). Put quotes around paths containing a semicolon.	Tách đường dẫn bằng dấu phẩy hoặc dòng mới (Shift+Enter). Đặt dấu ngoặc đôi quanh đường dẫn chứa dấu phiếu.
+Separator	Kẻ phân cách
+Set aside for it (Commit size)	Đặt ra cho nó (Cỡ commit)
+Set how high each tile rises in the middle. Lower is flatter.	Đặt độ cao của mỗi gạch ở giữa. Thấp hơn thì phẳng hơn.
+Set how high tiles inside a folder rise compared with the folder. Lower makes the folders stand out.	Đặt độ cao của các ô bên trong thư mục so với thư mục. Nếu thấp hơn thì thư mục sẽ nổi bật hơn.
+Set how many levels of subfolders appear on the map.	Đặt số cấp của thư mục con xuất hiện trên bản đồ.
+Set the number of digits, separator and numbering per folder	Chọn số chữ số, dấu phân cách và số mỗi thư mục
+Setting up change tracking	Cấu hình theo dõi thay đổi
+Settings	Cài đặt
+Settings restored to their defaults	Thiết lập đã khôi phục lại mặc định
+Share of the eligible space in this folder	Số phần của không gian có thể trong thư mục này
+Shared color presets	Đặt sẵn màu chung
+Show	Hiện
+Show Overview, Explore, Search and Rename. Select More tools for the full sidebar and chart controls.	Hiển thị Khảo sát, Tìm kiếm và Đổi tên. Chọn Nhiều công cụ hơn cho thanh bên đầy đủ và điều khiển biểu đồ.
+Show activity details	Hiện chi tiết hoạt động
+Show all	Hiện tất cả
+Show all locations on this PC	Hiện tất cả vị trí trên máy tính này
+Show all tools and Explore chart controls	Hiện tất cả công cụ và điều khiển biểu đồ Tìm hiểu
+Show as many levels as fit.	Hiện nhiều cấp độ nhất có thể.
+Show chart	Hiện biểu đồ
+Show chart labels (N)	Hiện nhãn biểu đồ (N)
+Show complete files, including copies found in restore points	Hiển thị toàn bộ tập tin, bao gồm bản sao tìm thấy trong điểm khôi phục
+Show current memory use in the title bar. Point to it for a five-minute graph.	Show current memory use in the title bar. Point to it for a five-minute graph.
+Show drive details	Hiện chi tiết ổ đĩa
+Show drives	Hiện ổ đĩa
+Show empty folders	Hiện thư mục rỗng
+Show everything in Explore for now and keep the filters for later.	Hiển thị mọi thứ trong Tìm kiếm lúc này và giữ bộ lọc cho sau.
+Show file, folder and size filters.	Hiện bộ lọc tập tin, thư mục và kích thước.
+Show files that can be partly recovered. Recoverable parts are saved in a separate folder.	Hiện tập tin có thể phục hồi một phần. Các phần có thể phục lại sẽ được lưu trong một thư mục riêng.
+Show files that match any checked kind	Hiện tập tin phù hợp với bất kỳ loại nào đã chọn
+Show filters	Hiện bộ lọc
+Show free and unaccounted space in the on-disk view of a whole drive.	Hiển thị không gian sẵn có và không tính trong khung xem trên đĩa của toàn bộ ổ đĩa.
+Show free space	Hiện không gian trống
+Show free space when viewing a whole drive by size on disk.	Hiển thị không gian trống khi xem toàn bộ ổ đĩa theo kích thước trên đĩa.
+Show hard links	Hiện liên kết cứng
+Show in Explore	Hiện trong Tìm kiếm
+Show in File Explorer	Hiện trong Trình duyệt tập tin
+Show in chart	Hiện trên biểu đồ
+Show installed programs. Games and Microsoft Store apps have separate filters.	Hiện các chương trình đã cài đặt. Trò chơi và ứng dụng Microsoft Store có bộ lọc riêng biệt.
+Show labels	Hiện nhãn
+Show legend	Hiện ghi chú
+Show more legend entries	Hiện nhiều mục ghi chú hơn
+Show names in NTFS permission reports. Turn this off to use security IDs without contacting a domain controller.	Hiện tên trong báo cáo quyền truy cập NTFS. Tắt tùy chọn này để sử dụng ID bảo mật mà không liên lạc với bộ điều khiển miền.
+Show only files with these names. Leave empty to show all files.	Chỉ hiển thị tập tin có tên này. Để trống để hiển thị tất cả tập tin.
+Show only the main tools: Overview, Explore, Search and Rename	Chỉ hiển thị các công cụ chính: Khảo sát chung, Khám phá, Tìm kiếm và Thay tên
+Show or hide permission filters	Hiện hoặc ẩn bộ lọc quyền
+Show or hide progress for each location	Hiện hoặc ẩn tiến độ cho mỗi vị trí
+Show progress during startup refresh. Turn this off to browse saved results while they update.	Hiển thị tiến trình khi khởi động cập nhật. Tắt tùy chọn này để duyệt kết quả đã lưu trong khi cập nhắc.
+Show progress or stop the refresh	Hiển thị tiến độ hoặc dừng cập nhật
+Show reminder at startup	Hiện nhắc nhở khi khởi động
+Show rule details	Hiện chi tiết quy tắc
+Show sidebar (Ctrl+B)	Hiện thanh bên (Ctrl+B)
+Show sizes	Hiện kích thước
+Show sizes below names (N)	Hiện kích cỡ dưới tên (N)
+Show space in use outside the files in a completed, unfiltered drive scan. Choose Size on disk.	Hiển thị không gian đang được sử dụng bên ngoài tập tin trong quá trình quét ổ đĩa chưa được lọc. Chọn Cỡ trên đĩa.
+Show startup scan progress	Hiển thị tiến độ quét khi khởi động
+Show the age or local date and time in Explore, Search, Largest files and Rename.	Hiển thị tuổi hoặc ngày và giờ địa phương trong Tìm kiếm, Tìm, Tập tin lớn nhất và Thay tên.
+Show the calendar day of the current scan	Hiển thị ngày trong lịch của việc quét hiện tại
+Show the chart full screen (F11). Press Esc to return.	Hiển thị biểu đồ toàn màn hình (F11). Nhấn Esc để trở lại.
+Show the color key under the chart.	Hiện nút màu dưới biểu đồ.
+Show the commands Windows and installed apps provide for this selection.	Hiển thị các lệnh mà Windows và các ứng dụng đã cài đặt cung cấp cho lựa chọn này.
+Show the drive's free space in the chart	Hiển thị không gian trống của ổ đĩa trên biểu đồ
+Show the time spent scanning each drive	Hiển thị thời gian quét mỗi ổ đĩa
+Show the usual columns at their usual widths	Hiển thị các cột thông thường với bề rộng thông thường
+Show this item in Explore. You can also double-click it.	Hiển thị mục này trong Tìm kiếm. Bạn cũng có thể nhấn đôi vào nó.
+Show this message when SpaceTide starts without Fast scan.	Hiển thị thông điệp này khi SpaceTide khởi chạy mà không cần quét nhanh.
+Show unaccounted space	Hiện không gian không tính
+Show used space outside the scanned files, such as restore points. Applies to whole drives by size on disk.	Hiển thị không gian được sử dụng bên ngoài tập tin đã quét, chẳng hạn như điểm khôi phục. Áp dụng cho toàn bộ ổ đĩa theo kích thước trên đĩa.
+Show used space the scan could not match to files.	Hiển thị không gian đã sử dụng mà không thể khớp với tập tin.
+Shown where this location has installed apps.	Hiển thị nơi vị trí này đã cài đặt các ứng dụng.
+Shrank	Shrank.
+Sidebar icon colors	Màu biểu tượng thanh bên
+Sidebar width	Bề rộng thanh bên
+Simple view	Xem đơn giản
+Size	Cỡ:
+Size Proportion	Tỷ lệ kích thước
+Size and layout	Cỡ và bố trí
+Size in the starting and ending scans	Cỡ trong khởi đầu và kết thúc quét
+Size in the starting scan and the current scan	Cỡ trong khởi chạy quét và quét hiện tại
+Size labels in name cloud	Size labels in name cloud
+Size on disk	Cỡ trên đĩa
+Size reported by the installer. Scan the drive to measure it.	Cỡ được báo cáo bởi chương trình cài đặt. Sử dụng ổ đĩa để đo nó.
+Size unit	Size unit
+Sizes	Cỡ
+Sizes and lists	Cỡ và danh sách
+Sizes so far	Cỡ cho đến nay
+Skip Windows, Program Files, ProgramData and app data folders. Apps may need those copies.	Bỏ qua thư mục Windows, Program Files, ProgramData và dữ liệu ứng dụng. Các ứng dụng có thể cần những bản sao đó.
+Skip automatic refresh the next time SpaceTide opens. The current refresh continues.	Bỏ qua cập nhật tự động khi SpaceTide mở lần sau. Cập nhật hiện tại vẫn tiếp tục.
+Skip empty folders in the list.	Bỏ qua các thư mục rỗng trong danh sách.
+Skip file	Bỏ qua tập tin
+Skip files smaller than this size.	Bỏ qua tập tin nhỏ hơn kích thước này.
+Skip it	Bỏ qua đi
+Skip system folders	Bỏ qua thư mục hệ thống
+Skip the Recycle Bin. Recovery software may still find the file contents.	Bỏ qua thùng rác. Phần mềm phục hồi vẫn có thể tìm thấy nội dung tập tin.
+Skip the Recycle Bin. This cannot be undone.	Bỏ qua thùng rác. Không thể hủy.
+Slower compression for files you rarely open.	Bảo mật dữ liệu
+Smaller than	Nhỏ hơn
+Smallest file	Tập tin nhỏ nhất
+Soft	Mềm
+Some copies were skipped	Một số bản sao đã bị bỏ qua
+Some files were not restored	Một số tập tin không được khôi phục
+Some items could not be removed (they may be in use).	Một số mục không thể được gỡ bỏ (chúng có thể đang được sử dụng).
+Some items could not be restored	Không thể khôi phục một số mục
+Some items were not added	Một số mục đã không được thêm
+Some items were not moved	Một số mục đã không được di chuyển
+Some older undo records could not be removed yet	Một vài ghi chép đã xoá cũ chưa thể gỡ bỏ
+Some saved scans could not be deleted	Không thể xóa một số bản quét đã lưu
+Sort	Xếp hạng
+Sort files into subfolders…	Xếp tập tin thành thư mục con…
+Sort in current folders	Xếp theo thư mục hiện tại
+Sort into	Xếp theo
+Sort the files in here...	Xếp các tập tin vào đây...
+Source	Nguồn
+Source code	Mã nguồn
+Space available on this drive at scan time.	Không gian sẵn có trên ổ đĩa này lúc quét.
+Space by kind of file	Khoảng trống theo loại tập tin
+Space by the size of the files it is in	Khoảng trống bằng kích thước của tập tin nó nằm trong
+Space by when its files were last changed	Khoảng cách theo khi tập tin của nó được thay đổi lần cuối
+Space the files actually occupy on disk	Khoảng trống mà các tập tin thực sự chiếm trên đĩa
+Space used by each file type.	Không gian dùng bởi mỗi kiểu tập tin.
+Space used by files in each size range.	Không gian được sử dụng bởi các tập tin trong mỗi phạm vi kích thước.
+Space used by month or year of last change.	Khoảng trống được sử dụng theo tháng hoặc năm thay đổi cuối cùng.
+Space used by the app's folder in this scan.	Không gian được sử dụng bởi thư mục của ứng dụng trong quá trình quét này.
+SpaceTide can scan folders your Windows account can open. Fast scan needs administrator access.	SpaceTide có thể quét các thư mục mà tài khoản Windows của bạn có thể mở. Quét nhanh cần quyền truy cập của người quản trị.
+SpaceTide checks each file to see what remains.	SpaceTide kiểm tra mỗi tập tin để xem có gì còn lại.
+SpaceTide could not read the rename and move history.	SpaceTide không thể đọc lịch sử đổi tên và di chuyển.
+SpaceTide could not scan this location.	SpaceTide không thể quét vị trí này.
+SpaceTide could not tell whether this drive erases deleted data. It checks each file it finds.	SpaceTide không thể xác định xem ổ đĩa này có xóa dữ liệu đã xoá hay không. Nó sẽ kiểm tra mỗi tập tin nó tìm thấy.
+SpaceTide has permission to read drive indexes directly for Fast scan on supported drives.	SpaceTide có quyền đọc chỉ mục ổ đĩa trực tiếp cho Fast scan trên các ổ đọc được hỗ trợ.
+SpaceTide is checking this location’s saved scan for changes.	SpaceTide đang kiểm tra vị trí này để xem có thay đổi không.
+SpaceTide is reading this location. The results update as it scans.	SpaceTide đang đọc vị trí này, kết quả sẽ được cập nhật khi nó quét.
+SpaceTide is running without administrator rights	SpaceTide đang chạy mà không có quyền quản trị
+SpaceTide reads each file and frees whole 64 KB blocks containing only zeros. The file keeps its full length. This helps with partially filled disk images and other files with large empty regions.	SpaceTide reads each file and frees whole 64 KB blocks containing only zeros. The file keeps its full length. This helps with partially filled disk images and other files with large empty regions.
+SpaceTide reads this Linux distribution from its folder on the Windows drive.	SpaceTide đọc bản phân phối Linux này từ thư mục của nó trên ổ đĩa Windows.
+SpaceTide skips these paths in results and file tools. Ignoring a folder also hides its contents.	SpaceTide bỏ qua những đường dẫn này trong kết quả và công cụ tập tin. Bỏ qua một thư mục cũng ẩn nội dung của nó.
+SpaceTide starts the Linux distribution if needed and reads its file list.	SpaceTide khởi động bản phân phối Linux nếu cần thiết và đọc danh sách tập tin của nó.
+Sparsify	Giảm phân tán
+Sparsify files	Phát tán tập tin
+Sparsify…	Phân tán…
+Speed test results	Kết quả thử tốc độ
+Speed test stopped.	Kiểm tra tốc độ dừng lại.
+Speed tests cleared	Kiểm tra tốc độ xong
+Speed up duplicate searches as administrator. SpaceTide still compares files byte for byte before removal.	Tăng tốc tìm kiếm sao chép với tư cách quản trị viên. SpaceTide vẫn so sánh tập tin byte by byte trước khi gỡ bỏ.
+Spinner	Máy xoay
+Split equally	Chia bằng
+Squares	Biểu tượng
+Standard	Mặc định
+Standard NTFS compression. Stays on as you edit.	Bảo mật NTFS tiêu chuẩn. Mở khi bạn sửa.
+Standard scan	Xem thử tiêu chuẩn
+Start	Bắt đầu
+Start (Enter).	Bắt đầu (Enter).
+Start a helper at Windows sign-in to remember changed folders. This helps standard scans refresh after a long break.	Khởi động một trợ lý khi đăng nhập Windows để nhớ các thư mục đã thay đổi. Điều này giúp quét chuẩn được cập nhật sau một thời gian nghỉ dài.
+Start a new move?	Bắt đầu một bước đi mới?
+Start as administrator	Khởi chạy với quyền quản trị
+Start at	Bắt đầu từ
+Start in the tray at sign-in	Bắt đầu trong khay khi đăng nhập
+Start independent tasks as soon as they are ready.	Bắt đầu các nhiệm vụ độc lập ngay khi chúng sẵn sàng.
+Start now	Bắt đầu ngay
+Start scan	Bắt đầu quét
+Start uninstaller	Bắt đầu trình gỡ cài đặt
+Start with Presets for a common task, or choose + Add a rule. A rule makes one change to every matching name. Select a file to follow it through the rules from top to bottom.	Bắt đầu với Mặc định sẵn cho một công việc phổ biến, hoặc chọn + Thêm quy tắc. Một quy tắc làm một thay đổi cho mỗi tên trùng khớp. Chọn một tập tin để theo nó qua các quy tắc từ trên xuống dưới.
+Starting...	Đang khởi động...
+Startup and File Explorer	Khởi động và Trình duyệt tập tin
+Startup refresh is off. Press F5 in scan results to refresh.	Tắt tính năng cập nhật khi khởi động. Nhấn F5 trong kết quả quét để cập nhắc.
+Startup, background tasks and Windows integration.	Khởi động, nhiệm vụ nền và tích hợp Windows.
+State	Tình trạng
+Static	Đứng
+Status	Tình trạng
+Step progress	Bước tiến trình
+Still	Vẫn vậy.
+Stop	Dừng
+Stop after the current item.	Dừng sau mục hiện tại.
+Stop and refresh	Dừng và cập nhật
+Stop and rescan	Dừng và quét lại
+Stop preview	Dừng xem thử
+Stop review	Dừng xem xét
+Stop scan	Dừng quét
+Stop searching all selected drives and pause file checks. Results from finished drives stay available.	Dừng tìm kiếm tất cả các ổ đĩa đã chọn và tạm dừng kiểm tra tập tin. Kết quả từ các ổ đã hoàn thành vẫn có sẵn.
+Stop the scan	Dừng quét
+Stopped	Đã dừng
+Stopping scan…	Đang dừng quét…
+Stopping search	Dừng tìm kiếm
+Stopping search…	Đang dừng tìm kiếm…
+Stopping the location read…	Đang dừng đọc vị trí…
+Stopping…	Đang dừng…
+Store	Thư viện
+Stored on this PC	Được lưu trên máy tính này
+Strong	Cứng rắn.
+Sunburst	Sóng Mặt Trời
+Swap tree and chart	Thay thế cây và biểu đồ
+Sweep	Sạch
+Switch to Fast scan	Chuyển sang quét nhanh
+Switching scan location	Đang thay đổi vị trí quét
+System tray and alerts	Báo động và khay hệ thốngName
+TRIM is on. This SSD can erase permanently deleted files before recovery software can read them.	Bật TRIM. SSD này có thể xóa các tập tin bị xóa vĩnh viễn trước khi phần mềm khôi phục có thể đọc chúng.
+Take every item off the list, including those a filter hides. Nothing on the disk changes.	Gỡ bỏ tất cả các mục ra khỏi danh sách, kể cả những mục bị bộ lọc ẩn. Không có gì trên đĩa thay đổi.
+Task animation	Hoạt động nhiệm vụ
+Task animation…	Hoạt động nhiệm vụ…
+Task scheduling	Quản lý nhiệm vụ
+Temperature	Nhiệt độ
+Test again	Kiểm tra lại
+Test speed	Tốc độ thử
+Testing drive speed	Đang thử tốc độ ổ đĩa
+That pattern cannot be used	Không thể sử dụng mẫu đó
+That scan is no longer in history	Chụp ảnh đó không còn trong lịch sử nữa.
+The 1995 DoD 5220.22-M pattern writes zeros, then ones, then a repeated random byte. The final pass is read back before deletion.	The 1995 DoD 5220.22-M pattern writes zeros, then ones, then a repeated random byte. The final pass is read back before deletion.
+The DoD-style preset always reads back and verifies the final write.	DoD-style preset luôn đọc lại và kiểm tra việc viết cuối cùng.
+The Windows clipboard is unavailable. Try copying again.	Bộ nhớ tạm Windows không có sẵn. Hãy thử sao chép lại.
+The check found damage but could not locate it within the file.	Kiểm tra tìm thấy hư hại nhưng không thể tìm thấy nó trong tập tin.
+The copy gets a number after its name, such as Report (2).docx.	Bản sao chép có một số sau tên của nó, chẳng hạn như Report (2).docx.
+The copy takes the place of the file that is there only when it was changed more recently.	Bản sao chụp lấy vị trí của tập tin chỉ có ở đó khi nó được thay đổi gần đây hơn.
+The copy takes the place of the file that is there, once it is whole and checked. You confirm how many files that is first.	Tập tin sao chép sẽ thay thế tập tin có sẵn, một khi nó đã hoàn chỉnh và được kiểm tra. Bạn xác nhận số tập tin đó là bao nhiêu trước.
+The current folder and everything under it that passes the Explore filters.	Thư mục hiện tại và mọi thứ bên dưới nó vượt qua bộ lọc Tìm kiếm.
+The desktop did not open the menu. Try starting SpaceTide without administrator rights.	Màn hình không mở trình đơn. Hãy thử khởi động SpaceTide mà không có quyền quản trị.
+The drive reports no health issues.	Không có báo cáo về vấn đề sức khỏe.
+The drive reused this file's record. SpaceTide can still check restore points for a copy.	Đĩa đã tái sử dụng ghi chép của tập tin này. SpaceTide vẫn có thể kiểm tra điểm khôi phục để sao chép.
+The file changed since review. Add it again.	Tập tin đã thay đổi kể từ khi xem lại. Thêm nó lại.
+The file's space is free. A check will show what can be recovered.	Tập tin có không gian sẵn sàng. Sẽ có một dấu kiểm cho thấy những gì có thể khôi phục.
+The folder the items go into. It is made if it is not there.	Thư mục mà các mục sẽ vào. Nó sẽ được tạo nếu nó không có ở đó.
+The free space is shown with sizes on disk. Choose On disk to see it.	Khoảng trống sẵn có được hiển thị với kích thước trên đĩa. Chọn Trên đĩa để xem nó.
+The interval starts after each location's last scan or check.	Khoảng thời gian bắt đầu sau khi quét hoặc kiểm tra cuối cùng của mỗi vị trí.
+The item changed. Refresh and select it again.	Mục đã thay đổi. Cập nhật và chọn nó lại.
+The item is in the Recycle Bin and can be restored to its original location.	Mục này nằm trong thùng rác và có thể được khôi phục lại vị trí ban đầu.
+The larger the name, the more space	Tên càng lớn, khoảng trống càng lớn
+The largest items in order, with each bar showing its contents.	Các mục lớn nhất theo thứ tự, với mỗi thanh hiển thị nội dung của nó.
+The location was scanned again. Search again to add those results.	Vị trí đã được quét lại. Tìm lại để thêm kết quả.
+The memory Windows has set aside for it (Task Manager’s Commit size). This version of Windows does not count a program’s own memory in RAM.	Bộ nhớ mà Windows đã dành riêng cho nó (cỡ Commit của Task Manager). Phiên bản này của Windows không tính bộ nhớ của chương trình trong RAM.
+The open results changed during the scan. Your current results are still open.	Kết quả mở đã thay đổi trong quá trình quét. Kết quả hiện tại vẫn mở.
+The originals stay where they are.	Những bản gốc ở lại chỗ của chúng.
+The pattern takes too long on some names.	Mẫu quá dài cho một số tên.
+The preset will be saved when recovery releases the drive.	Đặt sẵn sẽ được lưu khi phục hồi giải phóng ổ.
+The results changed. Choose the files again.	Kết quả đã thay đổi. Hãy chọn lại các tập tin.
+The scan changed. Export the updated results again.	Kết quả quét đã thay đổi. Xuất kết quả cập nhật lại.
+The scan changed. Open the matching files again.	Sơ đồ quét đã thay đổi. Mở lại các tập tin tương ứng.
+The scan changed. Select the build folders again.	Việc quét đã thay đổi. Chọn lại thư mục xây dựng.
+The scan changed. Select the files again.	Xem lại đã thay đổi. Chọn tập tin lại.
+The scan changed. Select the item again.	Sơ đồ đã thay đổi. Chọn mục lại.
+The scan changed. Select the items again.	Sơ đồ đã thay đổi. Chọn lại các mục.
+The scan changed. Select those items again.	Sơ đồ quét đã thay đổi. Chọn lại những mục đó.
+The search stopped before it finished checking these locations.	Cuộc tìm kiếm đã dừng lại trước khi hoàn thành việc kiểm tra các vị trí này.
+The selected folder is unavailable.	Thư mục đã chọn không sẵn sàng.
+The selection changed. Select the files again.	Việc chọn đã thay đổi. Chọn lại tập tin.
+The test file could overwrite deleted data. Recover any files you need before testing this drive.	Tập tin thử có thể ghi đè dữ liệu đã xoá. Phục hồi bất kỳ tập tin nào bạn cần trước khi thử ổ đĩa này.
+The treemap is zoomed to this folder	Bản đồ cây được phóng to tới thư mục này
+Theme	Sắc thái
+Theme colors	Màu sắc sắc thái
+These drives and folders over time	Những ổ và thư mục này theo thời gian
+These files have no common parent. Choose files on one drive or turn off Keep folder structure.	Những tập tin này không có cha chung. Chọn tập tin trên một ổ hoặc tắt Giữ cấu trúc thư mục.
+These folders hold nothing to add now.	Những thư mục này không có gì để thêm vào lúc này.
+This PC	Máy tính này
+This SSD supports TRIM, but Windows has it turned off. Deleted data may remain until its space is reused.	Đĩa SSD này hỗ trợ TRIM, nhưng Windows đã tắt nó. Dữ liệu bị xoá có thể còn lại cho đến khi không gian được sử dụng lại.
+This cannot be copied	Không thể sao chép được
+This cannot be moved	Không thể di chuyển được.
+This drive is asleep.	Đĩa này đang ngủ.
+This drive's file system	Hệ thống tập tin của ổ đĩa
+This file changed since the scan. Refresh and select it again.	Tập tin này đã thay đổi kể từ khi quét. Cập nhật và chọn nó lại.
+This file has more than one name (hard links). Its space is counted once, here.	Tập tin này có nhiều hơn một tên (liên kết cứng). Khoảng trống của nó được tính một lần, ở đây.
+This folder can’t be renamed	Không thể đổi tên thư mục này
+This folder has its own choice. Change what it adds	Thư mục này có lựa chọn riêng. Thay đổi những gì nó thêm vào
+This folder is empty.	Thư mục này rỗng.
+This folder is not in the scan. Choose Refresh scan, or go up one folder.	Thư mục này không nằm trong việc quét. Chọn Cập nhật quét, hoặc đi lên một thư mục.
+This folder over time	Thư mục này theo thời gian
+This item changed since the scan. Select it again.	Mục này đã thay đổi kể từ khi quét. Chọn nó lại.
+This location has finished scanning. Its results are ready to browse.	Địa điểm này đã được quét xong. Kết quả đã sẵn sàng để duyệt.
+This page	Trang này
+This scan is already in the activity list	Việc quét này đã có trong danh sách hoạt động
+This year is outside the date range.	Năm nay nằm ngoài khoảng thời gian.
+Through	Qua
+Through date	Từ ngày
+Through time	Qua thời gian
+Time between checks	Thời gian giữa kiểm tra
+Timeline	Thời gian
+Title Case	Tựa đề
+To filter by size, try *.zip size:10mb..50mb for ZIP files between 10 and 50 MB.	Để lọc theo kích thước, hãy thử *.zip size:10mb..50mb cho các tập tin ZIP giữa 10 và 50 MB.
+Today	Hôm nay
+Too little free space for a test file.	Quá ít không gian sẵn có cho tập tin thử.
+Toolbar	Thanh công cụ
+Tools	Công cụ
+Top-level files	Tập tin cấp trên
+Total written	Tổng ghi
+Track changes while SpaceTide is closed	Theo dõi thay đổi khi SpaceTide đóng
+Transfer progress	Chuyển tiếp
+Tray settings	Thiết lập khay
+Tree options	Tùy chọn cây
+Treemap	Bản đồ cây
+Treemap brightness	Độ sáng cây
+Treemap free space	Diện tích trống trên bản đồ cây
+Treemap gradient	Độ dốc cây
+Treemap gradient strength	Cường độ gradient
+Treemap grid	Lưới bản đồ cây
+Treemap inner tile height	Chiều cao gạch bên trong bản đồ cây
+Treemap legend	Hình ảnh cây
+Treemap light direction	Đường ánh sáng
+Treemap lighting defaults	Mặc định ánh sáng Treemap
+Treemap options	Tùy chọn bản đồ cây
+Treemap selection outline	Đường viền chọn cây
+Treemap tile height	Chiều cao gạch cây
+Treemap unaccounted space	Treemap không gian không tính
+Trim a fixed number of characters. Removing the first 4 turns IMG_1234 into 1234.	Trim a fixed number of characters. Removing the first 4 turns IMG_1234 into 1234.
+Try a preset for dates, numbering or name cleanup.	Thử mặc định ngày, số hoặc dọn dẹp tên.
+Try as a regular expression	Thử như một biểu thức chính quy
+Try as a wildcard pattern	Thử như một mẫu ký tự đại diện
+Turn off startup refresh	Tắt cập nhật khi khởi động
+Turn on Fast scan	Bật quét nhanh
+Turn on “Record every scan” in Settings to compare future scans.	Bật “Ký mỗi lần quét” trong Thiết lập để so sánh quét trong tương lai.
+Turn this rule on or off.	Bật hay tắt quy tắc này.
+Type	Kiểu
+Type or paste a full path	Nhập hoặc dán đường dẫn đầy đủ
+Type or paste folder paths separated by semicolons	Nhập hoặc dán đường dẫn thư mục tách ra bằng dấu phẩy
+Type or paste paths	Nhập hoặc dán đường dẫn
+UPPER CASE	TÍNH LẠNH
+Unavailable	Không có
+Undo	Hoàn tác
+Undo completed	Hủy hoàn tất
+Undo file moves	Hủy di chuyển tập tin
+Undo here or in Settings to restore the original names.	Hủy ở đây hoặc trong Thiết lập để khôi phục tên ban đầu.
+Undo history	Hủy lịch sử
+Undo record unavailable	Không có ghi chép
+Undo restores names and locations when SpaceTide can verify the items. Restore recycled items from the Recycle Bin.	Hủy phục hồi tên và vị trí khi SpaceTide có thể xác nhận các mục. Phục hồi các mục tái chế từ thùng rác.
+Undo the last run	Hủy chạy cuối cùng
+Uninstall	Gỡ cài
+Units	Đơn vị
+Unknown	Không rõ
+Unknown date	Ngày không rõ
+Unreadable	Không đọc được
+Up one folder	Lên một thư mục
+Up one folder (Alt+Up)	Lên một thư mục (Alt+Lên)
+Up one folder (Backspace)	Lên một thư mục (Backspace)
+Up one level	Lên một cấp
+Upcoming scans in local time	Xem tiếp theo theo giờ địa phương
+Updating	Cập nhật
+Updating folder tree	Đang cập nhật cây thư mục
+Updating preview…	Đang cập nhật xem thử…
+Updating undo history	Đang cập nhật lịch sử xóa
+Uppercase	Chữ hoa
+Use Windows display language	Ngôn ngữ Windows
+Use classic treemap	Dùng bản đồ cây cổ điển
+Use current scan	Sử dụng quét hiện tại
+Use default	Dùng mặc định
+Use existing scan	Sử dụng quét hiện có
+Use local time, for example 14:30. Press Enter to save.	Dùng giờ địa phương, ví dụ 14: 30. Nhấn Enter để lưu.
+Use locations	Dùng vị trí
+Use one color or a separate color for each folder level.	Dùng một màu hoặc màu riêng cho mỗi cấp thư mục.
+Use square corners and tighter spacing without changing text size.	Dùng góc vuông và khoảng cách hẹp hơn mà không thay đổi kích thước văn bản.
+Use the drive’s file index for faster full scans.	Dùng chỉ mục tập tin của ổ đĩa để quét đầy đủ nhanh hơn.
+Use the recorded date when available. Otherwise use Windows date modified. Check the source below the editor.	Dùng ngày ghi khi có. Nếu không dùng ngày sửa đổi của Windows. Kiểm tra nguồn bên dưới trình biên tập.
+Use the same style for tools, charts, files and folders.	Dùng cùng một kiểu dáng cho công cụ, biểu đồ, tập tin và thư mục.
+Use the year each file was last changed.	Dùng năm mỗi tập tin được thay đổi lần cuối.
+Use this PC's local time.	Dùng giờ địa phương của máy tính này.
+Use this completed location in Explore and the other tools	Dùng vị trí đã hoàn thành này trong Tìm kiếm và các công cụ khác
+Used	Dùng
+Used space outside the scanned files, such as restore points, protected files and file system reserves.	Không gian được sử dụng bên ngoài các tập tin được quét, chẳng hạn như điểm khôi phục, tập tin được bảo vệ và dự trữ hệ thống tập tin.
+Uses the deletion or Recycle Bin date when known, otherwise the last change or a date recorded in the file.	Dùng ngày xoá hoặc ngày trong thùng rác khi biết, nếu không thì sửa đổi cuối cùng hoặc ngày ghi trong tập tin.
+Verify each copy	Kiểm tra mỗi bản sao
+Verify each copy (required)	Kiểm tra mỗi bản sao (cần thiết)
+Verify each copy before removing the original	Kiểm tra mỗi bản sao trước khi gỡ bỏ bản gốc
+Verify final write	Kiểm tra ghi cuối cùng
+Verify final write (required)	Kiểm tra ghi cuối cùng (cần thiết)
+Verifying and linking duplicates...	Đang kiểm tra và liên kết bản sao...
+Verifying duplicates...	Đang kiểm tra bản sao...
+Version	Phiên bản
+View	Xem
+View file types in this folder	Xem kiểu tập tin trong thư mục này
+View or remove individual filters	Xem hoặc gỡ bỏ bộ lọc cá nhân
+WSL 1	WSL 1
+WSL 1: Linux files kept as ordinary files in a folder of the Windows drive	WSL 1: Tập tin Linux được giữ như tập tin thông thường trong thư mục của ổ đĩa Windows
+WSL 2: a Linux file system inside one disk file on the Windows drive	WSL 2: một hệ thống tập tin Linux bên trong một tập tin đĩa trên ổ Windows
+Wait for Copy / Move to finish before adding more.	Chờ Copy / Move hoàn tất trước khi thêm nữa.
+Wait for the copy to finish before adding more.	Chờ cho đến khi sao chép hoàn tất trước khi thêm thêm.
+Wait for the current drive speed test to finish.	Chờ thử nghiệm tốc độ ổ đĩa hiện tại kết thúc.
+Wait for the current scan or file operation to finish.	Chờ cho đến khi thao tác quét hay tập tin hiện tại kết thúc.
+Wait for the deleted file checks to finish.	Đợi kiểm tra tập tin bị xoá kết thúc.
+Wait for the scan to finish.	Chờ máy quét kết thúc.
+Waiting for Windows to finish the current operation. Completed changes will remain.	Đang đợi Windows hoàn thành thao tác hiện tại. Những thay đổi đã hoàn thành sẽ được giữ lại.
+Waiting for folder totals	Đang chờ tổng thư mục
+Waiting for the current file changes to finish	Đang chờ kết thúc thay đổi tập tin hiện tại
+Waiting for the current scan to finish	Đang chờ scan hiện tại kết thúc
+Waiting for this location’s scan to start.	Đang chờ bắt đầu quét vị trí này.
+Waiting in the queue	Đang đợi trong hàng
+Waiting in the queue…	Chờ đợi trong hàng…
+Wake drive	Bật ổ đĩa
+Wake this drive to read its health. This can take a few seconds.	Bật ổ đĩa này để đọc trạng thái của nó. Có thể mất vài giây.
+Waking the drive	Dậy ổ đĩa
+Warn about low space only, or also when used space grows by this much between checks.	Chỉ cảnh báo về khoảng trống thấp, hoặc khi khoảng trời được sử dụng tăng lên nhiều như thế này giữa các kiểm tra.
+Warn when a drive drops below this much free space. The warning only repeats after space recovers.	Cảnh báo khi ổ đĩa giảm xuống dưới khoảng trống sẵn có này. Chỉ lặp lại cảnh báo khi có khoảng trời sẵn sàng.
+Weekly	Tuần
+Weekly average	Trung bình hàng tuần
+What each rule does	Mỗi quy tắc làm gì
+What is using	Cái gì đang sử dụng
+What you can do	Anh có thể làm gì?
+When Windows created this copy. Copying can change the date.	Khi Windows tạo bản sao này. Việc sao chép có thể thay đổi ngày.
+When to check for changes and which locations to scan.	Khi nào kiểm tra thay đổi và địa điểm nào để quét.
+Which date should I use?	Tôi nên dùng ngày nào?
+Which files	Tập tin nào
+Wide	Rộng
+Widest	Rộng nhất
+Windows Explorer menu by folder	Trình duyệt WindowsName
+Windows Explorer menu…	Trình duyệt Windows…
+Windows already tracks file changes on this drive. Let SpaceTide use that record when you scan again? This applies to every drive that supports it.	Windows đã theo dõi các thay đổi tập tin trên ổ đĩa này. Cho SpaceTide sử dụng ghi chép đó khi quét lại không? Điều này áp dụng cho mọi ổ đọc hỗ trợ nó.
+Windows app settings	Thiết lập ứng dụng Windows
+Windows compresses these files in place. Open and edit them as usual. Photos, video and archives often save little space.	Windows nén các tập tin này tại chỗ. Mở và chỉnh sửa chúng như bình thường. Ảnh, video và kho lưu thường tiết kiệm không gian ít.
+Windows could not report whether it tracks changes on this drive.	Windows không thể báo cáo liệu nó có theo dõi các thay đổi trên ổ đĩa này không.
+Windows date modified (no date taken)	Ngày sửa đổi Windows (không có ngày chụp)
+Windows dates come from the folder listing. Date taken can take longer because SpaceTide opens each relevant file. It checks up to the first 64 KB of a photo or looks for the creation date in a video header.	Ngày của Windows đến từ danh sách thư mục. Ngày chụp có thể mất lâu hơn vì SpaceTide mở mỗi tập tin liên quan. Nó kiểm tra đến 64 KB đầu tiên của một bức ảnh hoặc tìm ngày tạo trong đầu đoạn phim.
+Windows dates from the file or folder	Ngày của Windows từ tập tin hay thư mục
+Windows expands a file when you edit it. Use this for files that rarely change. Choose Everyday files for documents you edit often.	Windows mở rộng tập tin khi bạn sửa nó. Dùng tùy chọn này cho các tập tin hiếm khi thay đổi. Chọn Tập tin hàng ngày cho tài liệu bạn sửa thường xuyên.
+Windows last change time. Shown in the Last change column.	Thời gian thay đổi cuối cùng của Windows. Hiển thị trong cột Thay đổi cuối cùng.
+Windows tracks changes on this drive. Turn on faster rescans in SpaceTide to use them.	Windows theo dõi các thay đổi trên ổ đĩa này. Bật quét lại nhanh hơn trong SpaceTide để sử dụng chúng.
+Windows uses 1,024 MB per GB. Drive manufacturers use 1,000 MB per GB on the label.	Windows uses 1,024 MB per GB. Drive manufacturers use 1,000 MB per GB on the label.
+Windows will expand compressed files in place. Allow enough free space for their full size.	Windows sẽ mở rộng các tập tin nén ở chỗ. Hãy để đủ không gian cho kích thước đầy đủ của chúng.
+With everything inside	Với mọi thứ bên trong
+With seconds	Với giây
+With the Windows files it shares	Với các tập tin Windows nó chia sẻ
+Within one drive nothing is copied. To another drive, an original is removed only after its copy has been read back.	Không có gì được sao chép trong một ổ đĩa. Đến ổ đọc khác, một bản gốc chỉ được gỡ bỏ sau khi bản sao của nó đã được đọc lại.
+Within one drive, items change folders and nothing is copied. To another drive, an original is removed only after its copy has been read back.	Trong một ổ, các mục thay đổi thư mục và không có gì được sao chép. Trong ổ khác, một bản gốc chỉ được gỡ bỏ sau khi bản sao của nó đã được đọc lại.
+Write	Ghi
+Write each file 1 to 35 times before deleting it.	Viết mỗi tập tin 1 đến 35 lần trước khi xóa nó.
+Write new random data on each pass, then delete the file.	Viết dữ liệu ngẫu nhiên mới vào mỗi lượt, sau đó xóa tập tin.
+Write zeros across each file before deleting it. One pass covers its current contents on a conventional hard disk.	Write zeros across each file before deleting it. One pass covers its current contents on a conventional hard disk.
+Writing permission report…	Đang ghi báo cáo quyền…
+Yes	Có chứ.
+Yesterday	Hôm qua.
+You can restore these items until the bin is emptied.	Bạn có thể khôi phục các mục này cho đến khi thùng rác bị rỗng.
+Your drive over time	♪ Drive through time ♪
+Zoom	Phóng to
+Zoom in	Phóng to
+Zoom out	Thu nhỏ
+_Passes	_Đi qua
+_To	_Đến
+a number added: the name was taken	a number added: name has been taken
+by name	theo tên
+change-journal refresh is switched off	update- journal đã tắt
+done by Windows' own tools	được thực hiện bởi công cụ riêng của Windows
+edition only	Chỉ phiên bản
+file	tập tin
+file or folder	tập tin hoặc thư mục
+files	tập tin
+files and folders	tập tin và thư mục
+folder	thư mục
+folders	thư mục
+free	miễn phí
+in	·
+in their current folders	trong thư mục hiện tại
+in this scan	trong bản scan này
+item	mục
+items	mục
+just now	Ngay bây giờ
+keep	giữ
+less than a day of history	ít hơn một ngày lịch sử
+names would swap. Rename one item to a temporary name first	Tên sẽ được trao đổi. Đổi tên một mục thành tên tạm thời trước
+no scan from 30 days ago or earlier	không quét từ 30 ngày trước hoặc trước
+no usable change journal for this scan	không có tạp chí thay đổi có thể dùng cho cuộc quét này
+of	/
+since the first scan	kể từ lần quét đầu tiên
+subfolder	thư mục con
+subfolders	thư mục con
+the Copy / Move list	danh sách Sao chép / Di chuyển
+the Delete list	danh sách xóa
+the Rename preview	xem thử Thay tên
+the size of its disk file	size of its disk file
+this name is taken	tên này đã được dùng
+used	đã dùng
+used on the drive	dùng trên ổ đĩa
+whole folder	toàn bộ thư mục
+whole folders	toàn bộ thư mục
+yesterday	hôm qua
+↑ ↓  Select      Tab or Enter  Insert      Esc  Close	↑ ↓ Chọn Tab hoặc Enter Insert Esc Đóng

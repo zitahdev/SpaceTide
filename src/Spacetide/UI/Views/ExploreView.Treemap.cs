@@ -88,14 +88,14 @@ namespace Spacetide.UI.Views
             var items = menu.Items;
             if (target >= 0)
                 items.Add(new MenuItem { Header = S.Tree.GetName(target).Replace("_", "__"), ToolTip = S.Tree.GetPath(target), IsEnabled = false });
-            Choice(items, "Zoom in", () => S.Navigate(zoom)).IsEnabled = zoom >= 0 && zoom != S.Folder;
-            Choice(items, "Zoom out", S.GoUp).IsEnabled = S.Folder != S.ExploreRoot;
-            Choice(items, "Reset zoom", () => S.Navigate(S.ExploreRoot)).IsEnabled = S.Folder != S.ExploreRoot;
+            Choice(items, Words.Get("Zoom in"), () => S.Navigate(zoom)).IsEnabled = zoom >= 0 && zoom != S.Folder;
+            Choice(items, Words.Get("Zoom out"), S.GoUp).IsEnabled = S.Folder != S.ExploreRoot;
+            Choice(items, Words.Get("Reset zoom"), () => S.Navigate(S.ExploreRoot)).IsEnabled = S.Folder != S.ExploreRoot;
             items.Add(TreemapOptionsMenu(_panels.Find(panel => panel.Chart == map)));
             if (hit >= 0)
             {
-                Choice(items, "Select parent", () => StepSelection(true)).IsEnabled = CanSelectParent;
-                Choice(items, "Reselect child", () => StepSelection(false)).IsEnabled = CanReselectChild;
+                Choice(items, Words.Get("Select parent"), () => StepSelection(true)).IsEnabled = CanSelectParent;
+                Choice(items, Words.Get("Reselect child"), () => StepSelection(false)).IsEnabled = CanReselectChild;
                 items.Add(new Separator());
                 BuildMenu(target, menu);
             }

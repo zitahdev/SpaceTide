@@ -41,7 +41,7 @@ namespace Spacetide.UI.Views
 
         const double NavWidth = 206, Gap = 28;
 
-        readonly SearchBox _search = new SearchBox { Tag = "Search settings (Ctrl+F)", OffersRegex = false, VerticalAlignment = VerticalAlignment.Center };
+        readonly SearchBox _search = new SearchBox { Tag = Words.Get("Search settings (Ctrl+F)"), OffersRegex = false, VerticalAlignment = VerticalAlignment.Center };
         readonly StackPanel _nav = new StackPanel { VerticalAlignment = VerticalAlignment.Top, Margin = V.Space(top: 18) };
         readonly StackPanel _body = new StackPanel { MaxWidth = V.ReadingPage, HorizontalAlignment = HorizontalAlignment.Left };
         readonly ScrollViewer _scroll;
@@ -69,7 +69,7 @@ namespace Spacetide.UI.Views
                 string group = c.Key switch { "general" => "Application", "explore" => "Explore results", "scanning" => "Scans and storage", _ => null };
                 if (group != null)
                 {
-                    var label = V.Text(group, "Label");
+                    var label = V.Text(Words.Get(group), "Label");
                     label.Margin = V.Space(left: 12, top: _nav.Children.Count == 0 ? 0 : 16, bottom: 5);
                     _nav.Children.Add(label);
                 }
@@ -78,8 +78,8 @@ namespace Spacetide.UI.Views
             }
 
             var titles = new StackPanel();
-            titles.Children.Add(V.Text("Settings", "H1"));
-            var sub = V.Text("Changes save automatically.", "Sub");
+            titles.Children.Add(V.Text(Words.Get("Settings"), "H1"));
+            var sub = V.Text(Words.Get("Changes save automatically."), "Sub");
             sub.Margin = V.Space(top: 4);
             titles.Children.Add(sub);
             // as wide as the list and the cards under it: the search box ends where they do (the scroll bar's room too)
@@ -88,7 +88,7 @@ namespace Spacetide.UI.Views
             head.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(320) });
             head.Children.Add(titles);
             _search.Margin = V.Space(left: 24);
-            AutomationProperties.SetName(_search, "Search settings");
+            AutomationProperties.SetName(_search, Words.Get("Search settings"));
             Grid.SetColumn(_search, 1);
             head.Children.Add(_search);
             _search.FilterChanged += (s, e) =>
@@ -166,7 +166,7 @@ namespace Spacetide.UI.Views
         }
 
         static Category NewSection(string key, string name, string icon, string about, Action<Panel> add, bool reusable = false) =>
-            new Category { Key = key, Name = name, Icon = icon, About = about, Add = add, Reusable = reusable };
+            new Category { Key = key, Name = Words.Get(name), Icon = icon, About = Words.Get(about), Add = add, Reusable = reusable };
 
         public void Activated()
         {
@@ -182,7 +182,7 @@ namespace Spacetide.UI.Views
         /// <summary>Shows the settings as they are now (something outside this page changed one).</summary>
         public void Refresh() => Build();
 
-        internal void ShowTaskAnimation() => _search.Text = "Task animation";
+        internal void ShowTaskAnimation() => _search.Text = Words.Get("Task animation");
 
         /// <summary>Opens a section of the page, as a click on its name in the list does (the search is emptied).</summary>
         internal void ShowCategory(string key)
@@ -226,7 +226,7 @@ namespace Spacetide.UI.Views
 
         RadioButton NavItem(Category c)
         {
-            var name = new TextBlock { Text = c.Name, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
+            var name = new TextBlock { Text = c.Name, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap };
             var item = new RadioButton
             {
                 Style = V.StyleOf("SettingsSection"), GroupName = "settings-section", Content = name,
@@ -347,6 +347,7 @@ namespace Spacetide.UI.Views
                 Width = 28, Height = 28, Background = V.Res("AccentSoft"), VerticalAlignment = VerticalAlignment.Center,
                 Child = V.Icon(icon, 14, V.Res("AccentHover")),
             });
+            title = Words.Get(title);
             var t = V.Text(title, "H3", size: 15);
             t.Margin = V.Space(left: 11);
             t.VerticalAlignment = VerticalAlignment.Center;   // level with the middle of its icon
@@ -399,6 +400,7 @@ namespace Spacetide.UI.Views
                 if (r is SettingRow setting) sp.Rows.Add((setting, line));
             }
             if (_searched) return sp;
+            title = Words.Get(title);
             var fold = V.Fold("settings-" + key, title, title, changed, sp);
             fold.Margin = V.Space(top: 2);
             return fold;
@@ -426,18 +428,19 @@ namespace Spacetide.UI.Views
 
             internal SettingRow(string title, string about, FrameworkElement control, bool wide)
             {
-                TitleText = title;
-                AboutText = about;
-                Title = new TextBlock { Text = title, FontSize = 13.5, Foreground = V.Res("Text"), TextWrapping = TextWrapping.Wrap };
+                TitleText = Words.Get(title);
+                AboutText = Words.Get(about);
+                Title = new TextBlock { Text = TitleText, FontSize = 13.5, Foreground = V.Res("Text"), TextWrapping = TextWrapping.Wrap };
                 Children.Add(Title);
                 if (!string.IsNullOrEmpty(about))
                 {
-                    About = new TextBlock { Text = about, Style = V.StyleOf("Caption"), FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = V.Space(top: 3), LineHeight = 17 };
+                    About = new TextBlock { Text = AboutText, Style = V.StyleOf("Caption"), FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = V.Space(top: 3), LineHeight = 17 };
                     Children.Add(About);
                 }
                 Control = control;
                 Wide = wide;
-                Keys = SearchWords.TryGetValue(title, out string keys) ? keys : null;
+                SearchWords.TryGetValue(title, out string keys);
+                Keys = TitleText == title ? keys : title + " " + keys;
                 SetResourceReference(MarginProperty, "SettingMargin");
                 Children.Add(control);
             }
@@ -486,7 +489,7 @@ namespace Spacetide.UI.Views
         {
             var row = new SettingRow(title, description, control, wide: false);
             AutomationProperties.SetLabeledBy(control, row.Title);
-            if (description != null) AutomationProperties.SetHelpText(control, description);
+            if (description != null) AutomationProperties.SetHelpText(control, row.AboutText);
             return row;
         }
 

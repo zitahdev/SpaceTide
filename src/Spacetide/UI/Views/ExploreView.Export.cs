@@ -28,7 +28,7 @@ namespace Spacetide.UI.Views
         void AddExportSubmenu(ItemCollection items)
         {
             items.Add(new Separator());
-            var export = new MenuItem { Header = "Export" };
+            var export = new MenuItem { Header = Words.Get("Export") };
             AddExportItems(export.Items);
             items.Add(export);
         }
@@ -38,9 +38,9 @@ namespace Spacetide.UI.Views
             if (S.Tree == null || S.Folder < 0) return;
             void Images(ItemCollection choices, int pane)
             {
-                Choice(choices, "Save PNG…", () => _ = SaveChart(pane, 1));
-                Choice(choices, "Save high-resolution PNG (2×)…", () => _ = SaveChart(pane, 2));
-                Choice(choices, "Copy chart image", () => _ = SaveChart(pane, 1, copy: true));
+                Choice(choices, Words.Get("Save PNG…"), () => _ = SaveChart(pane, 1));
+                Choice(choices, Words.Get("Save high-resolution PNG (2×)…"), () => _ = SaveChart(pane, 2));
+                Choice(choices, Words.Get("Copy chart image"), () => _ = SaveChart(pane, 1, copy: true));
             }
             if (_panels.Count > 0 && _room != ChartRoom.Screen)
             {
@@ -59,15 +59,15 @@ namespace Spacetide.UI.Views
                 Images(items, 0);
             }
             items.Add(new Separator());
-            var view = Choice(items, "Export current view to CSV…", SaveView);
-            var scan = Choice(items, "Export full scan to CSV…", () => _ = SaveScan((MainWindow)Owner));
+            var view = Choice(items, Words.Get("Export current view to CSV…"), SaveView);
+            var scan = Choice(items, Words.Get("Export full scan to CSV…"), () => _ = SaveScan((MainWindow)Owner));
             view.IsEnabled = scan.IsEnabled = S.Tree.LiveSession == null;
             ToolTipService.SetShowOnDisabled(view, true);
             ToolTipService.SetShowOnDisabled(scan, true);
-            view.ToolTip = view.IsEnabled ? "The current folder and everything under it that passes the Explore filters." :
-                "Wait for the scan to finish.";
-            scan.ToolTip = scan.IsEnabled ? "All scanned locations, files and folders, including entries hidden by view filters." :
-                "Wait for the scan to finish.";
+            view.ToolTip = view.IsEnabled ? Words.Get("The current folder and everything under it that passes the Explore filters.") :
+                Words.Get("Wait for the scan to finish.");
+            scan.ToolTip = scan.IsEnabled ? Words.Get("All scanned locations, files and folders, including entries hidden by view filters.") :
+                Words.Get("Wait for the scan to finish.");
         }
 
         static string Destination(Window owner, string name, string extension)
@@ -139,16 +139,16 @@ namespace Spacetide.UI.Views
 #endif
                 if (path == null) return;
                 if (tree.Source != AppState.I.Tree || version != tree.Version || sourceVersion != tree.Source.Version)
-                    throw new IOException("The scan changed. Export the updated results again.");
-                if (AppData.IsHeld(path)) throw new IOException("Recover is searching that drive. Choose a different drive for the CSV.");
+                    throw new IOException(Words.Get("The scan changed. Export the updated results again."));
+                if (AppData.IsHeld(path)) throw new IOException(Words.Get("Recover is searching that drive. Choose a different drive for the CSV."));
                 using var stop = new CancellationTokenSource();
                 var pause = new WorkPause();
-                using var activity = owner.ShowBusy(owner.CurrentPage, "Exporting " + name + " to CSV", stop.Cancel, "Stop", pause: pause);
+                using var activity = owner.ShowBusy(owner.CurrentPage, "Exporting " + name + " to CSV", stop.Cancel, Words.Get("Stop"), pause: pause);
                 int count = await Task.Run(() => WorkPause.Run(pause, () => write(version, path, stop.Token)));
                 owner.Toast($"Saved {count:N0} rows to {Path.GetFileName(path)}");
             }
-            catch (OperationCanceledException) { if (!owner.IsClosed) owner.Toast("CSV export stopped."); }
-            catch (Exception ex) { if (!owner.IsClosed) Dialogs.Info(owner, "Could not export to CSV", ex.Message); }
+            catch (OperationCanceledException) { if (!owner.IsClosed) owner.Toast(Words.Get("CSV export stopped.")); }
+            catch (Exception ex) { if (!owner.IsClosed) Dialogs.Info(owner, Words.Get("Could not export to CSV"), ex.Message); }
         }
 
         IFolderChart ExportChart(int pane) => pane == 0 ? VisibleChart : _panels[pane - 1].Chart;
@@ -163,16 +163,16 @@ namespace Spacetide.UI.Views
                 if (copy)
                 {
                     Clipboard.SetImage(image);
-                    (owner as MainWindow)?.Toast("Chart image copied");
+                    (owner as MainWindow)?.Toast(Words.Get("Chart image copied"));
                     return;
                 }
                 string path = Destination(owner, Charts.Of(KindOf(ExportChart(pane))).Name + " " + S.Tree.GetName(S.Folder), "png");
                 if (path == null) return;
-                using var activity = Loading.Begin(this, "Saving chart image");
+                using var activity = Loading.Begin(this, Words.Get("Saving chart image"));
                 await Task.Run(() => WriteExport(path, temp => WritePng(image, temp)));
                 (owner as MainWindow)?.Toast($"Saved {image.PixelWidth:N0} × {image.PixelHeight:N0} chart to {Path.GetFileName(path)}");
             }
-            catch (Exception ex) { Dialogs.Info(owner, "Could not export chart", ex.Message); }
+            catch (Exception ex) { Dialogs.Info(owner, Words.Get("Could not export chart"), ex.Message); }
         }
 
         internal static void WritePng(BitmapSource image, string file)
@@ -189,7 +189,7 @@ namespace Spacetide.UI.Views
             var chart = (FrameworkElement)source;
             chart.UpdateLayout();
             double w = chart.ActualWidth, h = chart.ActualHeight;
-            if (w < 1 || h < 1) throw new InvalidOperationException("Open a chart before exporting it.");
+            if (w < 1 || h < 1) throw new InvalidOperationException(Words.Get("Open a chart before exporting it."));
             const double pad = 18, header = 58;
             // The footer describes the first pane only and may be wider than that pane in a grid.
             bool hasKey = pane == 0 && Legend.IsVisible && Legend.Children.Count > 0 && Legend.Children[0] is StackPanel;

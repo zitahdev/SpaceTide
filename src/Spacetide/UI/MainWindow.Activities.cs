@@ -214,7 +214,7 @@ namespace Spacetide.UI
             string summary;
             if (recovery > 0)
             {
-                summary = recovery == 1 ? "1 recovery task" : $"{recovery} recovery tasks";
+                summary = recovery == 1 ? Words.Get("1 recovery task") : $"{recovery} recovery tasks";
                 if (drives > 0) summary += drives == 1 ? " on 1 active drive" : $" across {drives} active drives";
                 if (running > recovery) summary += $", {running - recovery} other running";
                 if (paused > 0) summary += $", {paused} paused";
@@ -228,7 +228,7 @@ namespace Spacetide.UI
             var details = _expandedActivities ? Visibility.Visible : Visibility.Collapsed;
             ScanDetailsHost.Visibility = ToolDetailsHost.Visibility = details;
             ActivityChevron.Data = Visuals.Icon(_expandedActivities ? "IcChevronDown" : "IcChevronRight");
-            ActivityButton.ToolTip = _expandedActivities ? "Hide activity details" : "Show activity details";
+            ActivityButton.ToolTip = _expandedActivities ? Words.Get("Hide activity details") : Words.Get("Show activity details");
             AutomationProperties.SetName(ActivityButton, ActivityTotal.Text + ". " + ActivityButton.ToolTip);
         }
 

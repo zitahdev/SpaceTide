@@ -67,7 +67,7 @@ namespace Spacetide.UI.Views
 
         void BrowsePaths()
         {
-            var picked = FolderPicker.PickMany(_w, "Choose folders", "Select folders");
+            var picked = FolderPicker.PickMany(_w, Words.Get("Choose folders"), Words.Get("Select folders"));
             int before = _chosen.Count;
             var have = new HashSet<string>(_chosen, StringComparer.OrdinalIgnoreCase);
             foreach (string p in picked)

@@ -71,7 +71,7 @@ namespace Spacetide.UI.Views
             if (shortcuts) copy.InputGestureText = "Ctrl+C";
             copy.Click += (s, e) => Copy(owner, paths, Form.Full);
             menu.Items.Add(copy);
-            var formats = new MenuItem { Header = "Copy as" };
+            var formats = new MenuItem { Header = Words.Get("Copy as") };
             void AddForm(string title, Form form)
             {
                 var item = new MenuItem { Header = title };
@@ -79,9 +79,9 @@ namespace Spacetide.UI.Views
                 item.Click += (s, e) => Copy(owner, paths, form);
                 formats.Items.Add(item);
             }
-            AddForm("Quoted paths", Form.Quoted);
-            AddForm("Names only", Form.Name);
-            AddForm("Containing folders", Form.Parent);
+            AddForm(Words.Get("Quoted paths"), Form.Quoted);
+            AddForm(Words.Get("Names only"), Form.Name);
+            AddForm(Words.Get("Containing folders"), Form.Parent);
             menu.Items.Add(formats);
             if (canIgnore) AddIgnore(menu, paths, ignored);
             return copy;
@@ -111,7 +111,7 @@ namespace Spacetide.UI.Views
                     e.Handled = true;
                     return;
                 }
-                copy.Header = list.SelectedItems.Count == 1 ? "Copy path" : "Copy paths";
+                copy.Header = list.SelectedItems.Count == 1 ? Words.Get("Copy path") : Words.Get("Copy paths");
             };
         }
     }

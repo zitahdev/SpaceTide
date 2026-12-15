@@ -24,7 +24,7 @@ namespace Spacetide.UI.Views
             page.Children.Add(head);
 
             // ---- project
-            var proj = Card("IcCode", "Source code",
+            var proj = Card("IcCode", Words.Get("Source code"),
                 "SpaceTide's source code is public under the Functional Source License (FSL-1.1-MIT). " +
                 "You can report bugs and suggest changes on GitHub.");
             var pb = new WrapPanel { Margin = V.Space(top: 14) };
@@ -33,13 +33,13 @@ namespace Spacetide.UI.Views
             ((StackPanel)proj.Child).Children.Add(pb);
 
             // ---- how it works
-            var scanning = Card("IcBolt", "How scanning works",
+            var scanning = Card("IcBolt", Words.Get("How scanning works"),
                 "Fast scan reads a supported drive's file index and needs administrator rights. " +
                 "Standard scans read several folders at once.");
 
             // ---- environment
             var t = AppState.I.Tree;
-            var pc = Card("IcInfo", "This PC",
+            var pc = Card("IcInfo", Words.Get("This PC"),
                 $"{OsVersion.FriendlyName} ({(Environment.Is64BitProcess ? "64-bit" : "32-bit")}), {Environment.ProcessorCount} logical CPUs\n" +
                 (MainWindow.FastScanOn ? "Running as administrator (Fast scan on)"
                  : Elevation.IsAdministrator ? "Running as administrator (Fast scan off)"
@@ -47,7 +47,7 @@ namespace Spacetide.UI.Views
                 (t != null ? $"\nLast scan: {t.RootPath}, {Format.ScanName(t.ScanMethod)}, {Format.Duration(t.Elapsed)}, {t.Files[t.Root]:N0} files." : "") +
                 "\nData folder: " + App.DataDir);
 
-            var credits = Card("IcStar", "Credits",
+            var credits = Card("IcStar", Words.Get("Credits"),
                 "Icons from Material Design Icons by Pictogrammers (Apache License 2.0). xxHash algorithm by Yann Collet (BSD 2-Clause).");
             var sections = Controls.SectionGrid.Create("about", "Source code|How scanning works|This PC|Credits", 0, proj, scanning, pc, credits);
             sections.Margin = V.Space(top: 18);

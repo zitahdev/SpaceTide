@@ -156,14 +156,14 @@ namespace Spacetide.UI.Views
             Grid.SetColumn(title, 1);
             head.Children.Add(title);
             var tools = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
-            var edit = new Button { Style = (Style)FindResource("Quiet"), Content = "Edit", ToolTip = "Edit this group. The new group starts its own scan history.", VerticalAlignment = VerticalAlignment.Top };
+            var edit = new Button { Style = (Style)FindResource("Quiet"), Content = Words.Get("Edit"), ToolTip = Words.Get("Edit this group. The new group starts its own scan history."), VerticalAlignment = VerticalAlignment.Top };
             edit.Click += async (s, e) =>
             {
                 string changed = await ScanSetDialog.AskAsync(Window.GetWindow(this), target);
                 if (!string.IsNullOrEmpty(changed)) _main.StartScan(changed);
             };
             tools.Children.Add(edit);
-            var remove = new Button { Style = (Style)FindResource("IconButton"), ToolTip = "Remove this group from Overview. Its scan history is kept.", Content = V.Icon("IcClose", 11, V.Res("Text2")), Margin = V.Space(left: 2) };
+            var remove = new Button { Style = (Style)FindResource("IconButton"), ToolTip = Words.Get("Remove this group from Overview. Its scan history is kept."), Content = V.Icon("IcClose", 11, V.Res("Text2")), Margin = V.Space(left: 2) };
             remove.Click += (s, e) =>
             {
                 Settings.Current.ForgetSet(target);
@@ -198,12 +198,12 @@ namespace Spacetide.UI.Views
             outer.Children.Add(list);
 
             bool canOpen = tree != null || info != null;
-            var scan = new Button { Content = canOpen ? "Scan again" : "Scan" };
+            var scan = new Button { Content = canOpen ? Words.Get("Scan again") : Words.Get("Scan") };
             scan.Click += (s, e) => _main.StartScan(target);
             Button open = null;
             if (canOpen)
             {
-                open = new Button { Content = "Open results" };
+                open = new Button { Content = Words.Get("Open results") };
                 open.Click += async (s, e) =>
                 {
                     if (tree != null)
@@ -217,7 +217,7 @@ namespace Spacetide.UI.Views
 
             DateTime? when = tree?.ScannedAt ?? info?.ScannedAt;
             long bytes = tree != null ? tree.Alloc[tree.Root] : 0;
-            string status = when == null ? "No saved results"
+            string status = when == null ? Words.Get("No saved results")
                 : $"Scanned {Format.Age(when.Value.ToUniversalTime().ToFileTimeUtc())}" + (bytes > 0 ? $" ({Format.Bytes(bytes)})" : "") +
                   (tree != null && tree.MissingParts.Length > 0 ? $", {tree.MissingParts.Length} missing" : "");
             return LocationCard(outer, scan, open, status);
@@ -239,15 +239,15 @@ namespace Spacetide.UI.Views
             {
                 UsageCard.Visibility = Visibility.Collapsed;
                 HeroSub.Text = MainWindow.FastScanOn
-                    ? "Choose drives or folders to scan, or open a drive below."
-                    : "Choose folders and drives to scan together. Select Enable Fast scan on a drive below to scan large drives faster.";
+                    ? Words.Get("Choose drives or folders to scan, or open a drive below.")
+                    : Words.Get("Choose folders and drives to scan together. Select Enable Fast scan on a drive below to scan large drives faster.");
                 return;
             }
             UsageCard.Visibility = Visibility.Visible;
-            HeroSub.Text = "Press F5 to refresh your last scan.";
+            HeroSub.Text = Words.Get("Press F5 to refresh your last scan.");
             long total = t.MetricOf(scope);
-            UsageTitle.Text = "What is using " + LocationButton.Label(AppState.I.FolderTarget);
-            UsageTotal.Text = $"{Format.Bytes(total)} in {t.Files[scope]:N0} files";
+            UsageTitle.Text = Words.Get("What is using") + " " + LocationButton.Label(AppState.I.FolderTarget);
+            UsageTotal.Text = $"{Format.Bytes(total)} {Words.Get("in")} {t.Files[scope]:N0} {Words.Get("files")}";
             const int Shown = 6;
             int start = t.ChildStart[scope], count = t.ChildCount[scope];
             long shownBytes = 0;
@@ -262,7 +262,7 @@ namespace Spacetide.UI.Views
                 parts.Add((t.GetName(c), b, fill, () => Actions.ShowInExplore(c)));
                 shownBytes += b;
             }
-            if (total - shownBytes > 0) parts.Add(("Everything else", total - shownBytes, V.Res("Muted"), null));
+            if (total - shownBytes > 0) parts.Add((Words.Get("Everything else"), total - shownBytes, V.Res("Muted"), null));
             V.Composition(UsageBar, UsageLegend, parts);
             for (int i = 0; i < parts.Count && parts[i].Click != null; i++)
             {
@@ -304,7 +304,7 @@ namespace Spacetide.UI.Views
 
         async Task ReadDrives()
         {
-            using var loading = Loading.Begin(this, "Reading available drives");
+            using var loading = Loading.Begin(this, Words.Get("Reading available drives"));
             List<WslDistro> distros = null;
             var found = await Task.Run(() =>
             {
@@ -368,8 +368,8 @@ namespace Spacetide.UI.Views
             var title = new StackPanel { Margin = V.Space(left: 12), VerticalAlignment = VerticalAlignment.Center };
             title.Children.Add(new TextBlock { Text = d.Name, Style = (Style)FindResource("H3"), TextTrimming = TextTrimming.CharacterEllipsis });
             var kind = new StackPanel { Orientation = Orientation.Horizontal, Margin = V.Space(top: 5) };
-            var badge = new Border { Style = (Style)FindResource("Badge"), ToolTip = one ? "WSL 1: Linux files kept as ordinary files in a folder of the Windows drive" : "WSL 2: a Linux file system inside one disk file on the Windows drive" };
-            badge.Child = new TextBlock { Text = one ? "WSL 1" : "ext4", FontSize = 11.5, FontWeight = FontWeights.SemiBold, Foreground = Theme.Live("AccentHover") };
+            var badge = new Border { Style = (Style)FindResource("Badge"), ToolTip = one ? Words.Get("WSL 1: Linux files kept as ordinary files in a folder of the Windows drive") : Words.Get("WSL 2: a Linux file system inside one disk file on the Windows drive") };
+            badge.Child = new TextBlock { Text = one ? Words.Get("WSL 1") : "ext4", FontSize = 11.5, FontWeight = FontWeights.SemiBold, Foreground = Theme.Live("AccentHover") };
             kind.Children.Add(badge);
             kind.Children.Add(new TextBlock
             {
@@ -391,7 +391,7 @@ namespace Spacetide.UI.Views
             {
                 outer.Children.Add(new TextBlock
                 {
-                    Text = d.DiskFileBytes >= 0 ? Format.Bytes(d.DiskFileBytes) + (drive.Length > 0 ? " on " + drive : "") : "Its disk file is not there",
+                    Text = d.DiskFileBytes >= 0 ? Format.Bytes(d.DiskFileBytes) + (drive.Length > 0 ? " on " + drive : "") : Words.Get("Its disk file is not there"),
                     Margin = V.Space(top: 12),
                     ToolTip = d.DiskFileBytes >= 0 ? disk + "\nThe file grows as Linux fills it, and does not get smaller by itself when files are deleted there." : disk,
                 });
@@ -400,20 +400,20 @@ namespace Spacetide.UI.Views
                 long used = whole ? tree.VolumeTotalBytes - tree.VolumeFreeBytes : 0;
                 outer.Children.Add(new TextBlock
                 {
-                    Text = used > 0 ? Format.Bytes(used) + " used inside" : "the size of its disk file",
+                    Text = used > 0 ? Format.Bytes(used) + " used inside" : Words.Get("the size of its disk file"),
                     Foreground = Theme.Live("Text2"),
                     Margin = V.Space(top: 2),
-                    ToolTip = used > 0 && d.DiskFileBytes > used ? "Linux freed this space, but its disk file has not shrunk." : null,
+                    ToolTip = used > 0 && d.DiskFileBytes > used ? Words.Get("Linux freed this space, but its disk file has not shrunk.") : null,
                 });
             }
 
             string target = one ? d.Folder : d.Root;
-            var look = new Button { Content = tree != null ? "Scan again" : "Scan" };
+            var look = new Button { Content = tree != null ? Words.Get("Scan again") : Words.Get("Scan") };
             look.Click += (s, e) => _main.StartScan(target);
             Button open = null;
             if (tree != null)
             {
-                open = new Button { Content = "Open results" };
+                open = new Button { Content = Words.Get("Open results") };
                 open.Click += (s, e) =>
                 {
                     if (AppState.I.Tree != tree) AppState.I.SetTree(tree);
@@ -433,16 +433,16 @@ namespace Spacetide.UI.Views
                     where.VerticalAlignment = VerticalAlignment.Center;
                     where.ToolTip = "Another disk, mounted in " + d.Name + " at " + mounted + ". It is not part of a look inside the distro itself.";
                     row.Children.Add(where);
-                    var into = new Button { Style = (Style)FindResource("Quiet"), Content = "Scan", ToolTip = "Scan " + at };
+                    var into = new Button { Style = (Style)FindResource("Quiet"), Content = Words.Get("Scan"), ToolTip = "Scan " + at };
                     into.Click += (s, e) => _main.StartScan(at);
                     Grid.SetColumn(into, 1);
                     row.Children.Add(into);
                     outer.Children.Add(row);
                 }
 
-            string status = tree != null ? $"Scanned {Format.Age(tree.ScannedAt.ToUniversalTime().ToFileTimeUtc())}, {tree.Files[tree.Root]:N0} files" +
+            string status = tree != null ? $"Scanned {Words.Age(tree.ScannedAt.ToUniversalTime().ToFileTimeUtc())}, {tree.Files[tree.Root]:N0} {Words.Get("files")}" +
                 (string.Equals(tree.RootPath.TrimEnd('\\'), target.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase) ? "" : " in " + ExploreView.ShortName(tree.RootPath))
-                : one ? "SpaceTide reads this Linux distribution from its folder on the Windows drive."
+                : one ? Words.Get("SpaceTide reads this Linux distribution from its folder on the Windows drive.")
                 : "Looking inside starts " + d.Name + " if it is not running. SpaceTide only reads.";
             return LocationCard(outer, look, open, status, wrapStatus: true, statusTip: tree?.RootPath);
         }
@@ -466,7 +466,7 @@ namespace Spacetide.UI.Views
 
             var ringHost = new Grid { Width = 86, Height = 86 };
             // the gauge writes the figure itself: each part of it in the colour that reads where the water stands
-            ringHost.Children.Add(new TideGauge { Value = used, Low = low, Figure = ((int)Math.Round(used * 100)) + "%", Caption = "used" });
+            ringHost.Children.Add(new TideGauge { Value = used, Low = low, Figure = ((int)Math.Round(used * 100)) + "%", Caption = Words.Get("used") });
             Grid.SetRowSpan(ringHost, 2);
             grid.Children.Add(ringHost);
 
@@ -476,7 +476,7 @@ namespace Spacetide.UI.Views
             var kind = new StackPanel { Orientation = Orientation.Horizontal, Margin = V.Space(top: 5) };
             if (!string.IsNullOrEmpty(v.FileSystemName))
             {
-                var fs = new Border { Style = (Style)FindResource("Badge"), ToolTip = "This drive's file system" };
+                var fs = new Border { Style = (Style)FindResource("Badge"), ToolTip = Words.Get("This drive's file system") };
                 fs.Child = new TextBlock { Text = v.FileSystemName, FontSize = 11.5, FontWeight = FontWeights.SemiBold, Foreground = Theme.Live("AccentHover") };
                 kind.Children.Add(fs);
             }
@@ -490,8 +490,8 @@ namespace Spacetide.UI.Views
                 Style = (Style)FindResource("Caption"),
                 VerticalAlignment = VerticalAlignment.Center,
                 Margin = new Thickness(kind.Children.Count > 0 ? 8 : 0, 0, 0, 0),
-                ToolTip = erases == true ? "TRIM is on. This SSD can erase permanently deleted files before recovery software can read them."
-                        : trimOff ? "This SSD supports TRIM, but Windows has it turned off. Deleted data may remain until its space is reused."
+                ToolTip = erases == true ? Words.Get("TRIM is on. This SSD can erase permanently deleted files before recovery software can read them.")
+                        : trimOff ? Words.Get("This SSD supports TRIM, but Windows has it turned off. Deleted data may remain until its space is reused.")
                         : null,
             });
             info.Children.Add(kind);
@@ -506,52 +506,52 @@ namespace Spacetide.UI.Views
             {
                 Orientation = Orientation.Horizontal,
                 Margin = V.Space(top: 6),
-                ToolTip = whySlow == null ? "Fast scan reads the drive's file index."
+                ToolTip = whySlow == null ? Words.Get("Fast scan reads the drive's file index.")
                                           : "A scan reads this drive the standard way, folder by folder, which takes much longer: " + whySlow,
             };
             mode.Children.Add(new Path { Data = Visuals.Icon(whySlow == null ? "IcBolt" : "IcClock"), Width = 11, Height = 11, Stretch = Stretch.Uniform, Fill = modeInk, VerticalAlignment = VerticalAlignment.Center });
-            mode.Children.Add(new TextBlock { Text = whySlow == null ? "Fast scan" : "Standard scan", FontSize = 11.5, Foreground = modeInk, Margin = V.Space(left: 5) });
+            mode.Children.Add(new TextBlock { Text = whySlow == null ? Words.Get("Fast scan") : Words.Get("Standard scan"), FontSize = 11.5, Foreground = modeInk, Margin = V.Space(left: 5) });
             info.Children.Add(mode);
             if (whySlow != null && ScanEngine.CanFastScanIfElevated(v))
             {
                 bool needsAdministrator = !asAdministrator && !Elevation.IsAdministrator;
-                var enable = new Button { Content = needsAdministrator ? "Enable Fast scan…" : "Enable Fast scan", Style = (Style)FindResource("ScanSetupLink") };
+                var enable = new Button { Content = needsAdministrator ? Words.Get("Enable Fast scan…") : Words.Get("Enable Fast scan"), Style = (Style)FindResource("ScanSetupLink") };
                 enable.Click += (s, e) => _main.EnableFastScan();
-                enable.ToolTip = needsAdministrator ? "Restart as administrator to scan the drive’s file index directly."
-                                                     : "Use the drive’s file index for faster full scans.";
+                enable.ToolTip = needsAdministrator ? Words.Get("Restart as administrator to scan the drive’s file index directly.")
+                                                     : Words.Get("Use the drive’s file index for faster full scans.");
                 info.Children.Add(enable);
             }
             if (v.IsLocal && v.IsNtfs)
             {
                 if (TrackingSetup.Offered(v, Settings.Current.JournalRefresh))
                 {
-                    var setup = new Button { Content = "Enable faster rescans…", Style = (Style)FindResource("ScanSetupLink") };
+                    var setup = new Button { Content = Words.Get("Enable faster rescans…"), Style = (Style)FindResource("ScanSetupLink") };
                     setup.Click += (s, e) => SetUpTracking(v);
                     setup.IsEnabled = !TrackingSetup.IsPending(v.Letter);
-                    setup.ToolTip = v.JournalActive == false ? "File change tracking is off on this drive. See how it speeds up your next scan."
-                                                             : "Windows tracks changes on this drive. Turn on faster rescans in SpaceTide to use them.";
+                    setup.ToolTip = v.JournalActive == false ? Words.Get("File change tracking is off on this drive. See how it speeds up your next scan.")
+                                                             : Words.Get("Windows tracks changes on this drive. Turn on faster rescans in SpaceTide to use them.");
                     System.Windows.Automation.AutomationProperties.SetName(setup, $"Enable faster rescans on {v.Letter}:");
                     info.Children.Add(setup);
                 }
                 else info.Children.Add(new TextBlock
                 {
-                    Text = v.JournalActive == true ? "Faster rescans enabled" : "Change tracking unavailable",
+                    Text = v.JournalActive == true ? Words.Get("Faster rescans enabled") : Words.Get("Change tracking unavailable"),
                     Margin = V.Space(top: 2),
                     TextWrapping = TextWrapping.Wrap,
                     Style = (Style)FindResource("Caption"),
                     Foreground = Theme.Live("Text2"),
                     ToolTip = v.JournalActive == true
-                        ? "After a full scan, SpaceTide can check the Windows change journal when you refresh the results."
-                        : "Windows could not report whether it tracks changes on this drive.",
+                        ? Words.Get("After a full scan, SpaceTide can check the Windows change journal when you refresh the results.")
+                        : Words.Get("Windows could not report whether it tracks changes on this drive."),
                 });
             }
             Grid.SetColumn(info, 1);
             grid.Children.Add(info);
             var capacity = new StackPanel { Margin = V.Space(left: 16, top: 10) };
-            capacity.Children.Add(new TextBlock { Text = $"{Format.Bytes(v.UsedBytes)} of {Format.Bytes(v.TotalBytes)}" });
+            capacity.Children.Add(new TextBlock { Text = $"{Format.Bytes(v.UsedBytes)} {Words.Get("of")} {Format.Bytes(v.TotalBytes)}" });
             capacity.Children.Add(new TextBlock
             {
-                Text = Format.Bytes(v.FreeBytes) + " free",
+                Text = Format.Bytes(v.FreeBytes) + " " + Words.Get("free"),
                 Foreground = Theme.Live(low ? "DangerBrush" : "Text2"),
                 FontWeight = low ? FontWeights.SemiBold : FontWeights.Normal,
                 Margin = V.Space(top: 2),
@@ -569,7 +569,7 @@ namespace Spacetide.UI.Views
             var live = _main.ActiveScan?.For(v.Root);
             // the drive's last scan may have been one folder on it: then the button scans the drive, and says so
             bool wholeDrive = driveNode >= 0;
-            var scan = new Button { Content = wholeDrive ? "Scan again" : "Scan " + (v.Letter != '\0' ? v.Letter + ":" : "drive") };
+            var scan = new Button { Content = wholeDrive ? Words.Get("Scan again") : Words.Get("Scan") + " " + (v.Letter != '\0' ? v.Letter + ":" : "drive") };
             scan.Click += async (s, e) =>
             {
                 if (live?.Ready != null) await _main.OpenLocations("explore", v.Root);
@@ -579,25 +579,25 @@ namespace Spacetide.UI.Views
             Button open = null;
             if (live != null)
             {
-                scan.Content = live.Ready != null ? "Open results" : "Browse scan";
+                scan.Content = live.Ready != null ? Words.Get("Open results") : Words.Get("Browse scan");
                 scan.IsEnabled = !live.Unavailable;
             }
             else if (scanned)
             {
-                open = new Button { Content = "Open results" };
+                open = new Button { Content = Words.Get("Open results") };
                 open.Click += (s, e) =>
                 {
                     if (AppState.I.Tree != tree) AppState.I.SetTree(tree);
                     _main.ShowSavedExplore(driveNode >= 0 ? driveNode : tree.Root);
                 };
             }
-            string status = live?.Status ?? (tree == null ? "Ready to scan"
-                : (wholeDrive ? "Ready, scanned " : "Last scan here: " + tree.RootPath + ", ") +
-                  $"{Format.Age(tree.ScannedAt.ToUniversalTime().ToFileTimeUtc())}, {tree.Files[wholeDrive ? driveNode : tree.Root]:N0} files");
+            string status = live?.Status ?? (tree == null ? Words.Get("Ready to scan")
+                : (wholeDrive ? Words.Get("Ready, scanned") + " " : Words.Get("Last scan here") + ": " + tree.RootPath + ", ") +
+                  $"{Words.Age(tree.ScannedAt.ToUniversalTime().ToFileTimeUtc())}, {tree.Files[wholeDrive ? driveNode : tree.Root]:N0} {Words.Get("files")}");
             Button eject = null;
             if (v.Eject != null)
             {
-                eject = new Button { Content = "Eject…", IsEnabled = !_ejecting, ToolTip = "Safely eject " + v.DisplayName };
+                eject = new Button { Content = Words.Get("Eject…"), IsEnabled = !_ejecting, ToolTip = "Safely eject " + v.DisplayName };
                 System.Windows.Automation.AutomationProperties.SetName(eject, "Eject " + v.DisplayName);
                 eject.Click += async (s, e) => await EjectDrive(v);
             }
@@ -606,11 +606,11 @@ namespace Spacetide.UI.Views
 
         void BuildTiles()
         {
-            Tile("IcPie", "Explore", "See which folders use the most space.", "explore");
-            Tile("IcSearch", "Search", "Find files and folders by name (Ctrl+F).", "search");
-            Tile("IcHistory", "See what changed", "Compare with earlier scans.", "changes");
-            Tile("IcApps", "Apps & games", "Compare installed apps by size.", "apps");
-            Tile("IcBroom", "Free up space", "Caches, temp files and build folders.", "clean");
+            Tile("IcPie", Words.Get("Explore"), Words.Get("See which folders use the most space."), "explore");
+            Tile("IcSearch", Words.Get("Search"), Words.Get("Find files and folders by name (Ctrl+F)."), "search");
+            Tile("IcHistory", Words.Get("See what changed"), Words.Get("Compare with earlier scans."), "changes");
+            Tile("IcApps", Words.Get("Apps & games"), Words.Get("Compare installed apps by size."), "apps");
+            Tile("IcBroom", Words.Get("Free up space"), Words.Get("Caches, temp files and build folders."), "clean");
         }
 
         void Tile(string icon, string title, string text, string view)

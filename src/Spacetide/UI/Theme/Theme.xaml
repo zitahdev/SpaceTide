@@ -143,7 +143,7 @@
 
     <DataTemplate x:Key="LocationScanBadge">
         <Border x:Name="Pill" Padding="5,0" CornerRadius="{DynamicResource Radius5}" Margin="6,0,0,0" Height="16" VerticalAlignment="Center"
-                Background="{DynamicResource Track}" TextElement.Foreground="{DynamicResource Text2}" ToolTip="Waiting for this location’s scan to start.">
+                Background="{DynamicResource Track}" TextElement.Foreground="{DynamicResource Text2}" ToolTip="{ui:Tr 'Waiting for this location’s scan to start.'}">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <Path x:Name="Mark" Data="{DynamicResource IcClock}" Width="10" Height="10" Stretch="Uniform"
                       Fill="{Binding (TextElement.Foreground), ElementName=Pill}" />
@@ -155,33 +155,33 @@
         <DataTemplate.Triggers>
             <DataTrigger Binding="{Binding}" Value="{x:Null}"><Setter TargetName="Pill" Property="Visibility" Value="Collapsed" /></DataTrigger>
             <DataTrigger Binding="{Binding}" Value="Scanning">
-                <Setter TargetName="Pill" Property="ToolTip" Value="SpaceTide is reading this location. The results update as it scans." />
+                <Setter TargetName="Pill" Property="ToolTip" Value="{ui:Tr 'SpaceTide is reading this location. The results update as it scans.'}" />
                 <Setter TargetName="Pill" Property="Background" Value="{DynamicResource AccentSoft}" />
                 <Setter TargetName="Pill" Property="TextElement.Foreground" Value="{DynamicResource Accent}" />
                 <Setter TargetName="Mark" Property="Visibility" Value="Collapsed" />
                 <Setter TargetName="RunningMark" Property="Visibility" Value="Visible" />
             </DataTrigger>
             <DataTrigger Binding="{Binding}" Value="Ready">
-                <Setter TargetName="Pill" Property="ToolTip" Value="This location has finished scanning. Its results are ready to browse." />
+                <Setter TargetName="Pill" Property="ToolTip" Value="{ui:Tr 'This location has finished scanning. Its results are ready to browse.'}" />
                 <Setter TargetName="Pill" Property="Background" Value="{DynamicResource SuccessSoft}" />
                 <Setter TargetName="Pill" Property="TextElement.Foreground" Value="{DynamicResource Success}" />
                 <Setter TargetName="Mark" Property="Data" Value="{StaticResource IcCheck}" />
             </DataTrigger>
             <DataTrigger Binding="{Binding}" Value="Checking">
-                <Setter TargetName="Pill" Property="ToolTip" Value="SpaceTide is checking this location’s saved scan for changes." />
+                <Setter TargetName="Pill" Property="ToolTip" Value="{ui:Tr 'SpaceTide is checking this location’s saved scan for changes.'}" />
                 <Setter TargetName="Pill" Property="Background" Value="{DynamicResource AccentSoft}" />
                 <Setter TargetName="Pill" Property="TextElement.Foreground" Value="{DynamicResource Accent}" />
                 <Setter TargetName="Mark" Property="Visibility" Value="Collapsed" />
                 <Setter TargetName="RunningMark" Property="Visibility" Value="Visible" />
             </DataTrigger>
             <DataTrigger Binding="{Binding}" Value="Paused">
-                <Setter TargetName="Pill" Property="ToolTip" Value="Resume the task to continue reading this location." />
+                <Setter TargetName="Pill" Property="ToolTip" Value="{ui:Tr 'Resume the task to continue reading this location.'}" />
                 <Setter TargetName="Pill" Property="Background" Value="{DynamicResource WarningSoft}" />
                 <Setter TargetName="Pill" Property="TextElement.Foreground" Value="{DynamicResource Warning}" />
                 <Setter TargetName="Mark" Property="Data" Value="{StaticResource IcTaskPause}" />
             </DataTrigger>
             <DataTrigger Binding="{Binding}" Value="Unavailable">
-                <Setter TargetName="Pill" Property="ToolTip" Value="SpaceTide could not scan this location." />
+                <Setter TargetName="Pill" Property="ToolTip" Value="{ui:Tr 'SpaceTide could not scan this location.'}" />
                 <Setter TargetName="Pill" Property="Background" Value="{DynamicResource WarningSoft}" />
                 <Setter TargetName="Pill" Property="TextElement.Foreground" Value="{DynamicResource Warning}" />
                 <Setter TargetName="Mark" Property="Data" Value="{StaticResource IcAlert}" />
@@ -385,7 +385,7 @@
     </Style>
     <!-- Stop: a red square in a red ring -->
     <Style x:Key="TaskStopButton" TargetType="Button" BasedOn="{StaticResource TaskRoundButton}">
-        <Setter Property="Content" Value="Stop" />
+        <Setter Property="Content" Value="{ui:Tr 'Stop'}" />
         <Setter Property="Tag" Value="{StaticResource IcTaskStop}" />
         <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource DangerBorder}" />
@@ -434,7 +434,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="ContentControl">
                     <Border Background="{DynamicResource WarningSoft}" CornerRadius="{DynamicResource Radius8}" Padding="7,1">
-                        <TextBlock Text="Paused" Foreground="{DynamicResource Warning}" FontWeight="SemiBold" />
+                        <TextBlock Text="{ui:Tr 'Paused'}" Foreground="{DynamicResource Warning}" FontWeight="SemiBold" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -804,12 +804,12 @@
                             <Path x:Name="PART_PatternAlert" Grid.Column="2" Data="{StaticResource IcAlert}" Width="15" Height="14"
                                   Stretch="Uniform" Margin="4,0,6,0" VerticalAlignment="Center" Visibility="Collapsed" />
                             <Button x:Name="PART_Clear" Grid.Column="3" Style="{StaticResource IconButton}" Focusable="False"
-                                    ToolTip="Clear (Esc)" Margin="0,0,5,0" VerticalAlignment="Center">
+                                    ToolTip="{ui:Tr 'Clear (Esc)'}" Margin="0,0,5,0" VerticalAlignment="Center">
                                 <Path Data="{StaticResource IcClose}" Width="9" Height="9" Stretch="Uniform" Fill="{DynamicResource Text2}" />
                             </Button>
                             <ToggleButton x:Name="PART_Regex" Grid.Column="4" Content=".*" Style="{StaticResource Segment}" FontFamily="Consolas"
                                           Width="30" Height="24" Padding="7,2,7,4" Margin="0,3,3,3" VerticalAlignment="Center"
-                                          AutomationProperties.Name="Regular expression"
+                                          AutomationProperties.Name="{ui:Tr 'Regular expression'}"
                                           ToolTip="Use a regular expression. Plain text matches anywhere. Use ^report$ for the whole name or \.jpg$ for a .jpg ending."
                                           IsChecked="{Binding RegexEnabled, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
                         </Grid>
@@ -820,7 +820,7 @@
                                 <Condition Property="RegexEnabled" Value="True" />
                                 <Condition Property="ShowSearchTools" Value="True" />
                             </MultiTrigger.Conditions>
-                            <Setter TargetName="Hint" Property="Text" Value="Regular expression" />
+                            <Setter TargetName="Hint" Property="Text" Value="{ui:Tr 'Regular expression'}" />
                         </MultiTrigger>
                         <Trigger Property="ShowSearchTools" Value="False">
                             <Setter TargetName="Glass" Property="Visibility" Value="Collapsed" />
@@ -853,27 +853,27 @@
         </Style.Triggers>
     </Style>
     <Style x:Key="ListedNames" TargetType="c:SearchBox" BasedOn="{StaticResource {x:Type c:SearchBox}}">
-        <Setter Property="Tag" Value="Filter listed names" />
-        <Setter Property="AutomationProperties.Name" Value="Filter listed names" />
-        <Setter Property="ToolTip" Value="Only matching items are included. Enter words or a pattern, or turn on .* for a regular expression." />
+        <Setter Property="Tag" Value="{ui:Tr 'Filter listed names'}" />
+        <Setter Property="AutomationProperties.Name" Value="{ui:Tr 'Filter listed names'}" />
+        <Setter Property="ToolTip" Value="{ui:Tr 'Only matching items are included. Enter words or a pattern, or turn on .* for a regular expression.'}" />
     </Style>
 
     <!-- the same in every list of picked files and folders (Rename, Copy / Move, Delete): the button that opens the
          picker, the hint in the empty list, and the button that empties it -->
     <Style x:Key="AddItems" TargetType="Button" BasedOn="{StaticResource Primary}">
-        <Setter Property="Content" Value="Add files or folders…" />
+        <Setter Property="Content" Value="{ui:Tr 'Add files or folders…'}" />
         <Setter Property="MinHeight" Value="{DynamicResource FieldHeight}" />
-        <Setter Property="ToolTip" Value="Search a scan, browse or paste paths." />
+        <Setter Property="ToolTip" Value="{ui:Tr 'Search a scan, browse or paste paths.'}" />
     </Style>
     <Style x:Key="DropHint" TargetType="TextBlock" BasedOn="{StaticResource Sub}">
-        <Setter Property="Text" Value="Drop files or folders here, or paste with Ctrl+V." />
+        <Setter Property="Text" Value="{ui:Tr 'Drop files or folders here, or paste with Ctrl+V.'}" />
         <Setter Property="TextAlignment" Value="Center" />
         <Setter Property="Margin" Value="0,8,0,0" />
     </Style>
     <Style x:Key="ClearList" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-        <Setter Property="Content" Value="Clear list" />
+        <Setter Property="Content" Value="{ui:Tr 'Clear list'}" />
         <Setter Property="VerticalAlignment" Value="Center" />
-        <Setter Property="ToolTip" Value="Take every item off the list, including those a filter hides. Nothing on the disk changes." />
+        <Setter Property="ToolTip" Value="{ui:Tr 'Take every item off the list, including those a filter hides. Nothing on the disk changes.'}" />
     </Style>
 
     <!-- ============================================================ check box -->
@@ -1129,7 +1129,7 @@
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="ToolTip" Value="{Binding ProtectionReason}" />
-        <Setter Property="AutomationProperties.Name" Value="Protected" />
+        <Setter Property="AutomationProperties.Name" Value="{ui:Tr 'Protected'}" />
         <Setter Property="AutomationProperties.HelpText" Value="{Binding ProtectionReason}" />
         <Style.Triggers>
             <DataTrigger Binding="{Binding ProtectionReason}" Value="{x:Null}">
@@ -1805,7 +1805,7 @@
                         <Border x:Name="Frame" CornerRadius="{DynamicResource Radius6}" BorderThickness="1" BorderBrush="{DynamicResource FieldLine}" Background="{DynamicResource SegmentHostBg}">
                             <DockPanel Margin="8,0,2,0">
                                 <Button x:Name="PART_Button" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Padding="5" Focusable="False"
-                                        AutomationProperties.Name="Open calendar">
+                                        AutomationProperties.Name="{ui:Tr 'Open calendar'}">
                                     <Path Data="{DynamicResource IcCalendar}" Stretch="Uniform" Width="15" Height="15" Fill="{DynamicResource Text2}" />
                                 </Button>
                                 <DatePickerTextBox x:Name="PART_TextBox" VerticalContentAlignment="Center" FocusVisualStyle="{x:Null}"
@@ -1814,7 +1814,7 @@
                                         <ControlTemplate TargetType="DatePickerTextBox">
                                             <Grid>
                                                 <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center" />
-                                                <TextBlock x:Name="Hint" Text="Select date" Style="{StaticResource InputHint}" VerticalAlignment="Center"
+                                                <TextBlock x:Name="Hint" Text="{ui:Tr 'Select date'}" Style="{StaticResource InputHint}" VerticalAlignment="Center"
                                                            Visibility="Collapsed" />
                                             </Grid>
                                             <ControlTemplate.Triggers>

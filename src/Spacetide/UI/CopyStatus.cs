@@ -22,7 +22,7 @@ namespace Spacetide.UI
             double seconds = Math.Max(0.05, active.TotalSeconds);
             string speed = bytes / seconds >= 1 << 20 ? $"{Format.Bytes((long)(bytes / seconds))}/s" : files > 0 ? $"{files / seconds:N0} files/s" : "";
             double fraction = (bytes + (double)files * FileWeight) / Math.Max(1, plan.Bytes + (double)total * FileWeight);
-            string title = progress.Phase == 2 ? "Finishing" : plan.Move ? "Moving" : "Copying";
+            string title = progress.Phase == 2 ? Words.Get("Finishing") : plan.Move ? Words.Get("Moving") : Words.Get("Copying");
             string count = $"{files:N0} of {ToolList.Count(total, "file", "files")} · {Format.Bytes(bytes)} of {Format.Bytes(plan.Bytes)}";
             return (title, plan.WholeFolders > 0 && total == 0 ? -1 : Math.Min(1, fraction), count, speed);
         }

@@ -55,7 +55,7 @@ namespace Spacetide.UI.Views
         readonly System.Windows.Controls.Primitives.UniformGrid _stats = new System.Windows.Controls.Primitives.UniformGrid { Rows = 1, Margin = V.Space(top: 18, bottom: 2) };
         // what changed, and the filters on it: computed once per comparison, filtered as the user types and clicks
         readonly StackPanel _filters = new StackPanel { Margin = V.Space(bottom: 8) };
-        readonly SearchBox _changeSearch = new SearchBox { Tag = "Filter folders...", Width = 280 };
+        readonly SearchBox _changeSearch = new SearchBox { Tag = Words.Get("Filter folders..."), Width = 280 };
         readonly TextBlock _filterSummary;
         readonly ActiveFilterBar _changeFilters = new ActiveFilterBar { Margin = V.Space(top: 6) };
         readonly RadioButton _allChanges, _defaultMinimum;
@@ -73,7 +73,7 @@ namespace Spacetide.UI.Views
         int _shownPageSize;
         readonly ListView _recentList;
         readonly HeaderSort _recentSort;
-        readonly TextBlock _noRecent = V.Text("Nothing significant was written in this period.", "Caption");
+        readonly TextBlock _noRecent = V.Text(Words.Get("Nothing significant was written in this period."), "Caption");
         int[] _hotFolders = Array.Empty<int>();
         long _largestRecent;
         readonly TextBlock _recentSummary;
@@ -124,9 +124,9 @@ namespace Spacetide.UI.Views
             history.Margin = V.Space(left: 14);
             DockPanel.SetDock(history, Dock.Right);
             heading.Children.Add(history);
-            heading.Children.Add(V.Text("Changes over time", "H1"));
+            heading.Children.Add(V.Text(Words.Get("Changes over time"), "H1"));
             _page.Children.Add(heading);
-            var sub = V.Text("Compare folder sizes between scans or see which files changed recently.", "Sub");
+            var sub = V.Text(Words.Get("Compare folder sizes between scans or see which files changed recently."), "Sub");
             sub.Margin = V.Space(top: 4, bottom: 6);
             _page.Children.Add(sub);
             // what this history is of: only scans of exactly the same drives and folders are compared
@@ -145,15 +145,15 @@ namespace Spacetide.UI.Views
             hdr1.ColumnDefinitions.Add(new ColumnDefinition());
             hdr1.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             hdr1.Children.Add(Header("IcLogo", "Your drive over time",
-                "Pick From or To, then click a scan dot or drag a marker.",
+                Words.Get("Pick From or To, then click a scan dot or drag a marker."),
                 out _tideTitle, out _tideText));
             var chartTools = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top, Margin = V.Space(left: 16) };
-            _calendarButton = V.Button("Scan history", (o, e) =>
+            _calendarButton = V.Button(Words.Get("Scan history"), (o, e) =>
             {
                 if (_historyPopup.IsOpen) _historyPopup.IsOpen = false;
                 else if (!_historyClosedAt.HasValue || unchecked((uint)(Environment.TickCount - _historyClosedAt.Value)) > 250) ShowScanHistory();
             }, null, "IcCalendar");
-            _calendarButton.ToolTip = "Choose comparison dates and manage saved scans";
+            _calendarButton.ToolTip = Words.Get("Choose comparison dates and manage saved scans");
             _calendarButton.Margin = V.Space(left: 8);
             _calendarButton.Visibility = Visibility.Collapsed;
             var range = new Border { Style = V.StyleOf("SegmentHost"), VerticalAlignment = VerticalAlignment.Center };
@@ -163,7 +163,7 @@ namespace Spacetide.UI.Views
             foreach (var (label, span) in new (string, TimeSpan?)[] { ("Day", TideChart.DaySpan), ("Week", TimeSpan.FromDays(7)), ("Month", TimeSpan.FromDays(31)), ("Year", TimeSpan.FromDays(366)), ("All", null) })
             {
                 var rb = new RadioButton { Style = V.StyleOf("Segment"), GroupName = "tide-range", Content = label, IsChecked = span == null };
-                if (span == TideChart.DaySpan) rb.ToolTip = "Show the calendar day of the current scan";
+                if (span == TideChart.DaySpan) rb.ToolTip = Words.Get("Show the calendar day of the current scan");
                 rb.Checked += (o, e) =>
                 {
                     _chart.SetSpan(span);
@@ -188,7 +188,7 @@ namespace Spacetide.UI.Views
             comparisonBar.ColumnDefinitions.Add(new ColumnDefinition());
             comparisonBar.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             var historyText = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-            _noComparison = V.Text("Nothing to compare with yet", weight: FontWeights.SemiBold);
+            _noComparison = V.Text(Words.Get("Nothing to compare with yet"), weight: FontWeights.SemiBold);
             _noComparison.Visibility = Visibility.Collapsed;
             _fromDate = EndpointButton("From", out _fromText);
             _toDate = EndpointButton("To", out _toText);
@@ -199,8 +199,8 @@ namespace Spacetide.UI.Views
             _fromDate.IsChecked = true;
             _pickDates.Children.Add(EndpointGroup(_fromDate, _toDate));
             var stepButtons = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center, Margin = V.Space(left: 8) };
-            _previousScan = Step("IcArrowLeft", "Previous scan for the selected endpoint (Left arrow)", -1);
-            _nextScan = Step("IcArrowRight", "Next scan for the selected endpoint (Right arrow)", +1);
+            _previousScan = Step("IcArrowLeft", Words.Get("Previous scan for the selected endpoint (Left arrow)"), -1);
+            _nextScan = Step("IcArrowRight", Words.Get("Next scan for the selected endpoint (Right arrow)"), +1);
             stepButtons.Children.Add(_previousScan);
             stepButtons.Children.Add(_nextScan);
             _pickDates.Children.Add(stepButtons);
@@ -220,17 +220,17 @@ namespace Spacetide.UI.Views
             s1.Children.Add(_chart);
             var historyContent = new StackPanel();
             var calendarHeader = new DockPanel { Margin = V.Space(bottom: 8) };
-            var closeHistory = new Button { Style = V.StyleOf("IconButton"), Content = V.Icon("IcClose", 14, V.Res("Text2")), ToolTip = "Close scan history" };
-            System.Windows.Automation.AutomationProperties.SetName(closeHistory, "Close scan history");
+            var closeHistory = new Button { Style = V.StyleOf("IconButton"), Content = V.Icon("IcClose", 14, V.Res("Text2")), ToolTip = Words.Get("Close scan history") };
+            System.Windows.Automation.AutomationProperties.SetName(closeHistory, Words.Get("Close scan history"));
             closeHistory.Click += (o, e) => CloseScanHistory();
             DockPanel.SetDock(closeHistory, Dock.Right);
             calendarHeader.Children.Add(closeHistory);
-            var historyTitle = V.Text("Scan history", "H3");
+            var historyTitle = V.Text(Words.Get("Scan history"), "H3");
             historyTitle.VerticalAlignment = VerticalAlignment.Center;
             calendarHeader.Children.Add(historyTitle);
             historyContent.Children.Add(calendarHeader);
             var historyDates = new StackPanel { Orientation = Orientation.Horizontal };
-            _currentScan = V.Button("Use current scan", (o, e) => PickHistoryPoint(_chart.Points.Count - 1), "LinkButton");
+            _currentScan = V.Button(Words.Get("Use current scan"), (o, e) => PickHistoryPoint(_chart.Points.Count - 1), "LinkButton");
             _currentScan.VerticalAlignment = VerticalAlignment.Center;
             _currentScan.Margin = V.Space(left: 12);
             _historyFromButton = EndpointButton("From", out _historyFromText);
@@ -270,7 +270,7 @@ namespace Spacetide.UI.Views
             // ---- what changed between the two picked scans
             var c3 = new Border { Style = V.StyleOf("Card") };
             var s3 = new StackPanel();
-            s3.Children.Add(Header("IcHistory", "What changed", "Folders with the largest changes appear first. Select one to open it in Explore."));
+            s3.Children.Add(Header("IcHistory", "What changed", Words.Get("Folders with the largest changes appear first. Select one to open it in Explore.")));
             _snapSummary = V.Text("", "Sub");
             _snapSummary.TextWrapping = TextWrapping.Wrap;
             _snapSummary.TextTrimming = TextTrimming.None;
@@ -290,10 +290,10 @@ namespace Spacetide.UI.Views
             {
                 _direction = v;
                 Refilter();
-            }, ("All changes", "all"), ("Grew", "grew"), ("Shrank", "shrank"));
+            }, (Words.Get("All changes"), "all"), (Words.Get("Grew"), "grew"), (Words.Get("Shrank"), "shrank"));
             _allChanges = (RadioButton)((StackPanel)directions.Child).Children[0];
             controls.Children.Add(Pad(directions, 10));
-            var minimum = Controls.Picker.Of("At least", "growth-min", _minChange, v =>
+            var minimum = Controls.Picker.Of(Words.Get("At least"), "growth-min", _minChange, v =>
             {
                 _minChange = v;
                 Refilter();
@@ -326,7 +326,7 @@ namespace Spacetide.UI.Views
             var hdr = new Grid();
             hdr.ColumnDefinitions.Add(new ColumnDefinition());
             hdr.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            hdr.Children.Add(Header("IcPulse", "Recently written data", "See which folders contain recently changed files, even on your first scan."));
+            hdr.Children.Add(Header("IcPulse", "Recently written data", Words.Get("See which folders contain recently changed files, even on your first scan.")));
             var seg = new Border { Style = V.StyleOf("SegmentHost"), VerticalAlignment = VerticalAlignment.Top };
             var segPanel = new StackPanel { Orientation = Orientation.Horizontal };
             var recentFilters = new ActiveFilterBar { Margin = V.Space(top: 6) };
@@ -416,7 +416,7 @@ namespace Spacetide.UI.Views
             _scopePaths.Children.Clear();
             if (t.IsSet && _scope == t.Root)
             {
-                _tideTitle.Text = "These drives and folders over time";
+                _tideTitle.Text = Words.Get("These drives and folders over time");
                 foreach (string path in ScanSet.Parts(t.Target))
                 {
                     var label = V.Text(path, weight: FontWeights.SemiBold);
@@ -430,7 +430,7 @@ namespace Spacetide.UI.Views
             }
             else
             {
-                _tideTitle.Text = DriveScope ? "Your drive over time" : "This folder over time";
+                _tideTitle.Text = DriveScope ? Words.Get("Your drive over time") : Words.Get("This folder over time");
                 _scopeLine.Text = $"Only scans of {_target} are compared here.";
             }
         }
@@ -476,7 +476,7 @@ namespace Spacetide.UI.Views
             if (_chart.From >= 0 && !_chart.IsPointVisible(_chart.From))
             {
                 if (text.Length > 0) text += " · ";
-                text += _chart.IsPointVisible(_chart.To) ? "From is outside the chart range." : "From and To are outside the chart range.";
+                text += _chart.IsPointVisible(_chart.To) ? Words.Get("From is outside the chart range.") : Words.Get("From and To are outside the chart range.");
             }
             _chartContext.Text = text;
             _chartContext.Visibility = text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -520,9 +520,9 @@ namespace Spacetide.UI.Views
             SetEndpointDate(_historyFromButton, _historyFromText, "From", ScanTime(_historyFrom));
             SetEndpointDate(_historyToButton, _historyToText, "To", ScanTime(_historyTo), _historyTo < 0 ? "Select an end scan" : "Current scan");
             (_historyPickingTo ? _historyToButton : _historyFromButton).IsChecked = true;
-            _calendarHeading.Text = _historyPickingTo ? "Editing To" : "Editing From";
-            _calendarHint.Text = _historyPickingTo ? "Choose a scan after From." : _historyTo < 0
-                ? "Choose a start scan, then select To to complete the range." : "Choose a start scan. Select To when you want to edit the end.";
+            _calendarHeading.Text = _historyPickingTo ? Words.Get("Editing To") : Words.Get("Editing From");
+            _calendarHint.Text = _historyPickingTo ? Words.Get("Choose a scan after From.") : _historyTo < 0
+                ? Words.Get("Choose a start scan, then select To to complete the range.") : Words.Get("Choose a start scan. Select To when you want to edit the end.");
             _currentScan.Visibility = _historyPickingTo ? Visibility.Visible : Visibility.Hidden;
             _calendar.SetSelection(_historyFrom, _historyTo, _historyPickingTo, center);
         }
@@ -592,8 +592,8 @@ namespace Spacetide.UI.Views
                 ++_loadToken;
                 ++_compareToken;
                 _empty.Content = new TextBlock { Text = t.IsSet && scope == t.Root
-                    ? "Choose a ready location above to see its changes. The combined comparison will appear when the scan finishes."
-                    : "Changes will appear when this location finishes scanning.",
+                    ? Words.Get("Choose a ready location above to see its changes. The combined comparison will appear when the scan finishes.")
+                    : Words.Get("Changes will appear when this location finishes scanning."),
                     TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center,
                     HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(24) };
                 _empty.Visibility = Visibility.Visible;
@@ -607,7 +607,7 @@ namespace Spacetide.UI.Views
                 ++_loadToken;
                 ++_compareToken;
                 var empty = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-                empty.Children.Add(V.NeedScan(_main, "Nothing scanned yet", "Scan a drive or folder, then scan it again to compare folder sizes.", "changes"));
+                empty.Children.Add(V.NeedScan(_main, Words.Get("Nothing scanned yet"), Words.Get("Scan a drive or folder, then scan it again to compare folder sizes."), "changes"));
                 var history = FileHistoryDialog.Link(_main);
                 history.HorizontalAlignment = HorizontalAlignment.Center;
                 history.Margin = V.Space(top: 10);
@@ -658,7 +658,7 @@ namespace Spacetide.UI.Views
                 _liveLocations.Children.Add(button);
             }
             // The buttons are usable immediately. Compare each completed location with its own earlier scan.
-            using var loading = Loading.Begin(this, "Comparing completed locations");
+            using var loading = Loading.Begin(this, Words.Get("Comparing completed locations"));
             for (int i = 0; i < scan.Parts.Length; i++)
             {
                 var part = scan.Parts[i];
@@ -705,7 +705,7 @@ namespace Spacetide.UI.Views
             _snapSummary.Text = "";
             List<Snapshots.Info> snaps;
             ShowScope(t);
-            using var loading = Loading.Begin(this, "Reading scan history");
+            using var loading = Loading.Begin(this, Words.Get("Reading scan history"));
             try { snaps = await Task.Run(() => Snapshots.List(target)); }
             catch { snaps = new List<Snapshots.Info>(); }
             if (t != _tree || token != _loadToken) return;
@@ -749,15 +749,15 @@ namespace Spacetide.UI.Views
             else if (_showCalendar) ShowScanHistory();
 #endif
             _historyLine.Text = _snaps.Count == 0
-                ? _recording ? (t.IsSet && scope == t.Root ? "No earlier scans of this set of drives and folders." : "No earlier scans of " + path + ".")
-                    : "Scan history is turned off in Settings."
+                ? _recording ? (t.IsSet && scope == t.Root ? Words.Get("No earlier scans of this set of drives and folders.") : "No earlier scans of " + path + ".")
+                    : Words.Get("Scan history is turned off in Settings.")
                 : $"{snaps.Count:N0} scans since {snaps.Min(s => s.Taken):MMM d, yyyy} ({Format.Bytes(bytes)} on disk)";
             _noComparison.Visibility = from < 0 ? Visibility.Visible : Visibility.Collapsed;
             _pickDates.Visibility = from < 0 ? Visibility.Collapsed : Visibility.Visible;
             if (from < 0)
             {
-                _snapSummary.Text = _recording ? "Press F5 to scan this location. Changes appear once it has two recorded scans."
-                    : "Turn on “Record every scan” in Settings to compare future scans.";
+                _snapSummary.Text = _recording ? Words.Get("Press F5 to scan this location. Changes appear once it has two recorded scans.")
+                    : Words.Get("Turn on “Record every scan” in Settings to compare future scans.");
                 _filters.Visibility = _changePages.Visibility = Visibility.Collapsed;
                 return;
             }
@@ -791,8 +791,8 @@ namespace Spacetide.UI.Views
             var toInfo = to >= 0 && to < _snaps.Count ? _snaps[to] : null;   // null = the scan on screen
             SetEndpointDate(_fromDate, _fromText, "From", fromInfo.Taken);
             SetEndpointDate(_toDate, _toText, "To", toInfo?.Taken);
-            using var loading = Loading.Begin(this, "Comparing saved scans");
-            _snapSummary.Text = "Comparing...";
+            using var loading = Loading.Begin(this, Words.Get("Comparing saved scans"));
+            _snapSummary.Text = Words.Get("Comparing...");
             ClearChanges();
             int token = ++_compareToken;
             List<Snapshots.Change> changes = null;
@@ -921,7 +921,7 @@ namespace Spacetide.UI.Views
             if (total == 0)
             {
                 _snapList.ItemsSource = null;
-                _noChanges.Text = _changes.Count == 0 ? "No folder changed by 1 MB or more." : "No folder matches these filters.";
+                _noChanges.Text = _changes.Count == 0 ? Words.Get("No folder changed by 1 MB or more.") : Words.Get("No folder matches these filters.");
                 return;
             }
             var t = _tree;
@@ -946,19 +946,19 @@ namespace Spacetide.UI.Views
             var nowPt = pts[pts.Count - 1];
             var first = pts[0];
             long now = nowPt.Value, sinceFirst = now - first.Value;
-            _stats.Children.Add(Stat("Now", Format.Bytes(now), _useDriveSpace ? "used on the drive" : "in this scan", null));
+            _stats.Children.Add(Stat(Words.Get("Now"), Format.Bytes(now), _useDriveSpace ? Words.Get("used on the drive") : Words.Get("in this scan"), null));
             _stats.Children.Add(Stat("Since " + first.Time.ToString("MMM d, yyyy", CultureInfo.CurrentCulture), Format.SignedBytes(sinceFirst),
                 $"over {Span(nowPt.Time - first.Time)}, {pts.Count - 1:N0} earlier {(pts.Count == 2 ? "scan" : "scans")}", sinceFirst));
             var monthAgo = pts.LastOrDefault(p => !p.IsNow && p.Time <= nowPt.Time.AddDays(-30));
             _stats.Children.Add(monthAgo != null
-                ? Stat("Last 30 days", Format.SignedBytes(now - monthAgo.Value), "since the scan of " + monthAgo.Time.ToString("MMM d", CultureInfo.CurrentCulture), now - monthAgo.Value)
-                : Stat("Last 30 days", "-", "no scan from 30 days ago or earlier", null));
+                ? Stat(Words.Get("Last 30 days"), Format.SignedBytes(now - monthAgo.Value), "since the scan of " + monthAgo.Time.ToString("MMM d", CultureInfo.CurrentCulture), now - monthAgo.Value)
+                : Stat(Words.Get("Last 30 days"), "-", Words.Get("no scan from 30 days ago or earlier"), null));
             double days = (nowPt.Time - first.Time).TotalDays;
             _stats.Children.Add(days >= 7
-                ? Stat("Weekly average", Format.SignedBytes((long)(sinceFirst / (days / 7))), "since the first scan", sinceFirst)
+                ? Stat(Words.Get("Weekly average"), Format.SignedBytes((long)(sinceFirst / (days / 7))), Words.Get("since the first scan"), sinceFirst)
                 : days >= 1
-                    ? Stat("Daily average", Format.SignedBytes((long)(sinceFirst / days)), "since the first scan", sinceFirst)
-                    : Stat("Weekly average", "-", "less than a day of history", null));
+                    ? Stat(Words.Get("Daily average"), Format.SignedBytes((long)(sinceFirst / days)), Words.Get("since the first scan"), sinceFirst)
+                    : Stat(Words.Get("Weekly average"), "-", Words.Get("less than a day of history"), null));
             for (int i = 0; i < _stats.Children.Count; i++)
                 ((FrameworkElement)_stats.Children[i]).Margin = new Thickness(i == 0 ? 0 : 5, 0, i == _stats.Children.Count - 1 ? 0 : 5, 0);
         }
@@ -1028,13 +1028,13 @@ namespace Spacetide.UI.Views
             int fallbackFrom = index == _chart.From ? Math.Max(0, index - 1) : -1;
             int fallbackTo = index == _chart.To ? index : -1;
             CloseScanHistory();
-            if (!Dialogs.Confirm(Window.GetWindow(this), "Delete this saved scan?",
-                    $"The saved scan from {When(info.Taken)} will be removed from your history.", "Delete scan", danger: true))
+            if (!Dialogs.Confirm(Window.GetWindow(this), Words.Get("Delete this saved scan?"),
+                    $"The saved scan from {When(info.Taken)} will be removed from your history.", Words.Get("Delete scan"), danger: true))
             {
                 ShowScanHistory(editingTo);
                 return;
             }
-            using var loading = Loading.Begin(this, "Removing the saved scan");
+            using var loading = Loading.Begin(this, Words.Get("Removing the saved scan"));
             int deleted;
             try { deleted = await Task.Run(() => Snapshots.Delete(new[] { info })); }
             catch (Exception ex)
@@ -1042,7 +1042,7 @@ namespace Spacetide.UI.Views
                 _main.Toast("Could not delete that scan: " + ex.Message);
                 return;
             }
-            _main.Toast(deleted > 0 ? "Saved scan deleted" : "That scan is no longer in history");
+            _main.Toast(deleted > 0 ? Words.Get("Saved scan deleted") : Words.Get("That scan is no longer in history"));
             if (string.Equals(target, _target, StringComparison.OrdinalIgnoreCase)) LoadSnapshots(fallbackFrom, fallbackTo);
         }
 
@@ -1124,7 +1124,7 @@ namespace Spacetide.UI.Views
             if (c.IsGone) chips.Add(V.Chip("GONE", V.Res("SuccessSoft"), V.Res("Success")));
             var detail = RightText(c.IsNew ? "new, " + Format.Bytes(c.Now) : c.IsGone ? "was " + Format.Bytes(c.Then)
                 : Format.Bytes(c.Then) + "  →  " + Format.Bytes(c.Now), V.Res("Text2"));
-            detail.ToolTip = toNow ? "Size in the starting scan and the current scan" : "Size in the starting and ending scans";
+            detail.ToolTip = toNow ? Words.Get("Size in the starting scan and the current scan") : Words.Get("Size in the starting and ending scans");
             return new FolderRow
             {
                 Path = c.Path, Name = NameCell(c.Path, chips), Node = c.Node, BarBrush = brush,

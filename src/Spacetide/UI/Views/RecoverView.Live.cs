@@ -135,7 +135,7 @@ namespace Spacetide.UI.Views
                 bool ready = Done && Source.Search != null;
                 int total = ready ? Source.Candidates.Count + Source.Gone.Count : 0;
                 bool checking = ready && !Source.CheckTask.IsCompleted;
-                Phase.Text = ready ? checking ? "Checking files" : total > 0 && Source.CheckedCount == total ? "Files checked" : "Ready to browse"
+                Phase.Text = ready ? checking ? Words.Get("Checking files") : total > 0 && Source.CheckedCount == total ? Words.Get("Files checked") : Words.Get("Ready to browse")
                                    : Done ? Error ?? "Stopped" : read.Phase;
                 Phase.TextWrapping = Error == null ? TextWrapping.NoWrap : TextWrapping.Wrap;
                 bool complete = ready && Source.CheckedCount == total && !checking;
@@ -225,8 +225,8 @@ namespace Spacetide.UI.Views
             int finished = _runs.Count(r => r.Done);
             int failed = _runs.Count(r => r.Error != null);
             string drives = _runs.Length == 1 ? "drive" : "drives";
-            ScanHeading.Text = finished == _runs.Length ? "Drive details" : _scanStop.IsCancellationRequested ? "Stopping search"
-                : _searchPause?.Paused == true ? "Search paused" : "Searching for deleted files";
+            ScanHeading.Text = finished == _runs.Length ? Words.Get("Drive details") : _scanStop.IsCancellationRequested ? Words.Get("Stopping search")
+                : _searchPause?.Paused == true ? Words.Get("Search paused") : Words.Get("Searching for deleted files");
             Loading.SetHeld(DiscoveryProgress, _searchPause?.Paused == true || _scanStop?.IsCancellationRequested == true);
             DiscoveryProgress.Visibility = finished < _runs.Length ? Visibility.Visible : Visibility.Collapsed;
             ScanTotals.Text = finished == _runs.Length
@@ -245,7 +245,7 @@ namespace Spacetide.UI.Views
             string detail = null;
             if (_scanStop != null && (!searching || remaining > 0))
             {
-                detail = "Searching for deleted files";
+                detail = Words.Get("Searching for deleted files");
                 if (searching && _runs.Length > 1) detail += $" (search finished on {_runs.Length - remaining} of {_runs.Length} drives)";
             }
             _main.ShowToolActivity(this, "recover", detail, StopSearchAndChecks, _scanStop?.IsCancellationRequested == true,
@@ -270,7 +270,7 @@ namespace Spacetide.UI.Views
         {
             ScanTable.Visibility = expanded ? Visibility.Visible : Visibility.Collapsed;
             ScanChevron.Data = Visuals.Icon(expanded ? "IcChevronDown" : "IcChevronRight");
-            string action = expanded ? "Hide drive details" : "Show drive details";
+            string action = expanded ? Words.Get("Hide drive details") : Words.Get("Show drive details");
             System.Windows.Automation.AutomationProperties.SetName(ScanDetails, action);
             ScanDetails.ToolTip = action;
         }
@@ -286,7 +286,7 @@ namespace Spacetide.UI.Views
             PauseChecks();
             UpdateRecoveryActivity();
             if (_scanResultsReady) RefreshScan();
-            else ScanHeading.Text = "Stopping search…";
+            else ScanHeading.Text = Words.Get("Stopping search…");
         }
 
         void AddPreviewRows(List<RecoverRow> rows, Func<string, bool> filter)
@@ -303,7 +303,7 @@ namespace Spacetide.UI.Views
                         file.Modified > 0 ? "Last changed " + DeletedFiles.Day(file.Modified, true) : null, run.Source.Volume.Root);
                     row.Source = run.Source;
                     row.PreviewRecord = file.Record;
-                    row.Set(RecoverState.FoundRecord, "Found in the drive's records. Its folder and recovery information are being checked.");
+                    row.Set(RecoverState.FoundRecord, Words.Get("Found in the drive's records. Its folder and recovery information are being checked."));
                     rows.Add(row);
                 }
             }

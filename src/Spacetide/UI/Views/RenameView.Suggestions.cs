@@ -33,7 +33,7 @@ namespace Spacetide.UI.Views
             {
                 _box = box;
                 ScrollViewer.SetHorizontalScrollBarVisibility(_list, ScrollBarVisibility.Disabled);
-                AutomationProperties.SetName(_list, "Matching rename variables");
+                AutomationProperties.SetName(_list, Words.Get("Matching rename variables"));
                 _hint.Margin = V.Space(8, 6, 8, 3);
                 var card = new Border { Style = V.StyleOf("Card"), Padding = new Thickness(5), Width = 522,
                     Child = new StackPanel { Children = { _list, _hint } } };
@@ -141,8 +141,8 @@ namespace Spacetide.UI.Views
                         }
                 }
                 bool any = _list.Items.Count > 0;
-                _hint.Text = any ? "↑ ↓  Select      Tab or Enter  Insert      Esc  Close" :
-                    colon < 0 ? "No matching variable. Try name, number or date." : "No matching preset. You can finish your own format with }.";
+                _hint.Text = any ? Words.Get("↑ ↓  Select      Tab or Enter  Insert      Esc  Close") :
+                    colon < 0 ? Words.Get("No matching variable. Try name, number or date.") : "No matching preset. You can finish your own format with }.";
                 _list.Visibility = any ? Visibility.Visible : Visibility.Collapsed;
                 if (any) _list.SelectedIndex = 0;
                 if (_owner == null && Window.GetWindow(_box) is Window owner)

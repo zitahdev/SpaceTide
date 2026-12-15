@@ -274,7 +274,7 @@ namespace Spacetide.UI.Views
                 _tree = null;
                 Main.Visibility = Visibility.Collapsed;
                 Empty.Visibility = Visibility.Visible;
-                Empty.Content = V.NeedScan(_main, "Largest files in the Explore scan", "Choose drives or folders to scan, then see their largest files here.", "files");
+                Empty.Content = V.NeedScan(_main, Words.Get("Largest files in the Explore scan"), Words.Get("Choose drives or folders to scan, then see their largest files here."), "files");
                 Locations.SetTarget(null);
                 return;
             }
@@ -333,7 +333,7 @@ namespace Spacetide.UI.Views
             _cts = new CancellationTokenSource();
             var token = _cts.Token;
             var clock = System.Diagnostics.Stopwatch.StartNew();
-            using var loading = Loading.Begin(this, "Finding the largest files");
+            using var loading = Loading.Begin(this, Words.Get("Finding the largest files"));
             List<int> top;
             long matchedBytes = 0;
             int matched = 0;
@@ -368,7 +368,7 @@ namespace Spacetide.UI.Views
             Hint.Visibility = matched == 0 ? Visibility.Visible : Visibility.Collapsed;
             if (matched == 0)
             {
-                HintTitle.Text = problem != null ? "That pattern cannot be used" : t.LiveSession != null ? "No matches yet" : "No files found";
+                HintTitle.Text = problem != null ? Words.Get("That pattern cannot be used") : t.LiveSession != null ? Words.Get("No matches yet") : Words.Get("No files found");
                 HintText.Text = problem ?? (t.LiveSession != null ? "Matches appear as the scan finds them."
                     : t.Files[scope] == 0 ? "Choose another location to see its largest files." : "Try changing or clearing the filters above.");
             }

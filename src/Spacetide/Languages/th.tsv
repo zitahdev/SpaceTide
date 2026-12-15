@@ -1,0 +1,1981 @@
+% of folder	% ของโฟลเดอร์
+% of location	% ของตำแหน่ง
+% of parent	% ของแม่
++ Add a rule	+ เพิ่มกฎ
+, is in a restore point.	อยู่ในจุดฟื้นฟู
+1 active filter	1 active filter
+1 entry	1 รายการ
+1 hour	1 hour
+1 item	1 รายการ
+1 item already checked or skipped	รายการ 1 ถูกเลือกหรือข้ามไปแล้ว
+1 item has its old name back	1 รายการมีชื่อเก่าของมันกลับมา
+1 level	ระดับ 1
+1 month	1 เดือน
+1 recovery task	1 งานฟื้นคืน
+1 rule on	กฎที่ 1
+1 search	1 search
+1 selected	เลือก 1 รายการ
+1 setting matches your search.	1 ตัวเลือกที่ตรงกับการค้นหาของคุณ
+1 test	1 test
+1 year	1 ปี
+12 hours	12 ชั่วโมง
+24 hours	24 ชั่วโมง
+3 months	3 เดือน
+6 hours	6 ชั่วโมง
+A balance between read speed and space saved.	สมดุลระหว่างความเร็วในการอ่านและพื้นที่ที่ประหยัด
+A band is as wide as what it leads to is large	วงดนตรีนั้นกว้างเท่ากับสิ่งที่มันนำไปสู่
+A circle's area is its size	พื้นที่ของวงกลมคือขนาดของมัน
+A drive can’t be renamed	ไม่สามารถเปลี่ยนชื่อไดรฟ์ได้
+A drive letter is required for the speed test.	หมายเลขไดรฟ์จำเป็นสำหรับการทดสอบความเร็ว
+A file that is already there is replaced if the one copied was changed more recently.	จะแทนที่แฟ้มที่มีอยู่แล้ว หากแฟ้มที่ถูกคัดลอกนั้นถูกเปลี่ยนแปลงเมื่อไม่นานมานี้
+A file that is already there is replaced, once its copy is whole and checked.	จะแทนที่แฟ้มที่มีอยู่แล้ว เมื่อสำเนาของมันสมบูรณ์และถูกตรวจสอบแล้ว
+A file that is already there stays as it is, and is not copied.	แฟ้มที่อยู่ในนั้นอยู่แล้ว จะยังคงเป็นเช่นเดิม และจะไม่ถูกคัดลอก
+A file that is already there stays as it is, and is not copied. Run the same copy again to add only what is missing.	แฟ้มที่อยู่อยู่แล้วจะยังคงเป็นเช่นเดิม และจะไม่ถูกคัดลอก โปรดทำการคัดลอบแฟ้มเดิมอีกครั้ง เพื่อเพิ่มแค่สิ่งที่ขาดหายไปเท่านั้น
+A folder is added with everything inside it.	โฟลเดอร์จะถูกเพิ่มพร้อมกับทุกอย่างที่อยู่ในนั้น
+A move always reads each copy back before its original is removed.	การย้ายจะอ่านสำเนาทุกสำเนากลับมาก่อนที่จะถูกลบออกเสมอ
+A name, or a pattern such as *.jpg	ชื่อหรือรูปแบบ เช่น *. jpg
+A rename is in progress. Add these items when it finishes.	การเปลี่ยนชื่อกำลังดำเนินการอยู่ โปรดเพิ่มรายการเหล่านี้เมื่อเสร็จสิ้น
+A scan changed. Check the items to add, then choose Add again.	การสแกนมีการเปลี่ยนแปลง ตรวจสอบรายการที่ต้องการเพิ่ม แล้วเลือก เพิ่มอีกครั้ง
+A scan changed. Choose the locations again.	การสแกนเปลี่ยนไป เลือกตำแหน่งใหม่
+A selected folder is unavailable. Choose the locations again.	โฟลเดอร์ที่เลือกไว้ไม่มีอยู่ โปรดเลือกตำแหน่งใหม่อีกครั้ง
+A shorter limit takes effect immediately. Future scans clear snapshots past that age.	ขอบเขตที่แคบลงจะมีผลในทันที อนาคตจะสแกนภาพถ่ายชัดเจนที่เกินอายุนั้น
+About	เกี่ยวกับ
+Accent	สำเนียง
+Accent color	สีที่เน้น
+Access	เข้าถึง
+Access rules for the selected item	กฎการเข้าถึงสำหรับรายการที่เลือกไว้
+Action log	ปูมบันทึกการกระทำ
+Actions	การกระทำ
+Activity	กิจกรรม
+Add	เพิ่ม
+Add 1 item	Add 1 item
+Add Copy with SpaceTide and Move with SpaceTide for one file or folder. On Windows 11, choose Show more options.	เพิ่มการคัดลอกด้วย SpaceTide และย้ายด้วย SpaceTid สำหรับแฟ้มหรือโฟลเดอร์เดียว ใน Windows 11 เลือก แสดงตัวเลือกเพิ่มเติม
+Add a number (2)	เพิ่มตัวเลข (2)
+Add a number to the name of the incoming file.	เพิ่มตัวเลขไปยังชื่อของแฟ้มที่เข้า
+Add a rule at the end.	เพิ่มกฎไว้ตอนท้าย
+Add a scan command to the right-click menu for folders and drives in your Windows account.	เพิ่มคำสั่งสแกนไปยังเมนูที่คลิกขวาเพื่อดูโฟลเดอร์และไดรฟ์ในบัญชีผู้ใช้วินโดวส์ของคุณ
+Add a sequence in list order. For 001, 002, 003, set Digits to 3 in Options.	Add a sequence in list order. For 001, 002, 003, set Digits to 3 in Options.
+Add all matching	เพิ่มข้อความที่ตรงกันทั้งหมด
+Add another chart of this folder	เพิ่มแผนภูมิใหม่ของโฟลเดอร์นี้
+Add chart	เพิ่มกราฟ
+Add destination to ignore list	เพิ่มเป้าหมายไปยังรายการไม่สนใจ
+Add files or folders	เพิ่มแฟ้มหรือโฟลเดอร์
+Add files or folders, choose how to change their names, then review the results before confirming.	เพิ่มแฟ้มหรือโฟลเดอร์ เลือกวิธีการเปลี่ยนชื่อของมัน และตรวจสอบผลลัพธ์ก่อนยืนยัน
+Add files or folders, choose where they go, then copy or move them. Each copy is read back from the drive and compared.	เพิ่มแฟ้มหรือโฟลเดอร์, เลือกที่ที่มันจะไป, จากนั้นคัดลอกหรือย้ายมัน ทุกสำเนาจะถูกอ่านกลับมาจากไดรฟ์และเปรียบเทียบ
+Add files or folders, then review the list and deletion method before confirming.	เพิ่มแฟ้มหรือโฟลเดอร์ แล้วตรวจสอบรายการและวิธีการลบก่อนที่จะยืนยัน
+Add files or folders…	เพิ่มแฟ้มหรือโฟลเดอร์…
+Add files…	เพิ่มแฟ้ม…
+Add folders	โฟลเดอร์ใหม่
+Add folders…	เพิ่มโฟลเดอร์…
+Add items	เพิ่มรายการ
+Add items to Copy / Move	เพิ่มรายการที่จะคัดลอก/ ย้าย
+Add items to Delete	เพิ่มรายการไปยังรายการลบ
+Add items to Rename	เพิ่มรายการที่จะเปลี่ยนชื่อ
+Add items to copy or move	เพิ่มรายการที่จะคัดลอกหรือย้าย
+Add items to preview new names	เพิ่มรายการเพื่อดูตัวอย่างชื่อใหม่
+Add items to review for deletion	เพิ่มรายการที่จะตรวจสอบเพื่อลบ
+Add kept file to ignore list	เพิ่มแฟ้มที่เก็บไว้ไปยังรายการไม่สนใจ
+Add original path to ignore list	เพิ่มพาธดั้งเดิมไปยังรายการที่จะละเลย
+Add path	เพิ่มพาธ
+Add preset rules after the current rules. Check the preview before renaming.	เพิ่มกฎที่ตั้งไว้ล่วงหน้า หลังจากกฎปัจจุบัน ตรวจสอบตัวอย่างก่อนเปลี่ยนชื่อ
+Add this folder	เพิ่มโฟลเดอร์
+Add to Copy / Move…	เพิ่มไปยังคัดลอก / ย้าย…
+Add to Delete…	เพิ่มเข้าไปในรายการลบ…
+Add to ignore list	เพิ่มไปยังรายการไม่สนใจ
+Add typed paths	เพิ่มพาธที่พิมพ์แล้ว
+Adjust dividers ▾	ปรับแต่งตัวแยก ▾
+Adjust the grab area between columns and panes for all sections or for one section.	ปรับแต่งพื้นที่จับระหว่างคอลัมน์และแถบสำหรับทุกส่วนหรือสำหรับส่วนเดียว
+Adjust the highlights and shadows across the tiles.	ปรับแต่งจุดสว่างและเงาบนแผ่นปูน
+Adjust the whole window with Ctrl and the mouse wheel or Ctrl +/−. Press Ctrl+0 to reset.	ปรับแต่งหน้าต่างทั้งหมดด้วยคีย์ Ctrl และกรอบเมาส์ หรือ Ctrl +/ - กด Ctrl+0 เพื่อตั้งค่าใหม่
+Administrator rights needed	ต้องการสิทธิ์ผู้ดูแลระบบ
+Advanced scan options	ตัวเลือกการสแกนระดับสูง
+After a full scan, SpaceTide can check the Windows change journal when you refresh the results.	After a full scan, SpaceTide can check the Windows change journal when you refresh the results.
+After name	ชื่อผู้ใช้
+After one full scan, SpaceTide can use the NTFS change journal to check only what changed.	After one full scan, SpaceTide can use the NTFS change journal to check only what changed.
+After the first day, only one snapshot per day will remain. After the first month, only one per week will remain. This permanently deletes the others.	หลังจากวันแรกแล้ว จะเหลือเพียงแค่ภาพถ่ายหนึ่งภาพต่อวันเท่านั้น หลังจากเดือนแรกแล้ว จะยังเหลือเพียงภาพหนึ่งภาพต่อสัปดาห์เท่านั้น การทำเช่นนี้จะลบภาพอื่น ๆ ออกไปโดยสิ้นเชิง
+Age	อายุ
+All	ทั้งหมด
+All changes	การเปลี่ยนแปลงทั้งหมด
+All charts	แผนที่ทั้งหมด
+All drives	ทุกไดรฟ์
+All files and folders	แฟ้มและโฟลเดอร์ทั้งหมด
+All folders	โฟลเดอร์
+All items	รายการทั้งหมด
+All levels	ทุกระดับ
+All listed paths will be included again.	พาธทั้งหมดในรายการจะถูกรวมเข้าด้วยกันอีกครั้ง
+All locations	ที่อยู่ทั้งหมด
+All matches	ทั้งหมดที่ตรงกัน
+All readings	การอ่านทั้งหมด
+All results on every page with the current filters applied.	ผลลัพธ์ทั้งหมดบนทุก ๆ หน้า โดยใช้ตัวกรองปัจจุบัน
+All rules	กฎทั้งหมด
+All runs	ทั้งหมด
+All scanned locations, files and folders, including entries hidden by view filters.	ตำแหน่งที่ตรวจสอบทั้งหมด, แฟ้มและโฟลเดอร์ รวมถึงรายการที่ซ่อนโดยตัวกรองมุมมอง
+All sections	ส่วนทั้งหมด
+All sources	แหล่งข้อมูลทั้งหมด
+Allow	อนุญาต
+Already in list	อยู่ในรายการอยู่แล้ว
+Already on this side	อยู่ด้านนี้แล้ว
+Alternate zeros and ones for six passes, then write random data on the seventh.	Alternate zeros and ones for six passes, then write random data on the seventh.
+Alternating (7 passes)	เปลี่ยนแปลง (7 ครั้ง)
+Always shown. Choose what the tree measures with the button above it.	แสดงอยู่เสมอ ใช้ปุ่มด้านบนของต้นไม้เพื่อเลือกขนาดของต้นไม้
+Animate section swaps, page changes and notifications. Turn this off to show changes immediately.	แสดงการสลับส่วน, การเปลี่ยนหน้า และการแจ้งเตือนแบบเคลื่อนไหว ปิดการใช้งานตัวเลือกนี้ เพื่อแสดงการเปลี่ยนแปลงทันที
+Animations	การเคลื่อนไหว
+Another file uses part of its space. Reading the rest will show how much is left.	แฟ้มอื่นกำลังใช้พื้นที่บางส่วนของมัน การอ่านส่วนที่เหลือจะแสดงให้เห็นว่ามีพื้นที่เหลือเท่าไหร่
+Another folder	โฟลเดอร์อื่น
+Another location already includes one folder.	ตำแหน่งอื่นมีโฟลเดอร์อยู่แล้ว
+Any right	ใช่มั้ย
+Any time	เมื่อไหร่ก็ได้
+App	แอพ
+Appearance	รูปลักษณ์
+Application	โปรแกรม
+Applies to the next scan you open.	ใช้กับการสแกนครั้งต่อไปที่คุณเปิด
+Applies when the scan finishes.	ใช้เมื่อการสแกนเสร็จสิ้น
+Apply	ปรับใช้
+Apply filter	ปรับใช้ตัวกรอง
+Apply size	ปรับขนาด
+Apps	โปรแกรมName
+Apps & games	แอปและเกม
+Apps from the Microsoft Store	แอพพลิเคชั่นจาก Microsoft Store
+Arrange chart shortcuts	จัดเรียงปุ่มพิมพ์ลัดของแผนที่
+Arrange chart shortcuts…	เรียงลำดับทางลัดของแผนที่…
+Arrange charts	จัดเรียงแผนที่
+Arrange folder tree	จัดเรียงตำแหน่งของโฟลเดอร์
+Arrange layout	จัดเรียงการจัดวาง
+Arrange the folder tree and the chart	จัดเรียงต้นไม้ของโฟลเดอร์และแผนที่
+Ask Windows for permission at every launch, so Fast scan is ready without a restart.	ขออนุญาตจากวินโดวส์ทุกครั้งที่เริ่มทำงาน ดังนั้น การสแกนเร็วจะพร้อมใช้งานโดยไม่ต้องเริ่มทำงานใหม่
+At least	อย่างน้อย
+Automatic	อัตโนมัติ
+Automatic fits your screen. Compact fits more content. Large makes text and controls bigger.	อัตโนมัติ ปรับให้เหมาะกับหน้าจอของคุณ ขนาดเล็ก ปรับให้พอดีกับเนื้อหามากขึ้น ขนาดใหญ่ ทำให้ข้อความและตัวควบคุมมีขนาดใหญ่ขึ้น
+Automatic follows the Still setting for task icons. Other styles work independently.	การตั้งค่าอัตโนมัติจะทำตามการตั้งค่า Still สำหรับไอคอนงานที่ต้องทำ รูปแบบอื่น ๆ จะทำงานเอง
+Automatic picks a unit for each size. Choose a fixed unit to compare values across rows.	การเลือกอัตโนมัติจะเลือกหน่วยสำหรับแต่ละขนาด เลือกหน่วยที่กำหนดไว้เพื่อเปรียบเทียบค่าระหว่างแถว
+Automatic shows more digits for small numbers. Bytes are always whole.	แสดงตัวเลขจำนวนมากขึ้นอัตโนมัติ สำหรับตัวเลขขนาดเล็ก จำนวนไบต์จะต้องเป็นจำนวนเต็มเสมอ
+Automatic uses Fast scan on supported NTFS, FAT and exFAT drives as administrator. Otherwise it reads folder by folder.	ใช้การตรวจสอบอัตโนมัติบนไดรฟ์ NTFS, FAT และ exFAT ที่รองรับโดยผู้ดูแลระบบ หากไม่เช่นนั้น จะอ่านโฟลเดอร์แต่ละโฟล์ด
+Automatically checking examples	ตรวจสอบตัวอย่างอัตโนมัติ
+Average	เฉลี่ย
+Back	กลับไป
+Back to preview	กลับไปยังตัวอย่าง
+Back to the previous folder (Alt+Left)	กลับไปยังโฟลเดอร์ก่อนหน้านี้ (Alt+ซ้าย)
+Back to the previous pane (Alt+Left)	กลับไปยังแถบหน้าก่อนหน้านี้ (Alt+ซ้าย)
+Background drive check	ตรวจสอบไดรฟ์พื้นหลัง
+Background work	ทำงานในพื้นหลัง
+Backup settings	ตั้งค่าการสำรองข้อมูล
+Balanced	สมดุล
+Bands connect folders to their contents. Wider bands use more space.	แถบเชื่อมโฟลเดอร์กับเนื้อหาของมัน หากแถบกว้างกว่าจะใช้พื้นที่มากขึ้น
+Bar color	สีแถบ
+Bars	แถบ
+Best match	เหมาะสมที่สุด
+Bigger wins	ชนะมากขึ้น
+Blocks	บล็อก
+Bold large folders	โฟลเดอร์ขนาดใหญ่ให้เข้ม
+Both	ทั้งคู่
+Browse scan	แสดงผลการสแกน
+Browse scans	แสดงผลการสแกน
+Browse…	เลือก…
+Bubbles	ฟองName
+Build a new name	สร้างชื่อใหม่
+Build folder search queued	สร้างคิวค้นหาโฟลเดอร์
+Build folder search stopped.	การค้นหาโฟลเดอร์การสร้างหยุดชะงัก
+By folder level	ตามระดับโฟลเดอร์
+By kind	ตามประเภท
+By year	ตามปี
+By year and month	ตามปีและเดือน
+CSV export stopped.	การส่งออก CSV หยุดชะงัก
+Caches, temp files and build folders.	แคช แฟ้มชั่วคราว และโฟลเดอร์การสร้าง
+Cancel	ยกเลิก
+Cancel tree expansion	ยกเลิกการขยายต้นไม้
+Change capitalization. Title Case turns summer trip into Summer Trip.	เปลี่ยนตัวอักษรใหญ่ ชื่อเรื่อง เปลี่ยน Summer Trip เป็น Summer Trip
+Change location…	เปลี่ยนที่อยู่…
+Change permissions	เปลี่ยนสิทธิ์
+Change the ending of a file name, such as .jpeg to .jpg. The file contents stay the same.	เปลี่ยนชื่อของแฟ้ม เช่น เปลี่ยนจาก .jpeg เป็น .jpg เนื้อหาของแฟมพักไว้เหมือนเดิม
+Change tracking takes room in the drive's free space, where the deleted files are. Turn it on after you leave Recover.	การติดตามการเปลี่ยนแปลงจะใช้พื้นที่ว่างของไดรฟ์ ซึ่งเป็นที่ที่แฟ้มที่ถูกลบอยู่ เปิดใช้งานมัน หลังจากคุณออกจาก การเรียกคืน
+Change tracking unavailable	ไม่สามารถเปลี่ยนแปลงการติดตามได้
+Change-journal check stopped	ตรวจสอบบันทึกการเปลี่ยนแปลงได้หยุด
+Changes	เปลี่ยนแปลง
+Changes over time	เปลี่ยนแปลงตามเวลา
+Changes save automatically.	การเปลี่ยนแปลงจะถูกบันทึกอัตโนมัติ
+Changes shows history for the group and each location.	แสดงประวัติการเปลี่ยนแปลงสำหรับกลุ่มและตำแหน่งแต่ละแห่ง
+Changes will appear when this location finishes scanning.	การเปลี่ยนแปลงจะปรากฏขึ้นเมื่อการสแกนของตำแหน่งนี้เสร็จสิ้น
+Characters	ตัวอักษร
+Chart	กราฟ
+Chart image copied	คัดลอกภาพแผนที่
+Chart labels	ชื่อแผนที่
+Chart order	เรียงลำดับกราฟ
+Chart settings	ตั้งค่ากราฟ
+Chart shortcuts	เส้นทางลัดของแผนที่
+Chart shortcuts, palettes and detail in Explore.	เส้นทางลัดของแผนภูมิ, จานสีและรายละเอียดของการสำรวจ
+Chart to customize	แผนที่ที่จะปรับแต่ง
+Charts	กราฟ
+Check	ตรวจสอบ
+Check drive health and test read and write speeds	ตรวจสอบสภาพของไดรฟ์และทดสอบความเร็วในการอ่านและเขียน
+Check drive health, temperature and speed.	ตรวจสอบสภาพไดรฟ์ อุณหภูมิและความเร็ว
+Check for changes while SpaceTide is open or in the tray. A missed check runs once when the app reopens.	ตรวจสอบการเปลี่ยนแปลง ขณะที่ SpaceTide เปิดอยู่ หรืออยู่ในถาดระบบ หากตรวจสอบพลาด จะถูกประมวลผลเมื่อโปรแกรมเปิดใหม่
+Check now	เช็คตอนนี้
+Check saved scan	ตรวจสอบการสแกนที่บันทึกไว้
+Check the Recycle Bin or look for permanently deleted files.	ตรวจสอบถังขยะ หรือค้นหาแฟ้มที่ถูกลบไปแล้ว
+Check the copies you want to change. One copy in each set stays.	เลือกสำเนาที่คุณต้องการเปลี่ยน จะมีสำเนาหนึ่งในแต่ละชุดที่ยังคงอยู่
+Check the custom size	ตรวจสอบขนาดที่กำหนดเอง
+Check the last scan and saved groups from Overview. “Include all drives” also checks each drive separately.	ตรวจสอบการสแกนครั้งสุดท้ายและกลุ่มที่บันทึกไว้จากมุมมอง ตัวเลือก "รวมไดรฟ์ทั้งหมด" จะตรวจสอบไดรฟส์แต่ละตัวแยกกัน
+Check the last scan for changes when SpaceTide opens. Press F5 to refresh at any time.	ตรวจสอบการสแกนครั้งสุดท้ายว่ามีการเปลี่ยนแปลงหรือไม่ เมื่อเปิดตัว SpaceTide กด F5 เพื่อปรับปรุงเมื่อใดก็ได้
+Check the path	ตรวจสอบพาธ
+Check the rules	ตรวจสอบกฎ
+Check the rules before applying the changes.	ตรวจสอบกฎก่อนที่จะปรับใช้การเปลี่ยนแปลง
+Check the spelling, or try one of these:	ตรวจสอบคำสะกด หรือลองใช้ตัวเลือกนี้:
+Check this rule	ตรวจสอบกฎนี้
+Checking existing scans	กำลังตรวจสอบการสแกนที่มีอยู่
+Checking files	กำลังตรวจสอบแฟ้ม
+Checking files and available space…	กำลังตรวจสอบแฟ้มและพื้นที่ว่าง…
+Checking for blocks of zeros…	กำลังตรวจหาบล็อกของศูนย์…
+Checking for existing scan results…	กำลังตรวจสอบว่ามีผลการสแกนอยู่หรือไม่…
+Checking installed app folders	กำลังตรวจสอบโฟลเดอร์ของโปรแกรมที่ติดตั้งไว้
+Checking items to add	กำลังตรวจสอบรายการที่จะเพิ่ม
+Checking items to rename	กำลังตรวจสอบรายการที่จะเปลี่ยนชื่อ
+Checking names for conflicts…	กำลังตรวจหาชื่อที่ขัดแย้งกัน…
+Checking paths	กำลังตรวจสอบพาธ
+Checking proposed moves	กำลังตรวจสอบการย้ายที่เสนอ
+Checking saved results. Files, sizes, and charts may change as drives finish.	กำลังตรวจสอบผลที่บันทึกไว้ แฟ้ม ขนาด และแผนภูมิอาจจะเปลี่ยนแปลงเมื่อไดรฟ์เสร็จสมบูรณ์
+Checking selected items...	กำลังตรวจสอบรายการที่เลือก...
+Checking selected locations	กำลังตรวจสอบตำแหน่งที่เลือก
+Checking the Recycle Bin	กำลังตรวจสอบถังขยะ
+Checking the Windows change journal. You can keep using the current results.	กำลังตรวจสอบบันทึกการเปลี่ยนแปลงของวินโดวส์ คุณสามารถใช้ผลลัพธ์ปัจจุบันต่อไปได้
+Checking where files will go	กำลังตรวจสอบที่ที่แฟ้มจะไป
+Checking...	กำลังตรวจสอบ...
+Checking…	กำลังตรวจสอบ…
+Chomper	ช็อมเปอร์
+Choose Add next to the typed paths to put them among the items to add.	เลือก เพิ่ม ด้านข้างพาธที่พิมพ์ไว้ เพื่อเพิ่มมันเข้าไปในรายการที่จะเพิ่ม
+Choose Both to show the share of the location in front and the share of the parent folder behind it.	เลือกทั้งสองตัว เพื่อแสดงการแบ่งปันของตำแหน่งที่อยู่ด้านหน้า และโฟลเดอร์แม่ที่อยู่ด้านหลัง
+Choose By folder level to edit the swatches. The first color represents the top folder.	เลือก ตามระดับโฟลเดอร์ เพื่อแก้ไขตัวอย่างสี สีแรกแสดงโฟลด์บนสุด
+Choose Find duplicates to search again with the new exclusions.	เลือก ค้นหาสิ่งที่ซ้ำกัน เพื่อค้นหาอีกครั้งโดยใช้การยกเว้นใหม่
+Choose Permanently deleted to search free space.	เลือก ถูกลบถาวร เพื่อค้นหาพื้นที่ว่าง
+Choose Preview all names to check the remaining files and name conflicts. Rename stays disabled until the check finishes. Items missing a required value keep their names.	เลือก แสดงตัวอย่างชื่อทั้งหมด เพื่อตรวจสอบแฟ้มที่เหลือและข้อขัดแย้งในชื่อ การเปลี่ยนชื่อจะยังคงถูกปิดการใช้งานจนกว่าจะตรวจสอบเสร็จสิ้น รายการที่ขาดค่าที่จำเป็น จะยังคงใช้ชื่อเดิม
+Choose a category or extension to open its files in Largest files.	เลือกหมวดหมู่หรือส่วนขยายที่จะเปิดแฟ้มของมันในแฟ้มขนาดใหญ่ที่สุด
+Choose a chart or arrange shortcuts	เลือกแผนที่หรือจัดเรียงปุ่มพิมพ์ลัด
+Choose a chart or arrange shortcuts (C shows the next chart)	เลือกแผนที่หรือจัดเรียงปุ่มพิมพ์ลัด (C แสดงแผนที่ถัดไป)
+Choose a chart to preview and edit.	เลือกแผนภูมิที่จะแสดงตัวอย่างและแก้ไข
+Choose a destination folder	เลือกโฟลเดอร์เป้าหมาย
+Choose a drive in Windows to optimize it or change its schedule.	เลือกไดรฟ์ในวินโดวส์เพื่อปรับแต่งหรือเปลี่ยนแผนการทำงานของมัน
+Choose a drive or folder for project build folders	เลือกไดรฟ์หรือโฟลเดอร์สำหรับโฟล์ดสร้างโครงการ
+Choose a drive or folder to find project build folders.	เลือกไดรฟ์หรือโฟลเดอร์เพื่อค้นหาโฟล์ดของโครงการที่สร้างไว้
+Choose a drive to scan	เลือกไดรฟ์ที่จะสแกน
+Choose a folder	โฟลเดอร์
+Choose a folder and preview how its files will be grouped by type or date.	เลือกโฟลเดอร์และดูตัวอย่างการจัดกลุ่มแฟ้มตามประเภทหรือวันที่
+Choose a folder on another drive	เลือกโฟลเดอร์บนไดรฟ์อื่น
+Choose a folder pattern using file names, kinds or dates.	เลือกรูปแบบโฟลเดอร์โดยใช้ชื่อแฟ้ม ประเภท หรือวันที่
+Choose a palette. Custom starts with the current colors.	เลือกจานสี สีที่กำหนดเองจะเริ่มด้วยสีปัจจุบัน
+Choose a project folder…	เลือกโฟลเดอร์โครงการ…
+Choose a ready local drive or folder	เลือกไดรฟ์หรือโฟลเดอร์ภายในเครื่องที่พร้อมใช้งาน
+Choose a ready location above to see its changes. The combined comparison will appear when the scan finishes.	เลือกตำแหน่งที่พร้อมไว้ด้านบน เพื่อดูการเปลี่ยนแปลงของมัน การเปรียบเทียบรวมกันจะปรากฏขึ้นเมื่อการสแกนเสร็จสมบูรณ์
+Choose a scan after From.	เลือกการสแกนหลังจาก จาก
+Choose a start scan, then select To to complete the range.	เลือกจุดเริ่มการสแกน แล้วเลือก ไปยัง เพื่อทำการค้นหาให้เสร็จสมบูรณ์
+Choose a start scan. Select To when you want to edit the end.	เลือกจุดเริ่มการสแกน เลือกถึง เมื่อต้องการแก้ไขจุดจบ
+Choose at least one day to schedule a scan.	เลือกอย่างน้อยวันหนึ่ง เพื่อกำหนดการสแกน
+Choose columns, free space, unaccounted space, hard links, empty folders, filters and units	เลือกคอลัมน์, พื้นที่ว่าง, พื้นที่ที่ยังไม่ได้คำนวณ, ลิงก์แฟ้ม, โฟลเดอร์ว่าง, การกรองและหน่วย
+Choose comparison dates and manage saved scans	เลือกวันที่เปรียบเทียบและจัดการการสแกนที่บันทึกไว้
+Choose drives or folders to scan, or open a drive below.	เลือกไดรฟ์หรือโฟลเดอร์ที่จะสแกน หรือเปิดไดรฟส์ที่อยู่ด้านล่างนี้
+Choose drives or folders to scan, then search their files and folders here.	เลือกไดรฟ์หรือโฟลเดอร์ที่จะสแกน แล้วค้นหาแฟ้มและโฟลด์ของมันที่นี่
+Choose drives or folders to scan, then see their largest files here.	เลือกไดรฟ์หรือโฟลเดอร์ที่จะสแกน แล้วดูแฟ้มที่ใหญ่ที่สุดของมันที่นี่
+Choose files to ignore	เลือกแฟ้มที่จะละเลย
+Choose folders	เลือกโฟลเดอร์
+Choose folders and drives	เลือกโฟลเดอร์และไดรฟ์
+Choose folders and drives to scan together. Select Enable Fast scan on a drive below to scan large drives faster.	เลือกโฟลเดอร์และไดรฟ์ที่ต้องการสแกนพร้อมกัน เลือก เปิดใช้การสแกนเร็วบนไดรฟส์ด้านล่าง เพื่อสแกนไดรฟต์ขนาดใหญ่ได้เร็วขึ้น
+Choose folders to ignore	เลือกโฟลเดอร์ที่จะละเลย
+Choose how light falls across file tiles.	เลือกวิธีที่แสงจะตกลงมาบนแผ่นไฟล์
+Choose how tasks are scheduled	เลือกวิธีการกำหนดตารางงาน
+Choose locations	เลือกตำแหน่ง
+Choose locations for Duplicates	เลือกตำแหน่งสำหรับคัดลอก
+Choose locations for Recover	เลือกตำแหน่งที่จะเรียกคืน
+Choose locations to search for permanently deleted files.	เลือกตำแหน่งที่จะค้นหาแฟ้มที่ถูกลบทิ้งไว้
+Choose locations…	เลือกที่อยู่…
+Choose month	เลือกเดือน
+Choose search locations	เลือกตำแหน่งค้นหา
+Choose size units and decimal places	เลือกหน่วยขนาดและตัวเลขทศนิยม
+Choose source folders or drives.	เลือกโฟลเดอร์หรือไดรฟ์ต้นฉบับ
+Choose source locations	เลือกตำแหน่งของแหล่งข้อมูล
+Choose source locations to preview each file and its destination.	เลือกตำแหน่งต้นฉบับเพื่อดูตัวอย่างแฟ้มแต่ละแฟ้มและจุดหมายของมัน
+Choose the color of the outline around the selected tile.	เลือกสีของเส้นขอบรอบๆ แผ่นที่เลือกไว้
+Choose the columns of the folder tree (or right-click a column header)	เลือกคอลัมน์ของต้นไม้โฟลเดอร์ (หรือคลิกขวาบนหัวคอลัมน์)
+Choose the date format and separator	เลือกรูปแบบวันที่และตัวแยก
+Choose the default color mode. A chart’s Explore menu can override it for that pane.	เลือกโหมดสีปริยาย เมนูสำรวจของแผนภูมิสามารถใช้แทนโหมดนี้ได้สำหรับแผ่นนั้น
+Choose the folder the items go into.	เลือกโฟลเดอร์ที่รายการจะอยู่ใน
+Choose the four charts on the Explore toolbar and the order of the chart menu.	Choose the four charts on the Explore toolbar and the order of the chart menu.
+Choose the small icon beside a running task or drive.	เลือกไอคอนตัวเล็ก ๆ ด้านข้างของทาสก์หรือไดรฟ์ที่กำลังทำงานอยู่
+Choose what the chart colors represent	เลือกสีของกราฟที่จะใช้แทน
+Choose what the folder tree measures	เลือกขนาดของต้นไม้โฟลเดอร์
+Choose what to add from this folder	เลือกสิ่งที่จะเพิ่มจากโฟลเดอร์นี้
+Choose what to scan	เลือกสิ่งที่จะสแกน
+Choose where the items go	เลือกที่ที่รายการจะไป
+Choose where they go.	เลือกที่ที่พวกเขาจะไป
+Choose where to look for duplicates	เลือกที่ที่จะค้นหารายการที่ซ้ำกัน
+Choose which copy to keep and mark the others. Program files are skipped.	เลือกสำเนาที่จะเก็บไว้ และทำการเลือกสำเน่าอื่น ๆ แฟ้มของโปรแกรมจะถูกข้ามไป
+Choose year	เลือกปี
+Choose...	เลือก...
+Classic	คลาสสิค
+Classic dark	ความมืดคลาสสิก
+Classic layout	จัดวางแบบคลาสสิก
+Classic treemap	แผนที่ต้นไม้คลาสสิค
+Clean selected	ลบสิ่งที่เลือกไว้
+Clean selected items	ลบรายการที่เลือกไว้
+Clean the selected folders?	ล้างโฟลเดอร์ที่เลือกไว้หรือไม่?
+Clean the selected items together	ลบรายการที่เลือกไว้ทั้งหมด
+Clean up names in one step. Copy of Summer_trip (2) becomes Summer trip.	ทำความสะอาดชื่อในขั้นตอนเดียว สำเนาของ Summer_trip (2) จะกลายเป็น Summer trip
+Cleanup	ล้างข้อมูล
+Cleanup preview	แสดงตัวอย่างการทำความสะอาด
+Clear	ทำลาย
+Clear (Esc)	ลบ (Esc)
+Clear date	ลบวันที่
+Clear filters	ลบตัวกรอง
+Clear list	ล้างรายการ
+Clear marks	ลบร่องรอย
+Clear recent searches on this PC	ลบการค้นหาล่าสุดบนคอมพิวเตอร์นี้
+Clear recent searches?	ลบการค้นหาล่าสุดหรือไม่?
+Clear results	ลบผลลัพธ์
+Clear rules	กฎชัดเจน
+Clear searches	ลบการค้นหา
+Clear selection	ลบสิ่งที่เลือกไว้
+Clear speed test results?	ผลการทดสอบความเร็วชัดเจนมั้ย?
+Clear the current selection	ลบสิ่งที่เลือกไว้ปัจจุบัน
+Clear the ignore list?	ลบรายการที่ไม่สนใจออกหรือไม่?
+Clear the search results and selection.	ลบผลการค้นหาและสิ่งที่เลือกไว้
+Click the first column heading to group rows by status.	คลิกที่หัวคอลัมน์แรก เพื่อจัดกลุ่มแถวตามสถานะ
+Close	ปิด
+Close (Esc)	ปิด (Esc)
+Close chart	ปิดกราฟ
+Close message	ปิดจดหมาย
+Close scan history	ปิดประวัติการสแกน
+Close this chart	ปิดแผนที่นี้
+Close to refresh the scan.	ปิดเพื่อปรับปรุงการสแกน
+Closing the window stops scheduled checks. Turn on the system tray to keep checking and get low space warnings.	การปิดหน้าต่างจะหยุดการตรวจสอบตามกำหนดการ เปิดใช้ถาดระบบ เพื่อคอยตรวจสอบและรับแจ้งเมื่อพื้นที่ว่างเหลือน้อย
+Cloud file - not stored on this PC.	แฟ้มบนคลาวด์ - ไม่ได้เก็บไว้บนคอมพิวเตอร์นี้
+Cloud-only or compressed files here use much less space on disk than their size.	แฟ้มที่เก็บในคลาวด์หรือแฟ้มที่บีบอัดใช้พื้นที่บนดิสก์น้อยกว่าขนาดของมัน
+Collapse all	พับทั้งหมด
+Color	สี
+Color by file type	Color by file type
+Color by when items last changed	ใช้สีตามวันที่เปลี่ยนแปลงรายการครั้งสุดท้าย
+Colors, icons, layout, zoom and motion.	สี ไอคอน การจัดวาง การขยายและเคลื่อนไหว
+Columns	คอลัมน์
+Combining scan results	กำลังรวมผลการสแกน
+Compact	คัดลอก
+Compare bars with	เปรียบเทียบแถบกับ
+Compare file size with the date last changed.	เปรียบเทียบขนาดของแฟ้มกับวันที่ถูกเปลี่ยนแปลงครั้งสุดท้าย
+Compare files across folders and drives. Games and apps may need a copy at every path.	เปรียบเทียบแฟ้มระหว่างโฟลเดอร์และไดรฟ์ เกมและโปรแกรมอาจจะต้องมีสำเนาในทุกพาธ
+Compare files and folders at one level by their share of space.	เปรียบเทียบแฟ้มและโฟลเดอร์ในระดับเดียวกัน โดยการแบ่งพื้นที่ของมัน
+Compare folder sizes between scans or see which files changed recently.	เปรียบเทียบขนาดโฟลเดอร์ระหว่างการสแกน หรือดูว่าแฟ้มใดที่ถูกเปลี่ยนแปลงเมื่อไม่นานมานี้
+Compare folder sizes in columns, one per level.	เปรียบเทียบขนาดของโฟลเดอร์ในคอลัมน์ ระดับละระดับ
+Compare installed apps by size.	เปรียบเทียบโปรแกรมที่ติดตั้งไว้ตามขนาด
+Compare with earlier scans.	เปรียบเทียบกับภาพก่อนหน้านี้
+Comparing completed locations	กำลังเปรียบเทียบตำแหน่งที่เสร็จสมบูรณ์
+Comparing saved scans	กำลังเปรียบเทียบภาพที่บันทึกไว้
+Comparing...	เปรียบเทียบ...
+Complete	เสร็จสิ้น
+Completed	เสร็จสิ้น
+Completed transfers are kept. Check the destination before retrying.	การถ่ายโอนที่เสร็จสมบูรณ์จะถูกเก็บไว้ โปรดตรวจสอบจุดหมายก่อนที่จะลองใหม่อีกครั้ง
+Compress	บีบอัด
+Compressing…	กำลังบีบอัด…
+Connection	การเชื่อมต่อ
+Containing folders	ที่มีโฟลเดอร์
+Contains	มี
+Contents	เนื้อหา
+Continue in background	ทำต่อไปในพื้นหลัง
+Copies	สำเนา
+Copy	คัดลอก
+Copy / Move	คัดลอก / ย้าย
+Copy SDDL	คัดลอก SDDL
+Copy and move in File Explorer	คัดลอกและย้ายในโปรแกรมสำรวจแฟ้ม
+Copy as	คัดลอกเป็น
+Copy chart image	คัดลอกภาพแผนที่
+Copy complete	คัดลอกสำเร็จ
+Copy destination path	คัดลอกพาธเป้าหมาย
+Copy extension	คัดลอกส่วนขยาย
+Copy kept file path	คัดลอกพาธของแฟ้มที่เก็บไว้
+Copy or move files fast, each copy read back and compared	คัดลอกหรือย้ายแฟ้มได้เร็ว ทุกครั้งที่คัดลอกจะถูกอ่านและเปรียบเทียบ
+Copy original path	คัดลอกพาธดั้งเดิม
+Copy path	คัดลอกพาธ
+Copy paths	คัดลอกพาธ
+Copy row	คัดลอกแถว
+Copy the full Windows security descriptor (SDDL), including restrictions and conditional rules	คัดลอกตัวอธิบายความปลอดภัยของวินโดวส์ (SDDL) ทั้งหมด รวมถึงข้อจำกัดและกฎเงื่อนไข
+Copying	คัดลอก
+Could not add this selection	ไม่สามารถเพิ่มสิ่งที่เลือกนี้ได้
+Could not be read without administrator rights - size may be incomplete.	ไม่สามารถอ่านได้หากไม่มีสิทธิ์ของผู้ดูแลระบบ - ขนาดอาจจะไม่ครบถ้วน
+Could not copy the security descriptor	ไม่สามารถคัดลอกคำอธิบายความปลอดภัยได้
+Could not delete preset	ไม่สามารถลบค่าที่ตั้งไว้ก่อนได้
+Could not empty the Recycle Bin	ไม่สามารถขยะถังขยะได้
+Could not export chart	ไม่สามารถส่งออกแผนที่ได้
+Could not export permissions	ไม่สามารถส่งออกสิทธิ์ได้
+Could not export to CSV	ไม่สามารถส่งออกเป็น CSV ได้
+Could not read	ไม่สามารถอ่านได้
+Could not read the whole folder	ไม่สามารถอ่านโฟลเดอร์ทั้งหมดได้
+Could not read this folder	ไม่สามารถอ่านโฟลเดอร์นี้ได้
+Could not save preset	ไม่สามารถบันทึกค่าที่ตั้งไว้ก่อนได้
+Could not save the ignore list. Your previous list is still in use.	ไม่สามารถบันทึกรายการไม่สนใจได้ รายการก่อนหน้านี้ของคุณยังคงใช้อยู่
+Could not uninstall	ไม่สามารถลบการติดตั้งได้
+Could not verify	ไม่สามารถตรวจสอบได้
+Couldn’t open Optimize Drives	ไม่สามารถเปิด Optimize Drives ได้
+Couldn’t open this folder. Choose a different location.	ไม่สามารถเปิดโฟลเดอร์นี้ได้ โปรดเลือกที่อยู่อื่น
+Count files in this folder and its subfolders	นับจำนวนแฟ้มในโฟลเดอร์นี้และโฟล์ดย่อยของมัน
+Count the bytes in each file	นับจำนวนไบต์ในแต่ละแฟ้ม
+Counting files by type	กำลังนับแฟ้มตามประเภท
+Counting files in the scan…	กำลังนับจำนวนแฟ้มในการสแกน…
+Counting folder contents	นับเนื้อหาของโฟลเดอร์
+Counting the items to add…	กำลังนับรายการที่จะเพิ่ม…
+Counting…	นับ…
+Create folders such as Images, Video and Documents.	สร้างโฟลเดอร์ เช่น รูปภาพ, วิดีโอ และเอกสาร
+Create subfolders beside each file, without choosing another destination.	สร้างโฟลเดอร์ย่อยใกล้กับแฟ้มแต่ละแฟ้ม โดยไม่ต้องเลือกจุดหมายอื่น ๆ
+Created	สร้างเมื่อ
+Creates folders such as Images, Video and Documents.	สร้างโฟลเดอร์ เช่น รูปภาพ, วิดีโอ และเอกสาร
+Credits	ขอบคุณ
+Current folders	โฟลเดอร์ปัจจุบัน
+Current path	พาธปัจจุบัน
+Current step	ขั้นตอนปัจจุบัน
+Cushion	หมอนรองคอ
+Custom	ปรับแต่งเอง
+Custom minimum size	ขนาดต่ำสุดที่กำหนดเอง
+Custom range	ช่วงที่กำหนดเอง
+Custom size	ขนาดที่กำหนดเอง
+Custom subfolders	โฟลเดอร์ย่อยที่กำหนดเอง
+Customize a chart	ปรับแต่งแผนที่
+Custom…	ตั้งค่าเอง…
+Daily	ทุกวัน
+Daily average	ค่าเฉลี่ยต่อวัน
+Damaged sectors	เซคเตอร์ที่เสียหาย
+Dark	มืด
+Dark palette	จานสีมืด
+Darken or lighten every tile. 100% shows the colors as chosen.	ปรับแต่งสีของทุกๆ แผ่น ค่า 100% จะแสดงสีที่เลือกไว้
+Data folder	โฟลเดอร์ข้อมูล
+Date	วัน
+Date and time	วันที่และเวลา
+Date taken	วันที่ถ่ายภาพ
+Date, time and number formats	รูปแบบของวันที่ เวลา และตัวเลข
+Day and time	วันและเวลา
+Day of the month	วันของเดือน
+Days and time	วันและเวลา
+Decimal places	จำนวนทศนิยม
+Decompress	แยกข้อมูลออก
+Decompressing…	กำลังขยายข้อมูล…
+Default	ค่าปริยาย
+Del removes rows from this list only. Ctrl+V adds copied files and folders.	ปุ่ม Delete จะลบแถวจากรายการนี้เท่านั้น ปุ่ม Ctrl+V จะเพิ่มแฟ้มและโฟลเดอร์ที่คัดลอกไว้
+Delete	ลบ
+Delete a preset from all chart types. Any chart using it will return to its original colors.	ลบค่าที่ตั้งไว้ล่วงหน้าจากทุกประเภทของแผนภูมิ แผนผังที่ใช้ค่านี้จะกลับไปใช้สีดั้งเดิม
+Delete all saved scans?	ลบภาพที่บันทึกไว้ทั้งหมดหรือไม่?
+Delete copies permanently?	ลบสำเนาไว้ตลอดกาลหรือไม่?
+Delete history	ลบประวัติการใช้งาน
+Delete older scans?	ลบภาพสแกนเก่า?
+Delete permanently	ลบถาวร
+Delete permanently...	ลบถาวร...
+Delete permanently?	ลบถาวรหรือไม่?
+Delete preset	ลบการตั้งค่าล่วงหน้า
+Delete preset?	ลบค่าที่ตั้งไว้ก่อนหรือไม่?
+Delete preset…	ลบการตั้งค่าล่วงหน้า…
+Delete saved scans	ลบภาพสแกนที่บันทึกไว้
+Delete scan	ลบการสแกน
+Delete selected	ลบสิ่งที่เลือกไว้
+Delete selected build folders	ลบโฟลเดอร์ที่เลือกไว้
+Delete selected items	ลบรายการที่เลือกไว้
+Delete snapshots older than	ลบภาพถ่ายที่เก่ากว่า
+Delete the whole scan history?	ลบประวัติการสแกนทั้งหมด?
+Delete them	ลบมันซะ
+Delete this saved scan?	ลบภาพที่บันทึกไว้นี้หรือไม่?
+Delete...	ลบ...
+Deleting build folders...	กำลังลบโฟลเดอร์การสร้าง...
+Deletion interrupted	การลบถูกยกเลิก
+Deletion stopped.	การลบหยุดแล้ว
+Deny	ปฏิเสธ
+Deselect a copy on each volume where you want to create hard links.	ยกเลิกการเลือกสำเนาบนทุก ๆ วอลล์เปเปอร์ที่คุณต้องการสร้างการเชื่อมต่อฮาร์ดแวร์
+Destination	ตำแหน่ง
+Destination folder	โฟลเดอร์ปลายทาง
+Device Manager	เครื่องมือจัดการอุปกรณ์Name
+Digits	ตัวเลข
+Disabled	ปิดการใช้งาน
+Disk sectors that were replaced or are hard to read.	เซคเตอร์บนดิสก์ที่ถูกแทนที่หรืออ่านยาก
+Disk space alerts	แจ้งเตือนพื้นที่ว่างบนแผ่น
+Disk space, over time	พื้นที่ว่างบนแผ่นดิสก์, ตามเวลา
+Dismiss	ปฏิเสธ
+Dismiss dialog	ปิดกล่องโต้ตอบ
+Display language	ภาษาที่แสดง
+Divider size	ขนาดแยกส่วน
+DoD-style (3 passes)	แบบ DoD (3 ครั้ง)
+Done	เสร็จแล้ว
+Double-click a file to show it in File Explorer	คลิกสองครั้งบนแฟ้มเพื่อแสดงมันในโปรแกรมสำรวจแฟ้ม
+Drag charts into order. The first four appear on the toolbar.	ลากแผนที่ไปตามลำดับ สี่นับแรกจะปรากฏบนแถบเครื่องมือ
+Drag onto another section to swap places, or use the arrow keys.	ลากไปยังส่วนอื่นเพื่อสลับตำแหน่ง หรือใช้ปุ่มลูกศร
+Drag or use the arrow keys to resize. Double-click to restore sizes.	ลากหรือใช้ปุ่มลูกศรเพื่อปรับขนาด คลิกสองครั้งเพื่อปรับขนาดใหม่
+Drag the dot to where the light comes from. Glow and Cushion each keep their own.	ดึงจุดไปยังจุดที่แสงมาจาก แสงและถุงน่องแต่ละคนเก็บของตัวเอง
+Drag the sidebar edge for a custom width. Double-click it to return to Standard.	ลากขอบของแถบด้านข้างเพื่อปรับความกว้างให้เหมาะสม คลิกสองครั้งเพื่อกลับไปใช้ค่ามาตรฐาน
+Drag to a side of Explore or press an arrow key to dock here.	ลากไปยังด้านข้างของตัวสำรวจ หรือกดปุ่มลูกศรเพื่อจอดที่นี่
+Drag to resize the sidebar. Double-click for the standard width.	ลากเพื่อปรับขนาดแถบด้านข้าง คลิกสองครั้งเพื่อปรับความกว้างมาตรฐาน
+Drag to resize the tree and charts. Double-click to restore the split.	ลากเพื่อเปลี่ยนขนาดของต้นไม้และแผนภูมิ คลิกสองครั้งเพื่อปรับปรุงการแยก
+Draw a line between all tiles, in the color of your choice.	วาดเส้นตรงระหว่างแผ่นทั้งหมด ด้วยสีที่คุณเลือก
+Draw folder slices. Files count toward their folder's size, and loose files share a Files here slice.	วาดแผ่นโฟลเดอร์ แฟ้มจะถูกนับรวมเข้ากับขนาดของโฟลด์ของมัน และแฟ้มที่ไม่เกี่ยวข้องจะถูกแบ่งแผ่นแฟ้มนี้
+Drive	ไดรฟ์
+Drive details	รายละเอียดไดรฟ์
+Drive free space in the chart	พื้นที่ว่างในแผนที่
+Drive health	สุขภาพไดรฟ์
+Drive health check queued	ตรวจสอบสภาพของไดรฟ์ในคิว
+Drive health read stopped.	การอ่านข้อมูลสุขภาพของไดรฟ์หยุด
+Drive health uses past results to compare a drive's speed over time.	สุขภาพของไดรฟ์ใช้ผลลัพธ์ในอดีต เพื่อเปรียบเทียบความเร็วของไดรຟ์ตลอดเวลา
+Drive label	แท็กไดรฟ์
+Drive scans can take longer. Restart to make Fast scan available on supported drives.	การสแกนไดรฟ์อาจใช้เวลานานขึ้น เริ่มใหม่เพื่อใช้การสแกนเร็วบนไดรฟส์ที่รองรับ
+Drive speed test	ทดสอบความเร็วของไดรฟ์
+Drives	ไดรฟ์
+Drives and folders	เครื่องและโฟลเดอร์
+Drop files and folders here.	วางแฟ้มและโฟลเดอร์ไว้ที่นี่
+Drop files or folders here, or paste with Ctrl+V.	หย่อนแฟ้มหรือโฟลเดอร์มาที่นี่ หรือปักหมุดด้วย Ctrl+V
+Duplicate files	ทำซ้ำแฟ้ม
+Duplicate names get a number.	ชื่อที่ซ้ำกันจะได้รับหมายเลข
+Duplicate rule	ทำซ้ำกฎ
+Duplicate search	ค้นหาซ้ำ
+Duplicate search failed	การค้นหาซ้ำล้มเหลว
+Duplicates	ไฟล์ซ้ำ
+Each bar shows a folder's contents. Click a bar to zoom in or its title to go up.	แถบแต่ละแถบจะแสดงเนื้อหาของโฟลเดอร์ คลิกที่แถบเพื่อขยายหรือคลิกที่หัวเรื่องเพื่อขยาย
+Each folder is a circle containing its files and subfolders.	โฟลเดอร์แต่ละโฟลเดอร์จะแสดงเป็นวงกลมที่มีแฟ้มและโฟลดย่อยของมัน
+Each square represents the same amount of space.	สีเขียวแต่ละสี แสดงให้เห็นว่ามีพื้นที่เท่ากัน
+Each swatch colors one folder level. Select it to change its color.	ตัวอย่างแต่ละตัวจะใช้สีสำหรับโฟลเดอร์ระดับหนึ่ง เลือกตัวอย่างเพื่อเปลี่ยนสี
+Edit	แก้ไข
+Edit filters…	แก้ไขตัวกรอง…
+Edit this group. The new group starts its own scan history.	แก้ไขกลุ่มนี้ กลุ่มใหม่จะเริ่มการสแกนประวัติของมันเอง
+Editing From	กำลังแก้ไขจาก
+Editing To	กำลังแก้ไขไปยัง
+Eject	ดึงออก
+Eject requested. Wait for Windows to confirm you can remove the media.	มีการร้องขอให้ดึงออก โปรดรอให้วินโดว์สยืนยันว่าคุณสามารถดึงอุปกรณ์ออกได้แล้ว
+Eject…	ดึงออก…
+Elapsed time	เวลาผ่านไป
+Elapsed time for this drive, excluding pauses. Drives run at the same time.	เวลาผ่านไปสำหรับไดรฟ์นี้ ยกเว้นการหยุดชะงัก ไดรฟ์จะทำงานในเวลาเดียวกัน
+Eligible size	ขนาดที่ใช้ได้
+Emphasize folders at or above this share of the location, using the current size or file count.	เน้นโฟลเดอร์ที่อยู่บนหรือใกล้กับตำแหน่งที่ใช้ร่วมกันนี้ โดยใช้ขนาดหรือจำนวนแฟ้มปัจจุบัน
+Empty Recycle Bin	ทำความสะอาดถังขยะ
+Empty folder	โฟลเดอร์ว่าง
+Empty name	ชื่อว่าง
+Empty the Recycle Bin?	ทำถังขยะว่าง?
+Emptying the Recycle Bin...	กำลังขยะถังขยะ...
+Enable Fast scan	เปิดใช้งานการสแกนเร็ว
+Enable Fast scan…	เปิดใช้งานการสแกนเร็ว…
+Enable faster rescans in SpaceTide?	Enable faster rescans in SpaceTide?
+Enable faster rescans…	เปิดใช้งานการสแกนใหม่เร็วขึ้น…
+Enabled	เปิดใช้งาน
+Enter 1 to 35 passes.	ใส่ 1 ถึง 35 ครั้ง
+Enter a day from 1 to 31. Press Enter to save.	ป้อนวันที่ระหว่างวันที่ 1 ถึงวันที่ 31 กด Enter เพื่อบันทึก
+Enter a file or folder path.	ป้อนพาธของแฟ้มหรือโฟลเดอร์
+Enter a number of zero or more, such as 1.5. The size must be below 8 EB.	ป้อนตัวเลขที่เป็นศูนย์หรือมากกว่า เช่น 1.5ขนาดต้องน้อยกว่า 8 EB
+Enter a subfolder pattern.	ป้อนรูปแบบโฟลเดอร์ย่อย
+Enter a valid size.	โปรดป้อนขนาดที่ถูกต้อง
+Enter a year from 1 to 9999.	ป้อนปีระหว่าง 1 ถึง 9999
+Enter part of a file or folder name. Use *.mp4 to find MP4 files.	ป้อนส่วนหนึ่งของชื่อแฟ้มหรือโฟลเดอร์ ใช้ *. mp4 เพื่อค้นหาแฟ้ม MP4
+Enter valid sizes with the minimum first.	โปรดป้อนขนาดที่ถูกต้อง โดยเริ่มจากขนาดที่เล็กที่สุดก่อน
+Entries per page	รายการต่อหน้า
+Erased	ถูกลบ
+Esc or F11 leaves full screen	กดปุ่ม Esc หรือ F11 เพื่อออกจากหน้าจอเต็ม
+Estimated from a folder with a matching name.	คำนวณจากโฟลเดอร์ที่มีชื่อตรงกัน
+Every scan	ทุกการสแกน
+Everyday files	แฟ้มประจำวัน
+Everything else	ทุกอย่างที่เหลือ
+Example	ตัวอย่าง
+Example file	แฟ้มตัวอย่าง
+Example folders	โฟลเดอร์ตัวอย่าง
+Examples only. Select a file to preview it.	ตัวอย่างเท่านั้น เลือกแฟ้มเพื่อดูตัวอย่าง
+Examples: *.mp4, size:10mb..50mb, or date:2024-01..2024-06. Turn on .* for a regular expression.	Examples: *.mp4, size:10mb..50mb, or date:2024-01..2024-06. Turn on .* for a regular expression.
+Exclude files and folders throughout SpaceTide.	ไม่รวมแฟ้มและโฟลเดอร์ทั้งหมดใน SpaceTide
+Execute or traverse	ประมวลผลหรือข้าม
+Existing files are skipped.	แฟ้มที่มีอยู่จะถูกข้ามไป
+Existing names are skipped.	ชื่อที่มีอยู่จะถูกข้ามไป
+Exit	ออก
+Exit SpaceTide	ปิด SpaceTide
+Exit full screen (Esc)	ออกจากหน้าจอเต็ม (Esc)
+Expand	ขยาย
+Expand or collapse folder	ขยายหรือหดโฟลเดอร์
+Expand the folder tree to a depth, or collapse all folders	ขยายตำแหน่งของโฟลเดอร์ให้กว้างขึ้น หรือหดโฟลเลอร์ทั้งหมดลง
+Explicit	ชัดเจน
+Explore	สำรวจ
+Explore charts	สำรวจแผนที่
+Explore leaves out what the filters hide. Other pages show every file.	การสำรวจจะแสดงสิ่งที่ถูกซ่อนโดยตัวกรอง หน้าอื่น ๆ จะแสดงทุกแฟ้ม
+Explore results	สำรวจผลลัพธ์
+Explore scan	สำรวจการสแกน
+Export	ส่งออก
+Export chart, current view or full scan	ส่งออกแผนภูมิ, มุมมองปัจจุบัน หรือการสแกนเต็ม
+Export current view to CSV…	ส่งออกมุมมองปัจจุบันเป็น CSV…
+Export full scan to CSV…	ส่งออกการสแกนทั้งหมดเป็น CSV…
+Export matching permission entries	ส่งออกรายการที่ตรงกับสิทธิ์
+Export report…	ส่งออกรายงาน…
+Export stopped.	การส่งออกหยุด
+Exporting permissions	กำลังส่งออกสิทธิ์
+Extension	ส่วนขยาย
+Extensions	ส่วนขยาย
+Extensions to replace	ส่วนขยายที่จะแทนที่
+Extra wide	กว้างมาก
+F5 uses the Windows change journal when available. Press Ctrl+F5 for a full scan.	F5 ใช้บันทึกการเปลี่ยนแปลงของวินโดวส์เมื่อมีอยู่ กด Ctrl+F5 เพื่อสแกนอย่างเต็มที่
+Failed	ล้มเหลว
+Fast access	เข้าถึงเร็ว
+Fast scan	สแกนเร็ว
+Fast scan is off	ปิดการสแกนเร็ว
+Fast scan is on	เปิดการสแกนเร็ว
+Fast scan reads the drive's file index.	การสแกนเร็วอ่านดัชนีแฟ้มของไดรฟ์
+Fast scan reminder	เตือนการสแกนเร็ว
+Faster rescans enabled	เปิดใช้การสแกนใหม่เร็วขึ้น
+Fewer older scans	สแกนเก่าน้อยลง
+Fewer options	ตัวเลือกน้อยกว่า
+Fewer readings	จำนวนการอ่านน้อยลง
+Fewer tools	เครื่องมือน้อยลง
+File	แฟ้ม
+File Explorer shortcut	ทางลัดของโปรแกรมสำรวจแฟ้ม
+File Proportion	อัตราส่วนแฟ้ม
+File action log	ปูมบันทึกการกระทำของแฟ้ม
+File and folder paths	พาธของแฟ้มและโฟลเดอร์
+File change tracking is off on this drive. See how it speeds up your next scan.	การติดตามการเปลี่ยนแปลงของแฟ้มถูกปิดบนไดรฟ์นี้ ดูว่ามันจะช่วยเพิ่มความเร็วในการสแกนในครั้งต่อไปได้อย่างไร
+File changes made by SpaceTide on this PC	การเปลี่ยนแปลงแฟ้มที่ทำโดย SpaceTide บนคอมพิวเตอร์นี้
+File changes made by SpaceTide on this PC, newest first.	File changes made by SpaceTide on this PC, newest first.
+File changes missing from log	การเปลี่ยนแปลงแฟ้มหายไปจากปูมบันทึก
+File compression	การบีบอัดแฟ้ม
+File count	จำนวนแฟ้ม
+File dates	ชื่อแฟ้ม
+File or folder	แฟ้มหรือโฟลเดอร์
+File size unavailable	ไม่มีขนาดแฟ้ม
+File sizes	ขนาดแฟ้ม
+File sizes, dates and the number of results per page.	ขนาดแฟ้ม, วันที่ และจำนวนผลลัพธ์ต่อหน้า
+File types	ประเภทแฟ้ม
+Files	แฟ้ม
+Files SpaceTide could not read or recover, including files with only a name left	แฟ้มที่ SpaceTide ไม่สามารถอ่านหรือเรียกคืนได้ รวมถึงแฟ้มที่เหลือเพียงชื่อ
+Files and folders	แฟ้มและโฟลเดอร์
+Files and folders in permission report	แฟ้มและโฟลเดอร์ในรายงานสิทธิ์
+Files checked	ตรวจสอบแฟ้มแล้ว
+Files checked on searched drives	แฟ้มที่ตรวจสอบบนไดรฟ์ที่ค้นหา
+Files inside	แฟ้มภายใน
+Files only	แฟ้มเท่านั้น
+Files stay in place and keep their names and contents.	ไฟล์จะยังคงอยู่ในตำแหน่งเดิม และรักษาชื่อและเนื้อหาไว้
+Filter by access, right or item status	ตัวกรองตามสิทธิ์ในการเข้าถึง, สิทธิ์หรือสถานะของรายการ
+Filter by account name or security ID (SID)	ตัวกรองโดยใช้ชื่อบัญชีผู้ใช้ หรือหมายเลขบัญชีความปลอดภัย (SID)
+Filter by date, drive or recovery status	ตัวกรองตามวันที่, ไดรฟ์ หรือสถานะการฟื้นฟู
+Filter by installation location	ตัวกรองตามตำแหน่งการติดตั้ง
+Filter by name or path	ตัวกรองตามชื่อหรือพาธ
+Filter by name, size, or date	ตัวกรองตามชื่อ, ขนาด หรือวันที่
+Filter by owner	ตัวกรองตามเจ้าของ
+Filter by size. For folders, this is the total size of their contents.	ตัวกรองตามขนาด สำหรับโฟลเดอร์ นี่คือขนาดรวมของเนื้อหาของมัน
+Filter folders...	โฟลเดอร์ที่กรอง...
+Filter largest files	กรองแฟ้มขนาดใหญ่
+Filter listed names	ตัวกรองชื่อในรายการ
+Filter physical drives by volume	ตัวกรองไดรฟ์ทางกายภาพตามขนาด
+Filter results	ผลการกรอง
+Filter results by name	ผลการค้นหาโดยใช้ชื่อ
+Filter the listed items by size. A folder’s size includes its contents.	กรองรายการรายการตามขนาด ขนาดของโฟลเดอร์รวมถึงเนื้อหาของมันด้วย
+Filter the results by drive	ตัวกรองผลลัพธ์ตามไดรฟ์
+Filtered by	ถูกกรองโดย
+Filtering permissions	กำลังกรองสิทธิ์
+Filtering renamed items	กำลังกรองรายการที่เปลี่ยนชื่อ
+Filters	กรอง
+Filters apply when the scan finishes	ปรับใช้ตัวกรองเมื่อการสแกนเสร็จสิ้น
+Filters change only what Explore shows. Other pages and the scan keep every file.	ตัวกรองจะเปลี่ยนแปลงเฉพาะสิ่งที่การสำรวจแสดงให้เห็นเท่านั้น หน้าอื่น ๆ และการสแกนจะเก็บแฟ้มทั้งหมดไว้
+Filters hide nothing here	ตัวกรองไม่ซ่อนอะไรที่นี่
+Filters need fixing	ตัวกรองต้องถูกแก้ไข
+Filters paused	ตัวกรองที่หยุดชั่วคราว
+Find account or SID	ค้นหาบัญชีผู้ใช้หรือ SID
+Find duplicates	ค้นหาสิ่งที่ซ้ำกัน
+Find duplicates in the selected locations (Enter).	ค้นหาสิ่งที่ซ้ำกันในตำแหน่งที่เลือกไว้ (กด Enter)
+Find duplicates in this folder	ค้นหาสิ่งที่ซ้ำกันในโฟลเดอร์นี้
+Find files and folders by name (Ctrl+F).	ค้นหาแฟ้มและโฟลเดอร์โดยใช้ชื่อ (Ctrl+F)
+Find part of a name and type its replacement. Leave the second box empty to remove the match.	Find part of a name and type its replacement. Leave the second box empty to remove the match.
+Find project build folders	ค้นหาโฟลเดอร์การสร้างโครงการ
+Find text or pattern	ค้นหาข้อความหรือรูปแบบ
+Find the text only with the same capitals	ค้นหาข้อความที่ใช้ตัวอักษรใหญ่เหมือนกันเท่านั้น
+Finding build folders	กำลังค้นหาโฟลเดอร์การสร้าง
+Finding the largest files	กำลังค้นหาแฟ้มที่ใหญ่ที่สุด
+Finish active tasks, then start waiting tasks one at a time.	เสร็จสิ้นการทำงานที่กำลังทำงานอยู่ แล้วเริ่มการทำงานที่รออยู่ ครั้งละครั้ง
+Finish arranging (Esc). SpaceTide saves changes automatically.	จบการจัดเรียง (Esc) SpaceTide จะบันทึกการเปลี่ยนแปลงโดยอัตโนมัติ
+Finish the current file operation before adding more files.	เสร็จสิ้นการปฏิบัติการแฟ้มปัจจุบันก่อนที่จะเพิ่มแฟ้มใหม่
+Finished	เสร็จสิ้น
+Finished with errors	เสร็จสิ้นด้วยข้อผิดพลาด
+Finishing	กำลังเสร็จสิ้น
+First day to include. Leave empty to include earlier dates.	วันแรกที่จะรวมไว้ ทิ้งไว้ว่าง หากต้องการรวมวันก่อนหน้านี้
+Flat	เรียบ
+Flow	การไหล
+Fold these away again	พับมันซะอีก
+Folder	โฟลเดอร์
+Folder cleanup	ทำความสะอาดโฟลเดอร์
+Folder contents reviewed	ตรวจสอบเนื้อหาของโฟลเดอร์แล้ว
+Folder highlights, proportion bars and filters.	การเน้นโฟลเดอร์, แถบส่วนและตัวกรอง
+Folder list	โฟลเดอร์
+Folder map	แผนที่โฟลเดอร์
+Folder map drive capacity	ความจุของไดรฟ์แผนที่โฟลเดอร์
+Folder map levels	แผนภูมิระดับโฟลเดอร์
+Folder map options	ตัวเลือกการจัดวางโฟลเดอร์
+Folder paths	พาธของโฟลเดอร์
+Folder shown in the chart	โฟลเดอร์ที่แสดงในแผนที่
+Folder totals from scan	จำนวนทั้งหมดของโฟลเดอร์จากการสแกน
+Folder tree	ตำแหน่งโฟลเดอร์
+Folder unavailable	โฟลเดอร์ไม่มีอยู่
+Folders	โฟลเดอร์
+Folders inside	โฟลเดอร์ภายใน
+Folders only	โฟลเดอร์เท่านั้น
+Folders read at once	โฟลเดอร์ที่อ่านในครั้งเดียว
+Folders with the largest changes appear first. Select one to open it in Explore.	โฟลเดอร์ที่มีการเปลี่ยนแปลงมากที่สุดจะปรากฏขึ้นก่อน เลือกโฟลเดอร์หนึ่งเพื่อเปิดมันในส่วนสำรวจ
+Follow Windows	ติดตามหน้าต่าง
+Follow Windows to use the same theme as your other apps.	ตามวินโดวส์เพื่อใช้ชุดตกแต่งเดียวกันกับแอพพลิเคชันอื่นๆของคุณ
+Follow the choice below the items to add.	ตามตัวเลือกที่อยู่ด้านล่างของรายการที่จะเพิ่ม
+For a custom date range, type date:2024-01..2024-06 in the search field.	For a custom date range, type date:2024-01..2024-06 in the search field.
+For example, replace IMG with Trip, then add a number. Switch a rule off to compare, or use the arrows to change the order.	ยกตัวอย่างเช่น แทนที่ IMG ด้วย Trip จากนั้นเพิ่มตัวเลข ปิดการใช้งานกฎเพื่อเปรียบเทียบ หรือใช้ลูกศรเพื่อเปลี่ยนลำดับ
+For frequently opened files that rarely change.	สำหรับแฟ้มที่เปิดบ่อย ๆ และไม่ค่อยมีการเปลี่ยนแปลง
+For moves to another drive, SpaceTide verifies each copy before deleting the original.	สำหรับการย้ายไปยังไดรฟ์อื่นๆ SpaceTide จะตรวจสอบทุกสำเนาก่อนที่จะลบต้นฉบับ
+For older magnetic disks. Uses eight random passes and 27 shuffled recording patterns.	For older magnetic disks. Uses eight random passes and 27 shuffled recording patterns.
+For standard scans, Automatic chooses how many folders to read in parallel on each drive.	สำหรับการสแกนแบบมาตรฐาน ตัวเลือกอัตโนมัติ จะเลือกจำนวนโฟลเดอร์ที่จะอ่านคู่กันบนแต่ละไดรฟ์
+Format	รูปแบบ
+Found in the drive's records. Its folder and recovery information are being checked.	พบในบันทึกของไดรฟ์ กำลังตรวจสอบโฟลเดอร์และข้อมูลการคืนค่า
+Free space	พื้นที่ว่าง
+Free up space	ปล่อยพื้นที่ว่าง
+Free-space search	ค้นหาพื้นที่ว่าง
+Free-space search stopped.	การค้นหาพื้นที่ว่างหยุด
+Frequency	ความถี่
+From	จาก
+From and To are outside the chart range.	จากและไป อยู่นอกขอบเขตของแผนที่
+From date	จากวันที่
+From each folder, add	จากแต่ละโฟลเดอร์ เพิ่ม
+From end	จากปลาย
+From is outside the chart range.	จาก อยู่นอกช่วงของแผนที่
+From the other folders, add	จากโฟลเดอร์อื่น ๆ เพิ่ม
+From time	จากเวลา
+Full control	ควบคุมเต็มที่
+Full file or folder path	พาธของแฟ้มหรือโฟลเดอร์เต็ม
+Full preview in progress	กำลังแสดงตัวอย่างเต็ม
+Full previews can skip unchanged photos without usable tags on local NTFS drives. SpaceTide saves only fingerprints of those files, without names, paths or photo contents.	การแสดงตัวอย่างเต็มรูปแบบสามารถข้ามภาพถ่ายที่ยังไม่มีการเปลี่ยนแปลงโดยไม่มีแท็กที่ใช้ได้บนไดรฟ์ NTFS ภายในเครื่องได้ SpaceTide จะบันทึกเพียงรอยนิ้วมือของแฟ้มเหล่านั้น โดยไม่มีชื่อ, พาธ หรือเนื้อหาของภาพถ่าย
+Full screen	เต็มจอภาพ
+Games	เกมName
+Games from Steam, Battle.net, Epic, GOG, EA, Ubisoft Connect, Riot and the Xbox app	เกมจาก Steam, Battle.net, Epic, GOG, EA, Ubisoft Connect, Riot และแอพ Xbox
+Gathering files to move	กำลังรวบรวมแฟ้มที่จะย้าย
+Gathering items to rename	กำลังรวบรวมรายการที่จะเปลี่ยนชื่อ
+General	ทั่วไป
+Give each file extension a consistent color across folders	ใช้สีที่เหมือนกันสำหรับทุกส่วนขยายแฟ้มในโฟลเดอร์ต่าง ๆ
+Give each file or folder at this level a color. Items inside a folder inherit its hue.	ตั้งค่าสีให้แฟ้มหรือโฟลเดอร์แต่ละแฟ้มในระดับนี้ รายการภายในโฟลด์จะได้รับสีของมันมาเป็นของตนเอง
+Give individual files colors and use a muted color for folders.	ตั้งค่าสีแฟ้มแต่ละแฟ้ม และใช้สีที่เงียบสำหรับโฟลเดอร์
+Glow	แสงสว่าง
+Go	ไป
+Go to year	ไปยังปี
+Goes to	ไปยัง
+Grew	เติบโต
+Guide to rules and variables	คำแนะนำเกี่ยวกับกฎและตัวแปร
+Gutmann (35 passes)	กูทแมน (35 ครั้ง)
+Hard link - this file's space is counted at its other location.	เชื่อมโยงแบบแข็ง - พื้นที่ของแฟ้มนี้จะถูกนับจากตำแหน่งอื่นของมัน
+Hard links need a copy on the same drive	ลิงก์ฮาร์ดแวร์ต้องมีสำเนาอยู่ในไดรฟ์เดียวกัน
+Hard links work within a single volume.	การเชื่อมโยงที่แข็งแรงจะทำงานภายในแผ่นเดียว
+Health readings are unavailable. This is common for USB drives, memory cards and drives connected through RAID.	ไม่สามารถอ่านข้อมูลสุขภาพได้ นี่เป็นปัญหาที่พบบ่อยสำหรับไดรฟ์ USB, เมมโมรี่การ์ด และไดร์ฟที่เชื่อมต่อผ่าน RAID
+Held in .NET objects	เก็บไว้ในวัตถุ .NET
+Hidden	ซ่อน
+Hidden files	แฟ้มที่ซ่อน
+Hidden folders	โฟลเดอร์ที่ซ่อน
+Hide activity details	ซ่อนรายละเอียดกิจกรรม
+Hide drive details	ซ่อนรายละเอียดของไดรฟ์
+Hide empty folders	ซ่อนโฟลเดอร์ว่าง
+Hide files by age	ซ่อนแฟ้มตามอายุ
+Hide files by size	ซ่อนแฟ้มตามขนาด
+Hide folder list and navigation	ซ่อนรายการโฟลเดอร์และการนำทาง
+Hide hidden items	ซ่อนรายการที่ซ่อนไว้
+Hide rule details	ซ่อนรายละเอียดกฎ
+Hide sidebar (Ctrl+B)	ซ่อนแถบด้านข้าง (Ctrl+B)
+Hide system items	ซ่อนรายการระบบ
+Higher: larger.  Further left: longer untouched	สูงขึ้น: ใหญ่ขึ้น ทางซ้าย: ยังคงอยู่นานกว่า
+Highest in the last 5 minutes	สูงสุดใน5นาทีที่ผ่านมา
+History and data	ประวัติและข้อมูล
+History on this PC	ประวัติการใช้งานบนคอมพิวเตอร์นี้
+Hold Ctrl to select multiple items.	กดปุ่ม Ctrl เพื่อเลือกหลายรายการ
+How drives are scanned	วิธีการสแกนไดรฟ์
+How scanning works	การสแกนทำงานยังไง
+If Fast scan is unavailable at startup, offer to restart as administrator or enable it.	หากไม่สามารถใช้การสแกนเร็วได้เมื่อเริ่มการทำงาน โปรดเปิดใช้งานหรือเริ่มการทำงานใหม่ในฐานะผู้ดูแลระบบ
+If a file is already there	หากมีแฟ้มอยู่แล้ว
+If a name is taken	ถ้าชื่อถูกเอาไป
+Ignore list	รายการยกเว้น
+Ignore list changed	ไม่สนใจการเปลี่ยนแปลงรายการ
+Ignored paths	ไม่สนใจพาธ
+In a restore point	ในจุดฟื้นฟู
+In shorter months, use the last day of the month.	ในเดือนที่สัปดาห์สั้นกว่านี้ ใช้วันสุดท้ายของเดือน
+In the Recycle Bin	ในถังขยะ
+Include all drives	รวมไดรฟ์ทั้งหมด
+Include available space in the size and percentages of each whole drive when showing size on disk.	แสดงพื้นที่ว่างในขนาดและเปอร์เซ็นต์ของไดรฟ์ทั้งหมดเมื่อแสดงขนาดของแผ่นดิสก์
+Include available space in the size and percentages of each whole drive. Choose Size on disk.	รวมพื้นที่ว่างในขนาดและเปอร์เซ็นต์ของไดรฟ์ทั้งหมด เลือก ขนาดบนดิสก์
+Include every ready local drive	รวมไดรฟ์ท้องถิ่นที่พร้อมใช้งานทั้งหมด
+Include extension	รวมส่วนขยาย
+Include one level	เพิ่มระดับหนึ่ง
+Include subfolders	รวมโฟลเดอร์ย่อย
+Include the extension when matching. For photo.jpeg, $ then matches the end of .jpeg.	รวมส่วนขยายเมื่อทำการค้นหา สำหรับ photo. jpeg, $ จะตรงกับส่วนท้ายของ .jpeg
+Included with a folder above	ถูกรวมเข้ากับโฟลเดอร์ด้านบน
+Index locations for duplicates	ตำแหน่งดัชนีสำหรับจดหมายซ้ำ
+Inheritance	การรับมรดก
+Inheritance disabled	ปิดการรับมรดก
+Inherited	ได้รับมรดก
+Insert a copy below this rule.	แทรกสำเนาไว้ด้านล่างกฎนี้
+Insert at the cursor or replace selected text	แทรกที่เคอร์เซอร์ หรือแทนที่ข้อความที่เลือกไว้
+Insert variable…	แทรกตัวแปร…
+Inspect NTFS permissions	ตรวจสอบสิทธิ์ NTFS
+Install location	ตำแหน่งการติดตั้ง
+Installed	ติดตั้งแล้ว
+Installed app	โปรแกรมที่ติดตั้งไว้
+Interface size	ขนาดของส่วนติดต่อ
+Interval	ช่วงเวลา
+Item no longer available	รายการไม่มีอยู่อีกแล้ว
+Items	รายการ
+Items return to their original locations. If a name is already in use, that item stays in the Recycle Bin.	รายการจะถูกนำกลับไปยังตำแหน่งเดิมของมัน หากชื่อนั้นถูกใช้อยู่แล้ว รายการนั้นจะยังคงอยู่ในถังขยะ
+Items to add	รายการที่จะเพิ่ม
+Its disk file is not there	แฟ้มดิสก์ของมันไม่อยู่
+Its own memory in RAM, counted the way Task Manager’s Memory column counts it.	หน่วยความจำของมันเองใน RAM นับตามวิธีที่คอลัมน์หน่วยความทรงจำของผู้จัดการงานนับมัน
+Jump to year	เลื่อนไปยังปี
+Junction / symbolic link - its target is counted where it really lives.	การเชื่อมต่อสัญลักษณ์ - เป้าหมายของมันถูกนับในที่ที่มันอยู่จริง
+Just found: a .jpg of 4.59 MB, put together from 2 pieces	เพิ่งพบ: .jpg ขนาด 4.59 MB ประกอบด้วย2ส่วน
+Keep SpaceTide running in the system tray?	ยังคงให้ SpaceTide ทำงานในถาดระบบหรือไม่?
+Keep both	เก็บทั้งคู่ไว้
+Keep every scan, or keep all scans for 24 hours, then one per day for a month and one per week after that.	Keep every scan, or keep all scans for 24 hours, then one per day for a month and one per week after that.
+Keep fewer of the older scans?	เก็บภาพสแกนเก่าๆ ไว้น้อยลง?
+Keep fewer rename and move runs?	ต้องการให้มีการเปลี่ยนชื่อและย้ายข้อมูลน้อยลงหรือไม่?
+Keep fewer runs	เก็บการทำงานให้น้อยลง
+Keep fewer snapshots	เก็บภาพนิ่งน้อยลง
+Keep folder structure	รักษาโครงสร้างโฟลเดอร์ไว้
+Keep in tray	เก็บไว้ในถาด
+Keep newest	เก็บใหม่สุด
+Keep oldest	เก็บที่เก่าที่สุดไว้
+Keep rename and move history	เก็บประวัติการเปลี่ยนชื่อและย้าย
+Keep results on this PC and open the last scan at startup.	เก็บผลการสแกนไว้บนคอมพิวเตอร์นี้ และเปิดการสแกนที่ทำครั้งสุดท้ายเมื่อเริ่มทำงาน
+Keep running in the system tray	ยังคงทำงานในถาดระบบ
+Keep scanning	สแกนต่อไป
+Keep shortest path	เก็บเส้นทางสั้นที่สุดไว้
+Keep spaces	เก็บช่องว่างไว้
+Keep tasks running after the window closes and enable disk space alerts. Reopen from the icon by the clock.	ยังคงทำงานทาสก์ หลังจากที่ปิดหน้าต่าง และเปิดการแจ้งเตือนพื้นที่ว่างบนแผ่นดิสก์ เปิดใหม่จากไอคอนตามนาฬิกา
+Keep the details already read. No files will be renamed.	เก็บรายละเอียดที่อ่านแล้วไว้ ไม่มีแฟ้มใดจะถูกเปลี่ยนชื่อ
+Keep the folder structure below the files' common parent.	เก็บโครงสร้างของโฟลเดอร์ไว้ใต้โฟล์ดพ่อของแฟ้ม
+Keep the ignore list, saved locations, results, history, searches, chart presets and the File Explorer shortcut.	เก็บรายการไม่สนใจ, ตำแหน่งที่บันทึกไว้, ผลลัพธ์, ประวัติการค้นหา, การตั้งค่าตัวอย่างแผนที่ และทางลัดของโปรแกรมสำรวจแฟ้มไว้
+Keep the name and add a date. Choose its position and where the date comes from.	เก็บชื่อไว้ และเพิ่มวันที่ เลือกตำแหน่งของมัน และที่มาของวันที่
+Keep the name and add the same text to every item. Include any spaces you want.	เก็บชื่อไว้ และเพิ่มข้อความเดียวกันไปยังทุกรายการ โดยใช้ช่องว่างได้ตามต้องการ
+Keep the spaces the replacement leaves, including repeated spaces. Windows file names still cannot end in a space.	เก็บช่องว่างที่เหลือจากการแทนที่ไว้ รวมถึงช่องว่างซ้ำๆ ไว้ด้วย ชื่อแฟ้มของวินโดวส์ยังคงไม่สามารถจบด้วยช่องว่างได้
+Keeps every file name but stores the content only once (NTFS, same drive). Editing one copy changes all of them.	เก็บชื่อแฟ้มแต่ละแฟ้มไว้ แต่เก็บเนื้อหาไว้เพียงครั้งเดียว (NTFS, บนไดรฟ์เดียวกัน) การแก้ไขสำเนาหนึ่งจะเปลี่ยนแปลงมันทั้งหมด
+Kind	ลูก
+Kinds	ประเภท
+Kinds of files in this folder	ประเภทของแฟ้มในโฟลเดอร์นี้
+Labels	แท็ก
+Language	ภาษา
+Large	ขนาดใหญ่
+Larger blocks for files you read less often.	บล็อกขนาดใหญ่สำหรับแฟ้มที่คุณอ่านบ่อยๆ
+Larger names show items that use more space.	ชื่อที่ใหญ่กว่าจะแสดงรายการที่ใช้พื้นที่มากขึ้น
+Larger than	ใหญ่กว่า
+Larger tiles show files that use more space.	แผ่นที่มีขนาดใหญ่กว่าจะแสดงแฟ้มที่ใช้พื้นที่มากขึ้น
+Largest	ใหญ่ที่สุด
+Largest files	แฟ้มที่ใหญ่ที่สุด
+Largest files in the Explore scan	แฟ้มที่ใหญ่ที่สุดในการสแกนการสำรวจ
+Largest files in this folder	แฟ้มที่ใหญ่ที่สุดในโฟลเดอร์นี้
+Last 30 days	30 วันที่ผ่านมา
+Last 7 days	7 วันที่ผ่านมา
+Last 90 days	90 วันที่ผ่านมา
+Last change	เปลี่ยนแปลงครั้งสุดท้าย
+Last change anywhere in the project	การเปลี่ยนแปลงครั้งสุดท้ายที่ใดก็ได้ในโครงการ
+Last changed	แก้ไขล่าสุด
+Last day to include. Leave empty to include later dates.	วันสุดท้ายที่จะรวมไว้ ทิ้งไว้ว่าง หากต้องการจะรวมวันหลังๆ
+Last hour	ชั่วโมงที่แล้ว
+Last scan here	สแกนครั้งสุดท้ายที่นี่
+Later rules are skipped for this item. Edit or turn off this rule.	กฎต่อไปสำหรับรายการนี้จะถูกข้ามไป แก้ไขหรือปิดการใช้งานกฎนี้
+Latest file	แฟ้มล่าสุด
+Layout	จัดวาง
+Leave blank to include every name. Turn on .* to match a regular expression.	ทิ้งไว้ว่างเพื่อรวมชื่อทุกตัว เปิดใช้ .* เพื่อค้นหาค่าที่ตรงกับ regex
+Leave folders with these names, and everything in them, out of Explore. A full path hides one folder. Separate patterns with semicolons.	ทิ้งโฟลเดอร์ที่มีชื่อเหล่านี้ และทุกสิ่งที่อยู่ในนั้น ไว้ด้านนอกของการสำรวจ พาธเต็ม จะซ่อนโฟลด์หนึ่งตัว แยกรูปแบบด้วยเครื่องหมายสี่เหลี่ยม
+Leave out files and folders that Windows marks as hidden.	ละเว้นแฟ้มและโฟลเดอร์ที่วินโดว์สระบุว่าซ่อน
+Leave out files and folders that Windows marks as system files.	ละเว้นแฟ้มและโฟลเดอร์ที่วินโดวส์ระบุว่าเป็นแฟ้มระบบ
+Leave out files below or above a size. Leave the size empty to show all sizes.	ละเลยแฟ้มที่มีขนาดเล็กกว่าหรือใหญ่กว่าขนาดที่กำหนดไว้ ทิ้งค่าขนาดไว้ว่างเพื่อแสดงขนาดทั้งหมด
+Leave out files changed before or within a number of days. Leave it empty to show all.	Leave out files changed before or within a number of days. Leave it empty to show all.
+Leave out files with these names. In wildcard mode, use * for any text and ? for one character.	ละเลยแฟ้มที่มีชื่อเหล่านี้ ในโหมดตัวแทนส่วนเสริม ให้ใช้ * แทนข้อความและ? แทนตัวอักษร
+Leave the original where it is.	ทิ้งรูปต้นฉบับไว้ที่เดิม
+Level colors	สีระดับ
+Levels	ระดับ
+Life used	ชีวิตที่ใช้ไป
+Light	แสง
+Light or dark	สว่างหรือมืด
+Light palette	จานสีแสง
+Link duplicate copies	เชื่อมโยงสำเนาซ้ำ
+Linux (WSL)	ลินุกซ์Name
+Linux freed this space, but its disk file has not shrunk.	ลินุกซ์ปลดล็อคพื้นที่นี้ แต่ไฟล์บนดิสก์ไม่ได้ลดขนาด
+Listing files	แสดงรายการแฟ้ม
+Listing files...	กำลังแสดงรายการแฟ้ม...
+Listing names, sizes and Windows dates	แสดงชื่อ ขนาด และวันที่ของหน้าต่าง
+Listing names, sizes and Windows dates…	กำลังแสดงชื่อ ขนาด และวันที่ของวินโดวส์…
+Listing source files	แสดงรายการแฟ้มต้นฉบับ
+Live scan	สแกนสด
+Loading app icons	กำลังโหลดไอคอนของโปรแกรม
+Loading file changes…	กำลังโหลดการเปลี่ยนแปลงแฟ้ม…
+Loading folder contents…	กำลังโหลดเนื้อหาของโฟลเดอร์…
+Loading history…	กำลังโหลดประวัติ…
+Loading scan history…	กำลังโหลดประวัติการสแกน…
+Loading search locations	กำลังโหลดตำแหน่งการค้นหา
+Loading the next page…	กำลังโหลดหน้าถัดไป…
+Location	สถานที่
+Location progress	ความคืบหน้าของตำแหน่ง
+Locations	สถานที่
+Locations to check	ตำแหน่งที่จะตรวจสอบ
+Logical	ตรรกะ
+Logical size	ขนาดตามตรรกะ
+Look for deleted files	ค้นหาแฟ้มที่ถูกลบ
+Look for project build folders here	ค้นหาโฟลเดอร์การสร้างโครงการที่นี่
+Look in	ดูใน
+Look up permission account names	ค้นหาชื่อบัญชีผู้ใช้ที่มีสิทธิ์
+Looking for local drives…	กำลังค้นหาไดรฟ์ภายในระบบ…
+Looking through the scan...	กำลังสแกนอยู่...
+Looking up account names	กำลังค้นหาชื่อบัญชีผู้ใช้
+Looking up account names…	กำลังค้นหาชื่อบัญชีผู้ใช้…
+Looks complete	ดูสมบูรณ์แบบ
+Low space only	ช่องว่างต่ำเท่านั้น
+Low space warning	แจ้งเตือนว่าพื้นที่ว่างไม่เพียงพอ
+Lower	ลดระดับ
+Lower gives other apps more processor time. Scans may take longer.	ลดลงจะทำให้โปรแกรมอื่นใช้เวลาประมวลผลมากขึ้น การสแกนอาจใช้เวลานานขึ้น
+Made up	คิดขึ้นเอง
+Mark	มาร์ค
+Mark every item on this page	ทำเครื่องหมายรายการทุกรายการบนหน้านี้
+Mark extra copies	ทำเครื่องหมายสำเนาเพิ่มเติม
+Mark extra copies using this rule. Program files are skipped.	ทำเครื่องหมายสำเนาเพิ่มเติมโดยใช้กฎนี้ แฟ้มของโปรแกรมจะถูกข้ามไป
+Mark files with multiple names and list their paths together. Their space is counted once.	ทำเครื่องหมายแฟ้มที่มีชื่อหลายชื่อ และแสดงพาธของมันไว้ด้วยกัน พื้นที่ว่างของมันจะถูกนับเป็นครั้งเดียว
+Mark files with several names and list their paths together. Space is counted once.	ทำเครื่องหมายแฟ้มที่มีชื่อหลายชื่อ และแสดงพาธของมันไว้ด้วยกัน พื้นที่ว่างจะถูกนับเป็นครั้งเดียว
+Mark this copy for removal or replacement with a hard link	ทำเครื่องหมายสำเนานี้เพื่อเอาออกหรือแทนที่ด้วยการเชื่อมโยงที่แข็งแรง
+Match	ตรงกับ
+Match all words in the name, or use a pattern such as *.jpg or IMG_20??*.	ค้นหาคำทั้งหมดในชื่อหรือใช้รูปแบบ เช่น *. jpg หรือ IMG_ 20?? *
+Match case	ปรับขนาดตัวอักษร
+Match case, include the extension or keep spaces	เลือกตัวอักษรใหญ่- เล็ก, รวมส่วนขยายหรือเก็บช่องว่างไว้
+Match the text, use the accent color or give tools distinct colors.	ปรับให้ตรงกับข้อความ, ใช้สีที่เน้นหรือให้เครื่องมือใช้สีที่แตกต่างกัน
+Matches appear as the scan finds them.	มันจะปรากฏขึ้นเมื่อสแกนพบมัน
+Matching files will appear here as they are found.	แฟ้มที่ตรงกันจะปรากฏที่นี่เมื่อพบมัน
+Matching rename variables	เปลี่ยนชื่อตัวแปรที่ตรงกัน
+Maximize	ขยายใหญ่สุด
+Maximum	สูงสุด
+Maximum size	ขนาดสูงสุด
+Maximum size unit	ขนาดสูงสุดของหน่วย
+Measure again	วัดอีกที
+Measure app sizes	วัดขนาดของโปรแกรมName
+Measure cleanup items	วัดรายการทำความสะอาด
+Measure install locations	วัดตำแหน่งการติดตั้ง
+Measurement queued	การวัดเข้าแถว
+Measuring cleanup items	กำลังวัดรายการทำความสะอาด
+Measuring eligible files…	กำลังวัดแฟ้มที่เหมาะสม…
+Measuring installed apps	วัดโปรแกรมที่ติดตั้งไว้
+Measuring remaining files	กำลังวัดจำนวนแฟ้มที่เหลือ
+Measuring...	กำลังวัด...
+Medium	ระดับกลาง
+Memory	หน่วยความจำ
+Memory SpaceTide is using	หน่วยความจำที่ SpaceTide ใช้อยู่
+Memory SpaceTide used in the last 5 minutes	หน่วยความจำที่ใช้โดย SpaceTide ใน5นาทีหลังสุด
+Memory use	การใช้งานหน่วยความจำ
+Method	วิธีการ
+Minimize	ลดขนาด
+Minimum size	ขนาดขั้นต่ำ
+Missing album	อัลบั้มที่หายไป
+Missing artist	ศิลปินที่หายไป
+Missing camera model	ขาดโมเดลกล้อง
+Missing date taken	หายไปวันที่ถ่ายภาพ
+Missing title	ขาดหัวเรื่อง
+Missing track number	ขาดหมายเลขแทร็ก
+Mixed scan methods	วิธีการสแกนผสม
+Modified	แก้ไขแล้ว
+Monthly	รายเดือน
+More	อีก
+More filters	ตัวกรองเพิ่มเติม
+More legend entries	รายการอธิบายเพิ่มเติม
+More room for the chart	เพิ่มพื้นที่สำหรับแผนที่
+More room for the tree	เพิ่มพื้นที่ให้ต้นไม้
+More space	เพิ่มพื้นที่
+More tools	เครื่องมือเพิ่มเติม
+Motion and status	การเคลื่อนไหวและสถานะ
+Move	ย้าย
+Move and sort files	ย้ายและจัดเรียงแฟ้ม
+Move complete	ย้ายเสร็จแล้ว
+Move copies to the Recycle Bin?	ย้ายสำเนาไปยังถังขยะหรือไม่?
+Move down	ย้ายลง
+Move down (Alt+Down). Hold Ctrl to move to the bottom.	ย้ายลง (Alt+D) กดคีย์ Ctrl เพื่อย้ายไปยังส่วนล่างสุด
+Move files on this page…	ย้ายแฟ้มบนหน้านี้…
+Move matching files…	ย้ายแฟ้มที่ตรงกับ…
+Move or sort...	ย้ายหรือจัดเรียง...
+Move rule down	ย้ายกฎลง
+Move rule up	ย้ายกฎขึ้น
+Move the selected chart down (Alt+Down)	ย้ายแผนภูมิที่เลือกลงไป (Alt+Dol)
+Move the selected chart up (Alt+Up)	ย้ายแผนภูมิที่เลือกไว้ขึ้นไป (Alt+Up)
+Move to Recycle Bin	ย้ายไปยังถังขยะ
+Move to Recycle Bin?	ย้ายไปยังถังขยะ?
+Move up	ย้ายขึ้น
+Move up (Alt+Up). Hold Ctrl to move to the top.	ย้ายขึ้น (Alt+Up) กดคีย์ Ctrl เพื่อย้ายไปที่ด้านบน
+Move...	ย้าย...
+Move…	ย้าย…
+Moving	ย้าย
+Moving chomper	เคลื่อนย้ายชอมเปอร์
+Moving files	ย้ายแฟ้ม
+Moving files there would write them into the free space where the deleted files are. Recover what you need and leave Recover first, then move them.	การย้ายแฟ้มไปยังที่นี้ จะเขียนไปยังพื้นที่ว่างที่แฟ้มที่ถูกลบอยู่ คุณสามารถเรียกคืนสิ่งที่คุณต้องการได้ โดยทิ้งการเรียกคืนไว้ก่อน แล้วย้ายมันไป
+Moving to the Recycle Bin...	กำลังย้ายไปยังถังขยะ
+Multicolor	หลายสี
+Music and document tags	แท็กเพลงและเอกสาร
+My presets	ตั้งค่าล่วงหน้าของฉัน
+My rules	กฎของฉัน
+NTFS file-system metadata (managed by Windows).	ข้อมูลเมตาของระบบแฟ้ม NTFS (จัดการโดยวินโดวส์)
+NTFS permissions	สิทธิ์ NTFS
+Name	ชื่อ
+Name cloud	ก้อนเมฆชื่อ
+Name filter	ตัวกรองชื่อ
+Name only	ชื่อเท่านั้น
+Name or *.jpg	ชื่อหรือ *. jpg
+Names only	ชื่อเท่านั้น
+Narrow	กว้าง
+Needs administrator rights.	ต้องการสิทธิ์ผู้ดูแลระบบ
+Nested folders by size, with a color for each level	โฟลเดอร์ที่ซ่อนอยู่ตามขนาด โดยใช้สีสำหรับแต่ละระดับ
+Neutral	ค่ากลาง
+Never	ไม่เคย
+New extension	ส่วนขยายใหม่
+New name	ชื่อใหม่
+New name with variables	ชื่อใหม่พร้อมตัวแปร
+Newer than	ใหม่กว่า
+Newest	ใหม่ที่สุด
+Newest first	ใหม่ที่สุดก่อน
+Next	ถัดไป
+Next page of matching files	หน้าถัดไปของแฟ้มที่ตรงกัน
+Next range	ช่วงถัดไป
+Next scan for the selected endpoint (Right arrow)	การสแกนถัดไปสำหรับจุดจบที่เลือกไว้ (ลูกศรไปทางขวา)
+No	ไม่มี
+No Explore scan yet	ยังไม่มีการสแกนสำรวจ
+No change	ไม่มีการเปลี่ยนแปลง
+No duplicates found	ไม่พบสิ่งที่ซ้ำกัน
+No earlier scans of this set of drives and folders.	ไม่มีการสแกนก่อนหน้านี้ของชุดไดรฟ์และโฟลเดอร์นี้
+No earlier scans yet	ยังไม่มีการสแกนก่อนหน้านี้
+No eligible files found here.	ไม่พบแฟ้มที่เหมาะสมที่นี่
+No eligible files in this selection	ไม่มีแฟ้มที่เหมาะสมในสิ่งที่เลือกไว้
+No explicit entries.	ไม่มีข้อมูลที่ชัดเจน
+No file changes match these filters.	ไม่มีการเปลี่ยนแปลงแฟ้มที่ตรงกับตัวกรองนี้
+No files changed.	ไม่มีแฟ้มถูกเปลี่ยนแปลง
+No files found	ไม่พบแฟ้ม
+No files match this name filter.	ไม่มีแฟ้มที่ตรงกับตัวกรองชื่อนี้
+No files to move	ไม่มีแฟ้มที่จะย้าย
+No files to move or sort.	ไม่มีแฟ้มที่จะย้ายหรือจัดเรียง
+No files were changed.	ไม่มีแฟ้มถูกเปลี่ยนแปลง
+No filters are on.	ไม่มีตัวกรอง
+No folder changed by 1 MB or more.	ไม่มีโฟลเดอร์ที่ถูกเปลี่ยนแปลงมากกว่า 1 MB
+No folder matches these filters.	ไม่มีโฟลเดอร์ที่ตรงกับตัวกรองนี้
+No folders selected	ไม่มีโฟลเดอร์ที่เลือกไว้
+No health issues reported.	ไม่มีปัญหาสุขภาพรายงาน
+No ignored paths	ไม่มีพาธที่ถูกละเลย
+No inherited entries.	ไม่มีรายการที่ได้รับมรดก
+No installed apps found.	ไม่พบโปรแกรมที่ติดตั้งไว้
+No items match these filters.	ไม่มีรายการที่ตรงกับตัวกรองนี้
+No local drives are ready	ไม่มีไดรฟ์ท้องถิ่นพร้อมใช้งาน
+No local drives are ready.	ไม่มีไดรฟ์ภายในเครื่องพร้อมใช้งาน
+No locations selected	ยังไม่ได้เลือกตำแหน่ง
+No matches yet	ยังไม่พบข้อความที่ตรงกัน
+No matching files to open.	ไม่มีแฟ้มที่ตรงกับที่ต้องการเปิด
+No matching items	ไม่มีรายการที่ตรงกัน
+No matching variable. Try name, number or date.	ไม่พบตัวแปรที่ตรงกับค่าที่ตั้งไว้ ลองใช้ชื่อ ตัวเลข หรือวันที่
+No new paths to ignore. See Settings → Ignore list.	ไม่มีพาธใหม่ที่จะละเลย โปรดดูที่ ตั้งค่า - > ละเลยรายการ
+No older scans.	ไม่มีสแกนเก่าๆ
+No physical drive matches the selected locations.	ไม่มีไดรฟ์ที่ตรงกับตำแหน่งที่เลือก
+No renames or moves recorded yet.	ยังไม่มีการบันทึกการเปลี่ยนชื่อหรือย้าย
+No rules	ไม่มีกฎ
+No saved results	ยังไม่ได้บันทึกผลลัพธ์
+No saved scans in this year.	ไม่มีสแกนที่เก็บไว้ในปีนี้
+No scans recorded yet.	ยังไม่มีการบันทึกภาพสแกน
+No shell commands are available.	ไม่มีคำสั่งเชลล์อยู่
+No size is known for this app.	ยังไม่ทราบขนาดของโปรแกรมนี้
+No snapshots recorded yet.	ยังไม่ได้บันทึกภาพ
+No subfolders	ไม่มีโฟลเดอร์ย่อย
+No suggestions from the readings available for this drive.	ไม่มีคำแนะนำจากข้อมูลที่อ่านได้สำหรับไดรฟ์นี้
+None	ไม่มี
+Normal	ปกติ
+Not checked yet	ยังไม่ได้ตรวจสอบ
+Not enough room	ห้องไม่พอ
+Not everything was removed	ไม่ใช่ทุกอย่างที่ถูกเอาออกไป
+Not set	ไม่ตั้งค่า
+Nothing found	ไม่พบอะไร
+Nothing in this scan matches.	ไม่มีอะไรในสแกนนี้ที่ตรงกัน
+Nothing is replaced: a copy whose name is taken gets a number after it.	ไม่มีอะไรถูกแทนที่: สำเนาที่มีชื่อถูกนำไปใช้จะได้รับหมายเลขหลังจากนั้น
+Nothing recorded yet	ยังไม่ได้บันทึกอะไร
+Nothing scanned yet	ยังไม่มีการสแกน
+Nothing significant was written in this period.	ไม่มีอะไรที่สำคัญถูกเขียนในช่วงเวลานี้
+Nothing to add	ไม่มีอะไรให้เพิ่ม
+Nothing to add yet. Check the notes under the items to add.	ยังไม่มีอะไรที่จะเพิ่ม โปรดตรวจสอบข้อความที่อยู่ใต้รายการที่จะเพิ่ม
+Nothing to clean	ไม่มีอะไรต้องทำความสะอาด
+Nothing to compare with yet	ยังไม่มีอะไรที่จะเทียบได้
+Nothing to show here	ไม่มีอะไรให้แสดงที่นี่
+Nothing was restored	ไม่มีอะไรถูกฟื้นฟู
+Now	ตอนนี้
+Numbers follow the list: click a column header to sort it.	ตัวเลขจะปรากฏตามรายการ: คลิกที่หัวคอลัมน์เพื่อเรียงลำดับ
+OK	โอเค
+Of location	ของตำแหน่ง
+Of parent	ของแม่
+Off	ปิดการใช้งาน
+Offer your last searches again on the Search page. Turn this off to stop keeping new ones.	แสดงผลการค้นหาล่าสุดของคุณอีกครั้งบนหน้าค้นหา ปิดการใช้งานตัวเลือกนี้ หากต้องการหยุดการเก็บข้อมูลใหม่
+Older runs lose Undo when this limit is reached.	การประมวลผลที่เก่ากว่าจะสูญเสียการทำซ้ำเมื่อถึงขอบเขตนี้
+Older snapshots	ภาพถ่ายก่อนหน้านี้
+Older than	เก่ากว่า
+Older than 1 year	เก่ากว่า 1 ปี
+Older than 3 years	เก่ากว่า3ปี
+Older than 6 months	เก่ากว่า6เดือน
+On	เปิด
+On disk	บนดิสก์
+On disk shows space used on the drive. Logical shows the full file size, including cloud-only content.	บนดิสก์ แสดงพื้นที่ที่ใช้อยู่บนไดรฟ์ ตัวเลขตรรกะ แสดงขนาดของแฟ้มทั้งหมด รวมถึงเนื้อหาในคลาวด์เท่านั้น
+One level below the chart root	ระดับหนึ่งต่ำกว่ารากของแผนที่
+One ring per folder level. Larger slices use more space.	หนึ่งวงแหวนต่อระดับโฟลเดอร์ ส่วนที่ใหญ่กว่าใช้พื้นที่มากขึ้น
+Only files listed in this scan are included. Folder settings stay the same.	มีแค่แฟ้มที่อยู่ในรายการในการสแกนนี้เท่านั้นที่ถูกรวมเข้าไป ตั้งค่าโฟลเดอร์จะยังคงเหมือนเดิม
+Only files named	แฟ้มที่มีชื่อเท่านั้น
+Only items with a known size can match a size filter. Choose Any size to include unmeasured folders.	มีเพียงรายการที่มีขนาดที่รู้จักเท่านั้นที่สามารถเข้ากับตัวกรองขนาดได้ เลือก ขนาดใดๆ ก็ได้ หากต้องการรวมโฟลเดอร์ที่ยังไม่ได้วัดขนาดไว้ด้วย
+Only matching items are included. Enter words or a pattern, or turn on .* for a regular expression.	จะรวมเฉพาะรายการที่ตรงกับคำค้นเท่านั้น ป้อนคำหรือรูปแบบ หรือเปิดใช้ .* สำหรับใช้กับ regex
+Open	เปิด
+Open Optimize Drives	เปิด ปรับแต่งไดรฟ์ให้ดีที่สุด
+Open SpaceTide	เปิด SpaceTide
+Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	เปิด SpaceTide
+Open a chart before exporting it.	เปิดแผนภูมิก่อนส่งออก
+Open calendar	เปิดปฏิทิน
+Open current permissions and the option to copy the security descriptor	เปิดใช้สิทธิ์ปัจจุบันและตัวเลือกในการคัดลอกคำอธิบายความปลอดภัย
+Open folder	เปิดโฟลเดอร์
+Open folder in Rename	เปิดโฟลเดอร์ในชื่อใหม่
+Open in Explorer	เปิดในโปรแกรมสำรวจ
+Open in File Explorer	เปิดในโปรแกรมสำรวจแฟ้ม
+Open in Rename	เปิดในโปรแกรมเปลี่ยนชื่อ
+Open inspector	เปิดตัวตรวจสอบ
+Open its files in Rename	เปิดแฟ้มของมันใน เปลี่ยนชื่อ
+Open locations	เปิดตำแหน่ง
+Open results	เปิดผลลัพธ์
+Open saved results or scan the group again.	เปิดผลลัพธ์ที่บันทึกไว้หรือสแกนกลุ่มใหม่
+Open the list of installed apps in Windows Settings	เปิดรายการโปรแกรมที่ติดตั้งไว้ในตัวตั้งค่าของวินโดวส์
+Open the selected files in Copy / Move to move or sort them.	เปิดแฟ้มที่เลือกไว้ในส่วน คัดลอก/ ย้าย เพื่อย้ายหรือจัดเรียงมัน
+Opening saved scan results	เปิดผลการสแกนที่บันทึกไว้
+Opening scan results	กำลังเปิดผลการสแกน
+Opening the folder…	เปิดโฟลเดอร์…
+Optimize Drives	ปรับแต่งไดรฟ์ให้ดีที่สุด
+Optional local time, using the 24-hour clock.	เวลาท้องถิ่นที่เลือกได้ โดยใช้นาฬิกา 24 ชั่วโมง
+Optional local time. Includes the entire minute.	เวลาท้องถิ่นที่เลือกได้ รวมทั้งนาที
+Options	ตัวเลือก
+Ordering the remaining files	จัดเรียงแฟ้มที่เหลือ
+Ordering the remaining search results	จัดเรียงผลการค้นหาที่เหลือ
+Original folder	โฟลเดอร์ดั้งเดิม
+Other variables	ตัวแปรอื่น ๆ
+Overview	ภาพรวม
+Overwrite and delete	เขียนทับและลบ
+Overwrite passes	เขียนทับการผ่าน
+Overwrite with random data	เขียนทับด้วยข้อมูลแบบสุ่ม
+Overwrite with zeros	เขียนทับด้วยศูนย์
+Overwritten	เขียนทับ
+Owner	เจ้าของ
+Owner name or SID	ชื่อเจ้าของหรือ SID
+Parallel tasks	ทาสก์คู่ขนาน
+Parent folder	โฟลเดอร์แม่
+Partial	บางส่วน
+Partial files	แฟ้มบางส่วน
+Partially saved	บันทึกบางส่วน
+Path	พาธ
+Pause	หยุดชั่วคราว
+Pause filters	หยุดชั่วคราวตัวกรอง
+Pause the scan	หยุดชั่วคราวการสแกน
+Paused	หยุดชั่วคราว
+Paused. Explore shows everything.	หยุดชั่วคราว เครื่องมือค้นหาแสดงทุกอย่าง
+Per folder	ตามโฟลเดอร์
+Percentage	เปอร์เซ็นต์
+Percentage of the drive's rated write life used. It can still work past 100%.	เปอร์เซ็นต์ของเวลาเขียนที่ใช้ได้ของไดรฟ์ มันยังทำงานได้หลังจาก 100%
+Percentage of the parent folder, using the last selected size measure	เปอร์เซ็นต์ของโฟลเดอร์พ่อ โดยใช้ขนาดที่เลือกไว้ครั้งสุดท้าย
+Permanent deletion cannot be undone.	เมื่อลบถาวรแล้วจะเลิกทำไม่ได้
+Permanently deleted	ถูกลบทิ้งไว้ตลอดไป
+Permission entries	รายการสิทธิ์
+Permission report	รายงานสิทธิ์
+Permission report for selected items…	รายงานสิทธิ์สำหรับรายการที่เลือกไว้…
+Permission report…	รายงานสิทธิ์…
+Permissions	สิทธิ์
+Photo EXIF original date, then date digitized, or video creation time. A scan can record the scanning date.	วันที่ EXIF ของภาพถ่ายต้นฉบับ, แล้วก็วันที่ถูกแปลงเป็นดิจิตอล, หรือเวลาสร้างวิดีโอ การสแกนสามารถบันทึกวันที่สแกนได้
+Photos	รูปภาพ
+Pick From or To, then click a scan dot or drag a marker.	เลือก From หรือ To จากนั้นคลิกที่จุดสแกนหรือลากเครื่องหมาย
+Pick a marked day	เลือกวันที่กำหนด
+Pick a value for each item. Insert at the cursor or replace the selected text.	เลือกค่าสำหรับแต่ละรายการ แทรกที่เคอร์เซอร์ หรือแทนที่ข้อความที่เลือกไว้
+Pie	ไพร์
+Place a shaded treemap below the tree. Each color represents a file extension, ranked by size.	วางแผนที่ต้นไม้ที่ถูกทำเป็นเงาไว้ด้านล่างของต้นไม้ สีแต่ละสีแสดงถึงส่วนขยายของแฟ้ม โดยเรียงลำดับตามขนาด
+Powered on	เปิดใช้งานแล้ว
+Preparing examples…	กำลังเตรียมตัวอย่าง…
+Preparing folder review	กำลังเตรียมการตรวจสอบโฟลเดอร์
+Preparing preview…	กำลังเตรียมตัวอย่าง…
+Preparing rename preview…	กำลังเตรียมตัวอย่างการเปลี่ยนชื่อ…
+Preparing results	กำลังเตรียมผลลัพธ์
+Preparing the full preview…	กำลังเตรียมตัวอย่างเต็ม…
+Preparing the preview…	กำลังเตรียมตัวอย่าง…
+Preparing to copy	กำลังเตรียมการคัดลอก
+Preparing to move	เตรียมพร้อมสำหรับการย้าย
+Preset name	ชื่อที่ตั้งไว้ล่วงหน้า
+Preset saved in My presets.	บันทึกการตั้งค่าไว้ใน ตั้งค่าก่อนใช้ของฉัน
+Preset to delete	ตั้งค่าก่อนที่จะลบ
+Presets…	ตั้งค่าก่อน…
+Press F5 to refresh your last scan.	กดปุ่ม F5 เพื่อปรับปรุงการสแกนครั้งล่าสุด
+Press F5 to scan this location. Changes appear once it has two recorded scans.	กดปุ่ม F5 เพื่อสแกนตำแหน่งนี้ การเปลี่ยนแปลงจะปรากฏขึ้นเมื่อมีการสแกนสองครั้งแล้ว
+Press Find duplicates to try again.	กด หาสิ่งที่ซ้ำกัน เพื่อลองใหม่
+Preview	แสดงตัวอย่าง
+Preview all names	แสดงตัวอย่างชื่อทั้งหมด
+Preview and choose an animation for running tasks.	แสดงตัวอย่างและเลือกการเคลื่อนไหวสำหรับทาสก์ที่กำลังทำงานอยู่
+Preview and rename multiple files	แสดงตัวอย่างและเปลี่ยนชื่อแฟ้มหลายแฟ้ม
+Preview files by size	แสดงตัวอย่างแฟ้มตามขนาด
+Preview new names for the selected files and folders.	แสดงตัวอย่างชื่อใหม่ของแฟ้มและโฟลเดอร์ที่เลือกไว้
+Preview new names for the selected files.	แสดงตัวอย่างชื่อใหม่ของแฟ้มที่เลือกไว้
+Preview paused	แสดงตัวอย่าง
+Preview paused. Edit or turn off this rule to continue.	การแสดงตัวอย่างถูกหยุดชั่วคราว โปรดแก้ไขหรือปิดการใช้งานกฎนี้เพื่อทำต่อไป
+Preview the rules using the current file names	แสดงตัวอย่างกฎโดยใช้ชื่อแฟ้มปัจจุบัน
+Preview while the amount of work is unknown	แสดงตัวอย่างในขณะที่จำนวนงานยังไม่ทราบ
+Previous	ก่อนหน้านี้
+Previous page of matching files	หน้าก่อนหน้านี้ของแฟ้มที่ตรงกัน
+Previous range	ช่วงก่อนหน้า
+Previous scan for the selected endpoint (Left arrow)	การสแกนก่อนหน้านี้สำหรับจุดสิ้นสุดที่เลือกไว้ (ลูกศรซ้าย)
+Progress bar preview	แสดงตัวอย่างแถบความคืบหน้า
+Progress bars	แถบความคืบหน้า
+Project build folders	โฟลเดอร์การสร้างโครงการ
+Properties	คุณสมบัติ
+Protected	ป้องกัน
+Protected item	รายการที่ถูกปกป้อง
+Pulse	คลื่น
+Put every match, on every page, among the items to add.	ใส่ทุกรายการที่ตรงกัน บนทุกหน้า ในรายการที่จะเพิ่ม
+Put numbered months inside each year.	วางตัวเลขเดือนในแต่ละปี
+Put the typed paths among the items to add.	วางพาธที่พิมพ์ไว้ไว้ในรายการที่จะเพิ่ม
+Putting files back	กำลังนำแฟ้มกลับมา
+Putting items back...	กำลังนำสิ่งของกลับมา...
+Putting the files back...	เอาไฟล์กลับไป...
+Queued	อยู่ในคิว
+Queued tasks	งานที่อยู่ในคิว
+Quoted paths	พาธที่อ้างถึง
+RECENT SEARCHES	การค้นหาล่าสุด
+Read	สีแดง
+Read drive health	อ่านสภาพของไดรฟ์
+Read duplicates directly from the drive	อ่านข้อมูลที่ซ้ำกันโดยตรงจากไดรฟ์
+Read each copy back from the drive and compare it with the original. A copy that differs is removed and reported.	อ่านสำเนาแต่ละสำเนากลับมาจากไดรฟ์ และเปรียบเทียบกับต้นฉบับ สำเนาที่แตกต่างกันจะถูกลบออกและรายงาน
+Read once a second while the window shows. Turn off “Memory use” in Settings, under Appearance, to hide it.	อ่านทุกวินาทีหนึ่งครั้งในขณะที่หน้าต่างแสดง ปิดการใช้งาน "การใช้หน่วยความจำ" ในส่วน ตั้งค่า ภายใต้ รูปลักษณ์ เพื่อซ่อนหน้าต่างนี้
+Read or list	อ่านหรือแสดงรายการ
+Read selected files first to check what can be recovered.	อ่านแฟ้มที่เลือกไว้ก่อน เพื่อตรวจสอบว่ามีอะไรที่สามารถเรียกคืนได้
+Read the remaining file details and check all names. You can review them before renaming.	อ่านรายละเอียดของแฟ้มที่เหลือ และตรวจสอบชื่อทั้งหมด คุณสามารถตรวจสอบพวกเขาก่อนที่จะเปลี่ยนชื่อ
+Read the whole file back and compare its contents before deleting it.	อ่านแฟ้มทั้งหมดและเปรียบเทียบเนื้อหาก่อนที่จะลบมัน
+Reading Recycle Bin items	กำลังอ่านรายการในถังขยะ
+Reading available drives	กำลังอ่านไดรฟ์ที่ใช้ได้
+Reading drive health	กำลังอ่านสภาพของไดรฟ์
+Reading file headers	กำลังอ่านหัวแฟ้ม
+Reading file history	กำลังอ่านประวัติของแฟ้ม
+Reading file record	กำลังอ่านบันทึกแฟ้ม
+Reading file tags	อ่านแท็กแฟ้ม
+Reading folder contents	กำลังอ่านเนื้อหาของโฟลเดอร์
+Reading folder…	กำลังอ่านโฟลเดอร์…
+Reading installed apps and games	กำลังอ่านโปรแกรมและเกมที่ติดตั้งไว้
+Reading permissions	สิทธิ์ในการอ่าน
+Reading permissions and accounts	กำลังอ่านสิทธิ์และบัญชีผู้ใช้
+Reading permissions…	สิทธิ์ในการอ่าน…
+Reading project folders	กำลังอ่านโฟลเดอร์ของโครงการ
+Reading scan history	กำลังอ่านประวัติการสแกน
+Reading the drives...	อ่านไดรฟ์...
+Reading the full file index can take longer on a hard disk.	การอ่านดัชนีแฟ้มเต็มอาจใช้เวลานานกว่าบนฮาร์ดดิสก์
+Reading the list of apps and games...	กำลังอ่านรายการโปรแกรมและเกม...
+Reading the selected locations	กำลังอ่านตำแหน่งที่เลือก
+Reading undo history	กำลังอ่านประวัติการทำซ้ำ
+Reads inside files once. Items missing a value keep their names.	อ่านข้อมูลภายในแฟ้มครั้งเดียว รายการที่ขาดค่าจะเก็บชื่อไว้
+Ready	พร้อม
+Ready to browse	พร้อมใช้งานแล้ว
+Ready to compare files	พร้อมที่จะเปรียบเทียบแฟ้มแล้ว
+Ready to restore	พร้อมที่จะฟื้นฟู
+Ready to scan	พร้อมสำหรับการสแกน
+Ready, scanned	พร้อม สแกนแล้ว
+Recent	ใหม่ล่าสุด
+Recent scan groups	กลุ่มการสแกนล่าสุด
+Recent searches	การค้นหาล่าสุด
+Recent searches cleared	ลบการค้นหาล่าสุด
+Recent writes	การเขียนล่าสุด
+Recently written data	ข้อมูลที่เขียนเมื่อไม่นานมานี้
+Reclaimable space	พื้นที่ที่สามารถเรียกคืนได้
+Record every scan	บันทึกทุกการสแกน
+Recorded drives and folders	ไดรฟ์และโฟลเดอร์ที่บันทึกไว้
+Records found	พบบันทึก
+Recover	กู้คืน
+Recover is searching that drive	กำลังค้นหาไดรฟ์นั้น
+Recover is searching that drive. Choose a different drive for the CSV.	กำลังค้นหาไดรฟ์นั้นอยู่ โปรดเลือกไดรฟส์อื่นสำหรับ CSV
+Recover is searching that drive. Finish recovery before moving files there.	กำลังค้นหาไดรฟ์นั้นอยู่ โปรดทำการค้นหาให้เสร็จก่อนที่จะย้ายแฟ้มไปยังที่นั้น
+Recovery status	สถานะการฟื้นฟู
+Recreate the folders below the files’ common parent at the destination.	สร้างโฟลเดอร์ที่อยู่ใต้แฟ้มพ่อที่ใช้ร่วมกันของแฟ้มที่จุดหมายใหม่อีกครั้ง
+Recycle Bin	ถังขยะ
+Recycle Bin emptied	ถังขยะถูกทำลายแล้ว
+Recycle Bin left as it is	ทิ้งถังขยะไว้แบบเดิม
+Recycle selected items	จัดเก็บรายการที่เลือกไว้
+Refresh	ปรับปรุงใหม่
+Refresh changed folders	ปรับปรุงโฟลเดอร์ที่เปลี่ยนแปลง
+Refresh health, temperature and free space for each drive	ปรับปรุงสภาพการทำงาน อุณหภูมิ และพื้นที่ว่างของไดรฟ์แต่ละไดรฟ
+Refresh on startup	ปรับปรุงใหม่เมื่อเริ่มทำงาน
+Refresh permissions	ปรับปรุงสิทธิ์
+Refresh readings	ปรับปรุงการอ่าน
+Refresh scan	ปรับปรุงการสแกน
+Refresh scan results (F5). During a scan, choose whether to stop or restart. Ctrl+F5 runs a full scan.	รีเฟรชผลการสแกน (F5) ระหว่างการสแกนที่กำลังทำอยู่ เลือกว่าจะหยุดหรือเริ่มใหม่ Ctrl+F5 จะทำการสแกนสแกนเต็มที่
+Refreshing results	กำลังปรับปรุงผลลัพธ์
+Refreshing saved results	กำลังปรับปรุงผลการบันทึก
+Regular expression	ข้อความปกติ
+Remember recent searches	จำการค้นหาล่าสุด
+Remove	ลบ
+Remove all rules and keep the items in the preview.	ลบกฎทั้งหมดออก และเก็บรายการไว้ในตัวอย่าง
+Remove compression	ลบการบีบอัด
+Remove duplicate copies	ลบสำเนาซ้ำ
+Remove from list	นำออกจากรายการ
+Remove from recent searches	เอาออกจากการค้นหาล่าสุด
+Remove from selection	ลบจากสิ่งที่เลือกไว้
+Remove from the items to add	ลบจากรายการที่จะเพิ่ม
+Remove marked copies…	ลบสิ่งที่แนบมาด้วยที่ทำการเลือกไว้…
+Remove rule	ลบกฎ
+Remove selected	ลบสิ่งที่เลือกไว้
+Remove the selected rule. To pause it, use its switch.	ลบกฎที่เลือกไว้ หากต้องการหยุดชั่วคราว ให้ใช้สวิทช์ของมัน
+Remove this filter	ลบตัวกรองนี้
+Remove this group from Overview. Its scan history is kept.	ลบกลุ่มนี้ออกจากมุมมอง ประวัติการสแกนจะถูกเก็บไว้
+Removed from queue.	ถูกเอาออกจากคิว
+Removed only	ถูกลบออกเท่านั้น
+Removing the saved scan	กำลังลบภาพที่บันทึกไว้
+Rename	เปลี่ยนชื่อ
+Rename and move history	เปลี่ยนชื่อและย้ายประวัติการใช้งาน
+Rename applies to matching items across all pages.	การเปลี่ยนชื่อจะใช้กับรายการที่ตรงกันบนหน้าทั้งหมด
+Rename files on this page…	เปลี่ยนชื่อแฟ้มบนหน้านี้…
+Rename is disabled until the check finishes.	การเปลี่ยนชื่อจะถูกปิดการใช้งานจนกว่าการตรวจสอบจะเสร็จสิ้น
+Rename matching files…	เปลี่ยนชื่อแฟ้มที่ตรงกับ…
+Rename matching folders…	เปลี่ยนชื่อโฟลเดอร์ที่ตรงกับ…
+Rename or move every file on this page.	เปลี่ยนชื่อหรือย้ายแฟ้มทุกแฟ้มบนหน้านี้
+Rename preview	เปลี่ยนชื่อตัวอย่าง
+Rename rules	เปลี่ยนชื่อกฎ
+Rename rules in order	เปลี่ยนชื่อกฎตามลำดับ
+Rename, move or export all matching files across every page.	เปลี่ยนชื่อ, ย้ายหรือส่งออกแฟ้มที่ตรงกับตัวเลือกทั้งหมดบนทุกหน้า
+Rename, move or export all matching results across every page.	เปลี่ยนชื่อ, ย้าย หรือส่งออกผลลัพธ์ที่ตรงกันทั้งหมดบนทุกหน้า
+Reopen the latest results for each location without scanning again.	เปิดผลลัพธ์ล่าสุดของแต่ละตำแหน่งใหม่ โดยไม่ต้องสแกนอีกครั้ง
+Replace	แทนที่
+Replace copies with hard links?	แทนที่สำเนาด้วยการเชื่อมโยงที่แข็งแรง?
+Replace extension	แทนที่ส่วนขยาย
+Replace it	เปลี่ยนมันซะ
+Replace it if older	แทนที่มันถ้ามันเก่ากว่า
+Replace list	แทนที่รายการ
+Replace preset	แทนที่ด้วยค่าที่ตั้งไว้ล่วงหน้า
+Replace preset?	แทนที่การตั้งค่าล่วงหน้าหรือไม่?
+Replace with hard links	แทนที่ด้วยการเชื่อมโยงที่แข็งแรง
+Replacement text	ข้อความที่จะใช้แทนที่
+Report stopped.	รายงานหยุด
+Reselect child	เลือกลูก
+Reset	ตั้งค่าใหม่
+Reset app preferences, including the theme, scan schedule and run mode. The ignore list, saved locations, results, search history, chart presets and the File Explorer shortcut are kept.	ตั้งค่าตัวเลือกของโปรแกรมใหม่ รวมถึงชุดตกแต่ง ตารางการสแกน และโหมดการทำงาน รายการที่ไม่สนใจ ตำแหน่งที่บันทึกไว้ ผลลัพธ์ ประวัติการค้นหา ค่าที่ตั้งไว้ล่วงหน้าของแผนที่ และทางลัดของโปรแกรนแฟ้ม จะถูกเก็บไว้
+Reset layout	ปรับแต่งรูปแบบใหม่
+Reset level colors	ตั้งค่าสีระดับใหม่
+Reset light direction	ตั้งค่าทิศทางแสงใหม่
+Reset order	ตั้งค่าลำดับใหม่
+Reset zoom	ปรับขนาดใหม่
+Reset zoom to 100%	ตั้งค่าการขยายกลับเป็น 100%
+Resize panes horizontally	ปรับขนาดแถบทางแนวนอน
+Resize panes vertically	ปรับขนาดแถบชุดลวดลายทางแนวตั้ง
+Resize sidebar	ปรับขนาดแถบด้านข้าง
+Restart SpaceTide as administrator to clean Windows Temp.	เริ่ม SpaceTide ใหม่ในฐานะผู้ดูแลระบบ เพื่อทำความสะอาด Windows Temp
+Restart SpaceTide to use the new language.	เริ่ม SpaceTide ใหม่เพื่อใช้ภาษาใหม่
+Restart as administrator	เริ่มใหม่เป็นผู้ดูแลระบบ
+Restart as administrator to read the drive’s file index directly.	เริ่มใหม่ในฐานะผู้ดูแลระบบ เพื่ออ่านดัชนีแฟ้มของไดรฟ์โดยตรง
+Restart as administrator to scan the drive’s file index directly.	เริ่มใหม่ในฐานะผู้ดูแลระบบ เพื่อสแกนดัชนีแฟ้มของไดรฟ์โดยตรง
+Restart as administrator to search the drive for permanently deleted files.	เริ่มใหม่ในฐานะผู้ดูแลระบบ เพื่อค้นหาแฟ้มที่ถูกลบไปอย่างถาวรบนไดรฟ์
+Restart as administrator?	เริ่มใหม่เป็นผู้ดูแลระบบหรือไม่?
+Restart as administrator…	เริ่มใหม่เป็นผู้ดูแลระบบ…
+Restart numbering in each folder	เริ่มการจัดหมายเลขใหม่ในทุกโฟลเดอร์
+Restore	เรียกคืน
+Restore default lighting	ปรับปรุงการแสดงผลปริยาย
+Restore default settings	เรียกค่าปริยายคืนมา
+Restore default settings?	เรียกคืนการตั้งค่าปริยาย?
+Restore defaults	เรียกคืนค่าปริยาย
+Restore files from the Recycle Bin until you empty it to free the space.	เรียกคืนแฟ้มจากถังขยะ จนกว่าคุณจะทำความสะอาดถังเพื่อปลดเปลื้องพื้นที่
+Restore into a folder on another drive	เรียกคืนไปยังโฟลเดอร์บนไดรฟ์อื่น
+Restore items from the Recycle Bin or look for deleted files	เรียกคืนรายการจากถังขยะ หรือค้นหาแฟ้มที่ถูกลบ
+Restore items to their original locations. Files deleted from removable or network drives may have skipped the Recycle Bin.	เรียกคืนรายการไปยังตำแหน่งเดิมของมัน แฟ้มที่ถูกลบออกจากไดรฟ์ถอดออกได้หรือไดรฟส์เครือข่ายอาจจะข้ามถังขยะไปแล้ว
+Restore the light, brightness, heights, grid and outline.	คืนค่าแสง ความสว่าง ความสูง กราฟิก และรูปทรง
+Restore the original locations. You can also undo later in Settings.	เรียกคืนตำแหน่งเดิม คุณสามารถทำซ้ำได้ในภายหลังในส่วนตั้งค่า
+Restore the original names and locations of verified items.	เรียกคืนชื่อและตำแหน่งของรายการที่ตรวจสอบแล้ว
+Restore the original names and locations? SpaceTide reports items it skips when they changed, moved again or their original name is taken.	ต้องการเรียกคืนชื่อและตำแหน่งดั้งเดิมหรือไม่? SpaceTide จะรายงานรายการที่มันกระโดดเมื่อมันถูกเปลี่ยนแปลง, ย้ายอีกครั้ง หรือชื่อดั้งเดิมของมันถูกใช้
+Restore the original names. You can also undo later in Settings.	เรียกคืนชื่อดั้งเดิม คุณยังสามารถทำซ้ำได้ในภายหลังในส่วนตั้งค่า
+Restore this page’s original section order and sizes	เรียกคืนลำดับและขนาดส่วนของหน้านี้กลับมาเป็นเดิม
+Restore uncompressed storage. Requires free space.	เรียกคืนพื้นที่เก็บข้อมูลที่ยังไม่ได้บีบอัด ต้องการพื้นที่ว่าง
+Restore...	เรียกคืน...
+Restored	ปรับปรุง
+Restoring original names	เรียกคืนชื่อเดิม
+Resume	ดำเนินการต่อ
+Resume the task to continue reading this location.	ทำการทำงานเพื่ออ่านตำแหน่งนี้ต่อไป
+Retention and recorded locations	เก็บและบันทึกตำแหน่ง
+Retry undo	ลองทำซ้ำ
+Return to the folder list (Esc)	กลับไปยังรายการโฟลเดอร์ (Esc)
+Reuse scanned locations and read only missing ones. New or resized files can be missed. Matching content is checked now.	ใช้ตำแหน่งที่ตรวจหามาใหม่ และอ่านแค่ที่หายไปเท่านั้น แฟ้มใหม่หรือแฟ้มที่เปลี่ยนขนาดได้ถูกลืมไป ตอนนี้จะตรวจดูเนื้อหาที่ตรงกัน
+Review and apply the names shown in the preview (Enter or Ctrl+Enter).	ตรวจสอบและใช้ชื่อที่แสดงในตัวอย่าง (กด Enter หรือ Ctrl+Enter)
+Review deletion options…	ตรวจสอบตัวเลือกการลบ…
+Review destinations before moving. Protected files stay in place. Undo is available in Settings.	ตรวจสอบจุดหมายก่อนที่จะย้าย แฟ้มที่ถูกปกป้องจะยังคงอยู่ในตำแหน่งเดิม ตัวเลือกยกเลิกจะปรากฏในส่วน ตั้งค่า
+Review files inside the listed folders and their subfolders. The folders themselves stay in place.	ตรวจสอบแฟ้มภายในโฟลเดอร์และโฟลดย่อยของมัน ตัวโฟลเลอร์เองจะยังคงอยู่ในที่เดิม
+Review marked copies before recycling or permanently deleting them. At least one copy in each set stays.	ตรวจสอบสำเนาที่ทำการกำหนดไว้ก่อนที่จะนำไปทิ้งหรือลบไปโดยสิ้นเชิง อย่างน้อยจะต้องมีสำเนาหนึ่งในแต่ละชุดที่ยังคงอยู่
+Review move	ตรวจสอบการย้าย
+Review move…	ตรวจสอบการย้าย…
+Review selection…	ตรวจสอบสิ่งที่เลือกไว้…
+Review stopped. No items added.	หยุดการตรวจสอบ ยังไม่มีการเพิ่มรายการ
+Review temporary files and caches for this Windows installation.	ตรวจสอบแฟ้มชั่วคราวและแคชสำหรับการติดตั้งวินโดวส์นี้
+Review the build folders again	ตรวจสอบโฟลเดอร์การสร้างอีกครั้ง
+Review the paths before confirming (Enter).	ตรวจสอบพาธก่อนที่จะยืนยัน (กด Enter)
+Review the results	ตรวจสอบผลลัพธ์
+Review the selected files before recycling them (Del) or deleting them permanently (Shift+Del).	ตรวจสอบแฟ้มที่เลือกไว้ก่อนที่จะนำไปทิ้ง (ลบ) หรือลบมันไปโดยสิ้นเชิง (Shift+Delete)
+Review the selection again	ตรวจสอบสิ่งที่เลือกไว้อีกครั้ง
+Review the selection before moving it to the Recycle Bin (Del) or deleting it permanently (Shift+Del).	ตรวจสอบสิ่งที่เลือกไว้ก่อนที่จะย้ายมันไปยังถังขยะ (ลบ) หรือลบมันอย่างถาวร (Shift+Delete)
+Review what will be removed.	ตรวจสอบสิ่งที่จะถูกลบออก
+Review, recycle or overwrite files in bulk	ตรวจสอบ, รีไซเคิล หรือเขียนทับแฟ้มเป็นกลุ่ม
+Reviewing current folder contents	กำลังตรวจดูเนื้อหาของโฟลเดอร์ปัจจุบัน
+Right	ขวา
+Right-click a file or folder and choose “Add to ignore list”. Ignoring a path never deletes it.	คลิกขวาที่แฟ้มหรือโฟลเดอร์ แล้วเลือก "เพิ่มเข้าไปในรายการไม่สนใจ" การไม่สนใจพาธจะไม่ลบมันออกไป
+Rules that need details inside files automatically sample up to eight files and the selected file. Select a file to see its example.	Rules that need details inside files automatically sample up to eight files and the selected file. Select a file to see its example.
+Run SpaceTide as administrator to include items marked ADMIN in the cleanup estimate.	ประมวลผล SpaceTide ในฐานะผู้ดูแลระบบ เพื่อรวมรายการที่ถูกกำหนดเป็น ADMIN ไว้ในการคำนวณการทำความสะอาด
+Run independent tasks together or one at a time. File changes always run one at a time.	ประมวลผลทาสก์ที่แตกต่างกันร่วมกัน หรือประมวลงานละครั้ง การเปลี่ยนแปลงแฟ้มจะถูกประมวลความเป็นไปได้ทุกครั้ง
+Run on the selected days at this PC's local time.	ประมวลผลในวันที่เลือกไว้ตามเวลาท้องถิ่นของคอมพิวเตอร์นี้
+Running as administrator	ทำงานในฐานะผู้ดูแลระบบ
+Running with standard permissions	กำลังทำงานด้วยสิทธิ์มาตรฐาน
+SUGGESTED CLEANUP ESTIMATE	คำแนะนำในการทำความสะอาด
+Same as the other folders	เหมือนกับโฟลเดอร์อื่นๆ
+Sample	ตัวอย่าง
+Sampling	ตัวอย่าง
+Save	บันทึก
+Save PNG…	บันทึกเป็น PNG…
+Save a chart image or export the current view or full scan to CSV	บันทึกภาพแผนที่หรือส่งออกมุมมองปัจจุบันหรือการสแกนเต็มไปยัง CSV
+Save a snapshot of folder sizes after each scan so you can compare them on the Changes page.	บันทึกรูปภาพขนาดของโฟลเดอร์ หลังจากการสแกนทุกครั้ง เพื่อให้คุณสามารถเปรียบเทียบมันได้บนหน้า การเปลี่ยนแปลง
+Save and reopen scans	บันทึกและเปิดการสแกนใหม่
+Save every file and folder in all scanned locations, regardless of the view or filters.	บันทึกทุกแฟ้มและโฟลเดอร์ในตำแหน่งที่ตรวจสอบทั้งหมด ไม่ว่าจะเป็นมุมมองหรือตัวกรอง
+Save high-resolution PNG (2×)…	บันทึกภาพ PNG ความละเอียดสูง (2x)…
+Save preset	บันทึกการตั้งค่าล่วงหน้า
+Save preset…	บันทึกค่าที่ตั้งไว้ล่วงหน้า…
+Save recovered files to a drive outside this selection.	บันทึกแฟ้มที่เรียกคืนไปยังไดรฟ์ที่อยู่นอกเหนือจากที่เลือกไว้นี้
+Save the selected rule or the full sequence for later.	บันทึกกฎที่เลือกไว้หรือลำดับทั้งหมดไว้ใช้ในภายหลัง
+Saved locations	ที่อยู่ที่บันทึกไว้
+Saved scan deleted	บันทึกการสแกนถูกลบออก
+Saved scan results	บันทึกผลการสแกน
+Saved scans deleted	บันทึกการสแกนแล้วถูกลบออก
+Saved scans, undo history and other data on this PC.	บันทึกการสแกน ยกเลิกประวัติการสแกนที่ทำไว้ และข้อมูลอื่นๆบนคอมพิวเตอร์นี้
+Saving chart image	กำลังบันทึกภาพแผนที่
+Scan	สแกน
+Scan This PC	สแกนพีซีนี้
+Scan a drive or folder to explore its files by size.	สแกนไดรฟ์หรือโฟลเดอร์เพื่อค้นหาแฟ้มของมันตามขนาด
+Scan a drive or folder, then scan it again to compare folder sizes.	สแกนไดรฟ์หรือโฟลเดอร์ แล้วสแกนอีกครั้งเพื่อเปรียบเทียบขนาดของโฟล์ด
+Scan a drive to see which kinds of files take the most space.	สแกนไดรฟ์เพื่อดูว่าแฟ้มประเภทไหนใช้พื้นที่มากที่สุด
+Scan again	สแกนอีกครั้ง
+Scan all drives together	สแกนไดรฟ์ทั้งหมดพร้อมกัน
+Scan and open	สแกนและเปิด
+Scan changed	สแกนเปลี่ยนแปลง
+Scan history	ประวัติการสแกน
+Scan history deleted	ประวัติการสแกนถูกลบ
+Scan history is turned off in Settings.	ประวัติการสแกนถูกปิดการใช้งานในตัวตั้งค่า
+Scan in progress	กำลังสแกน
+Scan in progress. Files, sizes, and charts are still updating.	กำลังสแกนอยู่ แฟ้ม ขนาด และแผนภูมิยังคงปรับปรุงอยู่
+Scan locations	ตรวจสอบตำแหน่ง
+Scan locations…	ตรวจสอบตำแหน่ง…
+Scan method	วิธีการสแกน
+Scan method and performance	วิธีการสแกนและประสิทธิภาพ
+Scan priority	ความสำคัญในการสแกน
+Scan progress	ความคืบหน้าการสแกน
+Scan refresh	ปรับปรุงการสแกน
+Scan schedule	วางแผนการสแกน
+Scan speed, refresh and access to files.	ความเร็วในการสแกน ปรับปรุงและเข้าถึงแฟ้ม
+Scan stopped	หยุดการสแกน
+Scan the selected locations to measure installed apps on disk.	ตรวจสอบตำแหน่งที่เลือกไว้เพื่อวัดโปรแกรมที่ติดตั้งไว้บนดิสก์
+Scan time	เวลาสแกน
+Scan times	เวลาสแกน
+Scanning	กำลังสแกน
+Scanning folders	กำลังสแกนโฟลเดอร์
+Scanning location	กำลังสแกนตำแหน่ง
+Scans and storage	สแกนและเก็บข้อมูล
+Scans older than the new limit are deleted now. This cannot be undone.	การสแกนที่เก่ากว่าจำนวนจำกัดใหม่จะถูกลบออกในขณะนี้ ซึ่งจะไม่สามารถทำซ้ำได้
+Scans read folder by folder, which takes longer. Turn Fast scan on to read supported drives directly.	ตรวจสอบการอ่านโฟลเดอร์แต่ละโฟลด์ ซึ่งใช้เวลานานกว่า เปิดใช้ การตรวจสอบอย่างรวดเร็ว เพื่ออ่านไดรฟ์ที่รองรับโดยตรง
+Scans show up here from the next one on.	ภาพสแกนจะปรากฏขึ้นที่นี่ ตั้งแต่ครั้งต่อไป
+Scatter	กระจาย
+Scheduled scans	การสแกนตามแผน
+Scope	พื้นที่ทำงาน
+Search	ค้นหา
+Search a scan, browse or paste paths.	ค้นหาการสแกน, เรียกดู หรือปักหมุดพาธ
+Search apps by name or publisher	ค้นหาโปรแกรมโดยใช้ชื่อหรือผู้ผลิต
+Search by name	ค้นหาตามชื่อ
+Search by name or publisher…	ค้นหาตามชื่อหรือผู้ผลิต…
+Search by name, size, or date	ค้นหาตามชื่อ, ขนาด, หรือวันที่
+Search every folder below the open one.	ค้นหาทุกโฟลเดอร์ที่อยู่ใต้โฟลด์ที่เปิดอยู่
+Search for	ค้นหา
+Search for files and folders	ค้นหาแฟ้มและโฟลเดอร์
+Search free space	ค้นหาพื้นที่ว่าง
+Search interrupted	การค้นหาถูกยกเลิก
+Search paused	การค้นหาหยุดชะงัก
+Search progress and locations of files found	ความคืบหน้าการค้นหาและตำแหน่งของแฟ้มที่พบ
+Search scanned files and folders by name (Ctrl+F)	ค้นหาแฟ้มและโฟลเดอร์ที่ตรวจสอบแล้วโดยใช้ชื่อ (Ctrl+F)
+Search settings	ตั้งค่าการค้นหา
+Search settings (Ctrl+F)	ตั้งค่าการค้นหา (Ctrl+F)
+Search stopped	การค้นหาหยุดชะงัก
+Search stopped.	การค้นหาหยุด
+Search suggests these terms when its search box is empty.	การค้นหาจะแนะนำคำนี้เมื่อกล่องค้นหาว่าง
+Search the Explore scan	ค้นหาการสแกนการสำรวจ
+Search this location	ค้นหาตำแหน่งนี้
+Search...	ค้นหา...
+Searching drives	กำลังค้นหาไดรฟ์
+Searching file names	กำลังค้นหาชื่อแฟ้ม
+Searching for deleted files	กำลังค้นหาแฟ้มที่ถูกลบ
+Searching for duplicates	กำลังค้นหารายการที่ซ้ำกัน
+See all extensions and sizes in this folder	แสดงส่วนขยายและขนาดทั้งหมดในโฟลเดอร์นี้
+See what changed	ดูสิว่าอะไรเปลี่ยนไป
+See what uses space on your drives.	ดูว่าอะไรใช้พื้นที่บนไดรฟ์ของคุณ
+See which folders contain recently changed files, even on your first scan.	ดูว่าโฟลเดอร์ใดมีแฟ้มที่ถูกเปลี่ยนแปลงเมื่อไม่นานมานี้ แม้ว่าจะเป็นการสแกนครั้งแรกก็ตาม
+See which folders use the most space.	ดูว่าโฟลเดอร์ใดใช้พื้นที่มากที่สุด
+Select Find duplicates to compare files in these locations.	เลือก ค้นหาแฟ้มที่ซ้ำกัน เพื่อเปรียบเทียบแฟ้มในตำแหน่งเหล่านี้
+Select a swatch to edit its color.	เลือกชุดสีที่จะแก้ไข
+Select a whole drive and use Look for deleted files first. Files found in free space have no original folder.	เลือกไดรฟ์ทั้งหมด และใช้ การค้นหาแฟ้มที่ถูกลบก่อน แฟ้มที่พบในพื้นที่ว่างนั้น ไม่มีโฟลเดอร์ต้นฉบับ
+Select date	เลือกวันที่
+Select folders	เลือกโฟลเดอร์
+Select items to clean together, or use the button beside an item.	เลือกรายการที่จะทำความสะอาดพร้อมกัน หรือใช้ปุ่มข้างรายการ
+Select none	เลือกไม่เลือก
+Select one or more drives or folders above.	เลือกไดรฟ์หรือโฟลเดอร์หนึ่งหรือมากกว่าด้านบนนี้
+Select parent	เลือกแม่แบบ
+Select suggested	เลือกที่แนะนำ
+Select text to replace it or place the cursor where you want a variable. The extension stays.	เลือกข้อความที่จะแทนที่ หรือวางเคอร์เซอร์ที่ที่คุณต้องการให้ตัวแปรอยู่ ส่วนขยายจะยังคงอยู่
+Select this item in File Explorer	เลือกรายการนี้ในโปรแกรมสำรวจแฟ้ม
+Select this rule to edit it or turn it off.	เลือกกฎนี้เพื่อแก้ไขหรือปิดการใช้งาน
+Select to preview	เลือกเพื่อดูตัวอย่าง
+Select untouched 3+ months	เลือกที่ยังไม่ได้แตะ 3+ เดือน
+Select up to 65,535 items at a time.	เลือกรายการได้สูงสุด 65,535 รายการต่อครั้ง
+Selected drives	ไดรฟ์ที่เลือกไว้
+Selected folders	โฟลเดอร์ที่เลือกไว้
+Selected items	รายการที่เลือก
+Selecting this row includes the entire Temp location. Use Choose folders to select specific folders.	การเลือกบรรทัดนี้ จะรวมไปถึงตำแหน่งชั่วคราวทั้งหมด ใช้ตัวเลือก เลือกโฟลเดอร์ เพื่อเลือกโฟลบันทึกเฉพาะ
+Sentence case	กรณีประโยค
+Separate paths with semicolons or new lines (Shift+Enter). Put quotes around paths containing a semicolon.	แยกเส้นทางด้วยเครื่องหมายสี่เหลี่ยมหรือบรรทัดใหม่ (Shift+Enter) ใช้คำอ้างอิงรอบเส้นทางที่มีเครื่องหมายสองเส้า
+Separator	ตัวแยก
+Set aside for it (Commit size)	ตั้งไว้สำหรับมัน (ขนาดของการยืนยัน)
+Set how high each tile rises in the middle. Lower is flatter.	ตั้งค่าความสูงของแต่ละแผ่นให้สูงขึ้นในส่วนกลาง ถ้าต่ำกว่าจะเรียบกว่า
+Set how high tiles inside a folder rise compared with the folder. Lower makes the folders stand out.	ตั้งค่าความสูงของแผ่นภายในโฟลเดอร์เมื่อเทียบกับโฟล์ดอื่น ๆ หากลดลงจะทำให้โฟลด์ดูโดดเด่น
+Set how many levels of subfolders appear on the map.	ตั้งค่าจำนวนระดับของโฟลเดอร์ย่อยที่แสดงบนแผนที่
+Set the number of digits, separator and numbering per folder	ตั้งค่าจำนวนตัวเลข, เครื่องหมายแยกและหมายเลขสำหรับแต่ละโฟลเดอร์
+Setting up change tracking	ตั้งค่าการติดตามการเปลี่ยนแปลง
+Settings	การตั้งค่า
+Settings restored to their defaults	ปรับแต่งกลับไปยังค่าปริยายName
+Share of the eligible space in this folder	ส่วนแบ่งของพื้นที่ว่างในโฟลเดอร์นี้
+Shared color presets	ตั้งค่าสีที่ใช้ร่วมกัน
+Show	แสดง
+Show Overview, Explore, Search and Rename. Select More tools for the full sidebar and chart controls.	แสดงรายละเอียด, สำรวจ, ค้นหา และเปลี่ยนชื่อ เลือก เครื่องมือเพิ่มเติม สำหรับแถบด้านข้างและตัวควบคุมกราฟ
+Show activity details	แสดงรายละเอียดกิจกรรม
+Show all	แสดงทั้งหมด
+Show all locations on this PC	แสดงตำแหน่งทั้งหมดบนคอมพิวเตอร์นี้
+Show all tools and Explore chart controls	แสดงเครื่องมือและตัวควบคุมการสำรวจแผนที่ทั้งหมด
+Show as many levels as fit.	แสดงระดับให้มากที่สุดเท่าที่จะทำได้
+Show chart	แสดงกราฟ
+Show chart labels (N)	แสดงป้ายกำกับแผนที่ (N)
+Show complete files, including copies found in restore points	แสดงแฟ้มทั้งหมด รวมถึงสำเนาที่พบในจุดปรับปรุง
+Show current memory use in the title bar. Point to it for a five-minute graph.	Show current memory use in the title bar. Point to it for a five-minute graph.
+Show drive details	แสดงรายละเอียดของไดรฟ์
+Show drives	แสดงไดรฟ์
+Show empty folders	แสดงโฟลเดอร์ว่าง
+Show everything in Explore for now and keep the filters for later.	แสดงทุกอย่างในส่วนสำรวจในขณะนี้ และเก็บตัวกรองไว้ในภายหลัง
+Show file, folder and size filters.	แสดงตัวกรองแฟ้ม, โฟลเดอร์ และขนาด
+Show files that can be partly recovered. Recoverable parts are saved in a separate folder.	แสดงแฟ้มที่สามารถฟื้นฟูบางส่วนได้ โดยจะบันทึกส่วนที่สามารถฟังก์ชันนี้จะบันทักไว้ในโฟลเดอร์แยกต่างหาก
+Show files that match any checked kind	แสดงแฟ้มที่ตรงกับประเภทที่เลือกไว้
+Show filters	แสดงตัวกรอง
+Show free and unaccounted space in the on-disk view of a whole drive.	แสดงพื้นที่ว่างและพื้นที่ที่ยังไม่ได้คำนวณในมุมมองบนดิสก์ของไดรฟ์ทั้งหมด
+Show free space	แสดงพื้นที่ว่าง
+Show free space when viewing a whole drive by size on disk.	แสดงพื้นที่ว่างเมื่อแสดงไดรฟ์ทั้งหมดตามขนาดบนดิสก์
+Show hard links	แสดงการเชื่อมโยงที่แข็งแรง
+Show in Explore	แสดงในแผนที่
+Show in File Explorer	แสดงในโปรแกรมสำรวจแฟ้ม
+Show in chart	แสดงในกราฟ
+Show installed programs. Games and Microsoft Store apps have separate filters.	แสดงโปรแกรมที่ติดตั้งไว้ เกมและแอพพลิเคชันจาก Microsoft Store มีตัวกรองแยกต่างหาก
+Show labels	แสดงแท็ก
+Show legend	แสดงคำอธิบาย
+Show more legend entries	แสดงรายการคำอธิบายเพิ่มเติม
+Show names in NTFS permission reports. Turn this off to use security IDs without contacting a domain controller.	แสดงชื่อในรายงานสิทธิ์ NTFS ปิดการใช้งานตัวเลือกนี้ เพื่อใช้หมายเลขบันทึกความปลอดภัย โดยไม่ต้องติดต่อกับตัวควบคุมโดเมน
+Show only files with these names. Leave empty to show all files.	แสดงเฉพาะแฟ้มที่มีชื่อนี้เท่านั้น หากต้องการแสดงแฟ้มทั้งหมด ให้ทิ้งไว้ว่าง
+Show only the main tools: Overview, Explore, Search and Rename	แสดงเฉพาะเครื่องมือหลักเท่านั้น: รายละเอียด, สำรวจ, ค้นหา และเปลี่ยนชื่อ
+Show or hide permission filters	แสดงหรือซ่อนตัวกรองสิทธิ์
+Show or hide progress for each location	แสดงหรือซ่อนความคืบหน้าของแต่ละตำแหน่ง
+Show progress during startup refresh. Turn this off to browse saved results while they update.	แสดงความคืบหน้าระหว่างการเริ่มการปรับปรุง ปิดการใช้งานตัวเลือกนี้ เพื่อค้นหาผลลัพธ์ที่บันทึกไว้ ขณะที่มันกำลังปรับปรุงอยู่
+Show progress or stop the refresh	แสดงความคืบหน้าหรือหยุดการปรับปรุงใหม่
+Show reminder at startup	แสดงข้อความเตือนเมื่อเริ่มทำงาน
+Show rule details	แสดงรายละเอียดกฎ
+Show sidebar (Ctrl+B)	แสดงแถบด้านข้าง (Ctrl+B)
+Show sizes	แสดงขนาด
+Show sizes below names (N)	แสดงขนาดใต้ชื่อ (N)
+Show space in use outside the files in a completed, unfiltered drive scan. Choose Size on disk.	แสดงพื้นที่ที่ใช้อยู่นอกเหนือจากแฟ้มในการสแกนไดรฟ์ที่เสร็จสมบูรณ์และยังไม่ได้กรอง เลือก ขนาดบนดิสก์
+Show startup scan progress	แสดงความคืบหน้าการสแกนเมื่อเริ่ม
+Show the age or local date and time in Explore, Search, Largest files and Rename.	แสดงอายุหรือวันที่และเวลาในท้องถิ่นในส่วน สำรวจ, ค้นหา, แฟ้มขนาดใหญ่ที่สุด และ เปลี่ยนชื่อ
+Show the calendar day of the current scan	แสดงวันในปฏิทินของการสแกนปัจจุบัน
+Show the chart full screen (F11). Press Esc to return.	แสดงแผนภูมิเต็มจอภาพ (F11) กดปุ่ม Esc เพื่อกลับไป
+Show the color key under the chart.	แสดงกุญแจสีใต้แผนที่
+Show the commands Windows and installed apps provide for this selection.	แสดงคำสั่งที่วินโดวส์และโปรแกรมที่ติดตั้งไว้ให้สำหรับตัวเลือกนี้
+Show the drive's free space in the chart	แสดงพื้นที่ว่างของไดรฟ์ในกราฟ
+Show the time spent scanning each drive	แสดงเวลาที่ใช้ในการสแกนแต่ละไดรฟ์
+Show the usual columns at their usual widths	แสดงคอลัมน์ปกติในความกว้างปกติของมัน
+Show this item in Explore. You can also double-click it.	แสดงรายการนี้ในส่วนสำรวจ คุณสามารถคลิกสองครั้งบนมันได้ด้วย
+Show this message when SpaceTide starts without Fast scan.	แสดงข้อความนี้เมื่อ SpaceTide เริ่มโดยไม่มีการสแกนเร็ว
+Show unaccounted space	แสดงพื้นที่ที่ไม่นับ
+Show used space outside the scanned files, such as restore points. Applies to whole drives by size on disk.	แสดงพื้นที่ที่ใช้อยู่นอกเหนือจากแฟ้มที่ตรวจสอบ เช่น จุดปรับปรุง ใช้กับไดรฟ์ทั้งหมดตามขนาดบนดิสก์
+Show used space the scan could not match to files.	แสดงพื้นที่ที่ใช้แล้วที่ไม่สามารถจับคู่กับแฟ้มที่ตรวจหาได้
+Shown where this location has installed apps.	แสดงที่ที่ตำแหน่งนี้ได้ติดตั้งโปรแกรมไว้
+Shrank	ชาร์ค
+Sidebar icon colors	สีไอคอนแถบด้านข้าง
+Sidebar width	ความกว้างแถบด้านข้าง
+Simple view	มุมมองธรรมดา
+Size	ขนาด
+Size Proportion	อัตราส่วนขนาด
+Size and layout	ขนาดและจัดวาง
+Size in the starting and ending scans	ขนาดในช่วงเริ่มและจบการสแกน
+Size in the starting scan and the current scan	ขนาดของการสแกนเริ่มต้นและสแกนปัจจุบัน
+Size labels in name cloud	ขนาดของฉลากในเมฆชื่อ
+Size on disk	ขนาดบนดิสก์
+Size reported by the installer. Scan the drive to measure it.	ขนาดที่รายงานโดยโปรแกรมติดตั้ง สแกนไดรฟ์เพื่อวัดมัน
+Size unit	ขนาดหน่วย
+Sizes	ขนาด
+Sizes and lists	ขนาดและรายการ
+Sizes so far	ขนาดทั้งหมด
+Skip Windows, Program Files, ProgramData and app data folders. Apps may need those copies.	ข้ามโฟลเดอร์ของวินโดวส์, แฟ้มโปรแกรม, ProgramData และข้อมูลของโปรแกรม บางโปรแกรมอาจจะต้องการสำเนาของข้อมูลเหล่านี้
+Skip automatic refresh the next time SpaceTide opens. The current refresh continues.	ข้ามการอัพเดทอัตโนมัติในครั้งถัดไปเมื่อเปิดใช้ SpaceTide การอัพเดตปัจจุบันจะยังคงทำต่อไป
+Skip empty folders in the list.	ข้ามโฟลเดอร์ว่างในรายการ
+Skip file	ข้ามแฟ้ม
+Skip files smaller than this size.	ข้ามแฟ้มที่มีขนาดเล็กกว่านี้
+Skip it	ข้ามไป
+Skip system folders	ข้ามโฟลเดอร์ระบบ
+Skip the Recycle Bin. Recovery software may still find the file contents.	ข้ามถังขยะ ซอฟต์แวร์เรียกคืนอาจยังคงหาเนื้อหาของแฟ้มได้
+Skip the Recycle Bin. This cannot be undone.	ข้ามถังขยะ ไม่สามารถทำซ้ำได้
+Slower compression for files you rarely open.	การบีบอัดข้อมูลช้าลงสำหรับแฟ้มที่คุณไม่ค่อยเปิดใช้
+Smaller than	น้อยกว่า
+Smallest file	แฟ้มที่เล็กที่สุด
+Soft	เนื้อบาง
+Some copies were skipped	บางสำเนาถูกข้าม
+Some files were not restored	บางแฟ้มไม่สามารถฟื้นฟูได้
+Some items could not be removed (they may be in use).	ไม่สามารถลบรายการบางรายการได้ (อาจจะยังอยู่ในขั้นตอนการใช้งานอยู่)
+Some items could not be restored	ไม่สามารถเรียกคืนรายการบางรายการได้
+Some items were not added	บางรายการยังไม่ได้เพิ่ม
+Some items were not moved	บางรายการยังไม่ได้ย้าย
+Some older undo records could not be removed yet	ยังไม่สามารถลบบันทึกการทำซ้ำเก่าบางรายการได้
+Some saved scans could not be deleted	ไม่สามารถลบภาพสแกนบางภาพที่บันทึกไว้ได้
+Sort	เรียงลำดับ
+Sort files into subfolders…	จัดเรียงแฟ้มเป็นโฟลเดอร์ย่อย…
+Sort in current folders	เรียงลำดับโฟลเดอร์ปัจจุบัน
+Sort into	เรียงลำดับ
+Sort the files in here...	จัดแฟ้มไว้ที่นี่...
+Source	ต้นฉบับ
+Source code	โค้ดต้นฉบับ
+Space available on this drive at scan time.	พื้นที่ว่างบนไดรฟ์นี้เมื่อเวลาสแกน
+Space by kind of file	พื้นที่ว่างตามประเภทแฟ้ม
+Space by the size of the files it is in	พื้นที่ว่างตามขนาดของแฟ้มที่มันอยู่ใน
+Space by when its files were last changed	ช่องว่างระหว่างวันที่แฟ้มถูกเปลี่ยนแปลงครั้งสุดท้าย
+Space the files actually occupy on disk	พื้นที่ที่แฟ้มใช้อยู่บนดิสก์
+Space used by each file type.	พื้นที่ที่ใช้โดยแต่ละประเภทแฟ้ม
+Space used by files in each size range.	พื้นที่ที่ใช้โดยแฟ้มในแต่ละช่วงขนาด
+Space used by month or year of last change.	พื้นที่ที่ใช้โดยเดือนหรือปีของการเปลี่ยนแปลงครั้งสุดท้าย
+Space used by the app's folder in this scan.	พื้นที่ที่ใช้โดยโฟลเดอร์ของโปรแกรมในการสแกนนี้
+SpaceTide can scan folders your Windows account can open. Fast scan needs administrator access.	SpaceTide สามารถสแกนโฟลเดอร์ที่บัญชีผู้ใช้วินโดว์สของคุณสามารถเปิดได้ การสแกนเร็วต้องใช้สิทธิ์ของผู้ดูแลระบบ
+SpaceTide checks each file to see what remains.	SpaceTide checks each file to see what remains.
+SpaceTide could not read the rename and move history.	SpaceTide ไม่สามารถอ่านประวัติการเปลี่ยนชื่อและย้ายที่อยู่ได้
+SpaceTide could not scan this location.	SpaceTide could not scan this location.
+SpaceTide could not tell whether this drive erases deleted data. It checks each file it finds.	SpaceTide ไม่สามารถบอกได้ว่าไดรฟ์นี้จะลบข้อมูลที่ถูกลบออกได้หรือไม่ มันจะตรวจสอบทุกแฟ้มที่มันพบ
+SpaceTide has permission to read drive indexes directly for Fast scan on supported drives.	SpaceTide ได้รับอนุญาตให้อ่านดัชนีไดรฟ์โดยตรงเพื่อการสแกนเร็วบนไดรฟส์ที่รองรับ
+SpaceTide is checking this location’s saved scan for changes.	SpaceTide is checking this location’s saved scan for changes.
+SpaceTide is reading this location. The results update as it scans.	SpaceTide is reading this location. The results update as it scans.
+SpaceTide is running without administrator rights	SpaceTide กำลังทำงานโดยไม่มีสิทธิ์ของผู้ดูแลระบบ
+SpaceTide reads each file and frees whole 64 KB blocks containing only zeros. The file keeps its full length. This helps with partially filled disk images and other files with large empty regions.	SpaceTide จะอ่านแฟ้มแต่ละแฟ้มและปลดปล่อยบล็อกขนาด 64 กิโลไบต์ที่มีเพียงศูนย์เท่านั้น แฟ้มจะเก็บความยาวเต็มของมันไว้ นี่จะช่วยกับอิมเมจดิสก์ที่เต็มไปเพียงบางส่วน และแฟ้มอื่น ๆ ที่มีพื้นที่ว่างขนาดใหญ่
+SpaceTide reads this Linux distribution from its folder on the Windows drive.	SpaceTide reads this Linux distribution from its folder on the Windows drive.
+SpaceTide skips these paths in results and file tools. Ignoring a folder also hides its contents.	SpaceTide จะข้ามพาธเหล่านี้ในผลลัพธ์และเครื่องมือแฟ้ม การละเลยโฟลเดอร์จะซ่อนเนื้อหาของมันด้วย
+SpaceTide starts the Linux distribution if needed and reads its file list.	SpaceTide จะเริ่มการกระจายลิงก์สัน หากจำเป็น และอ่านรายการแฟ้มของมัน
+Sparsify	แยกส่วน
+Sparsify files	แยกแฟ้มออกเป็นส่วนๆ
+Sparsify…	แยกส่วน…
+Speed test results	ผลการทดสอบความเร็ว
+Speed test stopped.	การทดสอบความเร็วหยุด
+Speed tests cleared	การทดสอบความเร็วเสร็จสิ้นแล้ว
+Speed up duplicate searches as administrator. SpaceTide still compares files byte for byte before removal.	เพิ่มความเร็วในการค้นหาแฟ้มที่ซ้ำกันในฐานะผู้ดูแลระบบ SpaceTide ยังคงเปรียบเทียบแฟ้มไบต์ต่อไบต์ก่อนที่จะลบมันออกไป
+Spinner	เครื่องหมุน
+Split equally	แบ่งเท่ากัน
+Squares	รูปสี่เหลี่ยม
+Standard	มาตรฐาน
+Standard NTFS compression. Stays on as you edit.	การบีบอัด NTFS แบบมาตรฐาน ยังคงเปิดอยู่ ขณะที่คุณกำลังแก้ไข
+Standard scan	สแกนมาตรฐาน
+Start	เริ่ม
+Start (Enter).	เริ่ม (กด Enter)
+Start a helper at Windows sign-in to remember changed folders. This helps standard scans refresh after a long break.	เริ่มตัวช่วยเมื่อล็อกอินวินโดว์ส เพื่อจดจำโฟลเดอร์ที่เปลี่ยนแปลง ช่วยให้การสแกนมาตรฐานสามารถปรับปรุงใหม่ได้หลังจากหยุดชั่วคราว
+Start a new move?	เริ่มการเคลื่อนไหวใหม่?
+Start as administrator	เริ่มเป็นผู้ดูแลระบบ
+Start at	เริ่มที่
+Start in the tray at sign-in	เริ่มในถาดเครื่องเมื่อล็อกอิน
+Start independent tasks as soon as they are ready.	เริ่มการทำงานอิสระทันทีที่พวกเขาพร้อม
+Start now	เริ่มตอนนี้
+Start scan	เริ่มการสแกน
+Start uninstaller	เริ่มการลบการติดตั้ง
+Start with Presets for a common task, or choose + Add a rule. A rule makes one change to every matching name. Select a file to follow it through the rules from top to bottom.	เริ่มด้วยการตั้งค่าล่วงหน้าสำหรับงานทั่วไป หรือเลือก + เพิ่มกฎ การกำหนดกฎจะทำการเปลี่ยนแปลงชื่อที่ตรงกับชื่อแฟ้มทุกครั้ง เลือกแฟ้มที่จะทำตามกฎจากด้านบนไปยังด้านล่าง
+Starting...	กำลังเริ่ม...
+Startup and File Explorer	เริ่มการทำงานและตัวสำรวจแฟ้ม
+Startup refresh is off. Press F5 in scan results to refresh.	ปิดการปรับปรุงข้อมูลเมื่อเริ่มทำงาน กดปุ่ม F5 ในผลการสแกนเพื่อปรับปรุง
+Startup, background tasks and Windows integration.	การเริ่มต้น, ภารกิจในเบื้องหลัง และการรวมเข้ากับวินโดวส์
+State	สถานะ
+Static	ค่าถาวร
+Status	สถานะ
+Step progress	ความคืบหน้าขั้นตอน
+Still	ยัง
+Stop	หยุด
+Stop after the current item.	หยุดหลังจากรายการปัจจุบัน
+Stop and refresh	หยุดและปรับปรุง
+Stop and rescan	หยุดและสแกนใหม่
+Stop preview	หยุดการแสดงตัวอย่าง
+Stop review	หยุดการตรวจสอบ
+Stop scan	หยุดการสแกน
+Stop searching all selected drives and pause file checks. Results from finished drives stay available.	หยุดการค้นหาในไดรฟ์ที่เลือกไว้ทั้งหมด และหยุดการตรวจสอบแฟ้มชั่วคราว ผลลัพธ์จากไดรฟส์ที่เลือกไว้จะยังคงมีอยู่
+Stop the scan	หยุดการสแกน
+Stopped	หยุด
+Stopping scan…	หยุดการสแกน…
+Stopping search	หยุดการค้นหา
+Stopping search…	หยุดการค้นหา…
+Stopping the location read…	กำลังหยุดการอ่านตำแหน่ง…
+Stopping…	กำลังหยุด…
+Store	เก็บไว้
+Stored on this PC	ที่เก็บไว้บนคอมพิวเตอร์นี้
+Strong	แข็งแรง
+Sunburst	แสงสว่าง
+Swap tree and chart	สลับต้นไม้และแผนที่
+Sweep	ขจัด
+Switch to Fast scan	สลับไปใช้การสแกนเร็ว
+Switching scan location	กำลังสลับตำแหน่งการสแกน
+System tray and alerts	ถาดระบบและการแจ้งเตือน
+TRIM is on. This SSD can erase permanently deleted files before recovery software can read them.	เปิดใช้ TRIM SSD นี้สามารถลบแฟ้มที่ถูกลบไปก่อนที่ซอฟต์แวร์ฟื้นฟูจะสามารถอ่านมันได้
+Take every item off the list, including those a filter hides. Nothing on the disk changes.	ลบรายการทั้งหมดออกจากรายการ รวมถึงรายการที่ถูกซ่อนโดยตัวกรอง ไม่มีอะไรบนดิสก์จะถูกเปลี่ยนแปลง
+Task animation	การเคลื่อนไหวของงาน
+Task animation…	การเคลื่อนไหวของงาน…
+Task scheduling	การวางแผนงาน
+Temperature	ความร้อน
+Test again	ทดสอบอีกครั้ง
+Test speed	ความเร็วในการทดสอบ
+Testing drive speed	กำลังทดสอบความเร็วของไดรฟ์
+That pattern cannot be used	รูปแบบนั้นไม่สามารถใช้ได้
+That scan is no longer in history	การสแกนนั้นไม่ได้อยู่ในประวัติศาสตร์อีกต่อไป
+The 1995 DoD 5220.22-M pattern writes zeros, then ones, then a repeated random byte. The final pass is read back before deletion.	The 1995 DoD 5220.22-M pattern writes zeros, then ones, then a repeated random byte. The final pass is read back before deletion.
+The DoD-style preset always reads back and verifies the final write.	การตั้งค่าแบบ DoD จะอ่านกลับมาและตรวจสอบการเขียนสุดท้ายเสมอ
+The Windows clipboard is unavailable. Try copying again.	คลิปบอร์ดของวินโดว์สไม่สามารถใช้ได้ ลองคัดลอกอีกครั้ง
+The check found damage but could not locate it within the file.	การตรวจสอบพบว่าแฟ้มเสียหาย แต่ไม่สามารถหาที่อยู่ของมันในแฟ้มได้
+The copy gets a number after its name, such as Report (2).docx.	สำเนาจะได้รับหมายเลขหลังจากชื่อของมัน เช่น รายงาน (2). docx
+The copy takes the place of the file that is there only when it was changed more recently.	แฟ้มสำเนาจะแทนที่แฟ้มที่อยู่ตรงนั้นเมื่อมันถูกเปลี่ยนแปลงเมื่อไม่นานมานี้
+The copy takes the place of the file that is there, once it is whole and checked. You confirm how many files that is first.	แฟ้มสำเนาจะถูกแทนที่ด้วยแฟ้มที่อยู่ตรงนั้น หลังจากที่มันถูกตรวจสอบแล้วว่าสมบูรณ์ คุณจะต้องยืนยันก่อนว่ามีแฟ้มกี่แฟ้ม
+The current folder and everything under it that passes the Explore filters.	โฟลเดอร์ปัจจุบันและทุกอย่างที่อยู่ใต้มันที่ผ่านการกรองของการสำรวจ
+The desktop did not open the menu. Try starting SpaceTide without administrator rights.	พื้นที่ทำงานไม่สามารถเปิดเมนูได้ ลองเริ่มใช้ SpaceTide โดยไม่มีสิทธิ์ของผู้ดูแลระบบ
+The drive reports no health issues.	เครื่องบันทึกรายงานว่าไม่มีปัญหาสุขภาพ
+The drive reused this file's record. SpaceTide can still check restore points for a copy.	ไดรฟ์ใช้บันทึกของแฟ้มนี้อีกครั้ง SpaceTide ยังคงตรวจสอบจุดฟื้นฟูเพื่อสำเนา
+The file changed since review. Add it again.	แฟ้มถูกเปลี่ยนแปลงตั้งแต่มีการตรวจสอบ โปรดเพิ่มมันอีกครั้ง
+The file's space is free. A check will show what can be recovered.	พื้นที่ว่างของแฟ้ม จะมีการตรวจสอบเพื่อแสดงให้เห็นว่ามีอะไรบ้างที่สามารถเรียกคืนได้
+The folder the items go into. It is made if it is not there.	โฟลเดอร์ที่รายการจะถูกจัดเก็บไว้ หากไม่มีโฟลเดอร์ในนั้น จะถูกสร้างขึ้น
+The free space is shown with sizes on disk. Choose On disk to see it.	พื้นที่ว่างบนแผ่นจะถูกแสดงด้วยขนาดของแผ่น เลือก ที่แผ่น เพื่อดูพื้นที่ว่าง
+The interval starts after each location's last scan or check.	ช่วงเวลาเริ่มต้นหลังจากที่ทุกตำแหน่งสแกนหรือตรวจสอบครั้งสุดท้าย
+The item changed. Refresh and select it again.	รายการถูกเปลี่ยนแปลง รีเฟรชและเลือกมันอีกครั้ง
+The item is in the Recycle Bin and can be restored to its original location.	รายการอยู่ในถังขยะ และสามารถเรียกคืนไปยังตำแหน่งเดิมได้
+The larger the name, the more space	ยิ่งชื่อยิ่งใหญ่ ยิ่งมีที่ว่าง
+The largest items in order, with each bar showing its contents.	รายการที่ใหญ่ที่สุดตามลำดับ โดยแต่ละแถบแสดงเนื้อหาของมัน
+The location was scanned again. Search again to add those results.	ตำแหน่งถูกสแกนอีกครั้ง ค้นหาอีกครั้งเพื่อเพิ่มผลลัพธ์
+The memory Windows has set aside for it (Task Manager’s Commit size). This version of Windows does not count a program’s own memory in RAM.	หน่วยความจำที่วินโดว์สกำหนดไว้สำหรับมัน (ขนาดการยืนยันของตัวจัดการงาน) รุ่นของวินโดวอ์สก์นี้จะไม่คำนวณหน่วยความทรงจำของโปรแกรมใน RAM
+The open results changed during the scan. Your current results are still open.	ผลลัพธ์ที่เปิดได้เปลี่ยนแปลงไประหว่างการสแกน ผลลัพท์ปัจจุบันของคุณยังคงเปิดอยู่
+The originals stay where they are.	ตัวจริงอยู่ตรงนั้นแหละ
+The pattern takes too long on some names.	รูปแบบใช้เวลานานเกินไปสำหรับชื่อบางอย่าง
+The preset will be saved when recovery releases the drive.	ค่าที่ตั้งไว้จะถูกบันทึกเมื่อการฟื้นฟูปลดปล่อยไดรฟ์
+The results changed. Choose the files again.	ผลลัพธ์เปลี่ยนไป โปรดเลือกแฟ้มอีกครั้ง
+The scan changed. Export the updated results again.	การสแกนมีการเปลี่ยนแปลง ส่งออกผลการปรับปรุงใหม่อีกครั้ง
+The scan changed. Open the matching files again.	การสแกนเปลี่ยนแปลงไป เปิดแฟ้มที่ตรงกันอีกครั้ง
+The scan changed. Select the build folders again.	การสแกนมีการเปลี่ยนแปลง เลือกโฟลเดอร์การสร้างใหม่อีกครั้ง
+The scan changed. Select the files again.	การสแกนมีการเปลี่ยนแปลง เลือกแฟ้มอีกครั้ง
+The scan changed. Select the item again.	การสแกนมีการเปลี่ยนแปลง เลือกรายการอีกครั้ง
+The scan changed. Select the items again.	การสแกนมีการเปลี่ยนแปลง เลือกรายการอีกครั้ง
+The scan changed. Select those items again.	การสแกนเปลี่ยนไป เลือกรายการเหล่านั้นอีกครั้ง
+The search stopped before it finished checking these locations.	การค้นหาหยุดก่อนที่มันจะตรวจสอบสถานที่เหล่านี้
+The selected folder is unavailable.	โฟลเดอร์ที่เลือกไว้ไม่มีอยู่
+The selection changed. Select the files again.	การเลือกมีการเปลี่ยนแปลง เลือกแฟ้มอีกครั้ง
+The test file could overwrite deleted data. Recover any files you need before testing this drive.	แฟ้มทดสอบอาจจะเขียนทับข้อมูลที่ถูกลบ โปรดฟื้นฟูแฟ้มที่คุณต้องการก่อนที่จะทดสอบไดรฟ์นี้
+The treemap is zoomed to this folder	มีการขยายแผนที่ต้นไม้ไปยังโฟลเดอร์นี้
+Theme	ชุดตกแต่ง
+Theme colors	สีชุดตกแต่ง
+These drives and folders over time	ไดรฟ์และโฟลเดอร์เหล่านี้ตลอดเวลา
+These files have no common parent. Choose files on one drive or turn off Keep folder structure.	แฟ้มเหล่านี้ไม่มีพ่อแม่ที่เหมือนกัน เลือกแฟ้มที่อยู่ในไดรฟ์เดียวกัน หรือปิดการใช้งาน การเก็บโครงสร้างโฟลเดอร์ไว้
+These folders hold nothing to add now.	โฟลเดอร์เหล่านี้ไม่มีอะไรให้เพิ่มตอนนี้
+This PC	คอมพิวเตอร์นี้
+This SSD supports TRIM, but Windows has it turned off. Deleted data may remain until its space is reused.	SSD นี้สนับสนุน TRIM แต่วินโดว์สปิดการทำงานของมันไว้ ข้อมูลที่ถูกลบอาจจะยังคงอยู่จนกว่าจะใช้พื้นที่ของมันได้อีกครั้ง
+This cannot be copied	นี่คัดลอกไม่ได้
+This cannot be moved	นี่ย้ายไม่ได้
+This drive is asleep.	ไดรฟ์นี้กำลังหลับ
+This drive's file system	ระบบแฟ้มของไดรฟ์นี้
+This file changed since the scan. Refresh and select it again.	แฟ้มนี้ถูกเปลี่ยนแปลงหลังจากการสแกน โปรดปรับปรุงและเลือกมันอีกครั้ง
+This file has more than one name (hard links). Its space is counted once, here.	แฟ้มนี้มีชื่อมากกว่าหนึ่งชื่อ (การเชื่อมโยงที่แข็งแรง) พื้นที่ของมันจะถูกนับเป็นครั้งเดียวที่นี่
+This folder can’t be renamed	ไม่สามารถเปลี่ยนชื่อโฟลเดอร์นี้ได้
+This folder has its own choice. Change what it adds	โฟลเดอร์นี้มีตัวเลือกของมันเอง เปลี่ยนสิ่งที่จะเพิ่ม
+This folder is empty.	โฟลเดอร์นี้ว่างอยู่
+This folder is not in the scan. Choose Refresh scan, or go up one folder.	โฟลเดอร์นี้ไม่ได้อยู่ในการตรวจสอบ เลือก ปรับปรุงการตรวจสอบ หรือไปที่โฟลเดอร์ข้างบน
+This folder over time	โฟลเดอร์นี้ตลอดเวลา
+This item changed since the scan. Select it again.	รายการนี้มีการเปลี่ยนแปลงหลังจากการสแกน โปรดเลือกมันอีกครั้ง
+This location has finished scanning. Its results are ready to browse.	การสแกนตำแหน่งนี้เสร็จสมบูรณ์แล้ว และผลลัพธ์ของมันก็พร้อมที่จะเปิดใช้งานได้แล้ว
+This page	หน้านี้
+This scan is already in the activity list	การสแกนนี้มีอยู่ในรายการกิจกรรมอยู่แล้ว
+This year is outside the date range.	ปีนี้มันนอกกรอบเวลา
+Through	ผ่าน
+Through date	ผ่านวันที่
+Through time	ผ่านเวลาไป
+Time between checks	เวลาระหว่างการตรวจสอบ
+Timeline	เส้นเวลา
+Title Case	ตัวอักษรตัวใหญ่ของหัวเรื่อง
+To filter by size, try *.zip size:10mb..50mb for ZIP files between 10 and 50 MB.	เพื่อกรองตามขนาด ลองใช้ *.zip size:10mb..50mb สำหรับแฟ้ม ZIP ขนาดระหว่าง 10 และ 50 MB
+Today	วันนี้
+Too little free space for a test file.	พื้นที่ว่างไม่เพียงพอสำหรับแฟ้มทดสอบ
+Toolbar	แถบเครื่องมือ
+Tools	เครื่องมือ
+Top-level files	แฟ้มระดับสูงสุด
+Total written	จำนวนทั้งหมดที่เขียน
+Track changes while SpaceTide is closed	ติดตามการเปลี่ยนแปลงเมื่อ SpaceTide ปิด
+Transfer progress	ความคืบหน้าการถ่ายโอน
+Tray settings	ตั้งค่าถาด
+Tree options	ตัวเลือกต้นไม้
+Treemap	แผนที่ต้นไม้
+Treemap brightness	ความสว่างของแผนที่ต้นไม้
+Treemap free space	พื้นที่ว่างในแผนที่ต้นไม้
+Treemap gradient	ปรับแต่งระดับสี
+Treemap gradient strength	ระดับความเข้มของการเคลื่อนไหวของต้นไม้
+Treemap grid	ตารางแผนที่ต้นไม้
+Treemap inner tile height	ความสูงของแผนภูมิต้นไม้ภายใน
+Treemap legend	คำอธิบายแผนที่ต้นไม้
+Treemap light direction	ทิศทางแสงของแผนที่ต้นไม้
+Treemap lighting defaults	ค่าปริยายของการแสดงแสงในแผนที่ต้นไม้
+Treemap options	ตัวเลือกของแผนที่ต้นไม้
+Treemap selection outline	ขอบเขตการเลือกของแผนที่ต้นไม้
+Treemap tile height	ความสูงของแผนที่ต้นไม้
+Treemap unaccounted space	พื้นที่ที่ไม่นับในต้นไม้แผนที่
+Trim a fixed number of characters. Removing the first 4 turns IMG_1234 into 1234.	Trim a fixed number of characters. Removing the first 4 turns IMG_1234 into 1234.
+Try a preset for dates, numbering or name cleanup.	ลองใช้การตั้งค่าล่วงหน้าสำหรับวันที่ หมายเลข หรือการทำความสะอาดชื่อ
+Try as a regular expression	ลองใช้เป็น regexp
+Try as a wildcard pattern	ลองใช้เป็นรูปแบบไวด์การ์ด
+Turn off startup refresh	ปิดการอัปเดตเมื่อเริ่มทำงาน
+Turn on Fast scan	เปิดใช้การสแกนเร็ว
+Turn on “Record every scan” in Settings to compare future scans.	เปิดใช้งาน "บันทึกทุกการสแกน" ในส่วนตั้งค่า เพื่อเปรียบเทียบการสแกนที่ทำในอนาคต
+Turn this rule on or off.	เปิดหรือปิดกฎนี้
+Type	ประเภท
+Type or paste a full path	พิมพ์หรือปักหมุดพาธเต็ม
+Type or paste folder paths separated by semicolons	พิมพ์หรือปักหมุดพาธของโฟลเดอร์ โดยแยกด้วยเครื่องหมายสี่เหลี่ยม
+Type or paste paths	พิมพ์หรือปักหมุดพาธ
+UPPER CASE	ตัวใหญ่
+Unavailable	ไม่มีอยู่
+Undo	เลิกทำ
+Undo completed	ทำซ้ำเสร็จสมบูรณ์
+Undo file moves	ย้อนการย้ายแฟ้ม
+Undo here or in Settings to restore the original names.	ยกเลิกที่นี่ หรือใน ตั้งค่า เพื่อเรียกคืนชื่อเดิม
+Undo history	ยกเลิกประวัติการใช้งาน
+Undo record unavailable	ไม่สามารถทำซ้ำบันทึกได้
+Undo restores names and locations when SpaceTide can verify the items. Restore recycled items from the Recycle Bin.	ยกเลิกจะเรียกคืนชื่อและตำแหน่งเมื่อ SpaceTide สามารถตรวจสอบรายการได้ เรียกคืนรายการที่นำกลับมาใช้ใหม่จากถังขยะ
+Undo the last run	ยกเลิกการประมวลผลครั้งล่าสุด
+Uninstall	ถอนการติดตั้ง
+Units	หน่วย
+Unknown	ไม่รู้จัก
+Unknown date	ไม่ทราบวันที่
+Unreadable	ไม่สามารถอ่านได้
+Up one folder	โฟลเดอร์ขึ้นไปอีกหนึ่งโฟลเดอร์
+Up one folder (Alt+Up)	ไปยังโฟลเดอร์ด้านบน (Alt+Up)
+Up one folder (Backspace)	โฟลเดอร์ขึ้นไปหนึ่งโฟลเดอร์ (Backspace)
+Up one level	ขึ้นอีกระดับ
+Upcoming scans in local time	การสแกนที่กำลังจะเกิดขึ้นในเวลาท้องถิ่น
+Updating	กำลังปรับปรุง
+Updating folder tree	กำลังปรับปรุงต้นไม้ของโฟลเดอร์
+Updating preview…	กำลังปรับปรุงตัวอย่าง…
+Updating undo history	ปรับปรุงประวัติการทำซ้ำ
+Uppercase	ตัวอักษรใหญ่
+Use Windows display language	ภาษาของ Windows
+Use classic treemap	ใช้แผนที่ต้นไม้แบบดั้งเดิม
+Use current scan	ใช้การสแกนปัจจุบัน
+Use default	ใช้ค่าปริยาย
+Use existing scan	ใช้การสแกนที่มีอยู่
+Use local time, for example 14:30. Press Enter to save.	ใช้เวลาท้องถิ่น เช่น 14: 30 กด Enter เพื่อบันทึก
+Use locations	ใช้ตำแหน่ง
+Use one color or a separate color for each folder level.	ใช้สีเดียวหรือใช้สีแยกต่างหากสำหรับระดับโฟลเดอร์แต่ละระดับ
+Use square corners and tighter spacing without changing text size.	ใช้มุมสี่เหลี่ยมและใช้ช่องว่างที่แคบลง โดยไม่เปลี่ยนขนาดตัวอักษร
+Use the drive’s file index for faster full scans.	ใช้ดัชนีแฟ้มของไดรฟ์เพื่อการสแกนอย่างรวดเร็ว
+Use the recorded date when available. Otherwise use Windows date modified. Check the source below the editor.	ใช้วันที่ที่บันทึกไว้เมื่อมีให้ใช้ หากไม่เช่นนั้น จะใช้วันที่ที่ปรับปรุงในวินโดว์ส ตรวจสอบแหล่งที่มาที่อยู่ด้านล่างของตัวแก้ไข
+Use the same style for tools, charts, files and folders.	ใช้รูปแบบเดียวกันสำหรับเครื่องมือ แผนภูมิ แฟ้ม และโฟลเดอร์
+Use the year each file was last changed.	ใช้ปีที่แฟ้มถูกเปลี่ยนแปลงครั้งสุดท้าย
+Use this PC's local time.	ใช้เวลาท้องถิ่นของคอมพิวเตอร์นี้
+Use this completed location in Explore and the other tools	ใช้ตำแหน่งที่เสร็จสมบูรณ์นี้ในเครื่องมือสำรวจและอื่น ๆ
+Used	ใช้แล้ว
+Used space outside the scanned files, such as restore points, protected files and file system reserves.	พื้นที่ที่ใช้อยู่นอกแฟ้มที่ตรวจสอบ เช่น จุดปรับปรุงสถานะ แฟ้มที่ถูกปกป้อง และพื้นที่สำรองของระบบแฟ้ม
+Uses the deletion or Recycle Bin date when known, otherwise the last change or a date recorded in the file.	ใช้วันที่ลบหรือถังขยะ หากทราบแล้ว หากไม่ทราบก็ใช้วันที่เปลี่ยนแปลงครั้งสุดท้าย หรือวันที่บันทึกไว้ในแฟ้ม
+Verify each copy	ตรวจสอบทุกสำเนา
+Verify each copy (required)	ตรวจสอบทุกสำเนา (จำเป็น)
+Verify each copy before removing the original	ตรวจสอบทุกสำเนาก่อนที่จะลบต้นฉบับ
+Verify final write	ตรวจสอบการเขียนครั้งสุดท้าย
+Verify final write (required)	ตรวจสอบการเขียนครั้งสุดท้าย (จำเป็น)
+Verifying and linking duplicates...	กำลังตรวจสอบและเชื่อมโยงรายการที่ซ้ำกัน...
+Verifying duplicates...	กำลังตรวจสอบการซ้ำ...
+Version	รุ่น
+View	มุมมอง
+View file types in this folder	แสดงประเภทแฟ้มในโฟลเดอร์นี้
+View or remove individual filters	แสดงหรือลบตัวกรองแต่ละตัว
+WSL 1	WSL 1
+WSL 1: Linux files kept as ordinary files in a folder of the Windows drive	WSL 1: แฟ้มลิงก์อินจะถูกเก็บไว้ในโฟลเดอร์ของไดรฟ์วินโดวส์เหมือนแฟ้มทั่วไป
+WSL 2: a Linux file system inside one disk file on the Windows drive	WSL 2: ระบบแฟ้มลิงก์อินในแฟ้มดิสก์บนไดรฟ์วินโดวส์
+Wait for Copy / Move to finish before adding more.	รอให้การคัดลอก/ ย้ายเสร็จสมบูรณ์ก่อนที่จะเพิ่มอีก
+Wait for the copy to finish before adding more.	รอจนกว่าการสำเนาจะเสร็จสิ้นก่อนที่จะเพิ่มอีก
+Wait for the current drive speed test to finish.	รอจนกว่าการทดสอบความเร็วของไดรฟ์ปัจจุบันจะเสร็จสิ้น
+Wait for the current scan or file operation to finish.	รอจนกว่าการสแกนหรือปฏิบัติการแฟ้มจะเสร็จสมบูรณ์
+Wait for the deleted file checks to finish.	รอจนกว่าการตรวจสอบแฟ้มที่ถูกลบจะเสร็จสิ้น
+Wait for the scan to finish.	รอให้การสแกนเสร็จสิ้น
+Waiting for Windows to finish the current operation. Completed changes will remain.	กำลังรอให้วินโดว์สทำการปฏิบัติการปัจจุบันเสร็จสิ้น การเปลี่ยนแปลงที่เสร็จสมบูรณ์จะถูกเก็บไว้
+Waiting for folder totals	กำลังรอผลรวมของโฟลเดอร์
+Waiting for the current file changes to finish	กำลังรอให้การเปลี่ยนแปลงแฟ้มปัจจุบันเสร็จสิ้น
+Waiting for the current scan to finish	กำลังรอให้การสแกนปัจจุบันเสร็จสิ้น
+Waiting for this location’s scan to start.	กำลังรอให้การสแกนของตำแหน่งนี้เริ่มต้น
+Waiting in the queue	รอคิว
+Waiting in the queue…	รออยู่ในแถว…
+Wake drive	ขับขี่
+Wake this drive to read its health. This can take a few seconds.	ปลุกไดรฟ์นี้ขึ้นมาเพื่ออ่านสภาพของมัน อาจใช้เวลาไม่กี่วินาที
+Waking the drive	ปลุกไดรฟ์
+Warn about low space only, or also when used space grows by this much between checks.	แจ้งเตือนเฉพาะเมื่อพื้นที่ว่างไม่เพียงพอ หรือเมื่อพื้นที่ที่ใช้อยู่มีขนาดใหญ่กว่านี้ระหว่างการตรวจสอบ
+Warn when a drive drops below this much free space. The warning only repeats after space recovers.	แจ้งเตือนเมื่อพื้นที่ว่างของไดรฟ์ลดลงต่ำกว่าจำนวนนี้ การแจ้งเตรียมจะถูกทำซ้ำหลังจากที่พื้นที่ว่างกลับมาอีกครั้ง
+Weekly	รายสัปดาห์
+Weekly average	เฉลี่ยสัปดาห์
+What each rule does	สิ่งที่กฎแต่ละข้อทำ
+What is using	สิ่งที่กำลังใช้
+What you can do	สิ่งที่คุณสามารถทำได้
+When Windows created this copy. Copying can change the date.	เมื่อวินโดวส์สร้างสำเนานี้ การคัดลอกอาจจะเปลี่ยนวันที่ได้
+When to check for changes and which locations to scan.	เมื่อไหร่ที่จะตรวจสอบการเปลี่ยนแปลง และตำแหน่งที่ต้องสแกน
+Which date should I use?	ฉันควรใช้วันไหนดี?
+Which files	แฟ้มใด
+Wide	กว้าง
+Widest	กว้างที่สุด
+Windows Explorer menu by folder	เมนูของโปรแกรมสำรวจวินโดวส์ตามโฟลเดอร์
+Windows Explorer menu…	เมนูของวินโดวส์เอ็กซ์พลอร์... Name…
+Windows already tracks file changes on this drive. Let SpaceTide use that record when you scan again? This applies to every drive that supports it.	วินโดว์สมีการติดตามการเปลี่ยนแปลงของแฟ้มบนไดรฟ์นี้อยู่แล้ว ต้องการให้ SpaceTide ใช้บันทึกนี้เมื่อคุณสแกนอีกครั้งหรือไม่? นี่จะใช้กับทุกไดร์ฟที่รองรับมัน
+Windows app settings	ตั้งค่าโปรแกรมวินโดวส์Name
+Windows compresses these files in place. Open and edit them as usual. Photos, video and archives often save little space.	วินโดว์สจะบีบอัดแฟ้มเหล่านี้ไว้ในตำแหน่งเดิม เปิดและแก้ไขมันตามปกติ ภาพถ่าย, วิดีโอ และแฟ้มจัดเก็บจะช่วยประหยัดพื้นที่ได้ไม่มาก
+Windows could not report whether it tracks changes on this drive.	วินโดวส์ไม่สามารถรายงานได้ว่ามีการติดตามการเปลี่ยนแปลงบนไดรฟ์นี้หรือไม่
+Windows date modified (no date taken)	วันที่แก้ไขของวินโดวส์ (ไม่มีวันที่)
+Windows dates come from the folder listing. Date taken can take longer because SpaceTide opens each relevant file. It checks up to the first 64 KB of a photo or looks for the creation date in a video header.	วันที่ของวินโดว์สมาจากรายการโฟลเดอร์ วันที่ที่ถ่ายภาพอาจใช้เวลานานกว่านี้ เพราะว่า SpaceTide เปิดแฟ้มที่เกี่ยวข้องทุกแฟ้ม มันจะตรวจสอบถึง 64 กิโลไบต์แรกของรูปภาพ หรือค้นหาวันที่ที่สร้างในส่วนหัวของวีดีโอ
+Windows dates from the file or folder	วันที่ของวินโดวส์จากแฟ้มหรือโฟลเดอร์
+Windows expands a file when you edit it. Use this for files that rarely change. Choose Everyday files for documents you edit often.	วินโดว์สจะขยายแฟ้มเมื่อคุณแก้ไขมัน ใช้ตัวเลือกนี้สำหรับแฟ้มที่เปลี่ยนแปลงบ่อยๆ เลือกแฟ้มประจำวัน สำหรับเอกสารที่คุณแก้ไฟแฟ้มบ่อยๆ
+Windows last change time. Shown in the Last change column.	เวลาที่หน้าต่างถูกเปลี่ยนแปลงครั้งสุดท้าย แสดงในคอลัมน์ เปลี่ยนแป้นเมื่อสุดท้าย
+Windows tracks changes on this drive. Turn on faster rescans in SpaceTide to use them.	วินโดวส์จะติดตามการเปลี่ยนแปลงบนไดรฟ์นี้ เปิดการสแกนใหม่ใน SpaceTide เพื่อให้ใช้ได้เร็วขึ้น
+Windows uses 1,024 MB per GB. Drive manufacturers use 1,000 MB per GB on the label.	Windows uses 1,024 MB per GB. Drive manufacturers use 1,000 MB per GB on the label.
+Windows will expand compressed files in place. Allow enough free space for their full size.	วินโดว์สจะขยายแฟ้มที่บีบอัดไว้ในตำแหน่งเดิม โปรดปล่อยพื้นที่ว่างให้เพียงพอสำหรับขนาดของแฟ้ม
+With everything inside	กับทุกอย่างที่อยู่ในนั้น
+With seconds	ด้วยวินาที
+With the Windows files it shares	กับแฟ้มวินโดวส์ที่มันแบ่งปัน
+Within one drive nothing is copied. To another drive, an original is removed only after its copy has been read back.	ไม่มีการคัดลอกข้อมูลภายในไดรฟ์ใด ๆ ไปยังไดรฟส์อื่น ๆ ตัวต้นฉบับจะถูกลบออกหลังจากที่ได้อ่านสำเนากลับมาแล้วเท่านั้น
+Within one drive, items change folders and nothing is copied. To another drive, an original is removed only after its copy has been read back.	ในไดรฟ์หนึ่ง รายการจะถูกเปลี่ยนโฟลเดอร์ และไม่มีอะไรถูกคัดลอกไปยังไดรฟส์อื่น ส่วนต้นฉบับจะถูกลบออกหลังจากที่ได้อ่านสำเนากลับมาแล้ว
+Write	เขียน
+Write each file 1 to 35 times before deleting it.	เขียนแฟ้มแต่ละแฟ้ม 1 ถึง 35 ครั้ง ก่อนที่จะลบมัน
+Write new random data on each pass, then delete the file.	เขียนข้อมูลใหม่แบบสุ่ม ทุกครั้งที่ผ่าน แล้วลบแฟ้มออก
+Write zeros across each file before deleting it. One pass covers its current contents on a conventional hard disk.	เขียนศูนย์ไปยังทุกแฟ้มก่อนที่จะลบมัน ผ่านไปครั้งเดียวจะครอบคลุมเนื้อหาปัจจุบันบนฮาร์ดดิสก์ทั่วไป
+Writing permission report…	กำลังเขียนรายงานสิทธิ์…
+Yes	ใช่
+Yesterday	เมื่อวาน
+You can restore these items until the bin is emptied.	คุณสามารถเรียกคืนรายการเหล่านี้ได้จนกว่าจะทำความสะอาดถังขยะ
+Your drive over time	ขับรถของคุณตลอดเวลา
+Zoom	ปรับขนาด
+Zoom in	ขยาย
+Zoom out	ขยายออก
+_Passes	_ผ่าน
+_To	_ไปยัง
+a number added: the name was taken	เพิ่มตัวเลข: ชื่อถูกใช้แล้ว
+by name	ตามชื่อ
+change-journal refresh is switched off	การปรับปรุง change- journal ถูกปิดการใช้งาน
+done by Windows' own tools	ทำโดยเครื่องมือของวินโดวส์เอง
+edition only	แก้ไขเท่านั้น
+file	แฟ้ม
+file or folder	แฟ้มหรือโฟลเดอร์
+files	แฟ้ม
+files and folders	แฟ้มและโฟลเดอร์
+folder	โฟลเดอร์
+folders	โฟลเดอร์
+free	ว่าง
+in	·
+in their current folders	ในโฟลเดอร์ปัจจุบัน
+in this scan	ในภาพสแกนนี้
+item	รายการ
+items	รายการ
+just now	ตอนนี้
+keep	เก็บไว้
+less than a day of history	น้อยกว่าหนึ่งวันของประวัติศาสตร์
+names would swap. Rename one item to a temporary name first	ชื่อจะถูกสลับกันไปมา เปลี่ยนชื่อรายการหนึ่งเป็นชื่อชั่วคราวก่อน
+no scan from 30 days ago or earlier	ไม่มีการสแกนตั้งแต่ 30 วันก่อนหรือก่อนหน้านี้
+no usable change journal for this scan	ไม่มีบันทึกการเปลี่ยนแปลงที่ใช้ได้สำหรับการสแกนนี้
+of	/
+since the first scan	ตั้งแต่การสแกนครั้งแรก
+subfolder	โฟลเดอร์ย่อย
+subfolders	โฟลเดอร์ย่อย
+the Copy / Move list	รายการคัดลอก/ ย้าย
+the Delete list	รายการลบ
+the Rename preview	แสดงตัวอย่างการเปลี่ยนชื่อ
+the size of its disk file	ขนาดของแฟ้มบนดิสก์
+this name is taken	ชื่อนี้ถูกใช้แล้ว
+used	ใช้แล้ว
+used on the drive	ใช้บนไดรฟ์
+whole folder	โฟลเดอร์ทั้งหมด
+whole folders	โฟลเดอร์ทั้งหมด
+yesterday	เมื่อวาน
+↑ ↓  Select      Tab or Enter  Insert      Esc  Close	↑ ↓ เลือก แท็บ หรือ Enter แทรก Esc ปิด

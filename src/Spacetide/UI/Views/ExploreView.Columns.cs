@@ -178,18 +178,18 @@ namespace Spacetide.UI.Views
                 {
                     item.IsEnabled = false;
                     item.Header = ColumnTitle(key) + " (what the tree measures)";
-                    item.ToolTip = "Always shown. Choose what the tree measures with the button above it.";
+                    item.ToolTip = Words.Get("Always shown. Choose what the tree measures with the button above it.");
                     ToolTipService.SetShowOnDisabled(item, true);
                 }
                 else
                 {
                     item.Click += (s, e) => ToggleColumn(key);
-                    if (key == "app" && !LocationHasApps()) item.ToolTip = "Shown where this location has installed apps.";
+                    if (key == "app" && !LocationHasApps()) item.ToolTip = Words.Get("Shown where this location has installed apps.");
                 }
                 items.Add(item);
             }
             items.Add(new Separator());
-            Choice(items, "Reset columns", ResetColumns).ToolTip = "Show the usual columns at their usual widths";
+            Choice(items, "Reset columns", ResetColumns).ToolTip = Words.Get("Show the usual columns at their usual widths");
         }
 
         internal ContextMenu ColumnsMenu()

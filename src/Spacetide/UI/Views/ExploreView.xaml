@@ -1,10 +1,10 @@
 <UserControl x:Class="Spacetide.UI.Views.ExploreView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:Spacetide.UI" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:c="clr-namespace:Spacetide.UI.Controls" xmlns:views="clr-namespace:Spacetide.UI.Views">
     <UserControl.Resources>
         <Style x:Key="PaneGrip" TargetType="c:SectionHandle" BasedOn="{StaticResource SectionGrip}">
-            <Setter Property="ToolTip" Value="Drag to a side of Explore or press an arrow key to dock here." />
+            <Setter Property="ToolTip" Value="{ui:Tr 'Drag to a side of Explore or press an arrow key to dock here.'}" />
             <EventSetter Event="DragStarted" Handler="PaneGrip_Started" />
             <EventSetter Event="DragDelta" Handler="PaneGrip_Moved" />
             <EventSetter Event="DragCompleted" Handler="PaneGrip_Ended" />
@@ -20,7 +20,7 @@
                 </Grid.ColumnDefinitions>
                 <!-- Indentation belongs to the button so the blank space before the arrow works too. -->
                 <Button Visibility="{Binding ChevronVisibility}" Click="Chevron_Click" Focusable="False" Padding="{Binding Indent}"
-                        Cursor="Hand" ToolTip="Expand or collapse folder" AutomationProperties.Name="{Binding Name, StringFormat='Expand or collapse {0}'}">
+                        Cursor="Hand" ToolTip="{ui:Tr 'Expand or collapse folder'}" AutomationProperties.Name="{Binding Name, StringFormat='Expand or collapse {0}'}">
                     <Button.Template>
                         <ControlTemplate TargetType="Button">
                             <Border x:Name="HitArea" Background="Transparent" Padding="{TemplateBinding Padding}">
@@ -50,7 +50,7 @@
                                         </MultiBinding>
                                     </DataTrigger.Binding>
                                     <Setter Property="BorderBrush" Value="{DynamicResource MapZoom}" />
-                                    <Setter Property="ToolTip" Value="The treemap is zoomed to this folder" />
+                                    <Setter Property="ToolTip" Value="{ui:Tr 'The treemap is zoomed to this folder'}" />
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
@@ -77,7 +77,7 @@
                         <Setter.Value>
                             <DataTemplate>
                                 <ProgressBar Height="6" IsIndeterminate="True" VerticalAlignment="Center"
-                                             AutomationProperties.Name="Scanning location" />
+                                             AutomationProperties.Name="{ui:Tr 'Scanning location'}" />
                             </DataTemplate>
                         </Setter.Value>
                     </Setter>
@@ -96,9 +96,9 @@
             <Setter Property="Height" Value="28" />
             <Setter Property="Padding" Value="7,2,7,4" />
             <Setter Property="FontSize" Value="12.5" />
-            <Setter Property="ToolTip" Value="Add another chart of this folder" />
-            <Setter Property="AutomationProperties.Name" Value="Add chart" />
-            <Setter Property="Content" Value="Add chart" />
+            <Setter Property="ToolTip" Value="{ui:Tr 'Add another chart of this folder'}" />
+            <Setter Property="AutomationProperties.Name" Value="{ui:Tr 'Add chart'}" />
+            <Setter Property="Content" Value="{ui:Tr 'Add chart'}" />
             <Setter Property="ContentTemplate">
                 <Setter.Value>
                     <DataTemplate>
@@ -169,24 +169,24 @@
             <StackPanel x:Name="ControlsLeft" Orientation="Horizontal" VerticalAlignment="Center">
                 <c:LocationButton x:Name="Locations" Click="Locations_Click" MinHeight="32" MinWidth="76" MaxWidth="165" Margin="0,0,6,0" />
                 <StackPanel x:Name="TreeTools" Orientation="Horizontal">
-                    <Button x:Name="DepthButton" ClickMode="Press" Content="Expand" ContentTemplate="{StaticResource DropdownLabel}" Padding="9,4" Margin="0,0,6,0" Click="Depth_Click"
-                            ToolTip="Expand the folder tree to a depth, or collapse all folders" />
-                    <c:Picker ToolTip="Choose what the folder tree measures">
-                        <RadioButton x:Name="MetricSize" GroupName="metric" Checked="Metric_Checked" Content="Size" ToolTip="Count the bytes in each file" />
-                        <RadioButton x:Name="MetricDisk" GroupName="metric" IsChecked="True" Checked="Metric_Checked" Content="Size on disk" ToolTip="Space the files actually occupy on disk" />
-                        <RadioButton x:Name="MetricFiles" GroupName="metric" Checked="Metric_Checked" Content="File count" ToolTip="Count files in this folder and its subfolders" />
-                        <RadioButton x:Name="MetricPercent" GroupName="metric" Checked="Metric_Checked" Content="Percentage" ToolTip="Percentage of the parent folder, using the last selected size measure" />
+                    <Button x:Name="DepthButton" ClickMode="Press" Content="{ui:Tr 'Expand'}" ContentTemplate="{StaticResource DropdownLabel}" Padding="9,4" Margin="0,0,6,0" Click="Depth_Click"
+                            ToolTip="{ui:Tr 'Expand the folder tree to a depth, or collapse all folders'}" />
+                    <c:Picker ToolTip="{ui:Tr 'Choose what the folder tree measures'}">
+                        <RadioButton x:Name="MetricSize" GroupName="metric" Checked="Metric_Checked" Content="{ui:Tr 'Size'}" ToolTip="{ui:Tr 'Count the bytes in each file'}" />
+                        <RadioButton x:Name="MetricDisk" GroupName="metric" IsChecked="True" Checked="Metric_Checked" Content="{ui:Tr 'Size on disk'}" ToolTip="{ui:Tr 'Space the files actually occupy on disk'}" />
+                        <RadioButton x:Name="MetricFiles" GroupName="metric" Checked="Metric_Checked" Content="{ui:Tr 'File count'}" ToolTip="{ui:Tr 'Count files in this folder and its subfolders'}" />
+                        <RadioButton x:Name="MetricPercent" GroupName="metric" Checked="Metric_Checked" Content="{ui:Tr 'Percentage'}" ToolTip="{ui:Tr 'Percentage of the parent folder, using the last selected size measure'}" />
                     </c:Picker>
-                    <Button x:Name="TreeOptions" ClickMode="Press" Content="Tree options" ContentTemplate="{StaticResource DropdownLabel}" Padding="9,4" Margin="6,0,0,0" Click="TreeOptions_Click" ToolTip="Choose columns, free space, unaccounted space, hard links, empty folders, filters and units" />
-                    <Button x:Name="LayoutButton" ClickMode="Press" Padding="9,4" Margin="6,0,0,0" Click="Layout_Click" ToolTip="Arrange the folder tree and the chart">
+                    <Button x:Name="TreeOptions" ClickMode="Press" Content="{ui:Tr 'Tree options'}" ContentTemplate="{StaticResource DropdownLabel}" Padding="9,4" Margin="6,0,0,0" Click="TreeOptions_Click" ToolTip="{ui:Tr 'Choose columns, free space, unaccounted space, hard links, empty folders, filters and units'}" />
+                    <Button x:Name="LayoutButton" ClickMode="Press" Padding="9,4" Margin="6,0,0,0" Click="Layout_Click" ToolTip="{ui:Tr 'Arrange the folder tree and the chart'}">
                         <StackPanel Orientation="Horizontal">
                             <Path Data="M1,1H17V13H1Z M2.5,2.5V6.5H11V2.5Z M12.5,2.5V6.5H15.5V2.5Z M2.5,8V11.5H15.5V8Z" Width="15" Height="12"
                                   Stretch="Uniform" Fill="{DynamicResource Text2}" VerticalAlignment="Center" Margin="0,0,6,0" />
-                            <TextBlock Text="Layout" VerticalAlignment="Center" />
+                            <TextBlock Text="{ui:Tr 'Layout'}" VerticalAlignment="Center" />
                             <Path Style="{StaticResource DropdownChevron}" />
                         </StackPanel>
                     </Button>
-                    <Button x:Name="ShowChartBtn" Content="Show chart" Visibility="Collapsed" Padding="9,4" Margin="6,0,0,0" Click="ShowChart_Click" />
+                    <Button x:Name="ShowChartBtn" Content="{ui:Tr 'Show chart'}" Visibility="Collapsed" Padding="9,4" Margin="6,0,0,0" Click="ShowChart_Click" />
                 </StackPanel>
             </StackPanel>
             <ScrollViewer x:Name="CrumbScroll" Grid.Column="1" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled" Margin="8,0" VerticalAlignment="Center">
@@ -215,24 +215,24 @@
                     <Border DockPanel.Dock="Bottom" Padding="{DynamicResource TreeFooterPadding}" CornerRadius="{DynamicResource FooterCorners}" Background="{DynamicResource Panel}"
                             BorderThickness="0,1,0,0" BorderBrush="{DynamicResource Line}">
                         <DockPanel VerticalAlignment="Center" HorizontalAlignment="Left" KeyboardNavigation.TabNavigation="Local">
-                            <c:ToggleSwitch x:Name="ShowEmptyFolders" DockPanel.Dock="Right" Content="Show empty folders" MinHeight="28" Padding="0,0,0,2"
+                            <c:ToggleSwitch x:Name="ShowEmptyFolders" DockPanel.Dock="Right" Content="{ui:Tr 'Show empty folders'}" MinHeight="28" Padding="0,0,0,2"
                                             VerticalAlignment="Center" KeyboardNavigation.TabIndex="1"
                                             Checked="ShowEmptyFolders_Changed" Unchecked="ShowEmptyFolders_Changed" />
-                            <c:OverflowGroup x:Name="TreeDisplay" ReserveWidth="64" Label="View" KeyboardNavigation.TabIndex="0">
+                            <c:OverflowGroup x:Name="TreeDisplay" ReserveWidth="64" Label="{ui:Tr 'View'}" KeyboardNavigation.TabIndex="0">
                                 <Button x:Name="UnitsButton" ClickMode="Press" Click="Units_Click" Padding="9,0,9,2" MinHeight="28" Margin="0,2,16,2"
-                                        ToolTip="Choose size units and decimal places"
+                                        ToolTip="{ui:Tr 'Choose size units and decimal places'}"
                                         AutomationProperties.Name="{Binding Text, ElementName=UnitsSummary, StringFormat='Size units: {0}'}">
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock Text="Units" Foreground="{DynamicResource Text2}" VerticalAlignment="Center" />
+                                        <TextBlock Text="{ui:Tr 'Units'}" Foreground="{DynamicResource Text2}" VerticalAlignment="Center" />
                                         <TextBlock x:Name="UnitsSummary" FontWeight="SemiBold" VerticalAlignment="Center" Margin="7,0" />
                                         <Path Data="{StaticResource IcChevronDown}" Fill="{DynamicResource Text2}" Stretch="Uniform"
                                               Width="9" Height="9" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Button>
                                 <Button x:Name="ColumnsButton" ClickMode="Press" Click="Columns_Click" Padding="9,0,9,2" MinHeight="28" Margin="0,2,16,2"
-                                        ToolTip="Choose the columns of the folder tree (or right-click a column header)" AutomationProperties.Name="Columns">
+                                        ToolTip="{ui:Tr 'Choose the columns of the folder tree (or right-click a column header)'}" AutomationProperties.Name="{ui:Tr 'Columns'}">
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock Text="Columns" VerticalAlignment="Center" Margin="0,0,7,0" />
+                                        <TextBlock Text="{ui:Tr 'Columns'}" VerticalAlignment="Center" Margin="0,0,7,0" />
                                         <Path Data="{StaticResource IcChevronDown}" Fill="{DynamicResource Text2}" Stretch="Uniform"
                                               Width="9" Height="9" VerticalAlignment="Center" />
                                     </StackPanel>
@@ -262,9 +262,9 @@
                                         <EventSetter Event="ContextMenuOpening" Handler="Header_ContextMenuOpening" />
                                     </Style>
                                 </GridView.ColumnHeaderContainerStyle>
-                                <GridViewColumn x:Name="NameColumn" Header="Name" Width="300" />
-                                <GridViewColumn x:Name="BarColumn" Header="Size Proportion" Width="128" />
-                                <GridViewColumn x:Name="SizeColumn" Header="On disk" Width="78">
+                                <GridViewColumn x:Name="NameColumn" Header="{ui:Tr 'Name'}" Width="300" />
+                                <GridViewColumn x:Name="BarColumn" Header="{ui:Tr 'Size Proportion'}" Width="128" />
+                                <GridViewColumn x:Name="SizeColumn" Header="{ui:Tr 'On disk'}" Width="78">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding SizeText}" FontWeight="SemiBold" TextAlignment="Right"
@@ -273,63 +273,63 @@
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
                                 <!-- like every column but the name and the measure, in the list when chosen from Columns (ExploreView.Columns.cs) -->
-                                <GridViewColumn x:Name="DiskColumn" Header="On disk" Width="78">
+                                <GridViewColumn x:Name="DiskColumn" Header="{ui:Tr 'On disk'}" Width="78">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding DiskText}" TextAlignment="Right" TextTrimming="CharacterEllipsis" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn x:Name="LogicalColumn" Header="Size" Width="78">
+                                <GridViewColumn x:Name="LogicalColumn" Header="{ui:Tr 'Size'}" Width="78">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding LogicalText}" TextAlignment="Right" TextTrimming="CharacterEllipsis" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn x:Name="PercentColumn" Header="% of location" Width="104">
+                                <GridViewColumn x:Name="PercentColumn" Header="{ui:Tr '% of location'}" Width="104">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding TotalPercent}" HorizontalAlignment="Right" ToolTip="{Binding PercentTip}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn x:Name="ParentShareColumn" Header="% of folder" Width="84">
+                                <GridViewColumn x:Name="ParentShareColumn" Header="{ui:Tr '% of folder'}" Width="84">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding PercentText}" HorizontalAlignment="Right" ToolTip="{Binding PercentTip}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn x:Name="FilesColumn" Header="Files" Width="72">
+                                <GridViewColumn x:Name="FilesColumn" Header="{ui:Tr 'Files'}" Width="72">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding FilesText}" Foreground="{DynamicResource Text2}" HorizontalAlignment="Right" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn x:Name="FoldersColumn" Header="Folders" Width="72">
+                                <GridViewColumn x:Name="FoldersColumn" Header="{ui:Tr 'Folders'}" Width="72">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding FoldersText}" Foreground="{DynamicResource Text2}" HorizontalAlignment="Right" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn x:Name="ChangedColumn" Header="Last change" Width="98">
+                                <GridViewColumn x:Name="ChangedColumn" Header="{ui:Tr 'Last change'}" Width="98">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding ModifiedText}" Foreground="{DynamicResource Text2}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn x:Name="RecentColumn" Header="Recent" Width="80">
+                                <GridViewColumn x:Name="RecentColumn" Header="{ui:Tr 'Recent'}" Width="80">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding RecentText}" Foreground="{DynamicResource Warning}" HorizontalAlignment="Right" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn x:Name="TypeColumn" Header="Type" Width="96">
+                                <GridViewColumn x:Name="TypeColumn" Header="{ui:Tr 'Type'}" Width="96">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding TypeText}" Foreground="{DynamicResource Text2}" TextTrimming="CharacterEllipsis" />
@@ -337,7 +337,7 @@
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
                                 <!-- an app's name beside its folder's, never over it -->
-                                <GridViewColumn x:Name="AppColumn" Header="Installed app" Width="120">
+                                <GridViewColumn x:Name="AppColumn" Header="{ui:Tr 'Installed app'}" Width="120">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <Border Style="{StaticResource Badge}" Visibility="{Binding AppVisibility}" HorizontalAlignment="Left" ToolTip="{Binding AppTip}">
@@ -355,13 +355,13 @@
             <GridSplitter x:Name="Splitter" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                           Width="{DynamicResource Divider.explore}" ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" Cursor="SizeWE"
                           DragCompleted="Splitter_DragCompleted" KeyUp="Splitter_KeyUp" MouseDoubleClick="ResetSplit"
-                          ToolTip="Drag to resize the tree and charts. Double-click to restore the split."
-                          AutomationProperties.Name="Resize panes horizontally" />
+                          ToolTip="{ui:Tr 'Drag to resize the tree and charts. Double-click to restore the split.'}"
+                          AutomationProperties.Name="{ui:Tr 'Resize panes horizontally'}" />
             <GridSplitter x:Name="HeightSplitter" Grid.Row="1" Grid.ColumnSpan="3" Visibility="Collapsed" Height="{DynamicResource Divider.explore}"
                           HorizontalAlignment="Stretch" VerticalAlignment="Center" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext"
                           Cursor="SizeNS" DragCompleted="HeightSplitter_DragCompleted" KeyUp="HeightSplitter_KeyUp"
-                          MouseDoubleClick="ResetSplit" ToolTip="Drag to resize the tree and charts. Double-click to restore the split."
-                          AutomationProperties.Name="Resize panes vertically" />
+                          MouseDoubleClick="ResetSplit" ToolTip="{ui:Tr 'Drag to resize the tree and charts. Double-click to restore the split.'}"
+                          AutomationProperties.Name="{ui:Tr 'Resize panes vertically'}" />
 
             <Border x:Name="ChartCard" Grid.Column="2" Style="{StaticResource Card}" Padding="{DynamicResource ChartPadding}" PreviewMouseWheel="Chart_Wheel">
                 <Grid>
@@ -375,22 +375,22 @@
                     <DockPanel x:Name="ChartTools" Grid.Row="0" Margin="{DynamicResource ChartToolsMargin}" LastChildFill="True" VerticalAlignment="Center">
                         <Button x:Name="AddChartBtn" Style="{StaticResource AddChartButton}" DockPanel.Dock="Right" Margin="6,0,0,0" Click="AddChart_Click" />
                         <!-- only while the chart has the whole window or screen: the way back, also where the switches are left out -->
-                        <Button x:Name="LeaveFullBtn" Style="{StaticResource IconButton}" DockPanel.Dock="Right" Margin="6,0,0,0" Visibility="Collapsed" Click="LeaveFull_Click" ToolTip="Return to the folder list (Esc)">
+                        <Button x:Name="LeaveFullBtn" Style="{StaticResource IconButton}" DockPanel.Dock="Right" Margin="6,0,0,0" Visibility="Collapsed" Click="LeaveFull_Click" ToolTip="{ui:Tr 'Return to the folder list (Esc)'}">
                             <Path Data="{StaticResource IcFullscreenExit}" Style="{StaticResource Icon}" />
                         </Button>
                         <Button x:Name="CloseChartBtn" Style="{StaticResource IconButton}" DockPanel.Dock="Right" Width="26" Height="26"
-                                Padding="7" Click="CloseChart_Click" ToolTip="Close this chart" AutomationProperties.Name="Close chart">
+                                Padding="7" Click="CloseChart_Click" ToolTip="{ui:Tr 'Close this chart'}" AutomationProperties.Name="{ui:Tr 'Close chart'}">
                             <Path Data="{StaticResource IcClose}" Style="{StaticResource Icon}" Width="10" Height="10" />
                         </Button>
                         <WrapPanel x:Name="Switches" Orientation="Horizontal" VerticalAlignment="Center">
                             <!-- pictures of the same folder: pick the one that reads best to you.  The first four have a button
                                  each; the others are in the menu of the fifth, which then shows the one that is on -->
-                            <TextBlock x:Name="ChartCaption" Text="Chart" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <TextBlock x:Name="ChartCaption" Text="{ui:Tr 'Chart'}" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,0,6,0" />
                             <Border x:Name="ChartSwitchGroup" Style="{StaticResource SegmentHost}" Margin="0,0,8,0">
                                 <StackPanel Orientation="Horizontal">
                                     <StackPanel x:Name="ChartShortcuts" Orientation="Horizontal" />
                                     <ToggleButton x:Name="ViewMore" ClickMode="Press" Style="{StaticResource ChartChoice}" Padding="9,5,7,5" Click="MoreCharts_Click"
-                                                  ToolTip="Choose a chart or arrange shortcuts">
+                                                  ToolTip="{ui:Tr 'Choose a chart or arrange shortcuts'}">
                                         <StackPanel Orientation="Horizontal">
                                             <Path x:Name="ViewMoreIcon" Data="{StaticResource IcMore}" Width="14" Height="14" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}" />
                                             <TextBlock x:Name="ChartMenuName" FontWeight="SemiBold" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}" Margin="7,0,3,0" VerticalAlignment="Center" Visibility="Collapsed" />
@@ -399,32 +399,32 @@
                                     </ToggleButton>
                                     <Button x:Name="ChartOptions" Style="{StaticResource IconButton}" Width="28" Height="26"
                                             Margin="6,0,0,0" Padding="6" VerticalAlignment="Center" ClickMode="Press" Click="ChartOptions_Click"
-                                            ToolTip="Chart settings" AutomationProperties.Name="Chart settings">
+                                            ToolTip="{ui:Tr 'Chart settings'}" AutomationProperties.Name="{ui:Tr 'Chart settings'}">
                                         <Path Data="{StaticResource IcMore}" Style="{StaticResource Icon}" Width="15" Height="15" />
                                     </Button>
                                     <!-- names on the chart, on or off -->
                                     <Border x:Name="ChartToolDivider" Width="1" Margin="4,5" Background="{DynamicResource Line}" />
-                                    <c:ToggleSwitch x:Name="NamesToggle" Content="Labels" IsChecked="True" Checked="Names_Changed" Unchecked="Names_Changed"
-                                              Padding="6,3" FontSize="12.5" AutomationProperties.Name="Chart labels"
-                                              ToolTip="Show chart labels (N)" ToolTipService.ShowOnDisabled="True" />
+                                    <c:ToggleSwitch x:Name="NamesToggle" Content="{ui:Tr 'Labels'}" IsChecked="True" Checked="Names_Changed" Unchecked="Names_Changed"
+                                              Padding="6,3" FontSize="12.5" AutomationProperties.Name="{ui:Tr 'Chart labels'}"
+                                              ToolTip="{ui:Tr 'Show chart labels (N)'}" ToolTipService.ShowOnDisabled="True" />
                                     <ToggleButton x:Name="FullToggle" Style="{StaticResource Segment}" Click="FullScreen_Click"
-                                                  ToolTip="Show the chart full screen (F11). Press Esc to return.">
+                                                  ToolTip="{ui:Tr 'Show the chart full screen (F11). Press Esc to return.'}">
                                         <Path Data="{StaticResource IcFullscreen}" Width="14" Height="14" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}" />
                                     </ToggleButton>
                                 </StackPanel>
                             </Border>
-                            <c:Picker x:Name="ColourPicker" Caption="Color" Margin="0,0,8,0" ToolTip="Choose what the chart colors represent">
-                                <RadioButton x:Name="ColExtension" GroupName="color" Visibility="Collapsed" Checked="Color_Checked" Content="Extensions" ToolTip="Give each file extension a consistent color across folders" />
-                                <RadioButton x:Name="ColFolder" GroupName="color" IsChecked="True" Checked="Color_Checked" Content="Items" ToolTip="Give each file or folder at this level a color. Items inside a folder inherit its hue." />
-                                <RadioButton x:Name="ColSunburstFolders" GroupName="color" Visibility="Collapsed" Checked="Color_Checked" Content="Folders" ToolTip="Draw folder slices. Files count toward their folder's size, and loose files share a Files here slice." />
-                                <RadioButton x:Name="ColSunburstFiles" GroupName="color" Visibility="Collapsed" Checked="Color_Checked" Content="Files" ToolTip="Give individual files colors and use a muted color for folders." />
-                                <RadioButton x:Name="ColType" GroupName="color" Checked="Color_Checked" Content="File types" ToolTip="Color by file type" />
-                                <RadioButton x:Name="ColAge" GroupName="color" Checked="Color_Checked" Content="Activity" ToolTip="Color by when items last changed" />
+                            <c:Picker x:Name="ColourPicker" Caption="{ui:Tr 'Color'}" Margin="0,0,8,0" ToolTip="{ui:Tr 'Choose what the chart colors represent'}">
+                                <RadioButton x:Name="ColExtension" GroupName="color" Visibility="Collapsed" Checked="Color_Checked" Content="{ui:Tr 'Extensions'}" ToolTip="{ui:Tr 'Give each file extension a consistent color across folders'}" />
+                                <RadioButton x:Name="ColFolder" GroupName="color" IsChecked="True" Checked="Color_Checked" Content="{ui:Tr 'Items'}" ToolTip="{ui:Tr 'Give each file or folder at this level a color. Items inside a folder inherit its hue.'}" />
+                                <RadioButton x:Name="ColSunburstFolders" GroupName="color" Visibility="Collapsed" Checked="Color_Checked" Content="{ui:Tr 'Folders'}" ToolTip="{ui:Tr 'Draw folder slices. Files count toward their folder\'s size, and loose files share a Files here slice.'}" />
+                                <RadioButton x:Name="ColSunburstFiles" GroupName="color" Visibility="Collapsed" Checked="Color_Checked" Content="{ui:Tr 'Files'}" ToolTip="{ui:Tr 'Give individual files colors and use a muted color for folders.'}" />
+                                <RadioButton x:Name="ColType" GroupName="color" Checked="Color_Checked" Content="{ui:Tr 'File types'}" ToolTip="{ui:Tr 'Color by file type'}" />
+                                <RadioButton x:Name="ColAge" GroupName="color" Checked="Color_Checked" Content="{ui:Tr 'Activity'}" ToolTip="{ui:Tr 'Color by when items last changed'}" />
                             </c:Picker>
                             <!-- the drive's free space in the folder map or the treemap, on or off (whole drives, size on disk) -->
                             <Border x:Name="FreeSpaceHost" Style="{StaticResource SegmentHost}" Margin="0,0,8,0" Visibility="Collapsed">
-                                <c:ToggleSwitch x:Name="FreeSpaceToggle" Content="Free space" Checked="FreeSpace_Changed" Unchecked="FreeSpace_Changed"
-                                          Padding="6,3" FontSize="12.5" AutomationProperties.Name="Drive free space in the chart" ToolTipService.ShowOnDisabled="True" />
+                                <c:ToggleSwitch x:Name="FreeSpaceToggle" Content="{ui:Tr 'Free space'}" Checked="FreeSpace_Changed" Unchecked="FreeSpace_Changed"
+                                          Padding="6,3" FontSize="12.5" AutomationProperties.Name="{ui:Tr 'Drive free space in the chart'}" ToolTipService.ShowOnDisabled="True" />
                             </Border>
                         </WrapPanel>
                     </DockPanel>
@@ -468,12 +468,12 @@
                         </Grid.RowDefinitions>
                         <StackPanel x:Name="ChartActions" Grid.Row="1" Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                             <Button x:Name="FileTypesButton" Visibility="Collapsed" Click="FileTypes_Click" Padding="9,4" Margin="8,0,0,0"
-                                    Content="File types" ToolTip="See all extensions and sizes in this folder" />
+                                    Content="{ui:Tr 'File types'}" ToolTip="{ui:Tr 'See all extensions and sizes in this folder'}" />
                             <Button x:Name="ExportBtn" VerticalAlignment="Center" ClickMode="Press" Click="Export_Click"
-                                    Padding="9,4" Margin="12,0,0,0" ToolTip="Save a chart image or export the current view or full scan to CSV" AutomationProperties.Name="Export chart, current view or full scan">
+                                    Padding="9,4" Margin="12,0,0,0" ToolTip="{ui:Tr 'Save a chart image or export the current view or full scan to CSV'}" AutomationProperties.Name="{ui:Tr 'Export chart, current view or full scan'}">
                                 <StackPanel Orientation="Horizontal">
                                     <Path Data="{DynamicResource IcDownload}" Style="{StaticResource Icon}" Width="13" Height="13" />
-                                    <TextBlock Text="Export" Margin="6,0,0,0" VerticalAlignment="Center" />
+                                    <TextBlock Text="{ui:Tr 'Export'}" Margin="6,0,0,0" VerticalAlignment="Center" />
                                     <Path Style="{StaticResource DropdownChevron}" />
                                 </StackPanel>
                             </Button>
@@ -487,8 +487,8 @@
                                TextTrimming="CharacterEllipsis" Visibility="Collapsed" />
                 </Grid>
             </Border>
-            <c:SectionHandle x:Name="TreeGrip" Tag="Folder tree" Style="{StaticResource PaneGrip}" Visibility="Collapsed" AutomationProperties.Name="Arrange folder tree" />
-            <c:SectionHandle x:Name="ChartGrip" Tag="Charts" Style="{StaticResource PaneGrip}" Visibility="Collapsed" AutomationProperties.Name="Arrange charts" />
+            <c:SectionHandle x:Name="TreeGrip" Tag="{ui:Tr 'Folder tree'}" Style="{StaticResource PaneGrip}" Visibility="Collapsed" AutomationProperties.Name="{ui:Tr 'Arrange folder tree'}" />
+            <c:SectionHandle x:Name="ChartGrip" Tag="Charts" Style="{StaticResource PaneGrip}" Visibility="Collapsed" AutomationProperties.Name="{ui:Tr 'Arrange charts'}" />
             <Canvas x:Name="DockPreview" Grid.RowSpan="3" Grid.ColumnSpan="3" IsHitTestVisible="False" Visibility="Collapsed" />
             <Canvas x:Name="DockGuides" Grid.RowSpan="3" Grid.ColumnSpan="3" IsHitTestVisible="False" Visibility="Collapsed" />
         </Grid>

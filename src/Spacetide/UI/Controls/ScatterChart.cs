@@ -170,7 +170,7 @@ namespace Spacetide.UI.Controls
 
         protected override void DrawOver(DrawingContext dc)
         {
-            DrawHead(dc, ActualWidth, "Higher: larger.  Further left: longer untouched");
+            DrawHead(dc, ActualWidth, Words.Get("Higher: larger.  Further left: longer untouched"));
             if (!ShowNames) return;
             // a name inside every dot it fits in; beside the largest of the others, where it covers no dot and no name
             var taken = new List<Rect>();

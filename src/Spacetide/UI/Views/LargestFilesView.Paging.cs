@@ -24,7 +24,7 @@ namespace Spacetide.UI.Views
             var tree = _tree;
             int version = _version;
             using var pending = _pageLoad = new CancellationTokenSource();
-            using var activity = Loading.Begin(this, "Ordering the remaining files");
+            using var activity = Loading.Begin(this, Words.Get("Ordering the remaining files"));
             BulkActions.IsEnabled = Pages.IsEnabled = false;
             try
             {
@@ -33,7 +33,7 @@ namespace Spacetide.UI.Views
                 if (pending.IsCancellationRequested || tree != _tree || tree.Version != version || first != _ranked || !CurrentPage) return false;
                 if (all.Count != _matched)
                 {
-                    _main.Toast("The results changed. Choose the files again.");
+                    _main.Toast(Words.Get("The results changed. Choose the files again."));
                     Refresh(force: true);
                     return false;
                 }
@@ -44,7 +44,7 @@ namespace Spacetide.UI.Views
             catch (OperationCanceledException) { return false; }
             catch (AggregateException ex) when (ex.Flatten().InnerExceptions.Any(error => error is RegexMatchTimeoutException))
             {
-                _main?.Toast("The pattern takes too long on some names.");
+                _main?.Toast(Words.Get("The pattern takes too long on some names."));
                 return false;
             }
             finally

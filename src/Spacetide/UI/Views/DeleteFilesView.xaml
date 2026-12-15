@@ -1,6 +1,6 @@
 <UserControl x:ClassModifier="internal" x:Class="Spacetide.UI.Views.DeleteFilesView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:Spacetide.UI" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:c="clr-namespace:Spacetide.UI.Controls"
              Background="Transparent">
     <Grid Margin="{DynamicResource ListMargin}">
@@ -8,51 +8,51 @@
             <RowDefinition Height="Auto" /><RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <StackPanel>
-            <TextBlock Text="Delete" Style="{StaticResource H1}" />
-            <TextBlock Text="Add files or folders, then review the list and deletion method before confirming."
+            <TextBlock Text="{ui:Tr 'Delete'}" Style="{StaticResource H1}" />
+            <TextBlock Text="{ui:Tr 'Add files or folders, then review the list and deletion method before confirming.'}"
                        Style="{StaticResource Sub}" Margin="0,4,0,0" />
         </StackPanel>
         <c:SectionGrid x:Name="Sections" Section="delete" Labels="File list|Delete options" Grid.Row="1" Margin="0,16,0,0">
-        <c:QueueList x:Name="Picked" EmptyTitle="Add items to review for deletion" />
+        <c:QueueList x:Name="Picked" EmptyTitle="{ui:Tr 'Add items to review for deletion'}" />
         <Border Style="{StaticResource Card}" Padding="12,10">
             <StackPanel>
                 <Grid>
                     <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                     <WrapPanel>
-                        <c:Picker x:Name="MethodPicker" Caption="Method" MinWidth="270" Margin="0,2,8,2">
-                            <RadioButton Content="Recycle Bin" IsChecked="True" ToolTip="Restore files from the Recycle Bin until you empty it to free the space." />
-                            <RadioButton Content="Delete permanently" ToolTip="Skip the Recycle Bin. Recovery software may still find the file contents." />
-                            <RadioButton Content="Overwrite with zeros" ToolTip="Write zeros across each file before deleting it. One pass covers its current contents on a conventional hard disk." />
-                            <RadioButton Content="Overwrite with random data" ToolTip="Write new random data on each pass, then delete the file." />
-                            <RadioButton Content="DoD-style (3 passes)" ToolTip="The 1995 DoD 5220.22-M pattern writes zeros, then ones, then a repeated random byte. The final pass is read back before deletion." />
-                            <RadioButton Content="Alternating (7 passes)" ToolTip="Alternate zeros and ones for six passes, then write random data on the seventh." />
-                            <RadioButton Content="Gutmann (35 passes)" ToolTip="For older magnetic disks. Uses eight random passes and 27 shuffled recording patterns." />
+                        <c:Picker x:Name="MethodPicker" Caption="{ui:Tr 'Method'}" MinWidth="270" Margin="0,2,8,2">
+                            <RadioButton Content="{ui:Tr 'Recycle Bin'}" IsChecked="True" ToolTip="{ui:Tr 'Restore files from the Recycle Bin until you empty it to free the space.'}" />
+                            <RadioButton Content="{ui:Tr 'Delete permanently'}" ToolTip="{ui:Tr 'Skip the Recycle Bin. Recovery software may still find the file contents.'}" />
+                            <RadioButton Content="{ui:Tr 'Overwrite with zeros'}" ToolTip="{ui:Tr 'Write zeros across each file before deleting it. One pass covers its current contents on a conventional hard disk.'}" />
+                            <RadioButton Content="{ui:Tr 'Overwrite with random data'}" ToolTip="{ui:Tr 'Write new random data on each pass, then delete the file.'}" />
+                            <RadioButton Content="{ui:Tr 'DoD-style (3 passes)'}" ToolTip="{ui:Tr 'The 1995 DoD 5220.22-M pattern writes zeros, then ones, then a repeated random byte. The final pass is read back before deletion.'}" />
+                            <RadioButton Content="{ui:Tr 'Alternating (7 passes)'}" ToolTip="{ui:Tr 'Alternate zeros and ones for six passes, then write random data on the seventh.'}" />
+                            <RadioButton Content="{ui:Tr 'Gutmann (35 passes)'}" ToolTip="{ui:Tr 'For older magnetic disks. Uses eight random passes and 27 shuffled recording patterns.'}" />
                         </c:Picker>
                         <Grid x:Name="OverwriteOptions" MinHeight="{DynamicResource FieldHeight}" Width="230" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,2">
                             <StackPanel Orientation="Horizontal">
                                 <StackPanel x:Name="PassOptions" Orientation="Horizontal" Margin="0,0,12,0">
-                                    <Label Content="_Passes" Target="{Binding ElementName=Passes}" Foreground="{DynamicResource Text}"
+                                    <Label Content="{ui:Tr '_Passes'}" Target="{Binding ElementName=Passes}" Foreground="{DynamicResource Text}"
                                            Padding="0,0,6,0" VerticalAlignment="Center" />
                                     <TextBox x:Name="Passes" Text="1" Width="46" MaxLength="2" VerticalContentAlignment="Center"
-                                             AutomationProperties.Name="Overwrite passes" ToolTip="Write each file 1 to 35 times before deleting it." />
+                                             AutomationProperties.Name="{ui:Tr 'Overwrite passes'}" ToolTip="{ui:Tr 'Write each file 1 to 35 times before deleting it.'}" />
                                 </StackPanel>
-                                <CheckBox x:Name="Verify" Content="Verify final write" VerticalAlignment="Center"
-                                          ToolTip="Read the whole file back and compare its contents before deleting it." />
+                                <CheckBox x:Name="Verify" Content="{ui:Tr 'Verify final write'}" VerticalAlignment="Center"
+                                          ToolTip="{ui:Tr 'Read the whole file back and compare its contents before deleting it.'}" />
                             </StackPanel>
-                            <CheckBox x:Name="RequiredVerify" Content="Verify final write (required)" HorizontalAlignment="Left"
+                            <CheckBox x:Name="RequiredVerify" Content="{ui:Tr 'Verify final write (required)'}" HorizontalAlignment="Left"
                                       IsChecked="True" IsEnabled="False" Opacity="1" ToolTipService.ShowOnDisabled="True"
-                                      ToolTip="The DoD-style preset always reads back and verifies the final write." />
+                                      ToolTip="{ui:Tr 'The DoD-style preset always reads back and verifies the final write.'}" />
                         </Grid>
                     </WrapPanel>
                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="12,2,0,0">
                         <Button x:Name="Review" Visibility="Hidden" MinWidth="224" MinHeight="{DynamicResource FieldHeight}" Style="{StaticResource Danger}"
-                                Click="Review_Click" ToolTip="Review the paths before confirming (Enter)." />
+                                Click="Review_Click" ToolTip="{ui:Tr 'Review the paths before confirming (Enter).'}" />
                     </StackPanel>
                 </Grid>
                 <StackPanel Margin="0,6,0,0">
                     <Grid x:Name="Descriptions" />
                     <TextBlock x:Name="PassProblem" Style="{StaticResource Caption}" Foreground="{DynamicResource DangerText}"
-                               Text="Enter 1 to 35 passes." Margin="0,3,0,0" Visibility="Collapsed" />
+                               Text="{ui:Tr 'Enter 1 to 35 passes.'}" Margin="0,3,0,0" Visibility="Collapsed" />
                 </StackPanel>
             </StackPanel>
         </Border>

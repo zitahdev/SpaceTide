@@ -1,6 +1,6 @@
 <UserControl x:Class="Spacetide.UI.Views.HomeView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:Spacetide.UI" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:c="clr-namespace:Spacetide.UI.Controls">
     <UserControl.Resources>
         <Style x:Key="ScanSetupLink" TargetType="Button" BasedOn="{StaticResource LinkButton}">
@@ -25,21 +25,21 @@
             <Border x:Name="Hero" CornerRadius="{DynamicResource Radius18}" Padding="{DynamicResource HeroPadding}" Background="{DynamicResource HeroGradient}" BorderBrush="{DynamicResource HeroBorder}" BorderThickness="1">
                 <StackPanel>
                     <StackPanel VerticalAlignment="Center">
-                        <TextBlock x:Name="HeroTitle" Text="See what uses space on your drives." FontSize="26" FontWeight="SemiBold" />
+                        <TextBlock x:Name="HeroTitle" Text="{ui:Tr 'See what uses space on your drives.'}" FontSize="26" FontWeight="SemiBold" />
                         <TextBlock x:Name="HeroSub" Style="{StaticResource Sub}" Margin="0,6,0,0" FontSize="13.5"
-                                   Text="Choose drives or folders to scan, or open a drive below." />
+                                   Text="{ui:Tr 'Choose drives or folders to scan, or open a drive below.'}" />
                     </StackPanel>
                     <WrapPanel Margin="0,10,0,0">
-                        <Button Content="Scan locations…" Click="ScanFolder_Click" Padding="16,9" Margin="0,0,8,0" />
+                        <Button Content="{ui:Tr 'Scan locations…'}" Click="ScanFolder_Click" Padding="16,9" Margin="0,0,8,0" />
                         <Button x:Name="ScanAllButton" Padding="16,9" Margin="0,0,10,0" Click="ScanAll_Click" Visibility="Collapsed"
-                                    ToolTip="Scan all drives together">
+                                    ToolTip="{ui:Tr 'Scan all drives together'}">
                                 <StackPanel Orientation="Horizontal">
                                     <Path Data="{DynamicResource IcDrive}" Width="14" Height="14" Stretch="Uniform" Fill="{DynamicResource Text2}" />
-                                    <TextBlock Text="Scan This PC" Margin="8,0,0,0" />
+                                    <TextBlock Text="{ui:Tr 'Scan This PC'}" Margin="8,0,0,0" />
                                 </StackPanel>
                             </Button>
-                        <Button x:Name="ExportScan" Padding="16,9" Content="Export full scan to CSV…" Click="ExportScan_Click" Visibility="Collapsed"
-                                ToolTip="Save every file and folder in all scanned locations, regardless of the view or filters." />
+                        <Button x:Name="ExportScan" Padding="16,9" Content="{ui:Tr 'Export full scan to CSV…'}" Click="ExportScan_Click" Visibility="Collapsed"
+                                ToolTip="{ui:Tr 'Save every file and folder in all scanned locations, regardless of the view or filters.'}" />
                     </WrapPanel>
                 </StackPanel>
             </Border>
@@ -56,7 +56,7 @@
                             <TextBlock x:Name="UsageTitle" Style="{StaticResource H3}" VerticalAlignment="Center" />
                             <TextBlock x:Name="UsageTotal" Style="{StaticResource Caption}" Margin="10,1,0,0" VerticalAlignment="Center" />
                         </StackPanel>
-                        <Button Grid.Column="1" Style="{StaticResource Primary}" Content="Explore" Click="OpenExplore_Click" />
+                        <Button Grid.Column="1" Style="{StaticResource Primary}" Content="{ui:Tr 'Explore'}" Click="OpenExplore_Click" />
                     </Grid>
                     <Border Height="18" CornerRadius="{DynamicResource Radius9}" Margin="0,14,0,0" ClipToBounds="True" Background="{DynamicResource Track}">
                         <Grid x:Name="UsageBar" />
@@ -66,28 +66,28 @@
             </Border>
 
             <StackPanel>
-                <TextBlock Text="Drives" Style="{StaticResource H2}" Margin="2,10,0,12" />
+                <TextBlock Text="{ui:Tr 'Drives'}" Style="{StaticResource H2}" Margin="2,10,0,12" />
             <!-- the cards of each kind fill their rows, in the same columns: a card under another has its edges -->
                 <c:FillPanel x:Name="DriveCards" MinItemWidth="318" Gap="16" />
             </StackPanel>
 
             <!-- Linux distros (WSL), when there are any: what each takes on the Windows drive, and a way to look inside -->
             <StackPanel x:Name="LinuxSection" Visibility="Collapsed">
-                <TextBlock Text="Linux (WSL)" Style="{StaticResource H2}" Margin="2,10,0,12" />
+                <TextBlock Text="{ui:Tr 'Linux (WSL)'}" Style="{StaticResource H2}" Margin="2,10,0,12" />
                 <c:FillPanel x:Name="LinuxCards" MinItemWidth="318" Gap="16" Margin="0,0,0,16" Grid.IsSharedSizeScope="True" />
             </StackPanel>
 
             <!-- drives and folders the user scans together, to keep an eye on them as one -->
             <StackPanel x:Name="SetsSection" Visibility="Collapsed">
-                <TextBlock Text="Recent scan groups" Style="{StaticResource H2}" Margin="2,10,0,4" />
-                <TextBlock Text="Open saved results or scan the group again."
+                <TextBlock Text="{ui:Tr 'Recent scan groups'}" Style="{StaticResource H2}" Margin="2,10,0,4" />
+                <TextBlock Text="{ui:Tr 'Open saved results or scan the group again.'}"
                            Style="{StaticResource Sub}" Margin="2,0,0,12" />
                 <c:FillPanel x:Name="SetCards" MinItemWidth="318" Gap="16" Margin="0,0,0,16" />
             </StackPanel>
 
             <!-- left out in the simple view: its short list of tools already says what there is to do -->
             <StackPanel x:Name="TilesSection">
-                <TextBlock Text="What you can do" Style="{StaticResource H2}" Margin="2,10,0,12" />
+                <TextBlock Text="{ui:Tr 'What you can do'}" Style="{StaticResource H2}" Margin="2,10,0,12" />
                 <!-- (each tile keeps room after it: the last one's is given back, so the row ends where the cards do) -->
                 <UniformGrid Columns="5" x:Name="Tiles" Margin="0,0,-14,0" />
             </StackPanel>

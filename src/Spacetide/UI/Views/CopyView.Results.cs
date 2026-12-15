@@ -12,14 +12,14 @@ namespace Spacetide.UI.Views
         // An explicit Move is its own batch. Never silently move things that were waiting to be copied.
         internal bool OpenMove(FileTree tree, IList<int> nodes)
         {
-            if (_adding || _stop != null) { _main.Toast("Wait for Copy / Move to finish before adding more."); return false; }
+            if (_adding || _stop != null) { _main.Toast(Words.Get("Wait for Copy / Move to finish before adding more.")); return false; }
             int version = tree.Version;
-            if (Picked.Total > 0 && !Dialogs.Confirm(_main, "Start a new move?",
+            if (Picked.Total > 0 && !Dialogs.Confirm(_main, Words.Get("Start a new move?"),
                 $"Replace the {Picked.Total:N0} items on the Copy / Move list with these files? This only changes the list.",
-                "Replace list", review: true)) return false;
+                Words.Get("Replace list"), review: true)) return false;
             if (tree != AppState.I.Tree || tree.Version != version)
             {
-                _main.Toast("The scan changed. Select the files again.");
+                _main.Toast(Words.Get("The scan changed. Select the files again."));
                 return false;
             }
             Picked.Results = null;
@@ -58,7 +58,7 @@ namespace Spacetide.UI.Views
             internal bool Current => _version == Tree.Version;
             internal void Check()
             {
-                if (_version != Tree.Version) throw new System.IO.IOException("The scan changed. Open the matching files again.");
+                if (_version != Tree.Version) throw new System.IO.IOException(Words.Get("The scan changed. Open the matching files again."));
             }
 
             internal bool ContainsPath(string path)

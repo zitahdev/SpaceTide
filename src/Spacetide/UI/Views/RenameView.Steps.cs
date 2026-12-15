@@ -130,13 +130,13 @@ namespace Spacetide.UI.Views
 
         static string RuleError(string reason) => reason switch
         {
-            "it does not say its track" => "Missing track number",
-            "it does not say its file size" => "File size unavailable",
-            "it does not say its title" => "Missing title",
-            "it does not say its album" => "Missing album",
-            "it does not say its artist" => "Missing artist",
-            "it does not say when it was taken" => "Missing date taken",
-            "it does not say the camera it was taken with" => "Missing camera model",
+            "it does not say its track" => Words.Get("Missing track number"),
+            "it does not say its file size" => Words.Get("File size unavailable"),
+            "it does not say its title" => Words.Get("Missing title"),
+            "it does not say its album" => Words.Get("Missing album"),
+            "it does not say its artist" => Words.Get("Missing artist"),
+            "it does not say when it was taken" => Words.Get("Missing date taken"),
+            "it does not say the camera it was taken with" => Words.Get("Missing camera model"),
             _ => reason
         };
 
@@ -147,9 +147,9 @@ namespace Spacetide.UI.Views
             SizeRules();
             if (index < 0) return;
             FixRule.Content = $"Fix rule {index + 1}";
-            FixRule.ToolTip = "Select this rule to edit it or turn it off.";
-            string action = specific ? "Later rules are skipped for this item. Edit or turn off this rule."
-                                     : "Preview paused. Edit or turn off this rule to continue.";
+            FixRule.ToolTip = Words.Get("Select this rule to edit it or turn it off.");
+            string action = specific ? Words.Get("Later rules are skipped for this item. Edit or turn off this rule.")
+                                     : Words.Get("Preview paused. Edit or turn off this rule to continue.");
             RuleProblem.Text = specific ? RuleError(error).TrimEnd('.') + ". " + action : action + " " + error;
             RuleProblem.ToolTip = RuleProblem.Text;
         }
@@ -189,15 +189,15 @@ namespace Spacetide.UI.Views
             if (count == 0) reason = "";
             else if (plan?.Problem != null) reason = plan.Problem;
             else if (sample) name = "IMG_20240715_143207.JPG";
-            else if (MatchCount == 0) reason = "No matching items";
-            else if (plan == null) reason = "Preparing preview…";
+            else if (MatchCount == 0) reason = Words.Get("No matching items");
+            else if (plan == null) reason = Words.Get("Preparing preview…");
             else
             {
                 index = ExampleIndex(plan);
                 name = plan.List.Name[index];
                 tags = plan.List.Tags[index];
-                if (plan.State[index] == FileState.Protected) reason = "Protected item";
-                else if (plan.State[index] == FileState.Gone) reason = "Item no longer available";
+                if (plan.State[index] == FileState.Protected) reason = Words.Get("Protected item");
+                else if (plan.State[index] == FileState.Gone) reason = Words.Get("Item no longer available");
             }
 
             if (reason == null && plan != null)
@@ -226,18 +226,18 @@ namespace Spacetide.UI.Views
             int failed = example?.FailedAt ?? -1;
             ShowRuleProblem(problem >= 0 ? problem : failed, problem >= 0 ? reason : example?.Error, failed >= 0);
             ShowVariables(example, tags);
-            ExampleLabel.Text = reason != null ? "" : sample ? "Sample" : "Example";
-            ExampleName.Text = problem >= 0 ? "Preview paused" : reason ?? name;
+            ExampleLabel.Text = reason != null ? "" : sample ? Words.Get("Sample") : Words.Get("Example");
+            ExampleName.Text = problem >= 0 ? Words.Get("Preview paused") : reason ?? name;
             ExampleName.ToolTip = reason ?? $"{name}\nEach step uses the previous result. Select an item above to follow its name before conflicts are resolved.";
             string before = name;
             for (int i = 0; i < Rules.Count; i++)
             {
                 var item = (RuleItem)RuleList.Items[i];
                 string after = example?.After[i];
-                string status = !item.Enabled ? "Off" : i == problem ? "Check this rule" :
+                string status = !item.Enabled ? Words.Get("Off") : i == problem ? Words.Get("Check this rule") :
                     i > _problemRule && _problemRule >= 0 ? $"Skipped until rule {_problemRule + 1} is fixed or off" :
                     reason != null ? "—" : failed == i ? RuleError(example.Error) :
-                    after == null ? "Not set" : after == before ? "No change" : after.Length == 0 ? "Empty name" : null;
+                    after == null ? Words.Get("Not set") : after == before ? Words.Get("No change") : after.Length == 0 ? Words.Get("Empty name") : null;
                 string tip = i == problem ? reason : status == "No change" ? before : status;
                 item.Show(before, status == null ? after : null, status, tip, i == problem || example?.FailedAt == i);
                 if (after != null) before = after;

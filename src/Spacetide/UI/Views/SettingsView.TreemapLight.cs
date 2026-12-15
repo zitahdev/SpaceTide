@@ -87,14 +87,14 @@ namespace Spacetide.UI.Views
             var light = S.TreemapLight;
             var pad = new LightPad();
             AutomationProperties.SetAutomationId(pad, "settings-treemap-light");
-            AutomationProperties.SetName(pad, "Treemap light direction");
+            AutomationProperties.SetName(pad, Words.Get("Treemap light direction"));
             pad.Moved += (x, y) =>
             {
                 light.SetPad(appearance.Gradient, x, y);
                 refresh();
                 SaveSoon();
             };
-            var resetLight = V.Button("Reset", (s, e) =>
+            var resetLight = V.Button(Words.Get("Reset"), (s, e) =>
             {
                 light.ResetLight(appearance.Gradient);
                 var (x, y) = light.Pad(appearance.Gradient);
@@ -102,7 +102,7 @@ namespace Spacetide.UI.Views
                 refresh();
                 S.Save();
             });
-            AutomationProperties.SetName(resetLight, "Reset light direction");
+            AutomationProperties.SetName(resetLight, Words.Get("Reset light direction"));
             resetLight.VerticalAlignment = VerticalAlignment.Center;
             var direction = Pair(pad, resetLight);
 
@@ -131,12 +131,12 @@ namespace Spacetide.UI.Views
             var gridColour = ColourButton("Grid color", () => light.GridColour, "CardBg", v => { light.GridColour = v; refresh(); });
             gridColour.IsEnabled = light.Grid;
             var gridSwitch = Toggle(light.Grid, v => { light.Grid = v; gridColour.IsEnabled = v; refresh(); });
-            AutomationProperties.SetName(gridSwitch, "Treemap grid");
+            AutomationProperties.SetName(gridSwitch, Words.Get("Treemap grid"));
             rows.Add(Row("Treemap grid", "Draw a line between all tiles, in the color of your choice.", Pair(gridSwitch, gridColour)));
             rows.Add(Row("Treemap selection outline", "Choose the color of the outline around the selected tile.",
                 ColourButton("Selection outline color", () => light.SelectionColour, "Accent", v => { light.SelectionColour = v; refresh(); })));
             rows.Add(Row("Treemap lighting defaults", "Restore the light, brightness, heights, grid and outline.",
-                V.Button("Restore default lighting", (s, e) =>
+                V.Button(Words.Get("Restore default lighting"), (s, e) =>
                 {
                     light.Reset();
                     refresh();

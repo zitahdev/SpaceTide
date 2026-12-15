@@ -221,6 +221,17 @@ in three measured runs. Fresh scans and large file operations can use more. [See
 Results depend on the drive, workload and PC. More than 1,500
 automated checks cover scanning, search, file changes and recovery. [Run them locally](CONTRIBUTING.md#testing-a-change).
 
+## Display language
+
+SpaceTide follows the Windows display language when supported. Choose **Settings → General → Display language**
+to override it, then restart. English is the fallback. The 24 preview translations are Arabic, Bengali, Chinese
+(Simplified), Czech, Dutch, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Malay, Persian, Polish,
+Portuguese (Brazil), Russian, Spanish, Swedish, Thai, Turkish, Ukrainian, Urdu and Vietnamese.
+
+The packs work offline. Only the selected translation and its English lookup keys are decompressed. Some messages,
+including technical details and command-line output, remain in English. The window layout stays left to right.
+Please report mistranslations with the language and page name, leaving out personal file names and paths.
+
 ## Get SpaceTide
 
 Ready-to-run downloads come from **[www.spacetide.app](https://www.spacetide.app/#get)**:

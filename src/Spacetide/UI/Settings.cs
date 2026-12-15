@@ -36,10 +36,13 @@ namespace Spacetide.UI
         public sealed class Info
         {
             public ChartKind Kind;
-            public string Name = "", Icon = "", About = "";
+            public string Icon = "";
+            internal string Title, Description;
+            public string Name => Words.Get(Title);
+            public string About => Words.Get(Description);
         }
 
-        static Info C(ChartKind kind, string name, string icon, string about) => new Info { Kind = kind, Name = name, Icon = icon, About = about };
+        static Info C(ChartKind kind, string name, string icon, string about) => new Info { Kind = kind, Title = name, Icon = icon, Description = about };
 
         /// <summary>In the order of <see cref="ChartKind"/>.</summary>
         public static readonly Info[] All =
@@ -140,6 +143,7 @@ namespace Spacetide.UI
 #endif
 
         // ---- start-up
+        public string DisplayLanguage = "";   // empty follows the Windows display language
         public bool ReopenLastScan = true;      // show the saved scan when the app starts
         public StartUpdate UpdateAtStart = StartUpdate.Off;   // F5 refreshes the saved results unless the user opts in
         public bool AlwaysAdmin;                // "Start as administrator": ask Windows for those rights at every start (off unless switched on)
@@ -366,6 +370,7 @@ namespace Spacetide.UI
                     s._seenOnDisk = new Dictionary<string, string>(map, StringComparer.OrdinalIgnoreCase);
                     // Files written before said AlwaysAdmin=True, the default then, whether anybody chose it or not.  The
                     // switch has a new name, so that only a choice made in Settings asks for administrator rights at every start.
+                    if (map.TryGetValue("DisplayLanguage", out var language)) s.DisplayLanguage = Words.Preference(language);
                     s.AlwaysAdmin = Bool(map, "StartAsAdmin", false);
                     s.HideAdminNotice = Bool(map, "HideAdminNotice", false);
                     s.ReopenLastScan = Bool(map, "ReopenLastScan", true);
@@ -620,6 +625,7 @@ namespace Spacetide.UI
             var entries = new List<KeyValuePair<string, string>>();
             {
                 void W(string k, object v) => entries.Add(new KeyValuePair<string, string>(k, Convert.ToString(v, CultureInfo.InvariantCulture)));
+                W("DisplayLanguage", DisplayLanguage);
                 W("StartAsAdmin", AlwaysAdmin);
                 W("HideAdminNotice", HideAdminNotice);
                 W("ReopenLastScan", ReopenLastScan);

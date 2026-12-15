@@ -22,7 +22,7 @@ namespace Spacetide.UI.Views
             Place(TreeGrip, Grid.GetColumn(ListCard), Grid.GetRow(ListCard), Grid.GetColumnSpan(ListCard), Grid.GetRowSpan(ListCard));
             Place(ChartGrip, Grid.GetColumn(ChartCard), Grid.GetRow(ChartCard), Grid.GetColumnSpan(ChartCard), Grid.GetRowSpan(ChartCard));
             if (!page) StopPanePreview();
-            ChartGrip.Tag = _panels.Count > 0 ? "All charts" : "Chart";
+            ChartGrip.Tag = _panels.Count > 0 ? Words.Get("All charts") : "Chart";
             _chartMoves?.Show(_arranging && _room != ChartRoom.Screen);
         }
 
@@ -99,7 +99,7 @@ namespace Spacetide.UI.Views
             _dropEdge = edge;
             var chart = grip == ChartGrip ? _dropEdge : Opposite(_dropEdge);
             var current = Settings.Current.ExploreChartPosition;
-            string hint = chart == current ? "Already on this side" : chart == Opposite(current)
+            string hint = chart == current ? Words.Get("Already on this side") : chart == Opposite(current)
                 ? $"Release to swap {TreeGrip.Tag} and {ChartGrip.Tag}" : $"Release to place {grip.Tag} at the {_dropEdge.ToString().ToLowerInvariant()}";
             if (!_paneDrag.Select((int)_dropEdge, pointer, _dropEdge, hint)) return;
 

@@ -34,7 +34,7 @@ namespace Spacetide.UI
             if (_additionalScans.ContainsKey(target) || _slots.Any(s => s.Resource == WorkResource.LiveBrowser &&
                 string.Equals(s.Key, target, StringComparison.OrdinalIgnoreCase)))
             {
-                Toast("This scan is already in the activity list");
+                Toast(Words.Get("This scan is already in the activity list"));
                 return;
             }
             if (!_slots.Any(s => s.Resource == WorkResource.LiveBrowser))

@@ -70,7 +70,7 @@ namespace Spacetide.UI.Views
             }
 
             Plan first;
-            using (var checking = _main.ShowBusy("copy", "Checking where files will go", stop.Cancel, "Stop", holdsResults: false))
+            using (var checking = _main.ShowBusy("copy", Words.Get("Checking where files will go"), stop.Cancel, Words.Get("Stop"), holdsResults: false))
                 first = await Task.Run(() =>
                 {
                     scan?.Check();
@@ -92,7 +92,7 @@ namespace Spacetide.UI.Views
                     {
                         common = Organizer.CommonFolder(Parents());
                         if (common == null && count > 0)
-                            throw new IOException("These files have no common parent. Choose files on one drive or turn off Keep folder structure.");
+                            throw new IOException(Words.Get("These files have no common parent. Choose files on one drive or turn off Keep folder structure."));
                     }
                     return Next();
                 }, token);
@@ -101,21 +101,21 @@ namespace Spacetide.UI.Views
             if (!first.CanApply && at == count)
             {
                 string reason = first.Steps.FirstOrDefault(s => s.Note.Length > 0)?.Note;
-                Dialogs.Info(_main, "No files to move", reason ?? "No files would change folders.");
+                Dialogs.Info(_main, Words.Get("No files to move"), reason ?? "No files would change folders.");
                 return;
             }
 
             string what = ToolList.Count(count, "file", "files");
-            string where = target.Length == 0 ? "in their current folders" : "to " + target;
+            string where = target.Length == 0 ? Words.Get("in their current folders") : "to " + target;
             string details = at < count
                 ? $"Reviewing the first {at:N0} of {count:N0} files. All groups will be checked and moved {where}. "
                 : $"{ToolList.Count(first.Ready, "file", "files")} ({Format.Bytes(first.Order.Sum(s => s.From.Size))}) will move {where}. ";
             if (at == count && first.Ready < count) details += $"{count - first.Ready:N0} will stay in place. ";
             if (rule.Subfolders.Length > 0) details += "Subfolders follow " + rule.Subfolders + ". ";
-            details += clash == ClashMode.Skip ? "Existing names are skipped." : "Duplicate names get a number.";
+            details += clash == ClashMode.Skip ? Words.Get("Existing names are skipped.") : Words.Get("Duplicate names get a number.");
             var preview = first.Steps.Select(s => s.From.Path + "  →  " +
                 (s.Status == StepStatus.Ready ? s.To : s.Note.Length == 0 ? "No change" : s.Note)).ToArray();
-            if (!Dialogs.Confirm(_main, "Review move", details, "Move " + (at == count ?
+            if (!Dialogs.Confirm(_main, Words.Get("Review move"), details, "Move " + (at == count ?
                 ToolList.Count(first.Ready, "file", "files") : what), review: true, paths: preview, pathAt: i => first.Steps[i].From.Path)) return;
             token.ThrowIfCancellationRequested();
             scan?.Check();
@@ -132,7 +132,7 @@ namespace Spacetide.UI.Views
                 {
                     if (token.IsCancellationRequested) yield break;
                     if (target.Length > 0 && AppData.IsHeld(target))
-                        throw new IOException("Recover is searching that drive. Finish recovery before moving files there.");
+                        throw new IOException(Words.Get("Recover is searching that drive. Finish recovery before moving files there."));
                     foreach (var step in plan.Order)
                     {
                         if (token.IsCancellationRequested) yield break;
@@ -153,7 +153,7 @@ namespace Spacetide.UI.Views
             string error = null;
             try
             {
-                using var busy = _main.ShowBusy("copy", "Moving " + what, stop.Cancel, "Stop", pause: pause);
+                using var busy = _main.ShowBusy("copy", "Moving " + what, stop.Cancel, Words.Get("Stop"), pause: pause);
                 using var tick = Every(150, () =>
                 {
                     int done = Math.Max(Volatile.Read(ref checkedFiles), progress.Done + progress.Failed);

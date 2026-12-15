@@ -31,13 +31,13 @@ namespace Spacetide.UI.Views
                         S.LogicalSize = v;
                         AppState.I.SetMetric(v ? SizeMetric.Logical : SizeMetric.OnDisk);
                         updateSample?.Invoke();
-                    }, ("On disk", false), ("Logical", true))),
+                    }, (Words.Get("On disk"), false), (Words.Get("Logical"), true))),
                 Row("Units", "Windows uses 1,024 MB per GB. Drive manufacturers use 1,000 MB per GB on the label.",
                     Choice("units", S.DecimalUnits, v =>
                     {
                         S.DecimalUnits = v;
                         FormatChanged();
-                    }, ("Windows", false), ("Drive label", true))),
+                    }, ("Windows", false), (Words.Get("Drive label"), true))),
                 Row("Size unit", "Automatic picks a unit for each size. Choose a fixed unit to compare values across rows.",
                     Picker.Of("", "settings-size-unit", S.DisplayUnit, v =>
                     {
@@ -51,14 +51,14 @@ namespace Spacetide.UI.Views
                     {
                         S.DecimalPlaces = v;
                         FormatChanged();
-                    }, ("Automatic", -1), ("0", 0), ("1", 1), ("2", 2), ("3", 3)))));
+                    }, (Words.Get("Automatic"), -1), ("0", 0), ("1", 1), ("2", 2), ("3", 3)))));
             page.Children.Add(Section("IcCalendar", "File dates",
                 Row("Last change", "Show the age or local date and time in Explore, Search, Largest files and Rename.",
                     Choice("file-dates", S.FileDates, v =>
                     {
                         S.FileDates = v;
                         FormatChanged();
-                    }, ("Age", FileDateStyle.Relative), ("Date", FileDateStyle.Date), ("Date and time", FileDateStyle.Time), ("With seconds", FileDateStyle.Seconds)))));
+                    }, (Words.Get("Age"), FileDateStyle.Relative), (Words.Get("Date"), FileDateStyle.Date), (Words.Get("Date and time"), FileDateStyle.Time), (Words.Get("With seconds"), FileDateStyle.Seconds)))));
             page.Children.Add(PageSizeSettings());
         }
     }

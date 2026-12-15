@@ -169,14 +169,14 @@ namespace Spacetide.UI
             // what the item details said of it, now on the name: a line for each thing worth knowing
             string tip = null;
             void Note(string line) => tip = tip == null ? line : tip + Environment.NewLine + line;
-            if ((f & NodeFlags.Metadata) != 0) Note("NTFS file-system metadata (managed by Windows).");
-            else if ((f & NodeFlags.Junction) != 0) Note("Junction / symbolic link - its target is counted where it really lives.");
-            else if ((f & NodeFlags.Denied) != 0) Note("Could not be read without administrator rights - size may be incomplete.");
-            else if ((f & NodeFlags.LinkDuplicate) != 0) Note("Hard link - this file's space is counted at its other location.");
-            else if ((f & NodeFlags.Offline) != 0) Note("Cloud file - not stored on this PC.");
-            else if ((f & NodeFlags.HardLink) != 0) Note("This file has more than one name (hard links). Its space is counted once, here.");
+            if ((f & NodeFlags.Metadata) != 0) Note(Words.Get("NTFS file-system metadata (managed by Windows)."));
+            else if ((f & NodeFlags.Junction) != 0) Note(Words.Get("Junction / symbolic link - its target is counted where it really lives."));
+            else if ((f & NodeFlags.Denied) != 0) Note(Words.Get("Could not be read without administrator rights - size may be incomplete."));
+            else if ((f & NodeFlags.LinkDuplicate) != 0) Note(Words.Get("Hard link - this file's space is counted at its other location."));
+            else if ((f & NodeFlags.Offline) != 0) Note(Words.Get("Cloud file - not stored on this PC."));
+            else if ((f & NodeFlags.HardLink) != 0) Note(Words.Get("This file has more than one name (hard links). Its space is counted once, here."));
             if (dir && t.Size[id] > t.Alloc[id] * 2 && t.Size[id] - t.Alloc[id] > (1L << 30))
-                Note("Cloud-only or compressed files here use much less space on disk than their size.");
+                Note(Words.Get("Cloud-only or compressed files here use much less space on disk than their size."));
             string drive = DriveNote(t, id);
             if (drive != null) Note(drive);
             if (_diskBytes != t.Alloc[id])
@@ -223,8 +223,8 @@ namespace Spacetide.UI
             TotalFraction = entry.Bytes / (double)details.Bytes(scope);
             PercentText = Fraction.ToString("0.00%");
             SizeText = Settings.Current.ExploreMeasure == TreeMeasure.Percentage ? Format.Percent(Fraction) : Format.Bytes(entry.Bytes);
-            Tip = free ? "Space available on this drive at scan time." :
-                "Used space outside the scanned files, such as restore points, protected files and file system reserves.";
+            Tip = free ? Words.Get("Space available on this drive at scan time.") :
+                Words.Get("Used space outside the scanned files, such as restore points, protected files and file system reserves.");
         }
 
         /// <summary>For a drive, or the scanned folder: its share of the drive, the drive's free space, and the space in

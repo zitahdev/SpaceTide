@@ -69,13 +69,13 @@ namespace Spacetide.UI.Views
         ContextMenu DepthMenu()
         {
             var menu = new ContextMenu();
-            Choice(menu.Items, "Collapse all", () => _ = ChangeDepth(0));
+            Choice(menu.Items, Words.Get("Collapse all"), () => _ = ChangeDepth(0));
             for (int i = 1; i <= 5; i++)
             {
                 int depth = i;
-                Choice(menu.Items, i == 1 ? "1 level" : i + " levels", () => _ = ChangeDepth(depth));
+                Choice(menu.Items, i == 1 ? Words.Get("1 level") : i + " levels", () => _ = ChangeDepth(depth));
             }
-            Choice(menu.Items, "All levels", () => _ = ChangeDepth(int.MaxValue));
+            Choice(menu.Items, Words.Get("All levels"), () => _ = ChangeDepth(int.MaxValue));
             return menu;
         }
 
@@ -84,9 +84,9 @@ namespace Spacetide.UI.Views
             _openWhenReady = null;
             int request = ++_depthRequest;
             _buildingDepth = true;
-            using var activity = Loading.Begin(this, "Updating folder tree");
-            DepthButton.Content = "Cancel";
-            DepthButton.ToolTip = "Cancel tree expansion";
+            using var activity = Loading.Begin(this, Words.Get("Updating folder tree"));
+            DepthButton.Content = Words.Get("Cancel");
+            DepthButton.ToolTip = Words.Get("Cancel tree expansion");
             try
             {
                 if (!await _rows.SetDepth(levels, n => DepthButton.ToolTip = $"{n:N0} entries listed. Click to cancel.",
@@ -99,8 +99,8 @@ namespace Spacetide.UI.Views
                 if (request == _depthRequest)
                 {
                     _buildingDepth = false;
-                    DepthButton.Content = "Expand";
-                    DepthButton.ToolTip = "Expand the folder tree to a depth, or collapse all folders";
+                    DepthButton.Content = Words.Get("Expand");
+                    DepthButton.ToolTip = Words.Get("Expand the folder tree to a depth, or collapse all folders");
                 }
             }
         }
@@ -186,11 +186,11 @@ namespace Spacetide.UI.Views
         MenuItem DecimalPlacesMenu()
         {
             var settings = Settings.Current;
-            var places = new MenuItem { Header = "Decimal places" };
+            var places = new MenuItem { Header = Words.Get("Decimal places") };
             for (int i = -1; i <= 3; i++)
             {
                 int digits = i;
-                Choice(places.Items, i < 0 ? "Automatic" : i.ToString(), () => { settings.DecimalPlaces = digits; FormatChanged(); }, digits == settings.DecimalPlaces);
+                Choice(places.Items, i < 0 ? Words.Get("Automatic") : i.ToString(), () => { settings.DecimalPlaces = digits; FormatChanged(); }, digits == settings.DecimalPlaces);
             }
             return places;
         }
@@ -207,12 +207,12 @@ namespace Spacetide.UI.Views
         void AddDisplayChoices(ItemCollection items, bool includeEmptyFolders)
         {
             var settings = Settings.Current;
-            var columns = new MenuItem { Header = "Columns" };
+            var columns = new MenuItem { Header = Words.Get("Columns") };
             AddColumnChoices(columns.Items);
             items.Add(columns);
             if (includeEmptyFolders)
-                Choice(items, "Hide empty folders", () => SetHideEmptyFolders(!settings.HideEmptyFolders), settings.HideEmptyFolders);
-            var units = new MenuItem { Header = "Units" };
+                Choice(items, Words.Get("Hide empty folders"), () => SetHideEmptyFolders(!settings.HideEmptyFolders), settings.HideEmptyFolders);
+            var units = new MenuItem { Header = Words.Get("Units") };
             AddUnitChoices(units.Items);
             items.Add(units);
             items.Add(DecimalPlacesMenu());
@@ -224,12 +224,12 @@ namespace Spacetide.UI.Views
             var menu = new ContextMenu();
             AddDisplayChoices(menu.Items, true);
             menu.Items.Add(new Separator());
-            Choice(menu.Items, "Show free space", () => SetTreeDetails(free: !settings.TreeFreeSpace), settings.TreeFreeSpace)
-                .ToolTip = "Include available space in the size and percentages of each whole drive. Choose Size on disk.";
-            Choice(menu.Items, "Show unaccounted space", () => SetTreeDetails(unaccounted: !settings.TreeUnaccounted), settings.TreeUnaccounted)
-                .ToolTip = "Show space in use outside the files in a completed, unfiltered drive scan. Choose Size on disk.";
-            Choice(menu.Items, "Show hard links", () => SetTreeDetails(links: !settings.TreeHardLinks), settings.TreeHardLinks)
-                .ToolTip = "Mark files with multiple names and list their paths together. Their space is counted once.";
+            Choice(menu.Items, Words.Get("Show free space"), () => SetTreeDetails(free: !settings.TreeFreeSpace), settings.TreeFreeSpace)
+                .ToolTip = Words.Get("Include available space in the size and percentages of each whole drive. Choose Size on disk.");
+            Choice(menu.Items, Words.Get("Show unaccounted space"), () => SetTreeDetails(unaccounted: !settings.TreeUnaccounted), settings.TreeUnaccounted)
+                .ToolTip = Words.Get("Show space in use outside the files in a completed, unfiltered drive scan. Choose Size on disk.");
+            Choice(menu.Items, Words.Get("Show hard links"), () => SetTreeDetails(links: !settings.TreeHardLinks), settings.TreeHardLinks)
+                .ToolTip = Words.Get("Mark files with multiple names and list their paths together. Their space is counted once.");
             menu.Items.Add(new Separator());
             menu.Items.Add(FiltersMenu());
             if (settings.Simple) AddExportSubmenu(menu.Items);

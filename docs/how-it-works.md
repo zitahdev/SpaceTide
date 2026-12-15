@@ -5940,6 +5940,15 @@ SpaceTide.exe --check-files <folder> [--damage] [--only mp3,flac,...] --out resu
 
 The result files name folders and programs on your PC, so look through them before sharing one.
 
+### Offline display languages
+
+The two columns in each UTF-8 file under `src/Spacetide/Languages` are an English UI string and its translation,
+separated by a tab. Keep the same keys across files. The build checks them, sorts them ordinally and deflates the
+keys once and each set of values separately. The English code path reads no tables. A localized launch reads just
+the keys and one value stream into a dictionary before building the window. Language selection does not change
+the scanner or its data format. Dynamic messages without translations fall back to English.
+The 24 packs and shared keys take 654,447 bytes for 1,981 entries. The unsigned Release executable grew from 3,097,600 to 3,772,416 bytes on the same build machine.
+
 ### 1.3 file operations and scan cache
 
 On 14 December 2026, six alternating runs of `--bench-cache` compared 1.2.0 with the file

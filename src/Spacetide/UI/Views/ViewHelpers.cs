@@ -165,7 +165,7 @@ namespace Spacetide.UI.Views
             sp.Children.Add(t);
             var s = new TextBlock { Text = text, Style = StyleOf("Sub"), TextAlignment = TextAlignment.Center };
             sp.Children.Add(s);
-            var b = Button(view == null ? "Choose a drive to scan" : "Choose locations", (o, e) =>
+            var b = Button(view == null ? Words.Get("Choose a drive to scan") : Words.Get("Choose locations"), (o, e) =>
             {
                 if (view == null) main.ShowView("home");
                 else main.ChooseLocations(view, null);
@@ -175,7 +175,7 @@ namespace Spacetide.UI.Views
             sp.Children.Add(b);
             if (view == "explore")
             {
-                var pc = Button("This PC", (o, e) => main.OpenThisPc(), null, "IcDrive");
+                var pc = Button(Words.Get("This PC"), (o, e) => main.OpenThisPc(), null, "IcDrive");
                 pc.HorizontalAlignment = HorizontalAlignment.Center;
                 pc.Margin = V.Space(top: 8);
                 sp.Children.Add(pc);
@@ -241,7 +241,7 @@ namespace Spacetide.UI.Views
                 Height = 20,
                 Padding = new Thickness(5),
                 Margin = V.Space(left: 6, right: -4),
-                ToolTip = "Remove this filter",
+                ToolTip = Words.Get("Remove this filter"),
                 Content = Icon("IcClose", 9, Res("Text2")),
             };
             System.Windows.Automation.AutomationProperties.SetName(x, "Remove " + text + " filter");

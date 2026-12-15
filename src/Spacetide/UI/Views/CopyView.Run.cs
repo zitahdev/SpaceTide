@@ -20,14 +20,14 @@ namespace Spacetide.UI.Views
             bool review = ReviewMove;
             if (Picked.Results is ScanFiles files && !files.Current)
             {
-                _main.Toast("The scan changed. Open the matching files again.");
+                _main.Toast(Words.Get("The scan changed. Open the matching files again."));
                 return;
             }
             var batch = review ? null : WithoutCovered(Picked.Batch<Item>());
             if (!review && batch.Length == 0) return;
             bool move = Moving;
             var clash = Clash;
-            string action = move ? "Move" : "Copy", doing = move ? "Moving" : "Copying";
+            string action = move ? Words.Get("Move") : Words.Get("Copy"), doing = move ? Words.Get("Moving") : Words.Get("Copying");
             string target;
             try
             {
@@ -40,7 +40,7 @@ namespace Spacetide.UI.Views
             }
             catch (Exception ex) when (ex is ArgumentException || ex is NotSupportedException || ex is IOException)
             {
-                Dialogs.Info(_main, "Choose where the items go", "Enter a whole path, such as E:\\Backup, or choose a folder with Browse.");
+                Dialogs.Info(_main, Words.Get("Choose where the items go"), "Enter a whole path, such as E:\\Backup, or choose a folder with Browse.");
                 return;
             }
             bool verify = move || Verify.IsChecked == true;
@@ -52,7 +52,7 @@ namespace Spacetide.UI.Views
             var pause = new WorkPause();
             try
             {
-                using var running = new Controls.RunningButton(Go, stop, "Stop");
+                using var running = new Controls.RunningButton(Go, stop, Words.Get("Stop"));
                 using var turn = _main.ScheduleWork("copy", action, stop.Token, resource: MainWindow.WorkResource.FileChanges);
                 if (!await turn.Ready) return;
 
@@ -65,7 +65,7 @@ namespace Spacetide.UI.Views
                 // what there is to copy, and what is in its way
                 long listedFiles = 0, listedBytes = 0;
                 CopyPlan plan;
-                using (var listing = _main.ShowBusy("copy", "Reading what to " + (move ? "move" : "copy"), stop.Cancel, "Stop", holdsResults: false))
+                using (var listing = _main.ShowBusy("copy", "Reading what to " + (move ? "move" : "copy"), stop.Cancel, Words.Get("Stop"), holdsResults: false))
                 using (Every(150, () => listing.Update(null, -1,
                     $"{ToolList.Count(Interlocked.Read(ref listedFiles), "file", "files")} · {Format.Bytes(Interlocked.Read(ref listedBytes))}")))
                     plan = await Task.Run(() => CopyPlan.Make(batch.Select(item => item.Path).ToArray(), target, clash, Environment.ProcessorCount,
@@ -74,18 +74,18 @@ namespace Spacetide.UI.Views
                 string room = CopyRun.NoRoom(plan);
                 if (room != null)
                 {
-                    Dialogs.Info(_main, "Not enough room", room);
+                    Dialogs.Info(_main, Words.Get("Not enough room"), room);
                     return;
                 }
                 if (plan.Replaced > 0 && !Dialogs.Confirm(_main, $"Replace {ToolList.Count(plan.Replaced, "file", "files")}?",
                         $"{ToolList.Count(plan.Replaced, "file", "files")} ({Format.Bytes(plan.ReplacedBytes)}) in {target} " +
                         (plan.Replaced == 1 ? "is" : "are") + " replaced by the " + (plan.Replaced == 1 ? "file" : "files") + " you " +
-                        (move ? "move" : "copy") + " there. A replaced file does not go to the Recycle Bin.", "Replace", danger: true))
+                        (move ? "move" : "copy") + " there. A replaced file does not go to the Recycle Bin.", Words.Get("Replace"), danger: true))
                     return;
 
                 watch.Restart();
                 var progress = new CopyProgress();
-                using var busy = _main.ShowBusy("copy", doing, stop.Cancel, "Stop", pause: pause);
+                using var busy = _main.ShowBusy("copy", doing, stop.Cancel, Words.Get("Stop"), pause: pause);
                 using (Every(150, () =>
                 {
                     var sample = CopyStatus.Read(plan, progress, watch.Elapsed - pause.Held);
@@ -104,7 +104,7 @@ namespace Spacetide.UI.Views
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
             {
-                if (!_main.IsClosed) Dialogs.Info(_main, move ? "This cannot be moved" : "This cannot be copied", ex.Message);
+                if (!_main.IsClosed) Dialogs.Info(_main, move ? Words.Get("This cannot be moved") : Words.Get("This cannot be copied"), ex.Message);
             }
             catch (Exception ex)
             {

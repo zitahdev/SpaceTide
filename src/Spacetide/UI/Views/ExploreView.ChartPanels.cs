@@ -151,7 +151,7 @@ namespace Spacetide.UI.Views
             picker.Close = new Button
             {
                 Style = (Style)FindResource("IconButton"), Width = 26, Height = 26, Padding = new Thickness(7),
-                ToolTip = "Close this chart", VerticalAlignment = VerticalAlignment.Center,
+                ToolTip = Words.Get("Close this chart"), VerticalAlignment = VerticalAlignment.Center,
                 Content = new System.Windows.Shapes.Path { Data = Visuals.Icon("IcClose"), Style = (Style)FindResource("Icon"), Width = 10, Height = 10 },
             };
             picker.Close.Click += (s, e) => closeChart();
@@ -252,7 +252,7 @@ namespace Spacetide.UI.Views
             if (PanelAddBtn.Visibility == Visibility.Visible && Grid.GetRow(cell) == 0 &&
                 Grid.GetColumn(cell) + Grid.GetColumnSpan(cell) == ChartSplit.ColumnDefinitions.Count)
             {
-                PanelAddBtn.Content = "Add chart";
+                PanelAddBtn.Content = Words.Get("Add chart");
                 PanelAddBtn.Measure(any);
                 if (space < PanelAddBtn.DesiredSize.Width + 4 + nameWidth + PanelOptionsWidth)
                 {
@@ -310,7 +310,7 @@ namespace Spacetide.UI.Views
         {
             var menu = ChartMenu();
             menu.Items.Add(new Separator());
-            Choice(menu.Items, "Close this chart", CloseMainChart);
+            Choice(menu.Items, Words.Get("Close this chart"), CloseMainChart);
             return menu;
         }
 
@@ -345,7 +345,7 @@ namespace Spacetide.UI.Views
                 menu.Items.Add(item);
             }
             menu.Items.Add(new Separator());
-            Choice(menu.Items, "Close this chart", () => RemovePanel(panel));
+            Choice(menu.Items, Words.Get("Close this chart"), () => RemovePanel(panel));
             return menu;
         }
 

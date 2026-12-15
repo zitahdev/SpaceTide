@@ -44,9 +44,9 @@ namespace Spacetide.UI.Views
             }
 
             grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-            Cell(V.Text("Example folders", "Caption"), 0, 0);
-            Number("Of parent", 0, 2);
-            Number("Of location", 0, 3);
+            Cell(V.Text(Words.Get("Example folders"), "Caption"), 0, 0);
+            Number(Words.Get("Of parent"), 0, 2);
+            Number(Words.Get("Of location"), 0, 3);
             var folders = new[] { ("Media", 1.0), ("Photos", 0.42), ("Trips", 0.21), ("Summer", 0.07) };
             var names = new TextBlock[folders.Length];
             var bars = new FolderShareBar[folders.Length];
@@ -97,15 +97,15 @@ namespace Spacetide.UI.Views
                 row.Children.Add(column);
                 return value;
             }
-            Column(V.Text("Example file", "Caption")).Text = "Project.bin";
+            Column(V.Text(Words.Get("Example file"), "Caption")).Text = "Project.bin";
             var measure = V.Text("", "Caption");
             var size = Column(measure);
-            var date = Column(V.Text("Last change", "Caption"));
+            var date = Column(V.Text(Words.Get("Last change"), "Caption"));
             long changed = DateTime.Today.AddDays(-4).Add(new TimeSpan(14, 35, 20)).ToFileTimeUtc();
             update = () =>
             {
                 long bytes = S.LogicalSize ? 4_523_260_928L : 1_325_379_584L;
-                measure.Text = S.LogicalSize ? "Logical size" : "Size on disk";
+                measure.Text = S.LogicalSize ? Words.Get("Logical size") : Words.Get("Size on disk");
                 size.Text = Format.Bytes(bytes);
                 size.ToolTip = Format.Count(bytes) + " bytes";
                 date.Text = S.LastChange(changed);

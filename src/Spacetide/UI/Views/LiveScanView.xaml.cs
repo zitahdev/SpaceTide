@@ -79,7 +79,7 @@ namespace Spacetide.UI.Views
             Entries.ItemsSource = null;
             Map.SetData(null, -1);
             (Window.GetWindow(this) as MainWindow)?.UpdateNavigation();
-            State.Text = "Reading folder…";
+            State.Text = Words.Get("Reading folder…");
             Tick();
         }
 
@@ -146,7 +146,7 @@ namespace Spacetide.UI.Views
                     _tree = null;
                     Entries.ItemsSource = null;
                     Map.SetData(null, -1);
-                    State.Text = "Folder unavailable";
+                    State.Text = Words.Get("Folder unavailable");
                     return;
                 }
                 if (tree == null) return;
@@ -157,7 +157,7 @@ namespace Spacetide.UI.Views
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                if (!read.IsCancellationRequested) { State.Text = "Could not read this folder"; State.ToolTip = ex.Message; }
+                if (!read.IsCancellationRequested) { State.Text = Words.Get("Could not read this folder"); State.ToolTip = ex.Message; }
             }
             finally
             {
@@ -175,10 +175,10 @@ namespace Spacetide.UI.Views
             UseResults.Visibility = ready ? Visibility.Visible : Visibility.Hidden;
             Map.Scanning = !ready;
             Map.SetData(tree, node);
-            State.Text = (tree.Flags[node] & NodeFlags.Denied) != 0 ? "Could not read the whole folder"
-                : ready ? "Ready" : _scan.For(Folder)?.Status == "Paused" ? "Paused"
-                : tree.IsSet ? "Scan locations" : complete != null ? "Sizes so far" : "Waiting for folder totals";
-            SizeColumn.Header = tree.Metric == SizeMetric.Logical ? "Logical" : "On disk";
+            State.Text = (tree.Flags[node] & NodeFlags.Denied) != 0 ? Words.Get("Could not read the whole folder")
+                : ready ? Words.Get("Ready") : _scan.For(Folder)?.Status == "Paused" ? Words.Get("Paused")
+                : tree.IsSet ? Words.Get("Scan locations") : complete != null ? Words.Get("Sizes so far") : Words.Get("Waiting for folder totals");
+            SizeColumn.Header = tree.Metric == SizeMetric.Logical ? Words.Get("Logical") : Words.Get("On disk");
             var rows = new FolderRows(tree, node, ready, complete, _locationStatus);
             Entries.ItemsSource = rows;
             if (selected != null)

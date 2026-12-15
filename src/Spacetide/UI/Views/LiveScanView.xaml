@@ -1,13 +1,13 @@
 <UserControl x:Class="Spacetide.UI.Views.LiveScanView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:Spacetide.UI" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:c="clr-namespace:Spacetide.UI.Controls">
     <Grid Margin="{DynamicResource ScanMargin}">
         <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition /></Grid.RowDefinitions>
         <DockPanel Margin="0,0,0,12" LastChildFill="False">
             <c:LocationButton DockPanel.Dock="Left" x:Name="ScanLocations" Click="Locations_Click" MinHeight="32" MinWidth="76" MaxWidth="165" Margin="0,0,6,0" />
-            <Button x:Name="UseResults" DockPanel.Dock="Right" Content="Open results" Click="UseResults_Click" Visibility="Hidden"
-                    Margin="12,0,0,0" ToolTip="Use this completed location in Explore and the other tools" />
+            <Button x:Name="UseResults" DockPanel.Dock="Right" Content="{ui:Tr 'Open results'}" Click="UseResults_Click" Visibility="Hidden"
+                    Margin="12,0,0,0" ToolTip="{ui:Tr 'Use this completed location in Explore and the other tools'}" />
             <TextBlock x:Name="State" DockPanel.Dock="Right" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="12,0,0,0" />
         </DockPanel>
         <c:SectionGrid Grid.Row="1" x:Name="Sections" Columns="True" Section="live-scan" FirstPercent="52" Labels="File list|Chart">
@@ -21,7 +21,7 @@
                             </Style>
                         </ListView.ItemContainerStyle>
                         <ListView.View><GridView>
-                            <GridViewColumn x:Name="NameColumn" Header="Name" Width="210">
+                            <GridViewColumn x:Name="NameColumn" Header="{ui:Tr 'Name'}" Width="210">
                                 <GridViewColumn.CellTemplate><DataTemplate>
                                     <DockPanel ToolTip="{Binding Name}">
                                         <c:ItemIcon DockPanel.Dock="Left" Symbol="{Binding Icon}" Margin="0,0,4,0" />
@@ -29,8 +29,8 @@
                                     </DockPanel>
                                 </DataTemplate></GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn x:Name="SizeColumn" Header="On disk" Width="90" DisplayMemberBinding="{Binding Size}" />
-                            <GridViewColumn x:Name="StatusColumn" Header="Status" Width="92" DisplayMemberBinding="{Binding Status}" />
+                            <GridViewColumn x:Name="SizeColumn" Header="{ui:Tr 'On disk'}" Width="90" DisplayMemberBinding="{Binding Size}" />
+                            <GridViewColumn x:Name="StatusColumn" Header="{ui:Tr 'Status'}" Width="92" DisplayMemberBinding="{Binding Status}" />
                         </GridView></ListView.View>
                     </ListView>
             </Border>

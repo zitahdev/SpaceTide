@@ -36,7 +36,7 @@ namespace Spacetide.UI.Views
                 }
                 else
                 {
-                    progress.Phase = "Combining scan results";
+                    progress.Phase = Words.Get("Combining scan results");
                     Combine(source, options, fresh, token);
                 }
                 return fresh;
@@ -58,7 +58,7 @@ namespace Spacetide.UI.Views
                 {
                     token.ThrowIfCancellationRequested();
                     if (Parts.Any(p => p.Version != p.Tree.Version))
-                        throw new IOException("A scan changed. Choose the locations again.");
+                        throw new IOException(Words.Get("A scan changed. Choose the locations again."));
                 }
                 CheckSources();
                 var full = FileTree.Combine(Parts.Select(p => (p.Tree.FullIndex, p.Node, p.Path)).ToArray(), source, options.Metric, options.RecentDays);
@@ -206,7 +206,7 @@ namespace Spacetide.UI.Views
         {
             int node = ScanSet.IsSet(source) && string.Equals(source, tree.Target, StringComparison.OrdinalIgnoreCase)
                 ? tree.Root : tree.FindByPath(source);
-            if (node < 0 || !tree.IsDir(node) || !tree.IsAlive(node)) throw new IOException("The selected folder is unavailable.");
+            if (node < 0 || !tree.IsDir(node) || !tree.IsAlive(node)) throw new IOException(Words.Get("The selected folder is unavailable."));
             return node;
         }
     }

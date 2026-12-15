@@ -28,7 +28,7 @@ namespace Spacetide.UI.Views
         readonly bool _compact;   // asked on the Rename page for dropped folders: the items to add alone, no list to find in
         readonly Func<string, string> _renameFolderRestriction, _renameFileProtection;
         readonly LocationButton _source = new LocationButton();
-        readonly SearchBox _name = new SearchBox { Tag = "Search by name" };
+        readonly SearchBox _name = new SearchBox { Tag = Words.Get("Search by name") };
         readonly SizePicker _size = new SizePicker { Margin = V.Space(left: 8) };
         readonly ActiveFilterBar _activeFilters = new ActiveFilterBar { Margin = V.Space(bottom: 8) };
         readonly FileSelectionList _files = new FileSelectionList();
@@ -147,28 +147,28 @@ namespace Spacetide.UI.Views
         FrameworkElement BuildFinder()
         {
             var head = new StackPanel();
-            _scan = V.Button("Refresh scan", (s, e) =>
+            _scan = V.Button(Words.Get("Refresh scan"), (s, e) =>
             {
                 if (_loading == null) Load(Source, refresh: _tree != null, scanIfNeeded: true);
                 else
                 {
                     _loading.Cancel();
-                    _scan.Content = "Stopping…";
+                    _scan.Content = Words.Get("Stopping…");
                     _scan.IsEnabled = false;
-                    _activity.Text = "Stopping the location read…";
+                    _activity.Text = Words.Get("Stopping the location read…");
                 }
             });
             _scan.IsEnabled = false;
             head.Children.Add(BuildHere());
-            var more = new ToggleSwitch { Content = "Show filters", Padding = V.Space(bottom: 1), Margin = V.Space(left: 12), VerticalAlignment = VerticalAlignment.Center,
-                ToolTip = "Show file, folder and size filters." };
+            var more = new ToggleSwitch { Content = Words.Get("Show filters"), Padding = V.Space(bottom: 1), Margin = V.Space(left: 12), VerticalAlignment = VerticalAlignment.Center,
+                ToolTip = Words.Get("Show file, folder and size filters.") };
             DockPanel.SetDock(more, Dock.Right);
-            _name.ToolTip = "Search every folder below the open one.";
+            _name.ToolTip = Words.Get("Search every folder below the open one.");
             head.Children.Add(new DockPanel { Margin = V.Space(bottom: 8), Children = { more, _name } });
             var filters = new StackPanel { Orientation = Orientation.Horizontal, Margin = V.Space(bottom: 8) };
             filters.SetBinding(UIElement.VisibilityProperty, new Binding(nameof(more.IsChecked))
                 { Source = more, Converter = new BooleanToVisibilityConverter() });
-            var picker = new Picker { Caption = "Show" };
+            var picker = new Picker { Caption = Words.Get("Show") };
             foreach (var (kind, label) in new[] { (NameSearch.Kind.All, "Files and folders"), (NameSearch.Kind.Files, "Files"), (NameSearch.Kind.Folders, "Folders") })
             {
                 var option = new RadioButton { Content = label, IsChecked = kind == _kind };
@@ -178,7 +178,7 @@ namespace Spacetide.UI.Views
             }
             filters.Children.Add(picker);
             filters.Children.Add(_size);
-            _size.ToolTip = "Filter by size. For folders, this is the total size of their contents.";
+            _size.ToolTip = Words.Get("Filter by size. For folders, this is the total size of their contents.");
             head.Children.Add(filters);
             head.Children.Add(_activeFilters);
             var bar = Loading.BarFor(_window);
@@ -198,11 +198,11 @@ namespace Spacetide.UI.Views
             below.Children.Add(_pages);
             _status.VerticalAlignment = VerticalAlignment.Center;
             _status.SetBinding(ToolTipService.ToolTipProperty, new Binding(nameof(TextBlock.Text)) { Source = _status });
-            _addAll = V.Button("Add all matching", (s, e) => AddAllMatches(), "LinkButton");
+            _addAll = V.Button(Words.Get("Add all matching"), (s, e) => AddAllMatches(), "LinkButton");
             _addAll.Margin = V.Space(left: 12);
             _addAll.VerticalAlignment = VerticalAlignment.Center;
             _addAll.Visibility = Visibility.Collapsed;
-            _addAll.ToolTip = "Put every match, on every page, among the items to add.";
+            _addAll.ToolTip = Words.Get("Put every match, on every page, among the items to add.");
             below.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Children = { _status, _addAll } });
             DockPanel.SetDock(below, Dock.Bottom);
             _pages.Turn += direction =>
@@ -259,8 +259,8 @@ namespace Spacetide.UI.Views
                     return;
                 }
                 _status.Text = "";
-                _activity.Text = "Checking for existing scan results…";
-                using var loading = Loading.Begin(_window, "Loading search locations", report: false, delayBar: !refresh);
+                _activity.Text = Words.Get("Checking for existing scan results…");
+                using var loading = Loading.Begin(_window, Words.Get("Loading search locations"), report: false, delayBar: !refresh);
                 var options = Settings.Current.ScanOptionsFor(source);
                 var index = refresh ? new ToolFileSource.Index { Missing = source } :
                     pending ?? await ToolFileSource.OpenIndex(options, previous, Settings.Current.ReopenLastScan, token);

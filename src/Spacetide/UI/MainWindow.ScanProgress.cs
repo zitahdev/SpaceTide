@@ -20,7 +20,7 @@ namespace Spacetide.UI
         void CancelScan_Click(object sender, RoutedEventArgs e)
         {
             StopScan.IsEnabled = PauseScan.IsEnabled = false;
-            StopScan.Content = "Stopping…";
+            StopScan.Content = Words.Get("Stopping…");
             if (_checkCancel != null) _checkCancel();
             else _scanCts?.Cancel();
             UpdateScanProgress();
@@ -90,8 +90,8 @@ namespace Spacetide.UI
                 progress.Live.Parts[0].Checking = true;
             }
             _checkCancel = cancel;
-            LiveNotice.Text = journal ? "Checking the Windows change journal. You can keep using the current results."
-                : "Checking saved results. Files, sizes, and charts may change as drives finish.";
+            LiveNotice.Text = journal ? Words.Get("Checking the Windows change journal. You can keep using the current results.")
+                : Words.Get("Checking saved results. Files, sizes, and charts may change as drives finish.");
             progress.Pause ??= new WorkPause();
             _progress = progress;
             ResetScanControls("the check");
@@ -301,7 +301,7 @@ namespace Spacetide.UI
                 }
             }
             // said on this line, which never wraps, so that the card keeps its height and its buttons their place
-            if (!StopScan.IsEnabled) ScanPath.Text = "Stopping…";
+            if (!StopScan.IsEnabled) ScanPath.Text = Words.Get("Stopping…");
             else if (p.Pause?.Paused == true) ScanPath.Text = "";
         }
 
@@ -355,8 +355,8 @@ namespace Spacetide.UI
             ScanMethodIcon.Fill = Theme.Live(colour);
             ScanMethodIcon.Visibility = fast || slow || linux ? Visibility.Visible : Visibility.Collapsed;
             ScanModeBadge.Background = fast ? Theme.Live("SuccessSoft") : slow ? Theme.Live("WarningSoft") : linux ? Theme.Live("AccentSoft") : Brushes.Transparent;
-            ScanMethodWhy.Text = linux ? "SpaceTide starts the Linux distribution if needed and reads its file list."
-                : fast && _scanHasNtfsHardDisk ? "Reading the full file index can take longer on a hard disk."
+            ScanMethodWhy.Text = linux ? Words.Get("SpaceTide starts the Linux distribution if needed and reads its file list.")
+                : fast && _scanHasNtfsHardDisk ? Words.Get("Reading the full file index can take longer on a hard disk.")
                 : !slow ? ""
                 : why + "." + (mixed ? " Fast scan reads supported drives. Other drives are scanned folder by folder."
                     : SwitchToInstant.Visibility == Visibility.Visible ? " Switch to Fast scan to restart SpaceTide and read the drive’s file index."

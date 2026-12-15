@@ -28,7 +28,7 @@ namespace Spacetide.UI.Views
             _filterChip = new Button
             {
                 ClickMode = ClickMode.Press, Padding = V.Space(9, 0, 9, 2), MinHeight = 28, Margin = V.Space(0, 2, 16, 2),
-                ToolTip = "Explore leaves out what the filters hide. Other pages show every file.",
+                ToolTip = Words.Get("Explore leaves out what the filters hide. Other pages show every file."),
                 Content = new StackPanel { Orientation = Orientation.Horizontal, Children = { _filterChipText, arrow } },
             };
             AutomationProperties.SetAutomationId(_filterChip, "ExploreFilters");
@@ -66,10 +66,10 @@ namespace Spacetide.UI.Views
             if (_filterChip.Visibility == Visibility.Visible)
             {
                 bool invalid = !f.Paused && f.Problem() != null;
-                string text = f.Paused ? "Filters paused" :
-                    invalid ? "Filters need fixing" :
-                    tree.FilteredFrom == null ? "Filters apply when the scan finishes" :
-                    tree.FilteredFiles == 0 ? "Filters hide nothing here" :
+                string text = f.Paused ? Words.Get("Filters paused") :
+                    invalid ? Words.Get("Filters need fixing") :
+                    tree.FilteredFrom == null ? Words.Get("Filters apply when the scan finishes") :
+                    tree.FilteredFiles == 0 ? Words.Get("Filters hide nothing here") :
                     $"Filters hide {tree.FilteredFiles:N0} {(tree.FilteredFiles == 1 ? "file" : "files")} ({Format.Bytes(tree.FilteredBytes)})";
                 _filterChipText.Text = text;
                 AutomationProperties.SetName(_filterChip, text);
@@ -84,7 +84,7 @@ namespace Spacetide.UI.Views
         /// <summary>The Filters submenu of Tree options.</summary>
         MenuItem FiltersMenu()
         {
-            var filters = new MenuItem { Header = "Filters" };
+            var filters = new MenuItem { Header = Words.Get("Filters") };
             AddFilterChoices(filters.Items);
             return filters;
         }
@@ -93,15 +93,15 @@ namespace Spacetide.UI.Views
         void AddFilterChoices(ItemCollection items)
         {
             var f = Filters;
-            Choice(items, "Edit filters…", () =>
+            Choice(items, Words.Get("Edit filters…"), () =>
             {
                 if (!(Window.GetWindow(this) is MainWindow main)) return;
                 main.ShowView("settings");
                 main.GetView<SettingsView>("settings").ShowExploreFilters();
             });
             if (f.RuleCount == 0) return;
-            Choice(items, "Pause filters", () => SetFilters(() => f.Paused = !f.Paused), f.Paused);
-            Choice(items, "Clear filters", () => SetFilters(f.Clear));
+            Choice(items, Words.Get("Pause filters"), () => SetFilters(() => f.Paused = !f.Paused), f.Paused);
+            Choice(items, Words.Get("Clear filters"), () => SetFilters(f.Clear));
         }
 
         void SetFilters(System.Action change)

@@ -32,7 +32,7 @@ namespace Spacetide.UI.Views
                 await AddCore(picks, item => item.Tree.GetPath(item.Node), (item, path, progress, stop) =>
                 {
                     if (item.Tree.Version != item.Version || !item.Tree.IsAlive(item.Node))
-                        throw new IOException("This item changed since the scan. Select it again.");
+                        throw new IOException(Words.Get("This item changed since the scan. Select it again."));
                     return InspectSelection(item.Tree, item.Node, path, progress);
                 });
             if (added.Items.Length > 0) await AddPaths(added.Items, added.Folders);
@@ -50,7 +50,7 @@ namespace Spacetide.UI.Views
             {
                 var folder = PreviewFolder(tree, n, path);
                 progress.Method = "Scan preview";
-                progress.Phase = "Folder totals from scan";
+                progress.Phase = Words.Get("Folder totals from scan");
                 Interlocked.Exchange(ref progress.Files, folder.FileCount);
                 Interlocked.Exchange(ref progress.Dirs, folder.SubfolderCount);
                 return folder;
@@ -58,7 +58,7 @@ namespace Spacetide.UI.Views
             if (!Safety.CanDelete(tree, n, path, out string reason)) throw new IOException(reason);
             var target = FileErasure.Review(path);
             if (!MatchesScan(target, tree, n))
-                throw new IOException("This file changed since the scan. Refresh and select it again.");
+                throw new IOException(Words.Get("This file changed since the scan. Refresh and select it again."));
             return target;
         }
 
@@ -88,7 +88,7 @@ namespace Spacetide.UI.Views
         async Task AddCore<T>(IEnumerable<T> candidates, Func<T, string> pathOf,
             Func<T, string, ScanProgress, CancellationToken, Target> inspect)
         {
-            if (_adding || _stop != null) { _main.Toast("Finish the current file operation before adding more files."); return; }
+            if (_adding || _stop != null) { _main.Toast(Words.Get("Finish the current file operation before adding more files.")); return; }
             int? count = (candidates as IReadOnlyCollection<T>)?.Count ?? (candidates as ICollection<T>)?.Count;
             const string title = "Reviewing files and folders";
             using var stop = _reviewStop = new CancellationTokenSource();
@@ -109,10 +109,10 @@ namespace Spacetide.UI.Views
                 {
                     string phase = progress.Phase switch
                     {
-                        "Starting" or "Scanning folders" => "Reading folder contents",
-                        "Done" => "Folder contents reviewed",
+                        "Starting" or "Scanning folders" => Words.Get("Reading folder contents"),
+                        "Done" => Words.Get("Folder contents reviewed"),
                         "Folder totals from scan" => progress.Phase,
-                        _ => "Preparing folder review"
+                        _ => Words.Get("Preparing folder review")
                     };
                     string files = CountLabel(Interlocked.Read(ref progress.Files), "file", "files");
                     string folders = CountLabel(Interlocked.Read(ref progress.Dirs), "folder", "folders");
@@ -168,12 +168,12 @@ namespace Spacetide.UI.Views
             }
             catch (OperationCanceledException) when (stop.IsCancellationRequested)
             {
-                if (!_main.IsClosed) _main.Toast("Review stopped. No items added.");
+                if (!_main.IsClosed) _main.Toast(Words.Get("Review stopped. No items added."));
             }
             catch (Exception ex)
             {
                 EndProgress();
-                if (!_main.IsClosed) Dialogs.Info(_main, "Could not add this selection", ex.Message);
+                if (!_main.IsClosed) Dialogs.Info(_main, Words.Get("Could not add this selection"), ex.Message);
             }
             finally
             {

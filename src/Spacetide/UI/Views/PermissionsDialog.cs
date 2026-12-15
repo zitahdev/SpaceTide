@@ -14,7 +14,7 @@ namespace Spacetide.UI.Views
         internal static void AddItem(ContextMenu menu, Window owner, FileTree tree, int node, string path)
         {
             if (tree.Has(node, NodeFlags.Virtual) || Wsl.IsBridgePath(path)) return;
-            var item = new MenuItem { Header = "Inspect NTFS permissions", Icon = V.Icon("IcShield", 14, V.Res("Text2")) };
+            var item = new MenuItem { Header = Words.Get("Inspect NTFS permissions"), Icon = V.Icon("IcShield", 14, V.Res("Text2")) };
             item.Click += (s, e) => Show(owner, tree, node, path);
             menu.Items.Add(item);
         }
@@ -30,7 +30,7 @@ namespace Spacetide.UI.Views
         internal static async void Show(Window owner, FileTree tree, int node, string path)
         {
             var reading = Task.Run(() => FilePermissions.Read(path));
-            var window = Dialogs.NewWindow(owner, "NTFS permissions");
+            var window = Dialogs.NewWindow(owner, Words.Get("NTFS permissions"));
             double scale = MainWindow.UiScale;
             var view = new PermissionsDialog(window, path)
             {
@@ -47,7 +47,7 @@ namespace Spacetide.UI.Views
 
         async Task Load(Window window, Task<FilePermissions> reading)
         {
-            using var indicator = Loading.Begin(this, "Reading permissions and accounts", report: false);
+            using var indicator = Loading.Begin(this, Words.Get("Reading permissions and accounts"), report: false);
             FilePermissions permissions;
             try { permissions = await reading; }
             catch (Exception ex) when (ex is Win32Exception || ex is NotSupportedException || ex is ArgumentException)
@@ -65,7 +65,7 @@ namespace Spacetide.UI.Views
             CopyRules.Click += (s, e) =>
             {
                 try { Clipboard.SetText(permissions.Sddl()); }
-                catch (Exception ex) { Dialogs.Info(window, "Could not copy the security descriptor", ex.Message); }
+                catch (Exception ex) { Dialogs.Info(window, Words.Get("Could not copy the security descriptor"), ex.Message); }
             };
             Status.Text = (permissions.InheritanceEnabled ? "Inheritance enabled" : "Inheritance disabled")
                 + $" ({count:N0} permission " + (count == 1 ? "entry)" : "entries)");
@@ -80,7 +80,7 @@ namespace Spacetide.UI.Views
             {
                 if (count == 0) return;
                 Rules.Items.Filter = row => All.IsChecked == true || ((FilePermissions.Entry)row).Inherited == (Inherited.IsChecked == true);
-                Message.Text = Inherited.IsChecked == true ? "No inherited entries." : "No explicit entries.";
+                Message.Text = Inherited.IsChecked == true ? Words.Get("No inherited entries.") : Words.Get("No explicit entries.");
                 Message.Visibility = Rules.Items.IsEmpty ? Visibility.Visible : Visibility.Collapsed;
             }
             All.Checked += Filter;

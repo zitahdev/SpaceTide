@@ -492,7 +492,7 @@ namespace Spacetide.UI.Controls
                 if (_tree == null) return;
                 if (_rects.Count == 0)
                 {
-                    var ft = Text("Nothing to show here", 13, Visuals.FileBrush);
+                    var ft = Text(Words.Get("Nothing to show here"), 13, Visuals.FileBrush);
                     dc.DrawText(ft, new Point((ActualWidth - ft.Width) / 2, (ActualHeight - ft.Height) / 2));
                     return;
                 }

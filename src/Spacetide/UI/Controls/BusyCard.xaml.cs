@@ -88,7 +88,7 @@ namespace Spacetide.UI.Controls
         {
             bool paused = Pause?.Paused == true;
             BusyPause.IsChecked = paused;
-            BusyPause.Content = paused ? "Resume" : "Pause";
+            BusyPause.Content = paused ? Words.Get("Resume") : Words.Get("Pause");
             BusySpinner.Visibility = paused ? Visibility.Hidden : Visibility.Visible;
             BusyPausedMark.Visibility = BusyPausedBadge.Visibility = paused ? Visibility.Visible : Visibility.Collapsed;
             BusyProgress.IsIndeterminate = _unknown && !paused;
@@ -105,7 +105,7 @@ namespace Spacetide.UI.Controls
             BusyTime.Text = "";
             Loading.SetHeld(BusyProgress, true);
             BusyCancel.IsEnabled = BusyPause.IsEnabled = false;
-            BusyCancel.Content = "Stopping…";
+            BusyCancel.Content = Words.Get("Stopping…");
             Changed?.Invoke();
             _cancel?.Invoke();
             // stopped, a paused task carries on only as far as its next check of the stop

@@ -14,14 +14,14 @@ namespace Spacetide.UI.Views
         {
             page.Children.Add(Section("IcPie", "Explore charts",
                 Row("Classic treemap", "Place a shaded treemap below the tree. Each color represents a file extension, ranked by size.",
-                    V.Button("Use classic treemap", (s, e) =>
+                    V.Button(Words.Get("Use classic treemap"), (s, e) =>
                     {
                         _main.GetView<ExploreView>("explore").UseClassicTreemap();
                         _editingChart = ChartKind.Treemap;
                         Build();
                     })),
                 Row("Chart shortcuts", "Choose the four charts on the Explore toolbar and the order of the chart menu.",
-                    V.Button("Arrange chart shortcuts…", (s, e) =>
+                    V.Button(Words.Get("Arrange chart shortcuts…"), (s, e) =>
                     {
                         if (_main.GetView<ExploreView>("explore").ArrangeChartShortcuts(_main)) Build();
                     }))));

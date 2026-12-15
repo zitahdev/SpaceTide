@@ -19,14 +19,14 @@ namespace Spacetide.UI.Views
         public static string Items(long count, long folders) => folders == 0 ? Count(count, "file", "files") :
             folders == count ? Count(count, "folder", "folders") : Count(count, "item", "items");
 
-        public static string Count(long count, string one, string many) => $"{count:N0} {(count == 1 ? one : many)}";
+        public static string Count(long count, string one, string many) => $"{count:N0} {Words.Get(count == 1 ? one : many)}";
 
         /// <summary>The menu item that takes the rows picked off the list.</summary>
         public static MenuItem RemoveItem(Action remove)
         {
             var icon = new Path { Data = Visuals.Icon("IcClose"), Width = 14, Height = 14, Stretch = Stretch.Uniform };
             icon.SetResourceReference(Shape.FillProperty, "Text2");   // (the menu may outlive a change of theme)
-            var item = new MenuItem { Header = "Remove from list", InputGestureText = "Del", Icon = icon };
+            var item = new MenuItem { Header = Words.Get("Remove from list"), InputGestureText = "Del", Icon = icon };
             item.Click += (s, e) => remove();
             return item;
         }

@@ -1,0 +1,1981 @@
+% of folder	폴더의 %
+% of location	위치의 %
+% of parent	부모의 %
++ Add a rule	+ 규칙 추가
+, is in a restore point.	, 복원 지점에 있습니다.
+1 active filter	1 활성 필터
+1 entry	1 항목
+1 hour	1 시간
+1 item	항목 1
+1 item already checked or skipped	이미 체크되거나 건너뛰어진 항목 1개
+1 item has its old name back	1개의 항목이 이전 이름을 되찾았습니다.
+1 level	1단계
+1 month	1개월
+1 recovery task	복구 작업 1개
+1 rule on	1 규칙에
+1 search	1 검색
+1 selected	1개 선택됨
+1 setting matches your search.	검색 결과에 1개의 설정이 일치합니다.
+1 test	테스트 1
+1 year	1년
+12 hours	12시간
+24 hours	24시간
+3 months	3개월
+6 hours	6시간
+A balance between read speed and space saved.	읽기 속도와 저장 공간 사이의 균형.
+A band is as wide as what it leads to is large	밴드는 그것이 이끄는 것만큼 넓습니다.
+A circle's area is its size	원의 면적은 그 크기입니다
+A drive can’t be renamed	드라이브 이름을 변경할 수 없습니다.
+A drive letter is required for the speed test.	속도 테스트를 위해 드라이브 문자가 필요합니다.
+A file that is already there is replaced if the one copied was changed more recently.	복사한 파일이 최근에 변경된 경우 이미 있는 파일이 대치됩니다.
+A file that is already there is replaced, once its copy is whole and checked.	이미 존재하는 파일은 그 복사본이 전체로 확인되면 대체됩니다.
+A file that is already there stays as it is, and is not copied.	이미 있는 파일은 그대로 유지되며 복사되지 않습니다.
+A file that is already there stays as it is, and is not copied. Run the same copy again to add only what is missing.	이미 존재하는 파일은 그대로 유지되며 복사되지 않습니다. 누락된 부분만 추가하려면 동일한 복사본을 다시 실행하십시오.
+A folder is added with everything inside it.	폴더가 그 안에있는 모든 것과 함께 추가됩니다.
+A move always reads each copy back before its original is removed.	이동은 항상 원본이 제거되기 전에 각 복사본을 다시 읽습니다.
+A name, or a pattern such as *.jpg	이름 또는 *.jpg와 같은 패턴
+A rename is in progress. Add these items when it finishes.	이름 바꾸기가 진행 중입니다. 완료되면 이 항목을 추가하십시오.
+A scan changed. Check the items to add, then choose Add again.	스캔이 변경되었습니다. 추가할 항목을 선택한 다음 추가를 다시 선택합니다.
+A scan changed. Choose the locations again.	검사가 변경되었습니다. 위치를 다시 선택하십시오.
+A selected folder is unavailable. Choose the locations again.	선택한 폴더를 사용할 수 없습니다. 위치를 다시 선택하십시오.
+A shorter limit takes effect immediately. Future scans clear snapshots past that age.	더 짧은 제한은 즉시 적용됩니다. 미래는 해당 연령을 초과한 스냅샷을 검사합니다.
+About	정보
+Accent	악센트
+Accent color	강조 색
+Access	접근
+Access rules for the selected item	선택한 항목에 대한 액세스 규칙
+Action log	작업 로그
+Actions	동작
+Activity	활동
+Add	추가
+Add 1 item	1개의 항목 추가
+Add Copy with SpaceTide and Move with SpaceTide for one file or folder. On Windows 11, choose Show more options.	하나의 파일 또는 폴더에 대해 SpaceTide로 복사 및 SpaceTide를 사용하여 이동을 추가합니다. Windows 11에서 추가 옵션 표시를 선택합니다.
+Add a number (2)	번호 추가 (2)
+Add a number to the name of the incoming file.	들어오는 파일의 이름에 숫자를 추가합니다.
+Add a rule at the end.	마지막에 규칙을 추가합니다.
+Add a scan command to the right-click menu for folders and drives in your Windows account.	Windows 계정의 폴더 및 드라이브에 대한 오른쪽 클릭 메뉴에 스캔 명령을 추가합니다.
+Add a sequence in list order. For 001, 002, 003, set Digits to 3 in Options.	Add a sequence in list order. For 001, 002, 003, set Digits to 3 in Options.
+Add all matching	일치하는 모든 것을 추가
+Add another chart of this folder	이 폴더의 다른 차트 추가
+Add chart	차트 추가
+Add destination to ignore list	무시 목록에 대상 추가
+Add files or folders	파일 또는 폴더 추가하기
+Add files or folders, choose how to change their names, then review the results before confirming.	파일 또는 폴더를 추가하고 이름을 변경하는 방법을 선택한 다음 확인하기 전에 결과를 검토하십시오.
+Add files or folders, choose where they go, then copy or move them. Each copy is read back from the drive and compared.	파일이나 폴더를 추가하고, 저장할 위치를 선택한 다음 복사하거나 이동하세요. 각 복사본은 드라이브에서 읽혀져 비교됩니다.
+Add files or folders, then review the list and deletion method before confirming.	파일 또는 폴더를 추가한 다음 확인하기 전에 목록 및 삭제 방법을 검토하십시오.
+Add files or folders…	파일 또는 폴더 추가…
+Add files…	파일 추가…
+Add folders	폴더 추가
+Add folders…	폴더 추가…
+Add items	항목 추가
+Add items to Copy / Move	복사 / 이동 항목 추가
+Add items to Delete	삭제할 항목 추가
+Add items to Rename	이름 바꾸기에 항목 추가
+Add items to copy or move	복사하거나 이동할 항목 추가하기
+Add items to preview new names	새 이름을 미리 볼 항목 추가하기
+Add items to review for deletion	삭제를 위해 검토할 항목 추가
+Add kept file to ignore list	무시 목록에 보관된 파일 추가하기
+Add original path to ignore list	무시 목록에 원본 경로 추가
+Add path	경로 추가
+Add preset rules after the current rules. Check the preview before renaming.	현재 규칙 뒤에 미리 설정된 규칙을 추가합니다. 이름을 바꾸기 전에 미리보기를 확인하십시오.
+Add this folder	이 폴더 추가
+Add to Copy / Move…	복사 / 이동…
+Add to Delete…	삭제…
+Add to ignore list	무시 목록에 추가
+Add typed paths	입력한 경로 추가
+Adjust dividers ▾	분할자 조정 ▾
+Adjust the grab area between columns and panes for all sections or for one section.	모든 섹션 또는 하나의 섹션에 대해 열과 창 사이의 그립 영역을 조정합니다.
+Adjust the highlights and shadows across the tiles.	타일에 걸쳐 하이라이트와 그림자를 조절합니다.
+Adjust the whole window with Ctrl and the mouse wheel or Ctrl +/−. Press Ctrl+0 to reset.	Ctrl과 마우스 휠 또는 Ctrl +/− 를 사용하여 전체 창을 조정합니다. Ctrl+0 을 눌러 재설정합니다.
+Administrator rights needed	관리자 권한 필요
+Advanced scan options	고급 스캔 옵션
+After a full scan, SpaceTide can check the Windows change journal when you refresh the results.	전체 검사 후, SpaceTide는 결과를 새로 고칠 때 Windows 변경 저널을 확인할 수 있습니다.
+After name	이름 후
+After one full scan, SpaceTide can use the NTFS change journal to check only what changed.	한 번의 전체 검사 후, SpaceTide는 NTFS 변경 저널을 사용하여 변경된 내용만 확인할 수 있습니다.
+After the first day, only one snapshot per day will remain. After the first month, only one per week will remain. This permanently deletes the others.	첫 날 이후에는 하루에 하나의 스냅샷만 남습니다. 첫 달 이후에는 주당 하나만 남아 있습니다. 다른 스냅샷은 영구적으로 삭제됩니다.
+Age	나이
+All	모두
+All changes	모든 변경 사항
+All charts	모든 차트
+All drives	모든 드라이브
+All files and folders	모든 파일과 폴더
+All folders	모든 폴더
+All items	모든 항목
+All levels	모든 레벨
+All listed paths will be included again.	나열된 모든 경로가 다시 포함됩니다.
+All locations	모든 위치
+All matches	모든 일치
+All readings	모든 판독
+All results on every page with the current filters applied.	현재 필터가 적용된 모든 페이지의 모든 결과.
+All rules	모든 규칙
+All runs	모든 실행
+All scanned locations, files and folders, including entries hidden by view filters.	보기 필터에 의해 숨겨진 항목을 포함하여 모든 검사된 위치, 파일 및 폴더.
+All sections	모든 섹션
+All sources	모든 소스
+Allow	허용
+Already in list	목록에 이미 있습니다
+Already on this side	이미 이쪽에
+Alternate zeros and ones for six passes, then write random data on the seventh.	Alternate zeros and ones for six passes, then write random data on the seventh.
+Alternating (7 passes)	교대 (7 패스)
+Always shown. Choose what the tree measures with the button above it.	항상 표시됩니다. 트리 위의 버튼으로 트리가 측정하는 것을 선택합니다.
+Animate section swaps, page changes and notifications. Turn this off to show changes immediately.	섹션 교환, 페이지 변경 및 알림을 애니메이션화합니다. 변경 사항을 즉시 표시하려면 이 옵션을 끄십시오.
+Animations	애니메이션
+Another file uses part of its space. Reading the rest will show how much is left.	다른 파일이 그 공간의 일부를 사용하고 있습니다. 나머지를 읽으면 얼마나 남았는지 보여줍니다.
+Another folder	다른 폴더
+Another location already includes one folder.	다른 위치에 이미 하나의 폴더가 있습니다.
+Any right	어떤 권리
+Any time	언제든지
+App	응용 프로그램
+Appearance	모양
+Application	응용 프로그램
+Applies to the next scan you open.	다음으로 열 수 있는 스캔에 적용됩니다.
+Applies when the scan finishes.	스캔이 끝날 때 적용합니다.
+Apply	적용
+Apply filter	필터 적용
+Apply size	크기 적용
+Apps	프로그램
+Apps & games	앱 및 게임
+Apps from the Microsoft Store	Microsoft 스토어의 앱
+Arrange chart shortcuts	차트 단축키 정렬
+Arrange chart shortcuts…	차트 단축키 정렬…
+Arrange charts	차트 정렬
+Arrange folder tree	폴더 트리 정렬
+Arrange layout	레이아웃 편집
+Arrange the folder tree and the chart	폴더 트리와 차트 정렬하기
+Ask Windows for permission at every launch, so Fast scan is ready without a restart.	매번 실행할 때마다 Windows에 권한을 요청하십시오. 그래서 Fast scan은 재시작 없이 준비됩니다.
+At least	적어도
+Automatic	자동
+Automatic fits your screen. Compact fits more content. Large makes text and controls bigger.	컴팩트는 더 많은 콘텐츠를 담을 수 있습니다. 큰 텍스트와 컨트롤을 더 크게 만듭니다.
+Automatic follows the Still setting for task icons. Other styles work independently.	자동은 작업 아이콘에 대한 Still 설정을 따릅니다. 다른 스타일은 독립적으로 작동합니다.
+Automatic picks a unit for each size. Choose a fixed unit to compare values across rows.	자동은 각 크기에 대해 단위를 선택합니다. 고정 단위를 고르면 행 간에 값을 비교할 수 있습니다.
+Automatic shows more digits for small numbers. Bytes are always whole.	자동은 작은 숫자에 대해 더 많은 자릿수를 표시합니다. 바이트는 항상 정수입니다.
+Automatic uses Fast scan on supported NTFS, FAT and exFAT drives as administrator. Otherwise it reads folder by folder.	자동은 관리자로 지원되는 NTFS, FAT 및 exFAT 드라이브에서 빠른 검사를 사용합니다. 그렇지 않으면 폴더별로 폴더를 읽습니다.
+Automatically checking examples	예제 자동 검사
+Average	평균
+Back	뒤로
+Back to preview	미리보기로 돌아가기
+Back to the previous folder (Alt+Left)	이전 폴더로 돌아가기(Alt+왼쪽)
+Back to the previous pane (Alt+Left)	이전 창으로 돌아가기(Alt+왼쪽)
+Background drive check	백그라운드 드라이브 확인
+Background work	배경 작업
+Backup settings	백업 설정
+Balanced	균형
+Bands connect folders to their contents. Wider bands use more space.	밴드는 폴더와 그 내용을 연결합니다. 넓은 밴드가 더 많은 공간을 차지합니다.
+Bar color	막대 색
+Bars	막대
+Best match	최상의 일치
+Bigger wins	더 큰 승리
+Blocks	블록
+Bold large folders	큰 폴더를 굵게 표시
+Both	둘 다
+Browse scan	스캔 찾아보기
+Browse scans	스캔 결과
+Browse…	찾아보기…
+Bubbles	거품
+Build a new name	새 이름 만들기
+Build folder search queued	폴더 검색 대기열 생성
+Build folder search stopped.	빌드 폴더 검색이 중단되었습니다.
+By folder level	폴더 수준별로
+By kind	종류별
+By year	년별
+By year and month	연도 및 월별로
+CSV export stopped.	CSV 내보내기가 중단되었습니다.
+Caches, temp files and build folders.	캐시, 임시 파일 및 빌드 폴더.
+Cancel	취소
+Cancel tree expansion	트리 확장 취소
+Change capitalization. Title Case turns summer trip into Summer Trip.	대문자 변경. 제목 케이스는 여름 여행을 여름 여정으로 변환합니다.
+Change location…	위치 변경…
+Change permissions	권한 변경
+Change the ending of a file name, such as .jpeg to .jpg. The file contents stay the same.	.jpeg와 같은 파일 이름의 끝자리를 .jpg로 변경합니다. 파일 내용은 동일하게 유지됩니다.
+Change tracking takes room in the drive's free space, where the deleted files are. Turn it on after you leave Recover.	변경 추적은 삭제된 파일이 있는 드라이브의 여유 공간을 차지합니다. 복구를 종료한 후 켜십시오.
+Change tracking unavailable	변경 추적을 사용할 수 없음
+Change-journal check stopped	변경 저널 검사 중단됨Name
+Changes	변경 사항
+Changes over time	시간에 따른 변화
+Changes save automatically.	변경 사항은 자동으로 저장됩니다.
+Changes shows history for the group and each location.	변경 내용 은 그룹과 각 위치의 기록을 보여줍니다.
+Changes will appear when this location finishes scanning.	이 위치의 스캔이 완료되면 변경 사항이 나타납니다.
+Characters	문자
+Chart	차트
+Chart image copied	차트 이미지 복사됨
+Chart labels	차트 레이블
+Chart order	차트 순서
+Chart settings	차트 설정
+Chart shortcuts	차트 단축키
+Chart shortcuts, palettes and detail in Explore.	탐색에서 차트 단축키, 팔레트 및 세부 정보.
+Chart to customize	사용자 정의할 차트
+Charts	차트
+Check	체크
+Check drive health and test read and write speeds	드라이브 상태 확인 및 읽기 및 쓰기 속도 테스트
+Check drive health, temperature and speed.	드라이브 상태, 온도 및 속도를 확인합니다.
+Check for changes while SpaceTide is open or in the tray. A missed check runs once when the app reopens.	SpaceTide가 열려 있거나 트레이에 있는 동안 변경 사항을 확인합니다. 누락된 확인은 앱이 다시 열릴 때 한 번 실행됩니다.
+Check now	지금 확인
+Check saved scan	저장된 스캔 확인
+Check the Recycle Bin or look for permanently deleted files.	휴지통을 확인하거나 영구적으로 삭제 된 파일을 찾습니다.
+Check the copies you want to change. One copy in each set stays.	변경하려는 복사본을 체크합니다. 각 세트에 있는 한 개의 복사판이 남습니다.
+Check the custom size	사용자 정의 크기 확인
+Check the last scan and saved groups from Overview. “Include all drives” also checks each drive separately.	개요에서 마지막 스캔 및 저장된 그룹을 확인하십시오. "모든 드라이브 포함"은 각 드라 이브를 별도로 확인합니다.
+Check the last scan for changes when SpaceTide opens. Press F5 to refresh at any time.	SpaceTide가 열리면 마지막 스캔에서 변경 사항을 확인합니다. 언제든지 F5를 눌러 새로 고침합니다.
+Check the path	경로 확인
+Check the rules	규칙을 확인
+Check the rules before applying the changes.	변경 사항을 적용하기 전에 규칙을 확인하십시오.
+Check the spelling, or try one of these:	맞춤법을 확인하거나 다음 중 하나를 시도해 보십시오.
+Check this rule	이 규칙을 확인
+Checking existing scans	기존 스캔 확인
+Checking files	파일 검사 중
+Checking files and available space…	파일과 사용 가능한 공간 확인 중…
+Checking for blocks of zeros…	Checking for blocks of zeros…
+Checking for existing scan results…	기존 검사 결과 확인 중…
+Checking installed app folders	설치된 앱 폴더 확인
+Checking items to add	추가할 항목 확인 중
+Checking items to rename	이름을 바꿀 항목 선택 중
+Checking names for conflicts…	충돌 이름 확인 중…
+Checking paths	경로 검사 중
+Checking proposed moves	제안된 이동 확인하기
+Checking saved results. Files, sizes, and charts may change as drives finish.	저장된 결과 확인 중입니다. 파일, 크기 및 차트는 드라이브가 완료되면 변경될 수 있습니다.
+Checking selected items...	선택한 항목 검사 중...
+Checking selected locations	선택한 위치 확인
+Checking the Recycle Bin	휴지통 확인
+Checking the Windows change journal. You can keep using the current results.	Windows 변경 저널을 확인합니다. 현재 결과를 계속 사용할 수 있습니다.
+Checking where files will go	파일이 어디로 가는지 확인
+Checking...	검사 중...
+Checking…	검사 중…
+Chomper	초퍼
+Choose Add next to the typed paths to put them among the items to add.	입력한 경로 옆에 있는 추가 를 선택하여 추가할 항목에 추가합니다.
+Choose Both to show the share of the location in front and the share of the parent folder behind it.	모두를 선택하여 앞쪽 위치의 공유와 그 뒤에 있는 부모 폴더의 공유를 표시합니다.
+Choose By folder level to edit the swatches. The first color represents the top folder.	폴더 수준별 을 선택하여 샘플을 편집합니다. 첫 번째 색상은 상위 폴더를 나타냅니다.
+Choose Find duplicates to search again with the new exclusions.	중복 찾기 를 선택하여 새로운 제외 항목으로 다시 검색합니다.
+Choose Permanently deleted to search free space.	영구 삭제 를 선택하여 여유 공간을 검색합니다.
+Choose Preview all names to check the remaining files and name conflicts. Rename stays disabled until the check finishes. Items missing a required value keep their names.	모든 이름 미리 보기 를 선택하여 남은 파일과 이름 충돌을 확인합니다. 확인이 끝날 때까지 이름 변경이 비활성화되어 있습니다. 필요한 값이 없는 항목은 이름을 유지합니다.
+Choose a category or extension to open its files in Largest files.	가장 큰 파일에서 해당 파일을 여는 카테고리 또는 확장자를 선택합니다.
+Choose a chart or arrange shortcuts	차트 선택 또는 단축키 정렬하기
+Choose a chart or arrange shortcuts (C shows the next chart)	차트 선택 또는 단축키 정렬(C는 다음 차트를 보여줍니다)
+Choose a chart to preview and edit.	미리보고 편집할 차트를 선택하십시오.
+Choose a destination folder	대상 폴더 선택
+Choose a drive in Windows to optimize it or change its schedule.	Windows에서 드라이브를 선택하여 최적화하거나 일정을 변경하십시오.
+Choose a drive or folder for project build folders	프로젝트 빌드 폴더에 대한 드라이브 또는 폴더 선택
+Choose a drive or folder to find project build folders.	프로젝트 빌드 폴더를 찾으려면 드라이브 또는 폴더 를 선택합니다.
+Choose a drive to scan	검사 할 드라이브 선택
+Choose a folder	폴더 선택
+Choose a folder and preview how its files will be grouped by type or date.	폴더를 선택하고 파일이 유형 또는 날짜별로 그룹화되는 방법을 미리 봅니다.
+Choose a folder on another drive	다른 드라이브의 폴더 선택
+Choose a folder pattern using file names, kinds or dates.	파일 이름, 종류 또는 날짜를 사용하여 폴더 패턴을 선택합니다.
+Choose a palette. Custom starts with the current colors.	팔레트를 선택합니다. 사용자 지정은 현재 색상으로 시작합니다.
+Choose a project folder…	프로젝트 폴더 선택…
+Choose a ready local drive or folder	준비된 로컬 드라이브 또는 폴더 선택
+Choose a ready location above to see its changes. The combined comparison will appear when the scan finishes.	위의 준비된 위치를 선택하여 변경 사항을 볼 수 있습니다. 검사가 완료되면 결합 비교가 나타납니다.
+Choose a scan after From.	From 이후에 스캔을 선택합니다.
+Choose a start scan, then select To to complete the range.	시작 스캔을 선택한 다음 범위를 완료하려면 다음을 선택합니다.
+Choose a start scan. Select To when you want to edit the end.	시작 스캔을 선택합니다. 끝을 편집하려면 다음 을 선택하십시오.
+Choose at least one day to schedule a scan.	스캔을 예약하려면 최소한 한 날을 선택하십시오.
+Choose columns, free space, unaccounted space, hard links, empty folders, filters and units	열, 여유 공간, 계산되지 않은 공간, 하드 링크, 빈 폴더, 필터 및 단위 선택
+Choose comparison dates and manage saved scans	비교 날짜 선택 및 저장된 스캔 관리
+Choose drives or folders to scan, or open a drive below.	검사할 드라이브 또는 폴더를 선택하거나 아래의 드라 이브를 엽니다.
+Choose drives or folders to scan, then search their files and folders here.	스캔할 드라이브 또는 폴더를 선택한 다음 해당 파일과 폴더 를 여기에서 검색하십시오.
+Choose drives or folders to scan, then see their largest files here.	검사할 드라이브 또는 폴더를 선택한 다음 여기에서 가장 큰 파일을 볼 수 있습니다.
+Choose files to ignore	무시할 파일 선택
+Choose folders	폴더 선택
+Choose folders and drives	폴더 및 드라이브 선택
+Choose folders and drives to scan together. Select Enable Fast scan on a drive below to scan large drives faster.	함께 검사할 폴더와 드라이브를 선택합니다. 대형 드라 이브를 더 빠르게 검사하려면 아래 드라 이브에서 빠른 검사 사용 을 선택합니다 .
+Choose folders to ignore	무시할 폴더 선택
+Choose how light falls across file tiles.	파일 타일에 빛이 떨어지는 방법을 선택합니다.
+Choose how tasks are scheduled	작업 예약 방법 선택
+Choose locations	위치 선택
+Choose locations for Duplicates	중복에 대한 위치 선택
+Choose locations for Recover	복구 위치 선택
+Choose locations to search for permanently deleted files.	영구적으로 삭제 된 파일을 검색 할 위치를 선택합니다.
+Choose locations…	위치 선택…
+Choose month	월 선택
+Choose search locations	검색 위치 선택
+Choose size units and decimal places	크기 단위 및 소수점 선택
+Choose source folders or drives.	원본 폴더 또는 드라이브를 선택합니다.
+Choose source locations	소스 위치 선택
+Choose source locations to preview each file and its destination.	각 파일과 대상을 미리보기하기 위해 소스 위치를 선택합니다.
+Choose the color of the outline around the selected tile.	선택한 타일 주위의 윤곽선 색상을 선택합니다.
+Choose the columns of the folder tree (or right-click a column header)	폴더 트리의 열을 선택합니다 (또는 열 헤더를 마우스 오른쪽 단추로 클릭)
+Choose the date format and separator	날짜 형식과 구분자 선택
+Choose the default color mode. A chart’s Explore menu can override it for that pane.	기본 색상 모드를 선택합니다. 차트의 탐색 메뉴에서 해당 패널에 대해 기본 컬러 모드를 재정의할 수 있습니다.
+Choose the folder the items go into.	항목이 들어가는 폴더를 선택합니다.
+Choose the four charts on the Explore toolbar and the order of the chart menu.	탐색 도구 막대에서 네 개의 차트를 선택하고 차트 메뉴의 순서를 선택합니다.
+Choose the small icon beside a running task or drive.	실행 중인 작업 또는 드라이브 옆의 작은 아이콘을 선택합니다.
+Choose what the chart colors represent	차트 색상이 나타내는 것을 선택
+Choose what the folder tree measures	폴더 트리의 크기 선택
+Choose what to add from this folder	이 폴더에서 추가할 것을 선택하십시오
+Choose what to scan	스캔할 내용 선택
+Choose where the items go	항목이 어디로 가는지 선택하기
+Choose where they go.	어디로 가는지 선택하세요
+Choose where to look for duplicates	중복 항목을 찾을 위치 선택하기
+Choose which copy to keep and mark the others. Program files are skipped.	어떤 복사본을 유지하고 다른 복사판을 표시할지 선택합니다. 프로그램 파일은 건너뜁니다.
+Choose year	년도 선택
+Choose...	선택...
+Classic	고전
+Classic dark	클래식 다크
+Classic layout	클래식 레이아웃
+Classic treemap	클래식 트리맵
+Clean selected	선택한 항목 지우기
+Clean selected items	선택한 항목 지우기
+Clean the selected folders?	선택한 폴더 지우시겠습니까?
+Clean the selected items together	선택한 항목 모두 청소하기
+Clean up names in one step. Copy of Summer_trip (2) becomes Summer trip.	한 단계로 이름 정리. Summer_trip (2) 의 복사본이 Summer trip이 됩니다.
+Cleanup	정리
+Cleanup preview	정리 미리 보기
+Clear	지우기
+Clear (Esc)	지우기( Esc)
+Clear date	날짜 지우기
+Clear filters	필터 지우기
+Clear list	목록 비우기
+Clear marks	표시 지우기
+Clear recent searches on this PC	이 PC의 최근 검색 지우기
+Clear recent searches?	최근 검색을 지우시겠습니까?
+Clear results	결과 지우기
+Clear rules	명확한 규칙
+Clear searches	검색 지우기
+Clear selection	선택 영역 지우기
+Clear speed test results?	속도 테스트 결과를 지우십시오?
+Clear the current selection	현재 선택 영역 지우기
+Clear the ignore list?	무시 목록을 지우시겠습니까?
+Clear the search results and selection.	검색 결과 및 선택 항목을 지웁니다.
+Click the first column heading to group rows by status.	상태별로 행을 그룹화하려면 첫 번째 열 제목을 클릭하십시오.
+Close	닫기
+Close (Esc)	닫기 (Esc)
+Close chart	차트 닫기
+Close message	메시지 닫기
+Close scan history	스캔 기록 닫기
+Close this chart	이 차트 닫기
+Close to refresh the scan.	스캔을 새로 고치려면 닫습니다.
+Closing the window stops scheduled checks. Turn on the system tray to keep checking and get low space warnings.	창을 닫으면 예약된 검사가 중단됩니다. 시스템 트레이를 켜면 검사를 계속하고 공간 부족 경고를 받을 수 있습니다.
+Cloud file - not stored on this PC.	클라우드 파일 - 이 PC에 저장되지 않습니다.
+Cloud-only or compressed files here use much less space on disk than their size.	클라우드 전용 또는 압축 파일은 크기보다 디스크 공간이 훨씬 적습니다.
+Collapse all	모두 축소
+Color	색상
+Color by file type	파일 형식별 색상
+Color by when items last changed	항목이 마지막으로 변경된 날짜로 색상 지정
+Colors, icons, layout, zoom and motion.	색상, 아이콘, 레이아웃, 확대 및 모션.
+Columns	열
+Combining scan results	스캔 결과 결합
+Compact	압축
+Compare bars with	막대를 비교
+Compare file size with the date last changed.	파일 크기를 마지막으로 변경된 날짜와 비교합니다.
+Compare files across folders and drives. Games and apps may need a copy at every path.	폴더와 드라이브 간에 파일을 비교합니다. 게임과 앱은 각 경로에 복사본이 필요할 수 있습니다.
+Compare files and folders at one level by their share of space.	공간 점유율에 따라 한 레벨의 파일과 폴더를 비교합니다.
+Compare folder sizes between scans or see which files changed recently.	스캔 사이의 폴더 크기를 비교하거나 최근에 변경된 파일을 확인합니다.
+Compare folder sizes in columns, one per level.	열별로 폴더 크기를 비교합니다.
+Compare installed apps by size.	설치된 앱을 크기별로 비교합니다.
+Compare with earlier scans.	이전의 스캔과 비교하세요.
+Comparing completed locations	완료된 위치 비교
+Comparing saved scans	저장된 스캔 비교
+Comparing...	비교 중...
+Complete	완료됨
+Completed	완료됨
+Completed transfers are kept. Check the destination before retrying.	완료된 전송은 유지됩니다. 다시 시도하기 전에 대상을 확인하십시오.
+Compress	압축
+Compressing…	압축 중…
+Connection	연결
+Containing folders	폴더 포함
+Contains	포함함
+Contents	내용
+Continue in background	백그라운드에서 계속하기
+Copies	사본
+Copy	복사
+Copy / Move	복사 / 이동
+Copy SDDL	SDDL 복사
+Copy and move in File Explorer	파일 탐색기에서 복사 및 이동
+Copy as	다른 이름으로 복사
+Copy chart image	차트 이미지 복사
+Copy complete	복사 완료
+Copy destination path	대상 경로 복사
+Copy extension	확장자 복사
+Copy kept file path	저장된 파일 경로 복사
+Copy or move files fast, each copy read back and compared	파일을 빠르게 복사하거나 이동하고, 각 복사본을 읽고 비교합니다.
+Copy original path	원본 경로 복사
+Copy path	경로 복사
+Copy paths	경로 복사
+Copy row	행 복사
+Copy the full Windows security descriptor (SDDL), including restrictions and conditional rules	제한 및 조건 규칙을 포함한 전체 Windows 보안 기술자(SDDL) 복사
+Copying	복사 중
+Could not add this selection	이 선택을 추가할 수 없습니다
+Could not be read without administrator rights - size may be incomplete.	관리자 권한 없이 읽을 수 없습니다. 크기가 불완전할 수 있습니다.
+Could not copy the security descriptor	보안 설명자를 복사할 수 없음
+Could not delete preset	미리 설정을 삭제할 수 없음
+Could not empty the Recycle Bin	휴지통을 비울 수 없습니다
+Could not export chart	차트를 내보낼 수 없음
+Could not export permissions	권한을 내보낼 수 없음
+Could not export to CSV	CSV로 내보낼 수 없음
+Could not read	읽을 수 없음
+Could not read the whole folder	전체 폴더를 읽을 수 없음
+Could not read this folder	이 폴더를 읽을 수 없습니다
+Could not save preset	미리 설정을 저장할 수 없음
+Could not save the ignore list. Your previous list is still in use.	무시 목록을 저장할 수 없습니다. 이전 목록이 아직 사용 중입니다.
+Could not uninstall	제거할 수 없음
+Could not verify	확인할 수 없음
+Couldn’t open Optimize Drives	드라이브 최적화를 열 수 없음
+Couldn’t open this folder. Choose a different location.	이 폴더를 열 수 없습니다. 다른 위치를 선택하십시오.
+Count files in this folder and its subfolders	이 폴더와 그 하위 폴더의 파일 수 세기
+Count the bytes in each file	각 파일의 바이트 수 세기
+Counting files by type	유형별로 파일 셀기
+Counting files in the scan…	검사 중 파일 세는 중…
+Counting folder contents	폴더 내용 세는 중
+Counting the items to add…	추가할 항목 세는 중…
+Counting…	계산 중…
+Create folders such as Images, Video and Documents.	이미지, 비디오 및 문서와 같은 폴더를 만듭니다.
+Create subfolders beside each file, without choosing another destination.	다른 대상을 선택하지 않고 각 파일 옆에 하위 폴더를 만듭니다.
+Created	생성됨
+Creates folders such as Images, Video and Documents.	이미지, 비디오 및 문서와 같은 폴더를 만듭니다.
+Credits	크레딧
+Current folders	현재 폴더
+Current path	현재 경로
+Current step	현재 단계
+Cushion	쿠션
+Custom	사용자 정의
+Custom minimum size	사용자 정의 최소 크기
+Custom range	사용자 정의 범위
+Custom size	사용자 정의 크기
+Custom subfolders	사용자 정의 하위 폴더
+Customize a chart	차트 사용자화하기
+Custom…	사용자 정의…
+Daily	매일
+Daily average	일 평균
+Damaged sectors	손상된 섹터
+Dark	어둡게
+Dark palette	어두운 팔레트
+Darken or lighten every tile. 100% shows the colors as chosen.	모든 타일을 어둡게 또는 밝게 합니다. 100% 는 선택한 색상을 보여줍니다.
+Data folder	데이터 폴더
+Date	날짜
+Date and time	날짜와 시간
+Date taken	촬영일
+Date, time and number formats	날짜, 시간 및 숫자 포맷
+Day and time	날짜와 시간
+Day of the month	달의 날
+Days and time	일과 시간
+Decimal places	소수점 자릿수
+Decompress	압축 해제
+Decompressing…	압축 해제 중…
+Default	기본값
+Del removes rows from this list only. Ctrl+V adds copied files and folders.	Del 키는 이 목록에서 행만을 제거합니다. Ctrl+V 키는 복사한 파일과 폴더를 추가합니다.
+Delete	삭제
+Delete a preset from all chart types. Any chart using it will return to its original colors.	모든 차트 유형에서 미리 설정을 삭제합니다. 이를 사용하는 모든 차트는 원래 색상으로 돌아갑니다.
+Delete all saved scans?	저장된 모든 스캔을 삭제하시겠습니까?
+Delete copies permanently?	복사본을 영구적으로 삭제하시겠습니까?
+Delete history	기록 삭제
+Delete older scans?	이전 스캔을 삭제하시겠습니까?
+Delete permanently	영구 삭제
+Delete permanently...	영구적으로 삭제...
+Delete permanently?	영구적으로 삭제하시겠습니까?
+Delete preset	미리 설정 삭제
+Delete preset?	미리 설정을 삭제하시겠습니까?
+Delete preset…	미리 설정 삭제…
+Delete saved scans	저장된 스캔 삭제
+Delete scan	스캔 삭제
+Delete selected	선택한 항목 삭제
+Delete selected build folders	선택한 빌드 폴더 삭제
+Delete selected items	선택한 항목 삭제
+Delete snapshots older than	다음보다 오래된 스냅샷 삭제
+Delete the whole scan history?	전체 스캔 기록을 삭제하시겠습니까?
+Delete them	그들을 삭제
+Delete this saved scan?	저장된 스캔을 삭제하시겠습니까?
+Delete...	삭제...
+Deleting build folders...	빌드 폴더 삭제 중...
+Deletion interrupted	삭제 중단됨
+Deletion stopped.	삭제가 중단되었습니다.
+Deny	거부
+Deselect a copy on each volume where you want to create hard links.	하드 링크를 만들려는 각 볼륨의 복사본을 선택 해제합니다.
+Destination	대상
+Destination folder	대상 폴더
+Device Manager	장치 관리자Name
+Digits	자릿수
+Disabled	사용 안함
+Disk sectors that were replaced or are hard to read.	대체되었거나 읽기 어려운 디스크 섹터.
+Disk space alerts	디스크 공간 경고
+Disk space, over time	시간에 따른 디스크 공간
+Dismiss	삭제
+Dismiss dialog	대화상자 닫기
+Display language	표시 언어
+Divider size	분할자 크기
+DoD-style (3 passes)	국방부 스타일 (3 패스)
+Done	완료됨
+Double-click a file to show it in File Explorer	파일 탐색기에 파일을 표시하려면 파일을 두 번 클릭하십시오.
+Drag charts into order. The first four appear on the toolbar.	차트를 순서대로 드래그하십시오. 처음 네 개가 도구 막대에 나타납니다.
+Drag onto another section to swap places, or use the arrow keys.	다른 섹션으로 드래그하여 위치를 바꾸거나 화살표 키를 사용합니다.
+Drag or use the arrow keys to resize. Double-click to restore sizes.	드래그하거나 화살표 키를 사용하여 크기를 조정합니다.
+Drag the dot to where the light comes from. Glow and Cushion each keep their own.	점을 빛이 나오는 곳으로 드래그합니다. 빛과 쿠션은 각각 자체를 유지합니다.
+Drag the sidebar edge for a custom width. Double-click it to return to Standard.	사용자 설정 너비를 위해 사이드바 가장자리를 드래그합니다. 이중 클릭하여 표준으로 돌아갑니다.
+Drag to a side of Explore or press an arrow key to dock here.	탐색기의 측면으로 드래그하거나 화살표 키를 눌러 여기에 도크합니다.
+Drag to resize the sidebar. Double-click for the standard width.	드래그하여 사이드바의 크기를 조절합니다. 이중 클릭하여 표준 너비로 설정합니다.
+Drag to resize the tree and charts. Double-click to restore the split.	드래그하여 트리와 차트의 크기를 조절합니다. 이중 클릭하여 분할을 복원합니다.
+Draw a line between all tiles, in the color of your choice.	모든 타일 사이에 선을 그립니다. 선택한 색상으로.
+Draw folder slices. Files count toward their folder's size, and loose files share a Files here slice.	파일은 해당 폴더의 크기에 포함되며 별도의 파일은 여기에 있는 파일 슬라이스를 공유합니다.
+Drive	드라이브
+Drive details	드라이브 세부 정보
+Drive free space in the chart	차트에서 여유 공간 드라이브
+Drive health	드라이브 상태
+Drive health check queued	드라이브 상태 확인 대기열
+Drive health read stopped.	드라이브 상태 읽기가 중지되었습니다.
+Drive health uses past results to compare a drive's speed over time.	드라이브 상태는 과거 결과를 사용하여 시간에 따른 드라 이브의 속도를 비교합니다.
+Drive label	드라이브 레이블
+Drive scans can take longer. Restart to make Fast scan available on supported drives.	지원되는 드라이브에서 빠른 검사를 사용할 수 있도록 다시 시작하십시오.
+Drive speed test	드라이브 속도 시험
+Drives	드라이브
+Drives and folders	드라이브 및 폴더
+Drop files and folders here.	여기에 파일과 폴더를 드래그하십시오.
+Drop files or folders here, or paste with Ctrl+V.	파일이나 폴더를 여기에 드래그하거나 Ctrl+V로 붙여넣기하십시오.
+Duplicate files	중복된 파일
+Duplicate names get a number.	중복된 이름은 숫자를 얻습니다.
+Duplicate rule	규칙 중복
+Duplicate search	중복 검색
+Duplicate search failed	중복 검색 실패
+Duplicates	중복 파일
+Each bar shows a folder's contents. Click a bar to zoom in or its title to go up.	각 막대는 폴더의 내용을 표시합니다. 막대를 클릭하여 확대하거나 제목을 클릭하면 위로 이동합니다.
+Each folder is a circle containing its files and subfolders.	각 폴더는 파일과 하위 폴더가 포함 된 원입니다.
+Each square represents the same amount of space.	각 사각형은 같은 양의 공간을 나타냅니다.
+Each swatch colors one folder level. Select it to change its color.	각 샘플은 하나의 폴더 수준에 색상을 부여합니다. 색상 변경을 위해 선택하십시오.
+Edit	편집
+Edit filters…	필터 편집…
+Edit this group. The new group starts its own scan history.	이 그룹을 편집합니다. 새 그룹은 자체 스캔 기록을 시작합니다.
+Editing From	편집 중
+Editing To	편집 중
+Eject	꺼내기
+Eject requested. Wait for Windows to confirm you can remove the media.	꺼내기 요청. Windows가 미디어를 제거할 수 있음을 확인할 때까지 기다립니다.
+Eject…	꺼내기…
+Elapsed time	지나간 시간
+Elapsed time for this drive, excluding pauses. Drives run at the same time.	일시 정지를 제외한 이 드라이브의 경과 시간. 드라 이브는 동시에 실행됩니다.
+Eligible size	사용 가능한 크기
+Emphasize folders at or above this share of the location, using the current size or file count.	현재 크기 또는 파일 수를 사용하여 위치의 이 공유 위치 또는 위에 있는 폴더를 강조합니다.
+Empty Recycle Bin	휴지통 비우기
+Empty folder	폴더 비우기
+Empty name	비어 있는 이름
+Empty the Recycle Bin?	휴지통을 비우십시오.
+Emptying the Recycle Bin...	휴지통 비우는 중...
+Enable Fast scan	빠른 검사 사용하기
+Enable Fast scan…	빠른 검사 사용…
+Enable faster rescans in SpaceTide?	SpaceTide에서 더 빠른 재검사를 활성화하시겠습니까?
+Enable faster rescans…	더 빠른 재검사 활성화…
+Enabled	사용됨
+Enter 1 to 35 passes.	1에서 35까지의 패스를 입력하십시오.
+Enter a day from 1 to 31. Press Enter to save.	1일부터 31일까지 일을 입력하십시오. Enter 키를 눌러 저장하십시요.
+Enter a file or folder path.	파일 또는 폴더 경로를 입력합니다.
+Enter a number of zero or more, such as 1.5. The size must be below 8 EB.	Enter a number of zero or more, such as 1.5. The size must be below 8 EB.
+Enter a subfolder pattern.	하위 폴더 패턴을 입력합니다.
+Enter a valid size.	유효한 크기를 입력하십시오.
+Enter a year from 1 to 9999.	1년부터 9999년까지의 년도를 입력합니다.
+Enter part of a file or folder name. Use *.mp4 to find MP4 files.	파일 또는 폴더 이름의 일부를 입력합니다. MP4 파일을 찾으려면 *.mp4를 사용합니다.
+Enter valid sizes with the minimum first.	유효한 크기를 입력하십시오.
+Entries per page	페이지당 항목
+Erased	삭제됨
+Esc or F11 leaves full screen	Esc 또는 F11으로 전체 화면을 떠납니다.
+Estimated from a folder with a matching name.	일치하는 이름을 가진 폴더에서 추정.
+Every scan	모든 스캔
+Everyday files	일상적인 파일
+Everything else	다른 모든 것
+Example	예제
+Example file	예제 파일
+Example folders	예제 폴더
+Examples only. Select a file to preview it.	예제만 보여줍니다. 미리보기 파일을 선택하십시오.
+Examples: *.mp4, size:10mb..50mb, or date:2024-01..2024-06. Turn on .* for a regular expression.	Examples: *.mp4, size:10mb..50mb, or date:2024-01..2024-06. Turn on .* for a regular expression.
+Exclude files and folders throughout SpaceTide.	SpaceTide 전체에서 파일과 폴더를 제외합니다.
+Execute or traverse	실행하거나 횡단
+Existing files are skipped.	기존 파일은 건너뜁니다.
+Existing names are skipped.	기존 이름은 건너뜁니다.
+Exit	끝내기
+Exit SpaceTide	닫기 SpaceTide
+Exit full screen (Esc)	전체 화면 종료 (Esc)
+Expand	확장
+Expand or collapse folder	폴더 확장 또는 축소
+Expand the folder tree to a depth, or collapse all folders	폴더 트리를 깊이로 확장하거나 모든 폴더를 축소
+Explicit	명시적
+Explore	탐색
+Explore charts	차트 탐색하기
+Explore leaves out what the filters hide. Other pages show every file.	탐색은 필터가 숨기는 것을 보여줍니다. 다른 페이지는 모든 파일을 보여줍습니다.
+Explore results	결과 탐색하기
+Explore scan	스캔 탐색
+Export	내보내기
+Export chart, current view or full scan	차트, 현재 보기 또는 전체 스캔 내보내기
+Export current view to CSV…	현재 보기를 CSV로 내보내기…
+Export full scan to CSV…	전체 스캔을 CSV로 내보내기…
+Export matching permission entries	일치하는 권한 내보내기
+Export report…	보고서 내보내기…
+Export stopped.	내보내기 중지됨.
+Exporting permissions	권한 내보내기
+Extension	확장자
+Extensions	확장자
+Extensions to replace	대체할 확장자
+Extra wide	특별히 넓은
+F5 uses the Windows change journal when available. Press Ctrl+F5 for a full scan.	F5 키를 누르면 사용 가능한 경우 Windows 변경 저널을 사용합니다. Ctrl+F5 키로 전체 스캔을 수행합니다.
+Failed	실패
+Fast access	빠른 액세스
+Fast scan	빠른 스캔
+Fast scan is off	빠른 검색이 꺼져 있습니다
+Fast scan is on	빠른 검색이 켜져 있습니다
+Fast scan reads the drive's file index.	빠른 스캔은 드라이브의 파일 인덱스를 읽습니다.
+Fast scan reminder	빠른 스캔 알림
+Faster rescans enabled	더 빠른 재검사 사용됨
+Fewer older scans	오래된 스캔이 적음
+Fewer options	더 적은 옵션
+Fewer readings	더 적은 판독
+Fewer tools	도구 접기
+File	파일
+File Explorer shortcut	파일 탐색기 바로 가기
+File Proportion	파일 비율
+File action log	파일 동작 로그
+File and folder paths	파일과 폴더 경로
+File change tracking is off on this drive. See how it speeds up your next scan.	이 드라이브에서 파일 변경 추적이 비활성화되었습니다. 다음 검사 속도를 향상시키는 방법을 확인하십시오.
+File changes made by SpaceTide on this PC	이 PC에서 SpaceTide가 파일을 변경했습니다
+File changes made by SpaceTide on this PC, newest first.	이 PC에서 SpaceTide에 의해 변경된 파일, 최신 먼저.
+File changes missing from log	로그에서 누락된 파일 변경 사항
+File compression	파일 압축
+File count	파일 수
+File dates	날짜
+File or folder	파일 또는 폴더
+File size unavailable	파일 크기 사용할 수 없음
+File sizes	파일 크기
+File sizes, dates and the number of results per page.	파일 크기, 날짜 및 페이지당 결과 수.
+File types	파일 형식
+Files	파일
+Files SpaceTide could not read or recover, including files with only a name left	파일 SpaceTide가 이름만 남은 파일을 포함하여 파일을 읽거나 복구할 수 없음
+Files and folders	파일과 폴더
+Files and folders in permission report	권한 보고서의 파일과 폴더
+Files checked	파일 확인됨
+Files checked on searched drives	검색된 드라이브에서 확인된 파일
+Files inside	내부 파일
+Files only	파일만
+Files stay in place and keep their names and contents.	파일은 그대로 유지되며 이름과 내용이 유지됩니다.
+Filter by access, right or item status	액세스, 권한 또는 항목 상태에 따라 필터링
+Filter by account name or security ID (SID)	계정 이름 또는 보안 ID(SID)별로 필터링
+Filter by date, drive or recovery status	날짜, 드라이브 또는 복구 상태별로 필터링
+Filter by installation location	설치 위치별 필터링
+Filter by name or path	이름 또는 경로별 필터링
+Filter by name, size, or date	이름, 크기 또는 날짜별로 필터링
+Filter by owner	소유자별 필터
+Filter by size. For folders, this is the total size of their contents.	크기별로 필터링. 폴더의 경우 폴더 내용의 총 크기입니다.
+Filter folders...	폴더 필터링...
+Filter largest files	가장 큰 파일 필터
+Filter listed names	목록에 있는 이름 필터
+Filter physical drives by volume	볼륨별 물리적 드라이브 필터링
+Filter results	필터 결과
+Filter results by name	이름으로 결과 필터링
+Filter the listed items by size. A folder’s size includes its contents.	크기별로 나열된 항목을 필터링합니다. 폴더의 크기에는 내용이 포함됩니다.
+Filter the results by drive	드라이브별로 결과 필터링
+Filtered by	필터:
+Filtering permissions	필터링 권한
+Filtering renamed items	이름이 바뀐 항목 필터링
+Filters	필터
+Filters apply when the scan finishes	검사가 끝나면 필터 적용
+Filters change only what Explore shows. Other pages and the scan keep every file.	다른 페이지와 스캔은 모든 파일을 유지합니다.
+Filters hide nothing here	여기에 아무것도 숨기지 않습니다
+Filters need fixing	필터가 수정되어야 합니다
+Filters paused	일시 정지된 필터
+Find account or SID	계정 또는 SID 찾기
+Find duplicates	중복 찾기
+Find duplicates in the selected locations (Enter).	선택한 위치에서 중복된 파일을 찾습니다(Enter).
+Find duplicates in this folder	이 폴더에서 중복된 편지함 찾기
+Find files and folders by name (Ctrl+F).	이름으로 파일과 폴더 찾기(Ctrl+F).
+Find part of a name and type its replacement. Leave the second box empty to remove the match.	이름의 일부를 찾아서 대체 항목을 입력합니다. 일치하는 부분을 제거하려면 두 번째 상자를 비워 두십시오.
+Find project build folders	프로젝트 빌드 폴더 찾기
+Find text or pattern	텍스트 또는 패턴 찾기
+Find the text only with the same capitals	동일한 대문자로만 된 텍스트 찾기
+Finding build folders	빌드 폴더 찾기
+Finding the largest files	가장 큰 파일 찾기
+Finish active tasks, then start waiting tasks one at a time.	활성 작업을 완료한 다음 대기 중인 작업을 한 번에 하나씩 시작합니다.
+Finish arranging (Esc). SpaceTide saves changes automatically.	배열 완료 (Esc). SpaceTide가 변경 사항을 자동으로 저장합니다.
+Finish the current file operation before adding more files.	더 많은 파일을 추가하기 전에 현재 파일 작업을 완료합니다.
+Finished	완료됨
+Finished with errors	오류가 발생하여 완료됨
+Finishing	마무리 중
+First day to include. Leave empty to include earlier dates.	포함할 첫 날짜입니다. 이전 날짜를 포함하려면 비워두십시오.
+Flat	평면
+Flow	흐름
+Fold these away again	이걸 다시 접어버려
+Folder	폴더
+Folder cleanup	폴더 정리
+Folder contents reviewed	폴더 내용 검토됨
+Folder highlights, proportion bars and filters.	폴더 하이라이트, 비율 바 및 필터.
+Folder list	폴더 목록
+Folder map	폴더 맵
+Folder map drive capacity	폴더 맵 드라이브 용량
+Folder map levels	폴더 매핑 레벨
+Folder map options	폴더 매핑 옵션
+Folder paths	폴더 경로
+Folder shown in the chart	차트에 표시된 폴더
+Folder totals from scan	검사한 폴더 총계
+Folder tree	폴더 트리
+Folder unavailable	폴더를 사용할 수 없음
+Folders	폴더
+Folders inside	내부 폴더
+Folders only	폴더만
+Folders read at once	한 번에 읽는 폴더
+Folders with the largest changes appear first. Select one to open it in Explore.	가장 큰 변경 사항이 있는 폴더가 먼저 나타납니다. 하나를 선택하여 탐색에서 엽니다.
+Follow Windows	윈도우를 따르기
+Follow Windows to use the same theme as your other apps.	다른 앱과 동일한 테마를 사용하려면 Windows를 따르십시오.
+Follow the choice below the items to add.	추가할 항목 아래의 선택을 따르십시오.
+For a custom date range, type date:2024-01..2024-06 in the search field.	For a custom date range, type date:2024-01..2024-06 in the search field.
+For example, replace IMG with Trip, then add a number. Switch a rule off to compare, or use the arrows to change the order.	예를 들어 IMG를 Trip으로 대치한 다음 숫자를 추가합니다. 비교하려면 규칙을 끄거나 화살표를 사용하여 순서를 변경하십시오.
+For frequently opened files that rarely change.	자주 열리고 거의 변경되지 않는 파일을위한.
+For moves to another drive, SpaceTide verifies each copy before deleting the original.	다른 드라이브로 이동하는 경우 SpaceTide는 원본을 삭제하기 전에 각 복사본을 확인합니다.
+For older magnetic disks. Uses eight random passes and 27 shuffled recording patterns.	For older magnetic disks. Uses eight random passes and 27 shuffled recording patterns.
+For standard scans, Automatic chooses how many folders to read in parallel on each drive.	표준 검사의 경우 자동은 각 드라이브에서 병렬로 읽을 폴더 수를 선택합니다.
+Format	형식
+Found in the drive's records. Its folder and recovery information are being checked.	드라이브 기록에서 발견되었습니다. 폴더와 복구 정보가 확인되고 있습니다.
+Free space	여유 공간
+Free up space	공간 확보
+Free-space search	여유 공간 검색
+Free-space search stopped.	여유 공간 검색이 중단되었습니다.
+Frequency	주파수
+From	보내는 사람
+From and To are outside the chart range.	출처 및 목적지가 차트 범위 외부에 있습니다.
+From date	날짜부터
+From each folder, add	각 폴더에서 추가
+From end	끝에서
+From is outside the chart range.	출처가 차트 범위 외부에 있습니다.
+From the other folders, add	다른 폴더에서 추가
+From time	시간으로부터
+Full control	전체 제어
+Full file or folder path	전체 파일 또는 폴더 경로
+Full preview in progress	전체 미리보기 진행 중
+Full previews can skip unchanged photos without usable tags on local NTFS drives. SpaceTide saves only fingerprints of those files, without names, paths or photo contents.	전체 미리보기는 로컬 NTFS 드라이브에서 사용 가능한 태그가없는 변경되지 않은 사진을 건너 뛸 수 있습니다. SpaceTide는 이름, 경로 또는 사진 내용없이 해당 파일의 지문 만 저장합니다.
+Full screen	전체 화면
+Games	게임
+Games from Steam, Battle.net, Epic, GOG, EA, Ubisoft Connect, Riot and the Xbox app	Steam, Battle.net, Epic, GOG, EA, Ubisoft Connect, Riot 및 Xbox 앱의 게임
+Gathering files to move	이동할 파일 모으기
+Gathering items to rename	이름을 바꿀 항목 모음
+General	일반
+Give each file extension a consistent color across folders	폴더 전반에 걸쳐 각 파일 확장자에 일관된 색상 제공
+Give each file or folder at this level a color. Items inside a folder inherit its hue.	이 수준의 각 파일이나 폴더에 색상을 지정합니다. 폴더 내의 항목은 그 색조를 물려받습니다.
+Give individual files colors and use a muted color for folders.	개별 파일에 색상을 부여하고 폴더에 대해 음소거 색을 사용합니다.
+Glow	반짝임
+Go	가자
+Go to year	년도로 이동
+Goes to	다음으로 이동
+Grew	성장
+Guide to rules and variables	규칙과 변수 가이드
+Gutmann (35 passes)	구트만 (35개의 패스)
+Hard link - this file's space is counted at its other location.	하드 링크 - 이 파일의 공간은 다른 위치에서 계산됩니다.
+Hard links need a copy on the same drive	하드 링크는 동일한 드라이브에 복사본이 필요합니다
+Hard links work within a single volume.	하드 링크는 단일 볼륨 내에서 작동합니다.
+Health readings are unavailable. This is common for USB drives, memory cards and drives connected through RAID.	이것은 USB 드라이브, 메모리 카드 및 RAID를 통해 연결된 드라 이브의 경우 일반적입니다.
+Held in .NET objects	.NET 개체에 보관됨
+Hidden	숨겨진
+Hidden files	숨겨진 파일
+Hidden folders	숨겨진 폴더
+Hide activity details	활동 세부 정보 숨기기
+Hide drive details	드라이브 세부 정보 숨기기
+Hide empty folders	빈 폴더 숨기기
+Hide files by age	나이별로 파일 숨기기
+Hide files by size	크기별로 파일 숨기기
+Hide folder list and navigation	폴더 목록과 탐색 숨기기
+Hide hidden items	숨겨진 항목 숨기기
+Hide rule details	규칙 세부 정보 숨기기
+Hide sidebar (Ctrl+B)	사이드바 숨기기 (Ctrl+B)
+Hide system items	시스템 항목 숨기기
+Higher: larger.  Further left: longer untouched	더 왼쪽으로: 더 오래 손대지 않은 상태
+Highest in the last 5 minutes	지난 5분 동안 가장 높음
+History and data	역사와 데이터
+History on this PC	이 PC의 기록
+Hold Ctrl to select multiple items.	Ctrl 키를 누른 상태에서 여러 항목을 선택합니다.
+How drives are scanned	드라이브가 검사되는 방법
+How scanning works	스캔 작동 방식
+If Fast scan is unavailable at startup, offer to restart as administrator or enable it.	시작 시 빠른 검사를 사용할 수 없는 경우 관리자로 다시 시작하거나 활성화하십시오.
+If a file is already there	파일이 이미 있는 경우
+If a name is taken	이름이 채워지면
+Ignore list	제외 목록
+Ignore list changed	변경된 목록 무시하기
+Ignored paths	무시된 경로
+In a restore point	복원 지점에서
+In shorter months, use the last day of the month.	짧은 달의 경우에는 해당 달의 마지막 날을 사용합니다.
+In the Recycle Bin	휴지통에
+Include all drives	모든 드라이브 포함
+Include available space in the size and percentages of each whole drive when showing size on disk.	디스크에 크기를 보여줄 때 각 전체 드라이브의 크기와 비율에 유효한 공간을 포함하십시오.
+Include available space in the size and percentages of each whole drive. Choose Size on disk.	각 전체 드라이브의 크기 및 비율에 사용 가능한 공간을 포함하십시오. 디스크의 크게 선택하십시 오.
+Include every ready local drive	모든 준비된 로컬 드라이브 포함
+Include extension	확장자 포함
+Include one level	하나의 레벨 포함
+Include subfolders	하위 폴더 포함
+Include the extension when matching. For photo.jpeg, $ then matches the end of .jpeg.	photo.jpeg의 경우 $ 는 .jpeg 의 끝과 일치합니다.
+Included with a folder above	위의 폴더에 포함됨
+Index locations for duplicates	중복된 항목의 인덱스 위치
+Inheritance	상속
+Inheritance disabled	상속이 비활성화됨
+Inherited	상속됨
+Insert a copy below this rule.	이 규칙 아래에 복사본을 삽입합니다.
+Insert at the cursor or replace selected text	커서 위에 삽입하거나 선택한 텍스트 바꾸기
+Insert variable…	변수 삽입…
+Inspect NTFS permissions	NTFS 권한 검사
+Install location	설치 위치
+Installed	설치됨
+Installed app	설치된 앱
+Interface size	인터페이스 크기
+Interval	간격
+Item no longer available	더 이상 사용할 수 없습니다.
+Items	항목
+Items return to their original locations. If a name is already in use, that item stays in the Recycle Bin.	항목이 원래 위치로 돌아갑니다. 이름이 이미 사용 중인 경우 해당 항목은 휴지통에 남아 있습니다.
+Items to add	추가할 항목
+Its disk file is not there	디스크 파일이 없습니다.
+Its own memory in RAM, counted the way Task Manager’s Memory column counts it.	RAM의 자체 메모리는 작업 관리자의 메모리 열이 계산하는 방식으로 계산됩니다.
+Jump to year	년도로 이동
+Junction / symbolic link - its target is counted where it really lives.	연결점 / 심볼릭 링크 - 그것의 목표는 실제로 살고있는 곳에 계산됩니다.
+Just found: a .jpg of 4.59 MB, put together from 2 pieces	방금 발견 : 4.59 MB의 .jpg, 2 조각에서 함께 넣어
+Keep SpaceTide running in the system tray?	시스템 트레이에서 SpaceTide를 계속 실행하시겠습니까?
+Keep both	둘 다 가져가
+Keep every scan, or keep all scans for 24 hours, then one per day for a month and one per week after that.	모든 스캔을 보관하거나 24시간 동안 모든 스캔, 한 달 동안 하루에 하나, 그리고 그 후 주당 하나를 보관합니다.
+Keep fewer of the older scans?	오래된 스캔을 적게 보관하시겠습니까?
+Keep fewer rename and move runs?	이름 변경 및 이동 실행을 적게 유지하시겠습니까?
+Keep fewer runs	더 적은 실행을 유지
+Keep fewer snapshots	더 적은 수의 스냅샷 보관
+Keep folder structure	폴더 구조 유지하기
+Keep in tray	트레이에 두기
+Keep newest	최신 유지
+Keep oldest	가장 오래된 것을 보관
+Keep rename and move history	이름 변경 및 이동 기록 보관
+Keep results on this PC and open the last scan at startup.	이 PC에서 결과를 보관하고 시작 시 마지막 스캔을 엽니다.
+Keep running in the system tray	시스템 트레이에서 계속 실행
+Keep scanning	계속 검색
+Keep shortest path	가장 짧은 경로 유지하기
+Keep spaces	공백 유지
+Keep tasks running after the window closes and enable disk space alerts. Reopen from the icon by the clock.	창이 닫힌 후에도 작업을 계속 실행하고 디스크 공간 경고를 활성화합니다. 시계 방향의 아이콘에서 다시 엽니다.
+Keep the details already read. No files will be renamed.	이미 읽은 내용을 보관합니다. 파일 이름을 바꾸지 않습니다.
+Keep the folder structure below the files' common parent.	파일의 공통 부모 아래에 폴더 구조를 유지합니다.
+Keep the ignore list, saved locations, results, history, searches, chart presets and the File Explorer shortcut.	무시 목록, 저장된 위치, 결과, 기록, 검색, 차트 사전 설정 및 파일 탐색기 바로 가기를 유지합니다.
+Keep the name and add a date. Choose its position and where the date comes from.	이름을 유지하고 날짜를 추가합니다. 위치와 날짜의 출처를 선택합니다.
+Keep the name and add the same text to every item. Include any spaces you want.	이름을 유지하고 모든 항목에 동일한 텍스트를 추가합니다. 원하는 공백을 포함합니다.
+Keep the spaces the replacement leaves, including repeated spaces. Windows file names still cannot end in a space.	반복되는 공백을 포함하여 대치가 남긴 공백을 유지합니다. Windows 파일 이름은 여전히 공백으로 끝날 수 없습니다.
+Keeps every file name but stores the content only once (NTFS, same drive). Editing one copy changes all of them.	모든 파일 이름을 유지하지만 내용을 한 번만 저장합니다(NTFS, 동일한 드라이브).
+Kind	자식
+Kinds	종류
+Kinds of files in this folder	이 폴더에 있는 파일의 종류
+Labels	레이블
+Language	언어
+Large	큰
+Larger blocks for files you read less often.	자주 읽지 않는 파일을 위한 더 큰 블록.
+Larger names show items that use more space.	큰 이름은 더 많은 공간을 사용하는 항목을 나타냅니다.
+Larger than	다음보다 크다
+Larger tiles show files that use more space.	더 큰 타일은 더 많은 공간을 사용하는 파일을 표시합니다.
+Largest	가장 큰
+Largest files	큰 파일
+Largest files in the Explore scan	탐색 검사에서 가장 큰 파일
+Largest files in this folder	이 폴더의 가장 큰 파일
+Last 30 days	마지막 30일
+Last 7 days	지난 7일
+Last 90 days	마지막 90일
+Last change	마지막 변경
+Last change anywhere in the project	프로젝트의 마지막 변경 사항
+Last changed	마지막으로 변경됨
+Last day to include. Leave empty to include later dates.	포함할 마지막 날짜입니다. 나중에 포함하려면 비워두십시오.
+Last hour	마지막 시간
+Last scan here	마지막 스캔 여기
+Later rules are skipped for this item. Edit or turn off this rule.	이 항목에 대한 나중 규칙은 건너뜁니다. 이 규칙을 편집하거나 끄십시오.
+Latest file	최근 파일
+Layout	배열
+Leave blank to include every name. Turn on .* to match a regular expression.	모든 이름을 포함하려면 비워 두십시오. 정규 표현식과 일치하려면 .* 을 켜십시오
+Leave folders with these names, and everything in them, out of Explore. A full path hides one folder. Separate patterns with semicolons.	이러한 이름을 가진 폴더와 그 안에 있는 모든 항목을 Explore에서 제외합니다. 전체 경로는 하나의 폴더를 숨깁니다. 패턴을 세미콜론으로 구분합니다.
+Leave out files and folders that Windows marks as hidden.	Windows가 숨겨진 것으로 표시하는 파일과 폴더를 제외하십시오.
+Leave out files and folders that Windows marks as system files.	Windows가 시스템 파일로 표시하는 파일과 폴더를 제외하십시오.
+Leave out files below or above a size. Leave the size empty to show all sizes.	크기 이하 또는 크기 이상의 파일을 제외합니다. 모든 크기를 표시하려면 크기 항목을 비워두십시오.
+Leave out files changed before or within a number of days. Leave it empty to show all.	몇일 전 또는 그 이전에 변경된 파일을 제외합니다. 모든 것을 보려면 비워두십시오.
+Leave out files with these names. In wildcard mode, use * for any text and ? for one character.	이러한 이름의 파일은 생략하십시오. 와일드카드 모드에서는 * 를 텍스트로, ? 를 하나의 문자로 사용합니다.
+Leave the original where it is.	원본을 그대로 두십시오.
+Level colors	레벨 색상
+Levels	레벨
+Life used	사용된 수명
+Light	밝게
+Light or dark	밝거나 어두운
+Light palette	빛 팔레트
+Link duplicate copies	중복 사본 링크
+Linux (WSL)	리눅스 (WSL)
+Linux freed this space, but its disk file has not shrunk.	리눅스는 이 공간을 해방시켰지만, 디스크 파일은 축소되지 않았습니다.
+Listing files	파일 목록
+Listing files...	파일 목록 보이는 중...
+Listing names, sizes and Windows dates	이름, 크기 및 Windows 날짜 목록
+Listing names, sizes and Windows dates…	이름, 크기 및 Windows 날짜 나열 중…
+Listing source files	소스 파일 목록
+Live scan	라이브 스캔
+Loading app icons	앱 아이콘 로드 중
+Loading file changes…	파일 변경 사항 불러오는 중…
+Loading folder contents…	폴더 내용 불러오는 중…
+Loading history…	이력 로드 중…
+Loading scan history…	스캔 기록 불러오는 중…
+Loading search locations	검색 위치 로드 중
+Loading the next page…	다음 페이지로 이동…
+Location	위치
+Location progress	위치 진행
+Locations	위치
+Locations to check	확인할 위치
+Logical	논리
+Logical size	논리 크기
+Look for deleted files	삭제 된 파일 찾기
+Look for project build folders here	여기에서 프로젝트 빌드 폴더 찾기
+Look in	안을 봐
+Look up permission account names	권한 계정 이름 찾기
+Looking for local drives…	로컬 드라이브 찾기…
+Looking through the scan...	스캔을 검색 중...
+Looking up account names	계정 이름 찾기
+Looking up account names…	계정 이름 찾는 중…
+Looks complete	완료된 것 같아요
+Low space only	낮은 공간만
+Low space warning	공간 부족 경고
+Lower	낮추기
+Lower gives other apps more processor time. Scans may take longer.	낮게 설정하면 다른 앱이 더 많은 프로세서 시간을 사용하게 됩니다.
+Made up	만들어 낸 거야
+Mark	마크
+Mark every item on this page	이 페이지의 모든 항목 표시
+Mark extra copies	추가 사본 표시
+Mark extra copies using this rule. Program files are skipped.	이 규칙을 사용하여 여분의 사본을 표시합니다. 프로그램 파일은 건너뜁니다.
+Mark files with multiple names and list their paths together. Their space is counted once.	여러 이름으로 파일을 표시하고 경로를 함께 나열합니다. 공간은 한 번 계산됩니다.
+Mark files with several names and list their paths together. Space is counted once.	여러 이름으로 파일을 표시하고 경로를 함께 나열합니다. 공간은 한 번 계산됩니다.
+Mark this copy for removal or replacement with a hard link	이 복사본을 삭제하거나 하드 링크로 교체하도록 표시
+Match	일치
+Match all words in the name, or use a pattern such as *.jpg or IMG_20??*.	이름의 모든 단어를 일치시키거나 *.jpg 또는 IMG_20??*와 같은 패턴을 사용하십시오.
+Match case	대소문자 일치
+Match case, include the extension or keep spaces	대소문자 일치, 확장자 포함 또는 공백 유지
+Match the text, use the accent color or give tools distinct colors.	텍스트와 일치시키고, 강조 색상을 사용하거나, 도구에 독특한 색을 부여합니다.
+Matches appear as the scan finds them.	스캔이 일치하는 항목을 찾으면 일치하는 내용이 나타납니다.
+Matching files will appear here as they are found.	일치하는 파일이 발견되면 여기에 나타납니다.
+Matching rename variables	일치하는 이름 바꾸기 변수
+Maximize	최대화
+Maximum	최대
+Maximum size	최대 크기
+Maximum size unit	최대 크기 단위
+Measure again	다시 측정하기
+Measure app sizes	앱 크기 측정
+Measure cleanup items	정리 항목 측정
+Measure install locations	설치 위치 측정
+Measurement queued	측정 대기열
+Measuring cleanup items	정리 항목 측정
+Measuring eligible files…	적합한 파일 측정 중…
+Measuring installed apps	설치된 앱 측정
+Measuring remaining files	남은 파일 측정
+Measuring...	측정 중...
+Medium	중간
+Memory	메모리
+Memory SpaceTide is using	SpaceTide가 사용하는 메모리
+Memory SpaceTide used in the last 5 minutes	지난 5분 동안 사용된 SpaceTide 메모리
+Memory use	메모리 사용량
+Method	방법
+Minimize	최소화
+Minimum size	최소 크기
+Missing album	누락된 앨범
+Missing artist	누락된 아티스트
+Missing camera model	카메라 모델이 없습니다
+Missing date taken	찍은 날짜가 누락됨
+Missing title	제목이 없습니다
+Missing track number	트랙 번호가 누락됨
+Mixed scan methods	혼합 스캔 방법
+Modified	수정됨
+Monthly	월별
+More	더 보기
+More filters	더 많은 필터
+More legend entries	더 많은 범례 항목
+More room for the chart	차트에 더 많은 공간
+More room for the tree	나무를 위한 더 많은 공간
+More space	더 많은 공간
+More tools	도구 더 보기
+Motion and status	모션 및 상태
+Move	이동
+Move and sort files	파일 이동 및 정렬하기
+Move complete	이동 완료
+Move copies to the Recycle Bin?	사본을 휴지통으로 이동하시겠습니까?
+Move down	아래로 이동
+Move down (Alt+Down). Hold Ctrl to move to the bottom.	아래로 이동 (Alt+Down). Ctrl 키를 누른 상태에서 아래쪽으로 이동합니다.
+Move files on this page…	이 페이지의 파일 이동…
+Move matching files…	일치하는 파일 이동…
+Move or sort...	이동 또는 정렬...
+Move rule down	규칙 아래로 이동
+Move rule up	규칙 위로 이동
+Move the selected chart down (Alt+Down)	선택한 차트를 아래로 이동 (Alt+Down)
+Move the selected chart up (Alt+Up)	선택한 차트 위로 이동(Alt+Up)
+Move to Recycle Bin	휴지통으로 이동
+Move to Recycle Bin?	휴지통으로 이동하시겠습니까?
+Move up	위로 이동
+Move up (Alt+Up). Hold Ctrl to move to the top.	위로 이동 (Alt+Up). Ctrl 키를 누른 상태에서 상단으로 이동합니다.
+Move...	이동...
+Move…	이동…
+Moving	이동 중
+Moving chomper	움직이는 초퍼
+Moving files	파일 이동 중
+Moving files there would write them into the free space where the deleted files are. Recover what you need and leave Recover first, then move them.	파일을 이동하면 삭제 된 파일이있는 여유 공간에 기록됩니다. 필요한 것을 복구하고 먼저 복구를 떠난 다음 이동하십시오.
+Moving to the Recycle Bin...	휴지통으로 이동 중...
+Multicolor	다색
+Music and document tags	음악 및 문서 태그
+My presets	내 미리 설정
+My rules	내 규칙
+NTFS file-system metadata (managed by Windows).	NTFS 파일 시스템 메타데이터(윈도우에서 관리).
+NTFS permissions	NTFS 권한
+Name	이름
+Name cloud	이름 구름
+Name filter	이름 필터
+Name only	이름만
+Name or *.jpg	이름 또는 *.jpg
+Names only	이름만
+Narrow	좁음
+Needs administrator rights.	관리자 권한이 필요합니다.
+Nested folders by size, with a color for each level	크기별로 중첩된 폴더, 각 레벨에 색상
+Neutral	중립
+Never	절대
+New extension	새 확장자
+New name	새 이름
+New name with variables	변수가 있는 새로운 이름
+Newer than	다음보다 새
+Newest	최신
+Newest first	최신 먼저
+Next	다음
+Next page of matching files	일치하는 파일의 다음 페이지
+Next range	다음 범위
+Next scan for the selected endpoint (Right arrow)	선택한 엔드포인트의 다음 검사(오른쪽 화살표)
+No	아니요
+No Explore scan yet	아직 탐색 스캔 없음
+No change	변경 사항 없음
+No duplicates found	중복된 항목이 없음
+No earlier scans of this set of drives and folders.	이 드라이브 및 폴더 집합의 이전 검사가 없습니다.
+No earlier scans yet	아직 이전 스캔이 없습니다
+No eligible files found here.	여기에 적합한 파일을 찾을 수 없습니다.
+No eligible files in this selection	선택한 항목에 적합한 파일이 없습니다
+No explicit entries.	명시적인 항목이 없습니다.
+No file changes match these filters.	이 필터와 일치하는 파일 변경 사항이 없습니다.
+No files changed.	파일이 바뀌지 않았습니다.
+No files found	파일이 없습니다
+No files match this name filter.	이 이름 필터와 일치하는 파일이 없습니다.
+No files to move	이동할 파일이 없습니다
+No files to move or sort.	이동하거나 정렬할 파일이 없습니다.
+No files were changed.	파일이 바뀌지 않았습니다.
+No filters are on.	필터가 켜져 있지 않습니다.
+No folder changed by 1 MB or more.	폴더가 1MB 이상 변경되지 않았습니다.
+No folder matches these filters.	이 필터와 일치하는 폴더가 없습니다.
+No folders selected	선택한 폴더가 없습니다
+No health issues reported.	건강 문제는 보고되지 않았다.
+No ignored paths	무시된 경로 없음
+No inherited entries.	상속된 항목이 없습니다.
+No installed apps found.	설치된 앱을 찾을 수 없습니다.
+No items match these filters.	이 필터와 일치하는 항목이 없습니다.
+No local drives are ready	로컬 드라이브가 준비되지 않았습니다
+No local drives are ready.	로컬 드라이브가 준비되지 않았습니다.
+No locations selected	위치가 선택되지 않았습니다
+No matches yet	아직 일치하는 항목이 없습니다
+No matching files to open.	열 일치하는 파일이 없습니다.
+No matching items	일치하는 항목 없음
+No matching variable. Try name, number or date.	일치하는 변수가 없습니다. 이름, 숫자 또는 날짜를 시도해 보십시오.
+No new paths to ignore. See Settings → Ignore list.	무시할 새로운 경로가 없습니다. 설정 → 무시 목록 을 참조하십시오.
+No older scans.	오래된 스캔은 없어요
+No physical drive matches the selected locations.	선택한 위치와 일치하는 물리적 드라이브가 없습니다.
+No renames or moves recorded yet.	아직 이름이나 이동 기록이 없습니다.
+No rules	규칙 없음
+No saved results	저장된 결과 없음
+No saved scans in this year.	올해 저장된 스캔이 없습니다.
+No scans recorded yet.	아직 기록된 스캔이 없습니다.
+No shell commands are available.	셸 명령을 사용할 수 없습니다.
+No size is known for this app.	이 앱에 대한 크기가 알려져 있지 않습니다.
+No snapshots recorded yet.	아직 스냅샷이 기록되지 않았습니다.
+No subfolders	하위 폴더 없음
+No suggestions from the readings available for this drive.	이 드라이브에 대해 사용 가능한 판독값으로부터 제안이 없습니다.
+None	없음
+Normal	일반
+Not checked yet	아직 확인되지 않음
+Not enough room	충분한 공간이 없음
+Not everything was removed	모든 것이 제거된 것은 아닙니다
+Not set	설정되지 않음
+Nothing found	아무것도 찾을 수 없음
+Nothing in this scan matches.	이 스캔에서 일치하는 게 없어요
+Nothing is replaced: a copy whose name is taken gets a number after it.	아무것도 대체되지 않는다: 이름이 가져온 복사본은 그 이름 뒤에 번호가 붙는다.
+Nothing recorded yet	아직 기록된 것이 없습니다
+Nothing scanned yet	아직 검사된 것이 없습니다
+Nothing significant was written in this period.	이 기간 동안 아무것도 중요한 쓰여졌다.
+Nothing to add	추가할 게 없어요
+Nothing to add yet. Check the notes under the items to add.	아직 추가할 것이 없습니다. 추가할 항목 아래의 메모를 확인하십시오.
+Nothing to clean	청소할 것이 없습니다.
+Nothing to compare with yet	아직 비교할 게 없어요
+Nothing to show here	여기에 표시할 사항이 없습니다
+Nothing was restored	아무것도 복원되지 않았습니다.
+Now	이제
+Numbers follow the list: click a column header to sort it.	숫자는 목록을 따릅니다. 열 머리글을 클릭하여 정렬하십시오.
+OK	좋아요
+Of location	위치
+Of parent	부모의
+Off	꺼짐
+Offer your last searches again on the Search page. Turn this off to stop keeping new ones.	검색 페이지에서 마지막 검색을 다시 제공합니다. 새로운 검색 결과를 저장하지 않으려면 이 옵션을 끄십시오.
+Older runs lose Undo when this limit is reached.	이전 실행은 이 한도에 도달하면 실행 취소를 잃게 됩니다.
+Older snapshots	이전 스냅샷
+Older than	다음보다 오래된
+Older than 1 year	1년 이상
+Older than 3 years	3년 이상
+Older than 6 months	6개월 이상
+On	켜짐
+On disk	디스크에
+On disk shows space used on the drive. Logical shows the full file size, including cloud-only content.	디스크에 있는 값은 드라이브에서 사용된 공간을 나타냅니다. 논리적 값은 전체 파일 크기(클라우드 전용 콘텐츠 포함)를 보여줍니다.
+One level below the chart root	차트 루트 아래 한 단계
+One ring per folder level. Larger slices use more space.	폴더 수준당 하나의 링. 큰 슬라이스는 더 많은 공간을 사용합니다.
+Only files listed in this scan are included. Folder settings stay the same.	이 검사에 나열된 파일만 포함됩니다. 폴더 설정은 동일하게 유지됩니다.
+Only files named	이름이 지정된 파일만
+Only items with a known size can match a size filter. Choose Any size to include unmeasured folders.	알려진 크기의 항목만 크기 필터와 일치할 수 있습니다. 크기가 알려지지 않은 폴더를 포함하려면 모든 크기를 선택하십시오.
+Only matching items are included. Enter words or a pattern, or turn on .* for a regular expression.	일치하는 항목만 포함됩니다. 단어 또는 패턴을 입력하거나 정규 표현식의 경우 .* 을 켭니다.
+Open	열기
+Open Optimize Drives	드라이브 최적화 열기
+Open SpaceTide	열기 SpaceTide
+Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	열기 SpaceTide
+Open a chart before exporting it.	보내기 전에 차트를 여십시오.
+Open calendar	달력 열기
+Open current permissions and the option to copy the security descriptor	현재 권한 열기 및 보안 기술자 복사 옵션
+Open folder	폴더 열기
+Open folder in Rename	이름 바꾸기에서 폴더 열기
+Open in Explorer	탐색기에서 열기
+Open in File Explorer	파일 탐색기에서 열기
+Open in Rename	다음으로 열기 이름 바꾸기
+Open inspector	속성 열기
+Open its files in Rename	이름 변경에서 파일 열기
+Open locations	열린 위치
+Open results	결과 열기
+Open saved results or scan the group again.	저장된 결과를 열거나 그룹을 다시 스캔합니다.
+Open the list of installed apps in Windows Settings	Windows 설정에서 설치된 앱 목록을 엽니 다.
+Open the selected files in Copy / Move to move or sort them.	복사 / 이동에서 선택한 파일을 열고 이동하거나 정렬하십시오.
+Opening saved scan results	저장된 스캔 결과 열기
+Opening scan results	스캔 결과 열기
+Opening the folder…	폴더를 여는 중…
+Optimize Drives	드라이브 최적화
+Optional local time, using the 24-hour clock.	24시간 시계를 사용하여 옵션으로 지역 시간.
+Optional local time. Includes the entire minute.	선택적 현지 시간. 전체 분을 포함합니다.
+Options	옵션
+Ordering the remaining files	나머지 파일 순서
+Ordering the remaining search results	나머지 검색 결과 정렬하기
+Original folder	원본 폴더
+Other variables	기타 변수
+Overview	개요
+Overwrite and delete	덮어쓰고 삭제
+Overwrite passes	패스 덮어쓰기
+Overwrite with random data	무작위 데이터로 덮어쓰기
+Overwrite with zeros	Overwrite with zeros
+Overwritten	덮어쓰기
+Owner	소유자
+Owner name or SID	소유자 이름 또는 SID
+Parallel tasks	병렬 작업
+Parent folder	상위 폴더
+Partial	부분적
+Partial files	부분 파일
+Partially saved	부분적으로 저장됨
+Path	경로
+Pause	일시 중지
+Pause filters	필터 일시 정지
+Pause the scan	검사 일시 정지
+Paused	일시 정지됨
+Paused. Explore shows everything.	일시 정지됨. 탐색은 모든 것을 보여줍니다.
+Per folder	폴더당
+Percentage	백분율
+Percentage of the drive's rated write life used. It can still work past 100%.	사용된 드라이브의 정격 쓰기 수명의 백분율입니다. 100%를 넘어서도 작동할 수 있습니다.
+Percentage of the parent folder, using the last selected size measure	마지막으로 선택한 크기를 사용하여 부모 폴더의 백분율
+Permanent deletion cannot be undone.	영구 삭제는 취소할 수 없습니다.
+Permanently deleted	영구적으로 삭제됨
+Permission entries	권한 항목
+Permission report	권한 보고서
+Permission report for selected items…	선택한 항목에 대한 권한 보고서…
+Permission report…	권한 보고서…
+Permissions	권한
+Photo EXIF original date, then date digitized, or video creation time. A scan can record the scanning date.	사진 EXIF 원래 날짜, 디지털화 된 날짜 또는 비디오 생성 시간. 스캔은 스캔 날짜를 기록할 수 있습니다.
+Photos	사진
+Pick From or To, then click a scan dot or drag a marker.	출처 또는 목적지를 선택한 다음 스캔 점을 클릭하거나 표시자를 드래그하십시오.
+Pick a marked day	표시된 날 선택
+Pick a value for each item. Insert at the cursor or replace the selected text.	각 항목에 대한 값을 선택합니다. 커서 위에 삽입하거나 선택한 텍스트를 대치합니다.
+Pie	파이
+Place a shaded treemap below the tree. Each color represents a file extension, ranked by size.	트리 아래에 그림자가 그려진 트리맵을 놓습니다. 각 색은 파일 확장자를 나타내며, 크기에 따라 정렬됩니다.
+Powered on	전원이 켜져 있습니다
+Preparing examples…	예제 준비 중…
+Preparing folder review	폴더 검토 준비 중
+Preparing preview…	미리 보기 준비 중…
+Preparing rename preview…	이름 바꾸기 미리보기 준비 중…
+Preparing results	결과 준비 중
+Preparing the full preview…	전체 미리보기 준비 중…
+Preparing the preview…	미리보기 준비 중…
+Preparing to copy	복사 준비 중
+Preparing to move	이동 준비 중
+Preset name	미리 설정 이름
+Preset saved in My presets.	내 사전 설정에 저장된 사전 설 정.
+Preset to delete	삭제할 미리 설정
+Presets…	미리 설정…
+Press F5 to refresh your last scan.	마지막 스캔을 새로 고치려면 F5 키를 누르십시오.
+Press F5 to scan this location. Changes appear once it has two recorded scans.	이 위치를 스캔하려면 F5 키를 누르십시오. 두 번의 스캔이 기록되면 변경 사항이 나타납니다.
+Press Find duplicates to try again.	중복 찾기 를 눌러 다시 시도합니다.
+Preview	미리 보기
+Preview all names	모든 이름 미리보기
+Preview and choose an animation for running tasks.	실행 중인 작업에 대한 애니메이션을 미리보고 선택합니다.
+Preview and rename multiple files	여러 파일 미리보기 및 이름 변경
+Preview files by size	크기별로 파일 미리보기
+Preview new names for the selected files and folders.	선택한 파일과 폴더의 새로운 이름을 미리 봅니다.
+Preview new names for the selected files.	선택한 파일의 새로운 이름을 미리 봅니다.
+Preview paused	미리 보기 일시 정지됨
+Preview paused. Edit or turn off this rule to continue.	미리 보기가 일시 정지되었습니다. 계속하려면 이 규칙을 편집하거나 비활성화하십시오.
+Preview the rules using the current file names	현재 파일 이름을 사용하여 규칙 미리보기
+Preview while the amount of work is unknown	작업량이 알 수 없을 때 미리보기
+Previous	이전
+Previous page of matching files	일치하는 파일의 이전 페이지
+Previous range	이전 범위
+Previous scan for the selected endpoint (Left arrow)	선택한 엔드포인트의 이전 검사(왼쪽 화살표)
+Progress bar preview	진행률 표시줄 미리 보기
+Progress bars	진행률 표시줄
+Project build folders	프로젝트 빌드 폴더
+Properties	속성
+Protected	보호됨
+Protected item	보호된 항목
+Pulse	펄스
+Put every match, on every page, among the items to add.	각 페이지에 있는 모든 일치하는 항목을 추가할 항목 중에 넣으십시오.
+Put numbered months inside each year.	각 년도 내에 숫자 달을 넣으십시오.
+Put the typed paths among the items to add.	입력한 경로를 추가할 항목 사이에 넣습니다.
+Putting files back	파일 복원
+Putting items back...	항목을 다시 넣는 중...
+Putting the files back...	파일을 다시 넣는 중...
+Queued	대기열
+Queued tasks	대기열 작업
+Quoted paths	인용된 경로
+RECENT SEARCHES	최근 검색
+Read	빨간색
+Read drive health	드라이브 상태 읽기
+Read duplicates directly from the drive	드라이브에서 직접 중복 파일 읽기
+Read each copy back from the drive and compare it with the original. A copy that differs is removed and reported.	드라이브에서 각 복사본을 다시 읽고 원본과 비교합니다. 다른 복사판은 제거되고 보고됩니다.
+Read once a second while the window shows. Turn off “Memory use” in Settings, under Appearance, to hide it.	윈도우가 나타나는 동안 초당 한 번씩 읽습니다. 설정에서 모양 아래에 있는 "메모리 사용"을 끄면 윈도 우가 가려집니다.
+Read or list	읽기 또는 목록
+Read selected files first to check what can be recovered.	선택한 파일을 먼저 읽어 복구 할 수 있는지 확인하십시오.
+Read the remaining file details and check all names. You can review them before renaming.	나머지 파일 세부 사항을 읽고 모든 이름을 확인하십시오. 이름을 바꾸기 전에 검토 할 수 있습니다.
+Read the whole file back and compare its contents before deleting it.	전체 파일을 읽고 삭제하기 전에 내용을 비교하십시오.
+Reading Recycle Bin items	휴지통 항목 읽기
+Reading available drives	사용 가능한 드라이브 읽기
+Reading drive health	드라이브 상태 읽기
+Reading file headers	파일 헤더 읽기
+Reading file history	파일 기록 읽기
+Reading file record	파일 레코드 읽기
+Reading file tags	파일 태그 읽기
+Reading folder contents	폴더 내용 읽기
+Reading folder…	폴더 읽기…
+Reading installed apps and games	설치된 앱 및 게임 읽기
+Reading permissions	읽기 권한
+Reading permissions and accounts	읽기 권한 및 계정
+Reading permissions…	읽기 권한…
+Reading project folders	프로젝트 폴더 읽기
+Reading scan history	스캔 기록 읽기
+Reading the drives...	드라이브 읽는 중...
+Reading the full file index can take longer on a hard disk.	하드 디스크에서 전체 파일 인덱스를 읽는 데 시간이 오래 걸릴 수 있습니다.
+Reading the list of apps and games...	앱 및 게임 목록 읽기...
+Reading the selected locations	선택한 위치 읽기
+Reading undo history	실행 취소 기록 읽기
+Reads inside files once. Items missing a value keep their names.	파일 내부를 한 번 읽습니다. 값이 없는 항목은 이름을 유지합니다.
+Ready	준비됨
+Ready to browse	탐색할 준비가 되었습니다
+Ready to compare files	파일 비교 준비됨
+Ready to restore	복원할 준비가 되었습니다
+Ready to scan	스캔할 준비가 되었습니다
+Ready, scanned	준비, 스캔
+Recent	최근
+Recent scan groups	최근 스캔 그룹
+Recent searches	최근 검색
+Recent searches cleared	최근 검색 지우기
+Recent writes	최근 쓰기
+Recently written data	최근에 기록된 데이터
+Reclaimable space	복구 가능한 공간
+Record every scan	모든 스캔 기록
+Recorded drives and folders	기록된 드라이브 및 폴더
+Records found	찾은 레코드
+Recover	복구
+Recover is searching that drive	복구가 해당 드라이브를 검색하고 있습니다.
+Recover is searching that drive. Choose a different drive for the CSV.	복구가 해당 드라이브를 검색하고 있습니다. CSV 파일에 대해 다른 드라 이브를 선택하십시오.
+Recover is searching that drive. Finish recovery before moving files there.	Recover는 해당 드라이브를 검색하고 있습니다. 파일을 이동하기 전에 복구를 완료하십시오.
+Recovery status	복구 상태
+Recreate the folders below the files’ common parent at the destination.	대상에서 파일의 공통 부모 아래의 폴더를 다시 만듭니다.
+Recycle Bin	휴지통
+Recycle Bin emptied	휴지통 비웠습니다
+Recycle Bin left as it is	휴지통은 그대로 남아 있습니다.
+Recycle selected items	선택한 항목 재사용
+Refresh	새로 고침
+Refresh changed folders	변경된 폴더 새로 고침
+Refresh health, temperature and free space for each drive	각 드라이브의 상태, 온도 및 여유 공간 새로 고침
+Refresh on startup	시작할 때 새로 고침
+Refresh permissions	권한 새로 고침
+Refresh readings	판독값 새로 고침
+Refresh scan	검사 새로 고침
+Refresh scan results (F5). During a scan, choose whether to stop or restart. Ctrl+F5 runs a full scan.	검사 결과 새로 고침 (F5). 검사 중에 중지하거나 다시 시작할지 선택합니다. Ctrl+F5 는 전체 검사를 실행합니다.
+Refreshing results	새로 고침 결과
+Refreshing saved results	저장된 결과 새로 고침
+Regular expression	정규식
+Remember recent searches	최근 검색 기억하기
+Remove	삭제
+Remove all rules and keep the items in the preview.	모든 규칙을 제거하고 미리보기에 있는 항목을 유지합니다.
+Remove compression	압축 제거
+Remove duplicate copies	중복된 복사본 제거
+Remove from list	목록에서 제거
+Remove from recent searches	최근 검색에서 제거
+Remove from selection	선택 영역에서 제거
+Remove from the items to add	추가할 항목에서 제거
+Remove marked copies…	표시된 복사본 삭제…
+Remove rule	규칙 삭제
+Remove selected	선택한 항목 삭제
+Remove the selected rule. To pause it, use its switch.	선택한 규칙을 제거합니다. 일시 정지하려면 스위치를 사용합니다.
+Remove this filter	이 필터 삭제
+Remove this group from Overview. Its scan history is kept.	개요에서 이 그룹을 삭제합니다. 스캔 기록은 유지됩니다.
+Removed from queue.	대기열에서 제거됨.
+Removed only	제거된 것만
+Removing the saved scan	저장된 스캔 제거
+Rename	이름 바꾸기
+Rename and move history	기록 이름 변경 및 이동
+Rename applies to matching items across all pages.	이름 변경은 모든 페이지에서 일치하는 항목에 적용됩니다.
+Rename files on this page…	이 페이지의 파일 이름 바꾸기…
+Rename is disabled until the check finishes.	이름 바꾸기는 검사가 끝날 때까지 비활성화됩니다.
+Rename matching files…	일치하는 파일 이름 바꾸기…
+Rename matching folders…	일치하는 폴더 이름 바꾸기…
+Rename or move every file on this page.	이 페이지의 모든 파일의 이름을 바꾸거나 이동합니다.
+Rename preview	미리 보기 이름 바꾸기
+Rename rules	규칙 이름 바꾸기
+Rename rules in order	순서대로 규칙 이름 바꾸기
+Rename, move or export all matching files across every page.	모든 페이지에서 일치하는 모든 파일의 이름을 변경, 이동 또는 내보내기.
+Rename, move or export all matching results across every page.	모든 페이지에서 일치하는 모든 결과의 이름을 변경, 이동 또는 내보내기.
+Reopen the latest results for each location without scanning again.	다시 스캔하지 않고 각 위치에 대한 최신 결과를 다시 엽니다.
+Replace	대치
+Replace copies with hard links?	복사본을 하드 링크로 대치하시겠습니까?
+Replace extension	확장자 바꾸기
+Replace it	대체하기
+Replace it if older	더 오래된 경우 바꾸기
+Replace list	목록 바꾸기
+Replace preset	미리 설정 바꾸기
+Replace preset?	미리 설정을 바꾸시겠습니까?
+Replace with hard links	하드 링크로 바꾸기
+Replacement text	대체 텍스트
+Report stopped.	보고 중지.
+Reselect child	자식 다시 선택
+Reset	초기화
+Reset app preferences, including the theme, scan schedule and run mode. The ignore list, saved locations, results, search history, chart presets and the File Explorer shortcut are kept.	테마, 스캔 일정 및 실행 모드를 포함한 앱 환경 설정을 재설정합니다. 무시 목록, 저장된 위치, 결과, 검색 기록, 차트 사전 설정 및 파일 탐색기 바로 가기가 유지됩니다.
+Reset layout	레이아웃 초기화
+Reset level colors	레벨 색상 재설정
+Reset light direction	빛 방향 재설정
+Reset order	순서 재설정
+Reset zoom	확대/ 축소 초기화
+Reset zoom to 100%	확대/ 축소를 100%로 재설정
+Resize panes horizontally	창의 크기를 수평으로 조정합니다.
+Resize panes vertically	창의 크기를 수직으로 조정합니다
+Resize sidebar	사이드바 크기 조정
+Restart SpaceTide as administrator to clean Windows Temp.	관리자로 SpaceTide를 다시 시작하여 Windows Temp를 청소합니다.
+Restart SpaceTide to use the new language.	새 언어를 사용하려면 SpaceTide를 다시 시작하세요.
+Restart as administrator	관리자 권한으로 다시 시작
+Restart as administrator to read the drive’s file index directly.	관리자로 다시 시작하여 드라이브의 파일 인덱스를 직접 읽습니다.
+Restart as administrator to scan the drive’s file index directly.	관리자로 다시 시작하여 드라이브의 파일 인덱스를 직접 검사하십시오.
+Restart as administrator to search the drive for permanently deleted files.	관리자로 다시 시작하여 영구적으로 삭제 된 파일을 드라이브에서 검색하십시오.
+Restart as administrator?	관리자로 다시 시작하시겠습니까?
+Restart as administrator…	관리자로 다시 시작…
+Restart numbering in each folder	각 폴더에서 번호를 다시 시작합니다
+Restore	복원
+Restore default lighting	기본 조명 복원
+Restore default settings	기본 설정 복원
+Restore default settings?	기본 설정으로 복원하시겠습니까?
+Restore defaults	기본값 복원
+Restore files from the Recycle Bin until you empty it to free the space.	공간을 확보하기 위해 비울 때까지 휴지통에서 파일을 복원합니다.
+Restore into a folder on another drive	다른 드라이브의 폴더로 복원
+Restore items from the Recycle Bin or look for deleted files	휴지통에서 항목 복원 또는 삭제 된 파일 찾기
+Restore items to their original locations. Files deleted from removable or network drives may have skipped the Recycle Bin.	이동식 또는 네트워크 드라이브에서 삭제 된 파일은 휴지통을 건너 뛸 수 있습니다.
+Restore the light, brightness, heights, grid and outline.	빛, 밝기, 높이, 그리드 및 윤곽을 복원합니다.
+Restore the original locations. You can also undo later in Settings.	원래 위치로 복원합니다. 나중에 설정에서 실행 취소할 수도 있습니다.
+Restore the original names and locations of verified items.	확인된 항목의 원래 이름과 위치를 복원합니다.
+Restore the original names and locations? SpaceTide reports items it skips when they changed, moved again or their original name is taken.	원래 이름과 위치를 복원하시겠습니까? SpaceTide는 항목이 변경되거나 다시 이동되거나 원래 이명이 사용되면 건너뜁니다.
+Restore the original names. You can also undo later in Settings.	원래 이름을 복원합니다. 나중에 설정에서 실행 취소할 수도 있습니다.
+Restore this page’s original section order and sizes	이 페이지의 원래 섹션 순서와 크기 복원
+Restore uncompressed storage. Requires free space.	압축되지 않은 스토리지를 복원합니다. 여유 공간이 필요합니다.
+Restore...	복원...
+Restored	복원됨
+Restoring original names	원래 이름 복원
+Resume	다시 시작
+Resume the task to continue reading this location.	이 위치를 계속 읽으려면 작업을 재개하십시오.
+Retention and recorded locations	보유 및 기록된 위치
+Retry undo	실행 취소 다시 시도하기
+Return to the folder list (Esc)	폴더 목록으로 돌아가기 (Esc)
+Reuse scanned locations and read only missing ones. New or resized files can be missed. Matching content is checked now.	검사된 위치를 다시 사용하고 누락된 위치만 읽습니다. 새 파일이나 크기가 변경된 파일을 놓칠 수 있습니다. 일치하는 내용이 이제 확인됩니다.
+Review and apply the names shown in the preview (Enter or Ctrl+Enter).	미리보기에 표시된 이름을 검토하고 적용합니다(Enter 또는 Ctrl+Enter).
+Review deletion options…	삭제 옵션 검토…
+Review destinations before moving. Protected files stay in place. Undo is available in Settings.	이동하기 전에 대상을 검토합니다. 보호된 파일은 그대로 유지됩니다. 실행 취소는 설정에서 사용할 수 있습니다.
+Review files inside the listed folders and their subfolders. The folders themselves stay in place.	나열된 폴더 및 하위 폴더 내의 파일을 검토합니다. 폴더 자체는 그대로 유지됩니다.
+Review marked copies before recycling or permanently deleting them. At least one copy in each set stays.	재활용하거나 영구적으로 삭제하기 전에 표시된 복사본을 검토합니다. 각 세트에 적어도 하나의 복사판이 남아 있습니다.
+Review move	이동 검토
+Review move…	이동 검토…
+Review selection…	선택 영역 검토…
+Review stopped. No items added.	리뷰 중단됨. 항목이 추가되지 않았습니다.
+Review temporary files and caches for this Windows installation.	이 Windows 설치에 대한 임시 파일 및 캐시를 검토합니다.
+Review the build folders again	빌드 폴더를 다시 검토
+Review the paths before confirming (Enter).	확인하기 전에 경로를 검토하십시오(Enter).
+Review the results	결과 검토
+Review the selected files before recycling them (Del) or deleting them permanently (Shift+Del).	선택한 파일을 재활용 (Delete)하거나 영구적으로 삭제 (Shift + Delete)하기 전에 검토하십시오.
+Review the selection again	선택 부분 다시 검토하기
+Review the selection before moving it to the Recycle Bin (Del) or deleting it permanently (Shift+Del).	휴지통으로 이동하기 전에 선택 사항을 검토하십시오 (삭제) 또는 영구적으로 삭제하십시 오 (Shift + Del).
+Review what will be removed.	제거할 내용을 검토합니다.
+Review, recycle or overwrite files in bulk	대량으로 파일 검토, 재활용 또는 덮어쓰기
+Reviewing current folder contents	현재 폴더 내용 검토
+Right	오른쪽
+Right-click a file or folder and choose “Add to ignore list”. Ignoring a path never deletes it.	파일이나 폴더를 마우스 오른쪽 단추로 클릭하고 "무시 목록에 추가"를 선택하십시오.
+Rules that need details inside files automatically sample up to eight files and the selected file. Select a file to see its example.	Rules that need details inside files automatically sample up to eight files and the selected file. Select a file to see its example.
+Run SpaceTide as administrator to include items marked ADMIN in the cleanup estimate.	관리자로 SpaceTide를 실행하여 정리 추정치에 ADMIN으로 표시된 항목을 포함하십시오.
+Run independent tasks together or one at a time. File changes always run one at a time.	독립적인 작업을 함께 실행하거나 한 번에 하나씩 실행합니다. 파일 변경은 항상 한번에 하나만 실행됩니다.
+Run on the selected days at this PC's local time.	선택한 날짜에 이 PC의 현지 시간으로 실행합니다.
+Running as administrator	관리자로 실행
+Running with standard permissions	표준 권한으로 실행
+SUGGESTED CLEANUP ESTIMATE	제안된 청소 견적
+Same as the other folders	다른 폴더와 같음
+Sample	샘플
+Sampling	샘플링
+Save	저장
+Save PNG…	PNG 저장…
+Save a chart image or export the current view or full scan to CSV	차트 이미지를 저장하거나 현재 보기 또는 전체 스캔을 CSV로 내보내기
+Save a snapshot of folder sizes after each scan so you can compare them on the Changes page.	각 스캔 후 폴더 크기의 스냅샷을 저장하여 변경 사항 페이지에서 비교할 수 있습니다.
+Save and reopen scans	스캔 저장 및 다시 열기
+Save every file and folder in all scanned locations, regardless of the view or filters.	보기 또는 필터에 관계없이 스캔된 모든 위치에 모든 파일과 폴더를 저장합니다.
+Save high-resolution PNG (2×)…	고해상도 PNG (2x) 저장…
+Save preset	미리 설정 저장
+Save preset…	미리 설정 저장…
+Save recovered files to a drive outside this selection.	복구 된 파일을이 선택 사항 외부의 드라이브에 저장하십시오.
+Save the selected rule or the full sequence for later.	선택한 규칙 또는 전체 시퀀스를 나중에 저장합니다.
+Saved locations	저장된 위치
+Saved scan deleted	저장된 스캔이 삭제됨
+Saved scan results	저장된 스캔 결과
+Saved scans deleted	저장된 스캔이 삭제됨
+Saved scans, undo history and other data on this PC.	이 PC의 저장된 스캔, 실행 취소 기록 및 기타 데이터.
+Saving chart image	차트 이미지 저장 중
+Scan	스캔
+Scan This PC	이 PC 스캔
+Scan a drive or folder to explore its files by size.	드라이브 또는 폴더를 스캔하여 크기별로 파일을 탐색합니다.
+Scan a drive or folder, then scan it again to compare folder sizes.	드라이브 또는 폴더를 검사한 다음 다시 검사하여 폴더 크기를 비교합니다.
+Scan a drive to see which kinds of files take the most space.	드라이브를 스캔하여 어떤 종류의 파일이 가장 많은 공간을 차지하는지 확인합니다.
+Scan again	다시 검색
+Scan all drives together	모든 드라이브를 함께 검사
+Scan and open	스캔 및 열기
+Scan changed	스캔 변경됨
+Scan history	스캔 기록
+Scan history deleted	스캔 기록 삭제됨
+Scan history is turned off in Settings.	스캔 기록은 설정에서 꺼집니다.
+Scan in progress	진행 중인 검색
+Scan in progress. Files, sizes, and charts are still updating.	스캔 진행 중입니다. 파일, 크기, 차트가 아직 업데이트 중입니다.
+Scan locations	스캔 위치
+Scan locations…	스캔 위치 선택…
+Scan method	스캔 방법
+Scan method and performance	스캔 방법 및 성능
+Scan priority	스캔 우선순위
+Scan progress	검색 진행 상태
+Scan refresh	스캔 새로 고침
+Scan schedule	스캔 일정
+Scan speed, refresh and access to files.	스캔 속도, 새로 고침 및 파일 액세스.
+Scan stopped	검색 중단됨
+Scan the selected locations to measure installed apps on disk.	선택한 위치를 스캔하여 디스크에 설치된 앱을 측정합니다.
+Scan time	스캔 시간
+Scan times	스캔 시간
+Scanning	스캔 중
+Scanning folders	폴더 검색 중
+Scanning location	스캔 위치
+Scans and storage	스캔 및 저장
+Scans older than the new limit are deleted now. This cannot be undone.	새 한도보다 오래된 스캔은 이제 삭제됩니다. 실행 취소할 수 없습니다.
+Scans read folder by folder, which takes longer. Turn Fast scan on to read supported drives directly.	지원되는 드라이브를 직접 읽으려면 빠른 검사를 켜십시오.
+Scans show up here from the next one on.	스캔은 다음부터 여기에 나타납니다.
+Scatter	분산
+Scheduled scans	예약된 검사
+Scope	범위
+Search	검색
+Search a scan, browse or paste paths.	스캔을 검색하고 경로를 찾아보거나 붙여넣기합니다.
+Search apps by name or publisher	이름 또는 게시자별로 앱 검색하기
+Search by name	이름으로 검색
+Search by name or publisher…	이름 또는 출판사별로 검색하기…
+Search by name, size, or date	이름, 크기 또는 날짜로 검색
+Search every folder below the open one.	열린 폴더 아래의 모든 폴더를 검색합니다.
+Search for	검색
+Search for files and folders	파일과 폴더 검색
+Search free space	여유 공간 검색
+Search interrupted	검색 중단됨
+Search paused	검색 일시 정지됨
+Search progress and locations of files found	발견 된 파일의 검색 진행 및 위치
+Search scanned files and folders by name (Ctrl+F)	검사된 파일 및 폴더 이름별로 검색(Ctrl+F)
+Search settings	검색 설정
+Search settings (Ctrl+F)	검색 설정 (Ctrl+F)
+Search stopped	검색 중지됨
+Search stopped.	검색 중지.
+Search suggests these terms when its search box is empty.	검색 상자가 비어 있을 때 검색은 이러한 용어를 제안합니다.
+Search the Explore scan	Explore 스캔 검색
+Search this location	이 위치 검색
+Search...	검색...
+Searching drives	드라이브 검색 중
+Searching file names	파일 이름 검색
+Searching for deleted files	삭제 된 파일 검색
+Searching for duplicates	중복된 항목 검색
+See all extensions and sizes in this folder	이 폴더의 모든 확장자와 크기 보기
+See what changed	변경된 내용 보기
+See what uses space on your drives.	드라이브의 공간을 사용하는 항목을 확인합니다.
+See which folders contain recently changed files, even on your first scan.	첫 번째 스캔에서도 최근에 변경된 파일이 포함된 폴더를 확인할 수 있습니다.
+See which folders use the most space.	공간을 가장 많이 사용하는 폴더를 확인합니다.
+Select Find duplicates to compare files in these locations.	중복 파일 찾기 를 선택하여 이러한 위치의 파일을 비교합니다.
+Select a swatch to edit its color.	색상을 편집하려면 샘플을 선택합니다.
+Select a whole drive and use Look for deleted files first. Files found in free space have no original folder.	전체 드라이브를 선택하고 먼저 삭제 된 파일 찾기를 사용하십시오. 여유 공간에서 발견 되는 파일에는 원래 폴더가 없습니다.
+Select date	날짜 선택
+Select folders	폴더 선택
+Select items to clean together, or use the button beside an item.	함께 청소할 항목을 선택하거나 항목 옆의 버튼을 사용합니다.
+Select none	선택하지 않음
+Select one or more drives or folders above.	위에서 하나 이상의 드라이브 또는 폴더를 선택합니다.
+Select parent	부모 선택
+Select suggested	제안된 항목 선택
+Select text to replace it or place the cursor where you want a variable. The extension stays.	변수를 대치하려면 텍스트를 선택하거나 원하는 변수 위치에 커서를 놓습니다. 확장자는 유지됩니다.
+Select this item in File Explorer	파일 탐색기에서 이 항목 선택
+Select this rule to edit it or turn it off.	이 규칙을 선택하여 편집하거나 끄십시오.
+Select to preview	미리 보기로 선택
+Select untouched 3+ months	선택 손대지 않은 3+ 개월
+Select up to 65,535 items at a time.	한 번에 최대 65,535개의 항목을 선택할 수 있습니다.
+Selected drives	선택한 드라이브
+Selected folders	선택한 폴더
+Selected items	선택한 항목
+Selecting this row includes the entire Temp location. Use Choose folders to select specific folders.	이 행을 선택하면 전체 임시 위치가 포함됩니다. 폴더 선택 을 사용하여 특정 폴더를 선택합니다.
+Sentence case	문장 사례
+Separate paths with semicolons or new lines (Shift+Enter). Put quotes around paths containing a semicolon.	경로를 세미콜론이나 새 줄로 구분합니다(Shift+Enter). 세미콜롱이 포함된 경로를 따옴표로 묶습니다.
+Separator	분리자
+Set aside for it (Commit size)	그것을 위해 예비 (커밋 크기)
+Set how high each tile rises in the middle. Lower is flatter.	각 타일이 가운데에서 얼마나 높은지 설정합니다. 낮은 것은 평평합니다.
+Set how high tiles inside a folder rise compared with the folder. Lower makes the folders stand out.	폴더 내부의 타일이 폴더에 비해 얼마나 높이 올라가는지 설정합니다. 낮게 설정하면 폴더가 눈에 띄게 됩니다.
+Set how many levels of subfolders appear on the map.	지도에 나타나는 하위 폴더의 수준을 설정합니다.
+Set the number of digits, separator and numbering per folder	폴더당 자릿수, 구분자 및 번호를 설정합니다
+Setting up change tracking	변경 추적 설정하기
+Settings	설정
+Settings restored to their defaults	설정이 기본값으로 복원됨
+Share of the eligible space in this folder	이 폴더의 사용 가능한 공간의 몫
+Shared color presets	공유 색상 사전 설정
+Show	보이기
+Show Overview, Explore, Search and Rename. Select More tools for the full sidebar and chart controls.	개요, 탐색, 검색 및 이름 변경 보기. 전체 사이드바 및 차트 제어기를 보려면 더 많은 도구를 선택하십시오.
+Show activity details	활동 세부 정보 보기
+Show all	모두 보기
+Show all locations on this PC	이 PC의 모든 위치 보기
+Show all tools and Explore chart controls	모든 도구 보기 및 차트 제어기 탐색하기
+Show as many levels as fit.	적합한 많은 수준을 표시합니다.
+Show chart	차트 보기
+Show chart labels (N)	차트 레이블 보이기 (N)
+Show complete files, including copies found in restore points	복원 지점에서 발견된 복사본을 포함한 전체 파일 표시
+Show current memory use in the title bar. Point to it for a five-minute graph.	Show current memory use in the title bar. Point to it for a five-minute graph.
+Show drive details	드라이브 세부 정보 보기
+Show drives	드라이브 보이기
+Show empty folders	빈 폴더 보이기
+Show everything in Explore for now and keep the filters for later.	탐색에서 현재 모든 것을 표시하고 나중에 필터를 유지하십시오.
+Show file, folder and size filters.	파일, 폴더 및 크기 필터 표시.
+Show files that can be partly recovered. Recoverable parts are saved in a separate folder.	부분적으로 복구할 수 있는 파일을 표시합니다. 복구 가능한 부분은 별도의 폴더에 저장됩니다.
+Show files that match any checked kind	체크된 종류와 일치하는 파일 보이기
+Show filters	필터 보이기
+Show free and unaccounted space in the on-disk view of a whole drive.	전체 드라이브의 디스크 보기에서 사용 가능한 공간과 계산되지 않은 공간을 표시합니다.
+Show free space	여유 공간 보이기
+Show free space when viewing a whole drive by size on disk.	디스크의 크기에 따라 전체 드라이브를 볼 때 여유 공간을 표시합니다.
+Show hard links	하드 링크 보이기
+Show in Explore	탐색기에서 보기
+Show in File Explorer	파일 탐색기에서 보이기
+Show in chart	차트에 보이기
+Show installed programs. Games and Microsoft Store apps have separate filters.	설치된 프로그램 표시. 게임과 Microsoft Store 앱에는 별도의 필터가 있습니다.
+Show labels	라벨 보이기
+Show legend	범례 보이기
+Show more legend entries	범례 항목 더 보기
+Show names in NTFS permission reports. Turn this off to use security IDs without contacting a domain controller.	NTFS 권한 보고서에 이름 표시 도메인 컨트롤러에 연락하지 않고 보안 ID를 사용하려면 이 설정을 사용하지 않도록 합니다.
+Show only files with these names. Leave empty to show all files.	이 이름을 가진 파일만 표시합니다. 모든 파일을 표시하려면 비워 두십시오.
+Show only the main tools: Overview, Explore, Search and Rename	주요 도구만 표시: 개요, 탐색, 검색 및 이름 변경
+Show or hide permission filters	권한 필터 보기 또는 숨기기
+Show or hide progress for each location	각 위치의 진행 상황 보기 또는 가리기
+Show progress during startup refresh. Turn this off to browse saved results while they update.	시작 새로 고침 중 진행 상태 보이기. 새로 고치는 동안 저장된 결과를 찾아보려면 이 설정을 끄십시오.
+Show progress or stop the refresh	진행 상태 표시 또는 새로 고침 중지
+Show reminder at startup	시작할 때 알림 보이기
+Show rule details	규칙 자세히 보기
+Show sidebar (Ctrl+B)	사이드바 보이기 (Ctrl+B)
+Show sizes	크기 보이기
+Show sizes below names (N)	이름 아래에 크기 표시 (N)
+Show space in use outside the files in a completed, unfiltered drive scan. Choose Size on disk.	필터링되지 않은 완료된 드라이브 검사에서 파일 외부에 사용 중인 공간을 표시합니다. 디스크의 크기 를 선택합니다.
+Show startup scan progress	시작 검사 진행 상태 보이기
+Show the age or local date and time in Explore, Search, Largest files and Rename.	탐색, 검색, 가장 큰 파일 및 이름 변경에서 나이 또는 현지 날짜와 시간을 표시합니다.
+Show the calendar day of the current scan	현재 검사의 일정 날짜 표시
+Show the chart full screen (F11). Press Esc to return.	차트 전체 화면 표시 (F11). Esc 키를 눌러 돌아갑니다.
+Show the color key under the chart.	차트 아래에 색상 키를 표시합니다.
+Show the commands Windows and installed apps provide for this selection.	Windows 및 설치된 앱이 이 선택에 대해 제공하는 명령을 표시합니다.
+Show the drive's free space in the chart	차트에 드라이브의 여유 공간 표시
+Show the time spent scanning each drive	각 드라이브를 검사하는 데 소요된 시간 표시
+Show the usual columns at their usual widths	일반 열을 일반 너비로 보이기
+Show this item in Explore. You can also double-click it.	탐색에서 이 항목 보기. 이중 클릭할 수도 있습니다.
+Show this message when SpaceTide starts without Fast scan.	빠른 검사 없이 SpaceTide를 시작할 때 이 메시지를 표시합니다.
+Show unaccounted space	계산되지 않은 공간 보이기
+Show used space outside the scanned files, such as restore points. Applies to whole drives by size on disk.	복원 지점과 같은 검사된 파일 외부의 사용된 공간을 표시합니다. 디스크의 크기에 따라 전체 드라이브에 적용됩니다.
+Show used space the scan could not match to files.	스캔한 파일과 일치하지 않는 사용된 공간을 보여줍니다.
+Shown where this location has installed apps.	이 위치에 앱이 설치된 위치가 표시됩니다.
+Shrank	축소
+Sidebar icon colors	사이드바 아이콘 색상
+Sidebar width	사이드바 너비
+Simple view	간단한 보기
+Size	크기
+Size Proportion	크기 비율
+Size and layout	크기 및 레이아웃
+Size in the starting and ending scans	시작 및 종료 스캔의 크기
+Size in the starting scan and the current scan	시작 스캔과 현재 스캔의 크기
+Size labels in name cloud	이름 클라우드의 레이블 크기
+Size on disk	디스크 크기
+Size reported by the installer. Scan the drive to measure it.	설치 프로그램이 보고한 크기입니다. 드라이브를 스캔하여 크기를 측정합니다.
+Size unit	크기
+Sizes	크기
+Sizes and lists	크기 및 목록
+Sizes so far	지금까지의 크기
+Skip Windows, Program Files, ProgramData and app data folders. Apps may need those copies.	Windows, Program Files, ProgramData 및 앱 데이터 폴더를 건너뜁니다. 앱에 해당 사본이 필요할 수 있습니다.
+Skip automatic refresh the next time SpaceTide opens. The current refresh continues.	다음에 SpaceTide를 열 때 자동 새로 고침을 건너뜁니다. 현재 새로 고치기가 계속됩니다.
+Skip empty folders in the list.	목록에서 빈 폴더 건너뛰기.
+Skip file	파일 건너뛰기
+Skip files smaller than this size.	이 크기보다 작은 파일은 건너뜁니다.
+Skip it	건너뛰기
+Skip system folders	시스템 폴더 건너뛰기
+Skip the Recycle Bin. Recovery software may still find the file contents.	휴지통을 건너 뛰십시오. 복구 소프트웨어는 여전히 파일 내용을 찾을 수 있습니다.
+Skip the Recycle Bin. This cannot be undone.	휴지통을 건너뜁니다. 실행 취소할 수 없습니다.
+Slower compression for files you rarely open.	거의 열지 않는 파일에 대해 느린 압축.
+Smaller than	다음보다 작음
+Smallest file	가장 작은 파일
+Soft	부드럽게
+Some copies were skipped	일부 복사본이 건너뛰어졌습니다
+Some files were not restored	일부 파일이 복원되지 않았습니다.
+Some items could not be removed (they may be in use).	일부 항목을 제거할 수 없습니다(사용 중일 수 있습니다).
+Some items could not be restored	일부 항목을 복원할 수 없습니다
+Some items were not added	일부 항목이 추가되지 않았습니다
+Some items were not moved	일부 항목이 이동되지 않았습니다
+Some older undo records could not be removed yet	일부 오래된 실행 취소 기록은 아직 제거할 수 없습니다
+Some saved scans could not be deleted	일부 저장된 스캔을 삭제할 수 없습니다.
+Sort	정렬
+Sort files into subfolders…	하위 폴더로 파일 정렬하기…
+Sort in current folders	현재 폴더 정렬
+Sort into	다음으로 정렬
+Sort the files in here...	여기에 파일을 정렬합니다...
+Source	소스
+Source code	소스 코드
+Space available on this drive at scan time.	검사 시간에이 드라이브에서 사용 가능한 공간.
+Space by kind of file	파일 종류별 공간
+Space by the size of the files it is in	파일의 크기에 따른 공간
+Space by when its files were last changed	파일이 마지막으로 변경되었을 때의 간격
+Space the files actually occupy on disk	파일이 디스크에서 실제로 차지하는 공간
+Space used by each file type.	각 파일 형식이 사용하는 공간.
+Space used by files in each size range.	각 크기 범위에서 파일이 사용하는 공간.
+Space used by month or year of last change.	마지막으로 변경한 달 또는 년별로 사용된 공간.
+Space used by the app's folder in this scan.	이 검사에서 앱의 폴더가 사용한 공간입니다.
+SpaceTide can scan folders your Windows account can open. Fast scan needs administrator access.	SpaceTide는 Windows 계정에서 열 수 있는 폴더를 검사할 수 있습니다.
+SpaceTide checks each file to see what remains.	SpaceTide는 각 파일을 검사하여 남아 있는 파일을 확인합니다.
+SpaceTide could not read the rename and move history.	SpaceTide에서 이름 바꾸기 및 이동 기록을 읽을 수 없습니다.
+SpaceTide could not scan this location.	SpaceTide가 이 위치를 검색할 수 없습니다.
+SpaceTide could not tell whether this drive erases deleted data. It checks each file it finds.	SpaceTide는 이 드라이브가 삭제된 데이터를 지우는지 알 수 없습니다. 찾은 모든 파일을 확인합니다.
+SpaceTide has permission to read drive indexes directly for Fast scan on supported drives.	SpaceTide는 지원되는 드라이브에서 빠른 검사를 위해 드라 이브 인덱스를 직접 읽을 수 있는 권한이 있습니다.
+SpaceTide is checking this location’s saved scan for changes.	SpaceTide가 이 위치의 저장된 스캔을 변경 사항을 확인하고 있습니다.
+SpaceTide is reading this location. The results update as it scans.	SpaceTide가 이 위치를 읽고 있어요 스캔하는 동안 결과가 업데이트됩니다
+SpaceTide is running without administrator rights	SpaceTide가 관리자 권한 없이 실행 중입니다
+SpaceTide reads each file and frees whole 64 KB blocks containing only zeros. The file keeps its full length. This helps with partially filled disk images and other files with large empty regions.	SpaceTide reads each file and frees whole 64 KB blocks containing only zeros. The file keeps its full length. This helps with partially filled disk images and other files with large empty regions.
+SpaceTide reads this Linux distribution from its folder on the Windows drive.	SpaceTide는 Windows 드라이브의 폴더에서 이 리눅스 배포판을 읽습니다.
+SpaceTide skips these paths in results and file tools. Ignoring a folder also hides its contents.	SpaceTide는 결과와 파일 도구에서 이러한 경로를 건너뜁니다. 폴더를 무시하면 그 내용도 숨깁니다.
+SpaceTide starts the Linux distribution if needed and reads its file list.	SpaceTide는 필요한 경우 리눅스 배포판을 시작하고 파일 목록을 읽습니다.
+Sparsify	분산
+Sparsify files	파일 분산
+Sparsify…	분산…
+Speed test results	속도 테스트 결과
+Speed test stopped.	속도 테스트가 중지되었습니다.
+Speed tests cleared	속도 테스트 완료
+Speed up duplicate searches as administrator. SpaceTide still compares files byte for byte before removal.	관리자로서 중복 검색을 가속화합니다. SpaceTide는 제거 전에 파일을 바이트별로 비교합니다.
+Spinner	스피너
+Split equally	똑같이 나누기
+Squares	정사각형
+Standard	표준
+Standard NTFS compression. Stays on as you edit.	표준 NTFS 압축. 편집 중에도 켜져 있습니다.
+Standard scan	표준 스캔
+Start	시작
+Start (Enter).	시작(Enter).
+Start a helper at Windows sign-in to remember changed folders. This helps standard scans refresh after a long break.	변경된 폴더를 기억하기 위해 Windows 로그인 시 도우미를 시작합니다. 이것은 긴 휴식 후 표준 검사를 새로 고침하는 데 도움이됩니다.
+Start a new move?	새로운 이동을 시작하시겠습니까?
+Start as administrator	관리자로 시작
+Start at	시작 시간
+Start in the tray at sign-in	로그인할 때 트레이에서 시작하기
+Start independent tasks as soon as they are ready.	준비가 되자마자 독립적인 작업을 시작하십시오.
+Start now	지금 시작하기
+Start scan	스캔 시작
+Start uninstaller	제거 프로그램 시작
+Start with Presets for a common task, or choose + Add a rule. A rule makes one change to every matching name. Select a file to follow it through the rules from top to bottom.	일반적인 작업을 위해 미리 설정으로 시작하거나 + 규칙 추가 를 선택하십시오. 규칙은 일치하는 이름마다 하나씩 변경합니다. 위에서 아래로 규칙을 따라 파일을 선택합니다.
+Starting...	시작 중...
+Startup and File Explorer	시작 및 파일 탐색기
+Startup refresh is off. Press F5 in scan results to refresh.	시작 새로 고침이 꺼져 있습니다. 검색 결과에서 F5 키를 눌러 새로 고칩니다.
+Startup, background tasks and Windows integration.	시작, 백그라운드 작업 및 Windows 통합.
+State	상태
+Static	정적
+Status	상태
+Step progress	단계 진행
+Still	그대로
+Stop	중지
+Stop after the current item.	현재 항목 이후에 중지합니다.
+Stop and refresh	중지하고 새로 고침
+Stop and rescan	중지하고 다시 검사하기
+Stop preview	미리 보기 중지
+Stop review	검토 중지
+Stop scan	검색 중지
+Stop searching all selected drives and pause file checks. Results from finished drives stay available.	선택한 모든 드라이브의 검색을 중지하고 파일 검사를 일시 중지합니다.
+Stop the scan	스캔 중지
+Stopped	중지됨
+Stopping scan…	검색 중지 중…
+Stopping search	검색 중지
+Stopping search…	검색 중지 중…
+Stopping the location read…	위치 읽기 중지 중…
+Stopping…	중지 중…
+Store	저장
+Stored on this PC	이 PC에 저장됨
+Strong	강력한
+Sunburst	선버스트
+Swap tree and chart	트리와 차트 교환
+Sweep	스웨이프
+Switch to Fast scan	빠른 스캔으로 전환
+Switching scan location	스캔 위치 전환
+System tray and alerts	시스템 트레이 및 알림
+TRIM is on. This SSD can erase permanently deleted files before recovery software can read them.	이 SSD는 복구 소프트웨어가 파일을 읽기 전에 영구적으로 삭제 된 파일을 지울 수 있습니다.
+Take every item off the list, including those a filter hides. Nothing on the disk changes.	필터로 숨겨진 항목을 포함한 모든 항목들을 목록에서 제거합니다. 디스크의 아무것도 변경되지 않습니다.
+Task animation	작업 애니메이션
+Task animation…	작업 애니메이션…
+Task scheduling	작업 예약
+Temperature	온도
+Test again	다시 시도
+Test speed	테스트 속도
+Testing drive speed	드라이브 속도 테스트
+That pattern cannot be used	그 패턴을 사용할 수 없습니다
+That scan is no longer in history	그 스캔은 더 이상 역사에 없습니다.
+The 1995 DoD 5220.22-M pattern writes zeros, then ones, then a repeated random byte. The final pass is read back before deletion.	The 1995 DoD 5220.22-M pattern writes zeros, then ones, then a repeated random byte. The final pass is read back before deletion.
+The DoD-style preset always reads back and verifies the final write.	DoD 스타일 사전 설정은 항상 읽고 최종 쓰기를 검증합니다.
+The Windows clipboard is unavailable. Try copying again.	Windows 클립보드를 사용할 수 없습니다. 다시 복사하십시오.
+The check found damage but could not locate it within the file.	검사에서 손상이 발견되었지만 파일 내에서 찾을 수 없습니다.
+The copy gets a number after its name, such as Report (2).docx.	사본의 이름 뒤에 숫자가 표시됩니다(예: Report (2).docx).
+The copy takes the place of the file that is there only when it was changed more recently.	이 복사본은 최근에 변경되었을 때만 존재하는 파일의 위치를 차지합니다.
+The copy takes the place of the file that is there, once it is whole and checked. You confirm how many files that is first.	복사본은 전체가 확인되면 파일의 위치를 차지합니다. 먼저 얼마나 많은 파일이 있는지 확인합니다.
+The current folder and everything under it that passes the Explore filters.	현재 폴더와 탐색 필터를 통과한 모든 항목입니다.
+The desktop did not open the menu. Try starting SpaceTide without administrator rights.	데스크톱에서 메뉴를 열 수 없습니다. 관리자 권한 없이 SpaceTide를 시작해 보십시오.
+The drive reports no health issues.	드라이브가 상태 문제를 보고하지 않습니다.
+The drive reused this file's record. SpaceTide can still check restore points for a copy.	드라이브가 이 파일의 기록을 재사용했습니다. SpaceTide는 여전히 복원 지점을 확인하여 복사본을 확인할 수 있습니다.
+The file changed since review. Add it again.	검토 이후 파일이 변경되었습니다. 다시 추가하세요.
+The file's space is free. A check will show what can be recovered.	파일의 공간이 비어 있습니다. 검사가 복구할 수 있는 것을 보여줍니다.
+The folder the items go into. It is made if it is not there.	항목이 들어가는 폴더입니다. 폴더가 없으면 만들어집니다.
+The free space is shown with sizes on disk. Choose On disk to see it.	여유 공간은 디스크의 크기와 함께 표시됩니다. 디스克에서 를 선택하여 표시합니다.
+The interval starts after each location's last scan or check.	이 간격은 각 위치의 마지막 스캔 또는 검사 후에 시작됩니다.
+The item changed. Refresh and select it again.	항목이 변경되었습니다. 새로 고치고 다시 선택하십시오.
+The item is in the Recycle Bin and can be restored to its original location.	항목은 휴지통에 있으며 원래 위치로 복원 할 수 있습니다.
+The larger the name, the more space	이름이 크면 클수록 공간이 많아집니다.
+The largest items in order, with each bar showing its contents.	순서대로 가장 큰 항목, 각 막대는 그 내용을 보여줍니다.
+The location was scanned again. Search again to add those results.	위치가 다시 검색되었습니다. 그 결과를 추가하려면 다시 찾으십시오.
+The memory Windows has set aside for it (Task Manager’s Commit size). This version of Windows does not count a program’s own memory in RAM.	윈도우가 그것을 위해 예비 한 메모리 (작업 관리자의 커밋 크기).이 버전의 윈도 우는 RAM에 프로그램의 자체 메모리는 계산하지 않습니다.
+The open results changed during the scan. Your current results are still open.	검색 중에 열린 결과가 변경되었습니다. 현재 결과는 여전히 열려 있습니다.
+The originals stay where they are.	원본은 그들이 있는 곳에 남아있습니다.
+The pattern takes too long on some names.	패턴이 너무 오래 걸립니다.
+The preset will be saved when recovery releases the drive.	복구가 드라이브를 해제하면 사전 설정이 저장됩니다.
+The results changed. Choose the files again.	결과가 바뀌었습니다. 파일을 다시 선택하십시오.
+The scan changed. Export the updated results again.	스캔이 변경되었습니다. 업데이트된 결과를 다시 내보내십시오.
+The scan changed. Open the matching files again.	검사 결과가 변경되었습니다. 일치하는 파일을 다시 엽니다.
+The scan changed. Select the build folders again.	스캔이 변경되었습니다. 빌드 폴더를 다시 선택하십시오.
+The scan changed. Select the files again.	검사가 변경되었습니다. 파일을 다시 선택하십시오.
+The scan changed. Select the item again.	스캔이 변경되었습니다. 항목을 다시 선택하십시오.
+The scan changed. Select the items again.	스캔이 변경되었습니다. 항목을 다시 선택하십시오.
+The scan changed. Select those items again.	스캔이 변경되었습니다. 해당 항목을 다시 선택하십시오.
+The search stopped before it finished checking these locations.	검색은 이 위치를 확인하기 전에 중단되었습니다.
+The selected folder is unavailable.	선택한 폴더를 사용할 수 없습니다.
+The selection changed. Select the files again.	선택이 변경되었습니다. 파일을 다시 선택하십시오.
+The test file could overwrite deleted data. Recover any files you need before testing this drive.	테스트 파일은 삭제 된 데이터를 덮어 쓸 수 있습니다.이 드라이브를 테스팅하기 전에 필요한 파일을 복구하십시오.
+The treemap is zoomed to this folder	트리맵이 이 폴더로 확대됨
+Theme	테마
+Theme colors	테마 색상
+These drives and folders over time	시간이 지남에 따라이 드라이브 및 폴더
+These files have no common parent. Choose files on one drive or turn off Keep folder structure.	이러한 파일은 공통 부모가 없습니다. 한 드라이브의 파일을 선택하거나 폴더 구조 유지 를 끄십시오.
+These folders hold nothing to add now.	이 폴더에는 지금 추가할 것이 없습니다.
+This PC	이 PC
+This SSD supports TRIM, but Windows has it turned off. Deleted data may remain until its space is reused.	이 SSD는 TRIM을 지원하지만 Windows는 꺼져 있습니다. 삭제 된 데이터는 공간이 재사용 될 때까지 남아 있을 수 있습니다.
+This cannot be copied	복사할 수 없습니다
+This cannot be moved	이것은 이동할 수 없습니다
+This drive is asleep.	이 드라이브는 잠자고 있습니다.
+This drive's file system	이 드라이브의 파일 시스템
+This file changed since the scan. Refresh and select it again.	이 파일은 검사 후 변경되었습니다. 새로 고치고 다시 선택하십시오.
+This file has more than one name (hard links). Its space is counted once, here.	이 파일은 하나 이상의 이름을 가지고 있습니다. 여기서 공간은 한 번만 계산됩니다.
+This folder can’t be renamed	이 폴더의 이름을 바꿀 수 없습니다
+This folder has its own choice. Change what it adds	이 폴더는 자신만의 선택이 있습니다. 추가할 것을 바꾸기
+This folder is empty.	이 폴더는 비어 있습니다.
+This folder is not in the scan. Choose Refresh scan, or go up one folder.	이 폴더는 검사에 포함되어 있지 않습니다. 검사 새로 고침을 선택하거나 한 폴더 위로 이동합니다.
+This folder over time	시간이 지남에 따라 이 폴더
+This item changed since the scan. Select it again.	이 항목은 검사 후 변경되었습니다. 다시 선택하십시오.
+This location has finished scanning. Its results are ready to browse.	이 위치의 검색이 완료되었습니다. 검색 결과를 볼 수 있습니다.
+This page	이 페이지
+This scan is already in the activity list	이 스캔은 이미 활동 목록에 있습니다
+This year is outside the date range.	올해는 날짜 범위 밖입니다.
+Through	통과
+Through date	날짜를 통해
+Through time	시간을 거쳐
+Time between checks	검사 사이의 시간
+Timeline	시간대
+Title Case	제목 대소문자
+To filter by size, try *.zip size:10mb..50mb for ZIP files between 10 and 50 MB.	크기별로 필터링하려면 10~50MB 사이의 ZIP 파일의 경우 *.zip size:10mb..50mb를 사용해 보세요.
+Today	오늘
+Too little free space for a test file.	테스트 파일을 위한 여유 공간이 너무 적습니다.
+Toolbar	도구 모음
+Tools	도구
+Top-level files	최상위 파일
+Total written	작성된 총
+Track changes while SpaceTide is closed	SpaceTide가 닫힌 상태에서 변경 사항 추적
+Transfer progress	전송 진행
+Tray settings	트레이 설정
+Tree options	트리 옵션
+Treemap	트리맵
+Treemap brightness	트리맵 밝기
+Treemap free space	트리맵 여유 공간
+Treemap gradient	트리맵 그라디언트
+Treemap gradient strength	트리맵 그라디언트 강도
+Treemap grid	트리맵 그리드
+Treemap inner tile height	트리맵 내부 타일 높이
+Treemap legend	트리맵 범례
+Treemap light direction	트리맵 빛 방향
+Treemap lighting defaults	트리맵 조명 기본값
+Treemap options	트리맵 옵션
+Treemap selection outline	트리맵 선택 윤곽선
+Treemap tile height	트리맵 타일 높이
+Treemap unaccounted space	트리맵 계산되지 않은 공간
+Trim a fixed number of characters. Removing the first 4 turns IMG_1234 into 1234.	Trim a fixed number of characters. Removing the first 4 turns IMG_1234 into 1234.
+Try a preset for dates, numbering or name cleanup.	날짜, 번호 또는 이름 정리를 위한 미리 설정을 시도해 보십시오.
+Try as a regular expression	정규 표현식으로 시도
+Try as a wildcard pattern	와일드카드 패턴으로 시도
+Turn off startup refresh	시작 새로 고침 비활성화
+Turn on Fast scan	빠른 검사 켜기
+Turn on “Record every scan” in Settings to compare future scans.	향후 스캔을 비교하려면 설정에서 "모든 스캔 기록"을 켭니다.
+Turn this rule on or off.	이 규칙을 켜거나 끕니다.
+Type	종류
+Type or paste a full path	전체 경로 입력 또는 붙여넣기
+Type or paste folder paths separated by semicolons	세미콜론으로 구분된 폴더 경로를 입력하거나 붙여넣기
+Type or paste paths	경로 입력 또는 붙여넣기
+UPPER CASE	대문자
+Unavailable	사용할 수 없음
+Undo	실행 취소
+Undo completed	실행 취소 완료
+Undo file moves	파일 이동 취소
+Undo here or in Settings to restore the original names.	원래 이름을 복원하려면 여기 또는 설정에서 실행 취소하십시오.
+Undo history	실행 취소 기록
+Undo record unavailable	사용할 수 없는 실행 취소 레코드
+Undo restores names and locations when SpaceTide can verify the items. Restore recycled items from the Recycle Bin.	SpaceTide가 항목을 확인할 수 있을 때 실행 취소를 클릭하면 이름과 위치가 복원됩니다.
+Undo the last run	마지막 실행 취소
+Uninstall	설치 제거
+Units	단위
+Unknown	알 수 없음
+Unknown date	알 수 없는 날짜
+Unreadable	읽을 수 없음
+Up one folder	한 폴더 위로
+Up one folder (Alt+Up)	한 폴더 위로 이동(Alt+Up)
+Up one folder (Backspace)	한 폴더 위로(Backspace)
+Up one level	한 단계 위로
+Upcoming scans in local time	현지 시간으로 다가오는 스캔
+Updating	업데이트 중
+Updating folder tree	폴더 트리 업데이트 중
+Updating preview…	미리보기 업데이트 중…
+Updating undo history	실행 취소 기록 업데이트
+Uppercase	대문자
+Use Windows display language	Windows 언어 사용
+Use classic treemap	클래식 트리맵 사용하기
+Use current scan	현재 검사 사용
+Use default	기본값 사용하기
+Use existing scan	기존 스캔 사용
+Use local time, for example 14:30. Press Enter to save.	예를 들어 14:30과 같은 현지 시간을 사용합니다. Enter 키를 눌러 저장합니다.
+Use locations	위치 사용
+Use one color or a separate color for each folder level.	각 폴더 수준에 한 가지 색상 또는 별도의 색상을 사용합니다.
+Use square corners and tighter spacing without changing text size.	텍스트 크기를 변경하지 않고 사각형 모서리와 좁은 간격을 사용하십시오.
+Use the drive’s file index for faster full scans.	더 빠른 전체 스캔을 위해 드라이브의 파일 인덱스를 사용합니다.
+Use the recorded date when available. Otherwise use Windows date modified. Check the source below the editor.	기록된 날짜를 사용할 수 있을 때 사용합니다. 그렇지 않으면 Windows 날짜 수정을 사용합니다. 편집기 아래의 소스를 확인하십시오.
+Use the same style for tools, charts, files and folders.	도구, 차트, 파일 및 폴더에 동일한 스타일을 사용합니다.
+Use the year each file was last changed.	각각의 파일이 마지막으로 변경된 해를 사용합니다.
+Use this PC's local time.	이 PC의 현지 시간 사용.
+Use this completed location in Explore and the other tools	탐색 및 기타 도구에서 이 완료된 위치 사용
+Used	사용됨
+Used space outside the scanned files, such as restore points, protected files and file system reserves.	복원 지점, 보호된 파일 및 파일 시스템 예비와 같은 검사된 파일 외부의 사용된 공간.
+Uses the deletion or Recycle Bin date when known, otherwise the last change or a date recorded in the file.	알려진 경우 삭제 또는 휴지통 날짜를 사용합니다. 그렇지 않으면 마지막 변경 또는 파일에 기록된 날짜.
+Verify each copy	각 복사본 확인
+Verify each copy (required)	각 복사본 확인 (필수)
+Verify each copy before removing the original	원본을 제거하기 전에 각 복사본 확인
+Verify final write	마지막 쓰기 확인
+Verify final write (required)	최종 쓰기 확인 (필수)
+Verifying and linking duplicates...	중복된 항목 확인 및 연결 중...
+Verifying duplicates...	중복된 항목 확인 중...
+Version	버전
+View	보기
+View file types in this folder	이 폴더의 파일 형식 보기
+View or remove individual filters	개별 필터 보기 또는 제거하기
+WSL 1	WSL 1
+WSL 1: Linux files kept as ordinary files in a folder of the Windows drive	WSL 1: Windows 드라이브의 폴더에 일반 파일로 보관된 Linux 파일
+WSL 2: a Linux file system inside one disk file on the Windows drive	WSL 2: Windows 드라이브의 하나의 디스크 파일 안에 있는 Linux 파일 시스템
+Wait for Copy / Move to finish before adding more.	더 추가하기 전에 복사 / 이동이 완료 될 때까지 기다립니다.
+Wait for the copy to finish before adding more.	더 추가하기 전에 복사가 완료될 때까지 기다립니다.
+Wait for the current drive speed test to finish.	현재 드라이브 속도 테스트가 완료 될 때까지 기다립니다.
+Wait for the current scan or file operation to finish.	현재 검사 또는 파일 작업이 완료 될 때까지 기다립니다.
+Wait for the deleted file checks to finish.	삭제 된 파일 검사가 끝날 때까지 기다립니다.
+Wait for the scan to finish.	스캔이 완료 될 때까지 기다립니다.
+Waiting for Windows to finish the current operation. Completed changes will remain.	Windows가 현재 작업을 완료할 때까지 기다리는 중입니다. 완료된 변경 사항은 남아 있습니다.
+Waiting for folder totals	폴더 합계를 기다리는 중
+Waiting for the current file changes to finish	현재 파일 변경이 끝날 때까지 기다리는 중
+Waiting for the current scan to finish	현재 검사가 끝날 때까지 기다리는 중
+Waiting for this location’s scan to start.	이 위치의 스캔을 시작하기 위해 기다리는 중입니다.
+Waiting in the queue	대기열에서 기다리는 중
+Waiting in the queue…	대기열에서 기다리는 중…
+Wake drive	웨이크 드라이브
+Wake this drive to read its health. This can take a few seconds.	이 드라이브를 깨워서 상태를 읽습니다. 몇 초가 걸릴 수 있습니다.
+Waking the drive	드라이브 깨우기
+Warn about low space only, or also when used space grows by this much between checks.	낮은 공간에 대해서만 경고하거나, 또한 사용된 공간이 검사 사이에 이렇게 많이 증가할 때 경고합니다.
+Warn when a drive drops below this much free space. The warning only repeats after space recovers.	드라이브의 여유 공간이 이 정도로 줄어들면 경고합니다. 경고는 공간이 회복된 후에만 반복됩니다.
+Weekly	매주
+Weekly average	주간 평균
+What each rule does	각 규칙의 기능
+What is using	무엇을 사용하는가
+What you can do	당신이 할 수 있는 일
+When Windows created this copy. Copying can change the date.	Windows가 이 복사본을 만든 날짜입니다. 복사하면 날짜가 변경될 수 있습니다.
+When to check for changes and which locations to scan.	변경 사항을 언제 확인하고 어떤 위치를 스캔해야 하는지.
+Which date should I use?	어떤 날짜를 사용해야 하나요?
+Which files	어떤 파일
+Wide	넓은
+Widest	가장 넓음
+Windows Explorer menu by folder	폴더별 Windows 탐색기 메뉴
+Windows Explorer menu…	Windows 탐색기 메뉴…
+Windows already tracks file changes on this drive. Let SpaceTide use that record when you scan again? This applies to every drive that supports it.	Windows는 이미 이 드라이브의 파일 변경 사항을 추적하고 있습니다. 다시 검사할 때 SpaceTide가 이 레코드를 사용하도록 하시겠습니까? 이것은 지원하는 모든 드라 이브에 적용됩니다.
+Windows app settings	Windows 앱 설정
+Windows compresses these files in place. Open and edit them as usual. Photos, video and archives often save little space.	Windows는 이러한 파일을 그대로 압축합니다. 일반적으로 열고 편집하십시오. 사진, 비디오 및 아카이브는 종종 공간을 적게 절약합니다.
+Windows could not report whether it tracks changes on this drive.	Windows가이 드라이브의 변경 사항을 추적하는지 여부를 보고할 수 없습니다.
+Windows date modified (no date taken)	Windows 수정 날짜 (날짜 없음)
+Windows dates come from the folder listing. Date taken can take longer because SpaceTide opens each relevant file. It checks up to the first 64 KB of a photo or looks for the creation date in a video header.	윈도우 날짜는 폴더 목록에서 나옵니다. SpaceTide가 각 관련 파일을 열기 때문에 찍은 날짜가 더 오래 걸릴 수 있습니다. 사진의 처음 64KB까지 확인하거나 비디오 헤더에서 생성 날짜를 찾습니다.
+Windows dates from the file or folder	파일 또는 폴더에서 Windows 날짜
+Windows expands a file when you edit it. Use this for files that rarely change. Choose Everyday files for documents you edit often.	Windows는 편집할 때 파일을 확장합니다. 변경이 거의 없는 파일에 사용합니다. 자주 편집하는 문서에 대해 일상 파일을 선택하십시오.
+Windows last change time. Shown in the Last change column.	Windows 마지막 변경 시간. Last change 열에 표시됩니다.
+Windows tracks changes on this drive. Turn on faster rescans in SpaceTide to use them.	Windows는 이 드라이브의 변경 사항을 추적합니다. 이를 사용하려면 SpaceTide에서 빠른 재검색을 켜십시오.
+Windows uses 1,024 MB per GB. Drive manufacturers use 1,000 MB per GB on the label.	Windows uses 1,024 MB per GB. Drive manufacturers use 1,000 MB per GB on the label.
+Windows will expand compressed files in place. Allow enough free space for their full size.	Windows는 압축된 파일을 자리에 확장합니다. 전체 크기에 충분한 여유 공간을 허용하십시오.
+With everything inside	내부의 모든 것들을
+With seconds	세컨드 포함
+With the Windows files it shares	공유하는 Windows 파일로
+Within one drive nothing is copied. To another drive, an original is removed only after its copy has been read back.	한 드라이브 내에서는 아무것도 복사되지 않습니다. 다른 드라 이브로는 원본이 복사본을 다시 읽은 후에만 제거됩니다.
+Within one drive, items change folders and nothing is copied. To another drive, an original is removed only after its copy has been read back.	한 드라이브 내에서 항목이 폴더를 바꾸고 아무것도 복사되지 않습니다. 다른 드라 이브에서는 원본이 복사본을 다시 읽은 후에만 제거됩니다.
+Write	쓰기
+Write each file 1 to 35 times before deleting it.	삭제하기 전에 각 파일을 1 ~ 35 번 씁니다.
+Write new random data on each pass, then delete the file.	각 패스마다 새로운 임의 데이터를 기록한 다음 파일을 삭제합니다.
+Write zeros across each file before deleting it. One pass covers its current contents on a conventional hard disk.	Write zeros across each file before deleting it. One pass covers its current contents on a conventional hard disk.
+Writing permission report…	권한 보고서 작성 중…
+Yes	그래요
+Yesterday	어제
+You can restore these items until the bin is emptied.	휴지통이 비울 때까지 이러한 항목을 복원할 수 있습니다.
+Your drive over time	시간에 따른 드라이브
+Zoom	크기 조정
+Zoom in	확대
+Zoom out	축소
+_Passes	_패스
+_To	_다음으로(_T)
+a number added: the name was taken	숫자가 추가되었습니다: 이름이 취득되었습니다
+by name	이름순
+change-journal refresh is switched off	change- journal refresh가 꺼져 있습니다
+done by Windows' own tools	윈도우의 자체 도구에 의해 수행
+edition only	에디션 전용
+file	파일
+file or folder	파일 또는 폴더
+files	파일
+files and folders	파일과 폴더
+folder	폴더
+folders	폴더
+free	자유
+in	·
+in their current folders	현재 폴더에 있는
+in this scan	이 스캔에서
+item	항목
+items	항목
+just now	방금
+keep	유지
+less than a day of history	역사의 하루 미만
+names would swap. Rename one item to a temporary name first	하나의 항목의 이름을 임시 이름으로 바꾸기 전에
+no scan from 30 days ago or earlier	30일 이전 또는 이전의 스캔이 없음
+no usable change journal for this scan	이 스캔에 사용할 수 있는 변경 저널이 없습니다
+of	/
+since the first scan	첫 스캔 이후
+subfolder	하위 폴더
+subfolders	하위 폴더
+the Copy / Move list	복사 / 이동 목록
+the Delete list	삭제 목록
+the Rename preview	이름 바꾸기 미리 보기
+the size of its disk file	디스크 파일의 크기
+this name is taken	이 이름은 사용 중입니다
+used	사용됨
+used on the drive	드라이브에 사용됨
+whole folder	전체 폴더
+whole folders	전체 폴더
+yesterday	어제
+↑ ↓  Select      Tab or Enter  Insert      Esc  Close	↑ ↓ 선택 Tab 또는 Enter 삽입 Esc 닫기

@@ -28,9 +28,9 @@ namespace Spacetide.UI.Views
             bool overwrite = method >= Method.Zero;
             bool verify = overwrite && (method == Method.ThreePass || Verify.IsChecked == true);
             string chosen = MethodPicker.Choices[(int)method].Content.ToString();
-            string action = method == Method.Recycle ? "Move to Recycle Bin" : overwrite ? "Overwrite and delete" : "Delete permanently";
+            string action = method == Method.Recycle ? Words.Get("Move to Recycle Bin") : overwrite ? Words.Get("Overwrite and delete") : Words.Get("Delete permanently");
             string why = overwrite ? $"{chosen}. {passes} full {(passes == 1 ? "write" : "writes")} per file" + (verify ? ", then read back and verify" : "") + " before permanent deletion. Stopping can leave a partly overwritten file." :
-                method == Method.Delete ? "Skip the Recycle Bin. This cannot be undone." : "You can restore these items until the bin is emptied.";
+                method == Method.Delete ? Words.Get("Skip the Recycle Bin. This cannot be undone.") : Words.Get("You can restore these items until the bin is emptied.");
             using var stop = _stop = new CancellationTokenSource();
             Picked.Locked = true;
             MethodPicker.IsEnabled = OverwriteOptions.IsEnabled = false;
@@ -39,7 +39,7 @@ namespace Spacetide.UI.Views
             var changedFolders = new HashSet<string>(StringComparer.Ordinal);
             try
             {
-                using var running = new Controls.RunningButton(Review, stop, "Stop");
+                using var running = new Controls.RunningButton(Review, stop, Words.Get("Stop"));
                 using var turn = _main.ScheduleWork("delete", action, stop.Token, resource: MainWindow.WorkResource.FileChanges);
                 if (!await turn.Ready) return;
                 if (batch.Any(item => item.NeedsFolderReview)) await ReviewFolderPreviews(batch, stop);
@@ -52,7 +52,7 @@ namespace Spacetide.UI.Views
                 if (!Dialogs.Confirm(_main, action + "?", what + "\n\n" + why, action, danger: true, review: true,
                     paths: batch.Select(f => f.Path).ToArray())) return;
                 var pause = new WorkPause();
-                using var busy = _main.ShowBusy("delete", action, stop.Cancel, "Stop", pause: pause);
+                using var busy = _main.ShowBusy("delete", action, stop.Cancel, Words.Get("Stop"), pause: pause);
                 var watch = Stopwatch.StartNew();
                 using var history = Actions.History("Delete");
                 IntPtr window = new WindowInteropHelper(_main).Handle;
@@ -85,7 +85,7 @@ namespace Spacetide.UI.Views
                                 var item = byPath[path];
                                 if (item.Folder != null) CheckFolder(item, stop.Token);
                                 else if (!item.Same(FileErasure.Review(path)))
-                                    throw new IOException("The file changed since review. Add it again.");
+                                    throw new IOException(Words.Get("The file changed since review. Add it again."));
                                 return true;
                             }, failed: (path, reason) => Failed(path + "\n" + reason), stop: stop.Token);
                         if (error != null) errors.Add(error);
@@ -150,9 +150,9 @@ namespace Spacetide.UI.Views
             }
             catch (OperationCanceledException) when (stop.IsCancellationRequested)
             {
-                if (!_main.IsClosed) _main.Toast("Deletion stopped.");
+                if (!_main.IsClosed) _main.Toast(Words.Get("Deletion stopped."));
             }
-            catch (Exception ex) { Dialogs.Info(_main, "Deletion interrupted", ex.Message); }
+            catch (Exception ex) { Dialogs.Info(_main, Words.Get("Deletion interrupted"), ex.Message); }
             finally
             {
                 if (removedFolders.Count > 0)
@@ -175,7 +175,7 @@ namespace Spacetide.UI.Views
         {
             var pause = new WorkPause();
             var progress = new ScanProgress { Pause = pause };
-            using var busy = _main.ShowBusy("delete", "Reviewing current folder contents", stop.Cancel, "Stop review", holdsResults: false, pause: pause);
+            using var busy = _main.ShowBusy("delete", Words.Get("Reviewing current folder contents"), stop.Cancel, Words.Get("Stop review"), holdsResults: false, pause: pause);
             string path = null;
             var timer = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(200) };
             string lastDetail = null;

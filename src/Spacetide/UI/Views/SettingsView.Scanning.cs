@@ -14,13 +14,13 @@ namespace Spacetide.UI.Views
             page.Children.Add(Section("IcBolt", "Scan method and performance",
                 Row("How drives are scanned", "Automatic uses Fast scan on supported NTFS, FAT and exFAT drives as administrator. Otherwise it reads folder by folder.",
                     Choice("scanwith", S.ScanWith, v => S.ScanWith = v,
-                        ("Automatic", ScanMethod.Auto), ("Fast scan", ScanMethod.Mft), ("Standard scan", ScanMethod.Enumerate))),
+                        (Words.Get("Automatic"), ScanMethod.Auto), (Words.Get("Fast scan"), ScanMethod.Mft), (Words.Get("Standard scan"), ScanMethod.Enumerate))),
                 Row("Scan priority", "Lower gives other apps more processor time. Scans may take longer.",
                     Choice("scan-priority", S.ScanPriority, v => S.ScanPriority = v,
-                        ("Normal", ScanPriority.Normal), ("Lower", ScanPriority.Low))),
+                        (Words.Get("Normal"), ScanPriority.Normal), (Words.Get("Lower"), ScanPriority.Low))),
                 Row("Folders read at once", WorkersText(),
                     Choice("threads", S.ScanThreads, v => S.ScanThreads = v,
-                        ("Automatic", 0), ("4", 4), ("8", 8), ("16", 16), ("32", 32)))));
+                        (Words.Get("Automatic"), 0), ("4", 4), ("8", 8), ("16", 16), ("32", 32)))));
 
             page.Children.Add(Section("IcRefresh", "Refreshing results",
                 Row("Refresh changed folders", "F5 uses the Windows change journal when available. Press Ctrl+F5 for a full scan.",
@@ -52,7 +52,7 @@ namespace Spacetide.UI.Views
 
         string WorkersText()
         {
-            string text = "For standard scans, Automatic chooses how many folders to read in parallel on each drive.";
+            string text = Words.Get("For standard scans, Automatic chooses how many folders to read in parallel on each drive.");
             _workersShown = ScanWorkers();
             if (_workersShown > 0) text += $" The current scan used {_workersShown}.";
             return text;
@@ -77,12 +77,12 @@ namespace Spacetide.UI.Views
                     {
                         S.Schedule = new ScanSchedule { Kind = v, Hours = schedule.Hours, Minute = schedule.Minute, Days = schedule.Days, Day = schedule.Day };
                         ScheduleChanged();
-                    }, ("Off", ScheduleKind.Off), ("Interval", ScheduleKind.Every), ("Daily", ScheduleKind.Daily), ("Weekly", ScheduleKind.Weekly), ("Monthly", ScheduleKind.Monthly))));
+                    }, (Words.Get("Off"), ScheduleKind.Off), (Words.Get("Interval"), ScheduleKind.Every), (Words.Get("Daily"), ScheduleKind.Daily), (Words.Get("Weekly"), ScheduleKind.Weekly), (Words.Get("Monthly"), ScheduleKind.Monthly))));
             // the time of day, typed: 02:00, 14.30, 730
             TextBox TimeBox()
             {
-                var box = new TextBox { Text = schedule.Time, Width = 86, TextAlignment = TextAlignment.Center, VerticalContentAlignment = VerticalAlignment.Center, ToolTip = "Use local time, for example 14:30. Press Enter to save." };
-                System.Windows.Automation.AutomationProperties.SetName(box, "Scan time");
+                var box = new TextBox { Text = schedule.Time, Width = 86, TextAlignment = TextAlignment.Center, VerticalContentAlignment = VerticalAlignment.Center, ToolTip = Words.Get("Use local time, for example 14:30. Press Enter to save.") };
+                System.Windows.Automation.AutomationProperties.SetName(box, Words.Get("Scan time"));
                 void Take()
                 {
                     int minute = ScanSchedule.ParseTime(box.Text);
@@ -110,7 +110,7 @@ namespace Spacetide.UI.Views
                     {
                         schedule.Hours = v;
                         ScheduleChanged(rebuild: false);
-                    }, ("1 hour", 1), ("6 hours", 6), ("12 hours", 12), ("24 hours", 24))));
+                    }, (Words.Get("1 hour"), 1), (Words.Get("6 hours"), 6), (Words.Get("12 hours"), 12), (Words.Get("24 hours"), 24))));
             else if (schedule.Kind == ScheduleKind.Daily)
                 scheduled.Add(Row("Scan time", "Use this PC's local time.", TimeBox()));
             else if (schedule.Kind == ScheduleKind.Weekly)
@@ -132,8 +132,8 @@ namespace Spacetide.UI.Views
             }
             else if (schedule.Kind == ScheduleKind.Monthly)
             {
-                var dayBox = new TextBox { Text = schedule.Day.ToString(), Width = 66, TextAlignment = TextAlignment.Center, VerticalContentAlignment = VerticalAlignment.Center, ToolTip = "Enter a day from 1 to 31. Press Enter to save." };
-                System.Windows.Automation.AutomationProperties.SetName(dayBox, "Day of the month");
+                var dayBox = new TextBox { Text = schedule.Day.ToString(), Width = 66, TextAlignment = TextAlignment.Center, VerticalContentAlignment = VerticalAlignment.Center, ToolTip = Words.Get("Enter a day from 1 to 31. Press Enter to save.") };
+                System.Windows.Automation.AutomationProperties.SetName(dayBox, Words.Get("Day of the month"));
                 void TakeDay()
                 {
                     if (int.TryParse(dayBox.Text.Trim(), out int d) && d >= 1 && d <= 31 && d != schedule.Day)
@@ -154,18 +154,18 @@ namespace Spacetide.UI.Views
                     {
                         S.ScheduleAllDrives = v;
                         ScheduleChanged(rebuild: false);
-                    }, ("Saved locations", false), ("Include all drives", true))));
+                    }, (Words.Get("Saved locations"), false), (Words.Get("Include all drives"), true))));
             scheduled.Add(Row("System tray and alerts", S.TrayMode
                 ? $"Checks can run with the window closed. The low space warning is set to {S.LowSpacePercent}% free."
                 : "Closing the window stops scheduled checks. Turn on the system tray to keep checking and get low space warnings.",
-                V.Button("Tray settings", (s, e) => ShowCard("general", "Background work"))));
+                V.Button(Words.Get("Tray settings"), (s, e) => ShowCard("general", "Background work"))));
             page.Children.Add(Section("IcCalendar", "Scan schedule", scheduled));
             if (!_searched && schedule.Kind is ScheduleKind.Daily or ScheduleKind.Weekly or ScheduleKind.Monthly)
             {
                 var sample = ScheduleSample(schedule);
                 if (sample != null)
                 {
-                    var heading = V.Text("Upcoming scans in local time", "H3");
+                    var heading = V.Text(Words.Get("Upcoming scans in local time"), "H3");
                     heading.Margin = V.Space(top: 18);
                     page.Children.Add(heading);
                     page.Children.Add(sample);

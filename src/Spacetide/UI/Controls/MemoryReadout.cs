@@ -41,7 +41,7 @@ namespace Spacetide.UI.Controls
         {
             Background = Brushes.Transparent;   // the space between the two lines takes the mouse too
             Cursor = Cursors.Hand;
-            var caption = new TextBlock { Text = "MEMORY", FontSize = 9.5, HorizontalAlignment = HorizontalAlignment.Right };
+            var caption = new TextBlock { Text = Words.Get("Memory").ToUpperInvariant(), FontSize = 9.5, HorizontalAlignment = HorizontalAlignment.Right };
             caption.SetResourceReference(StyleProperty, "Label");
             _value = new TextBlock { FontSize = 12.5, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 1, 0, 0) };
             _value.SetResourceReference(TextBlock.ForegroundProperty, "Text");

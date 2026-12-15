@@ -44,7 +44,7 @@ namespace Spacetide.UI.Controls
             var fixedSizes = new[] { (Suffix("100 KB"), 100 * Kilobyte), (Suffix("1 MB"), Megabyte),
                 (Suffix("10 MB"), 10 * Megabyte), (Suffix("100 MB"), 100 * Megabyte), ("Custom…", Custom) };
             _options = minimumOnly ? fixedSizes : new[] { ("Any size", 0L) }.Concat(fixedSizes).ToArray();
-            _presets = Picker.Of(minimumOnly ? "Smallest file" : "Size", key, _preset, preset =>
+            _presets = Picker.Of(minimumOnly ? Words.Get("Smallest file") : Words.Get("Size"), key, _preset, preset =>
             {
                 if (preset != Custom && preset != _preset) SelectPreset(preset);
             }, _options);
@@ -67,7 +67,7 @@ namespace Spacetide.UI.Controls
 
         void EditCustom()
         {
-            string title = _minimumOnly ? "Custom minimum size" : "Custom size";
+            string title = _minimumOnly ? Words.Get("Custom minimum size") : Words.Get("Custom size");
             var window = Dialogs.NewWindow(Window.GetWindow(this), title);
             var draft = _custom;
             string group = Guid.NewGuid().ToString("N");
@@ -75,10 +75,10 @@ namespace Spacetide.UI.Controls
             body.Children.Add(Dialogs.Header(title, window.Close));
 
             var firstLabel = V.Text("", "Caption");
-            var lastLabel = V.Text("Maximum size", "Caption");
+            var lastLabel = V.Text(Words.Get("Maximum size"), "Caption");
             var first = Amount(draft.Amount);
             var last = Amount(draft.End);
-            var apply = V.Button("Apply size", (s, e) => window.DialogResult = true, "Primary");
+            var apply = V.Button(Words.Get("Apply size"), (s, e) => window.DialogResult = true, "Primary");
             apply.IsDefault = true;
             var problem = V.Text("", "Caption", brush: V.Res("DangerText"));
             problem.TextWrapping = TextWrapping.Wrap;
@@ -89,11 +89,11 @@ namespace Spacetide.UI.Controls
             var firstField = AmountField(firstLabel, first, firstUnit);
             var lastField = AmountField(lastLabel, last, lastUnit);
             AutomationProperties.SetName(last, lastLabel.Text);
-            AutomationProperties.SetName(lastUnit, "Maximum size unit");
+            AutomationProperties.SetName(lastUnit, Words.Get("Maximum size unit"));
 
             if (!_minimumOnly)
             {
-                var comparison = Picker.Of("Match", group, draft.Match, value => { draft.Match = value; Update(); }, Comparisons);
+                var comparison = Picker.Of(Words.Get("Match"), group, draft.Match, value => { draft.Match = value; Update(); }, Comparisons);
                 comparison.Margin = V.Space(bottom: 12);
                 body.Children.Add(comparison);
             }
@@ -127,9 +127,9 @@ namespace Spacetide.UI.Controls
                 bool between = draft.Match == Comparison.Between;
                 string label = draft.Match switch
                 {
-                    Comparison.Exactly => "Size",
-                    Comparison.AtMost or Comparison.LessThan => "Maximum size",
-                    _ => "Minimum size"
+                    Comparison.Exactly => Words.Get("Size"),
+                    Comparison.AtMost or Comparison.LessThan => Words.Get("Maximum size"),
+                    _ => Words.Get("Minimum size")
                 };
                 firstLabel.Text = label;
                 AutomationProperties.SetName(first, label);
@@ -137,7 +137,7 @@ namespace Spacetide.UI.Controls
                 lastField.Visibility = between ? Visibility.Visible : Visibility.Collapsed;
                 Grid.SetColumnSpan(firstField, between ? 1 : 3);
                 apply.IsEnabled = TryBounds(draft.Match, draft.Amount, draft.Unit, draft.End, draft.EndUnit, out _, out _);
-                problem.Text = between ? "Enter valid sizes with the minimum first." : "Enter a valid size.";
+                problem.Text = between ? Words.Get("Enter valid sizes with the minimum first.") : Words.Get("Enter a valid size.");
                 problem.Visibility = apply.IsEnabled ? Visibility.Hidden : Visibility.Visible;
             }
 

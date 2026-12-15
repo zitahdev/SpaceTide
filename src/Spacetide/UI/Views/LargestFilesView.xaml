@@ -1,6 +1,6 @@
 <UserControl x:Class="Spacetide.UI.Views.LargestFilesView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:Spacetide.UI" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:c="clr-namespace:Spacetide.UI.Controls">
     <Grid>
         <ContentControl x:Name="Empty" Visibility="Collapsed" />
@@ -15,7 +15,7 @@
             <DockPanel>
                 <c:LocationButton x:Name="Locations" DockPanel.Dock="Right" Click="ChooseFolder_Click" />
                 <TextBlock Style="{StaticResource H1}" TextTrimming="CharacterEllipsis">
-                    <Run Text="Largest files&#x2002;"/><Run x:Name="Subtitle" FontSize="13" FontWeight="Normal" Foreground="{DynamicResource Text2}" />
+                    <Run Text="{ui:Tr 'Largest files'}"/><Run Text="&#x2002;"/><Run x:Name="Subtitle" FontSize="13" FontWeight="Normal" Foreground="{DynamicResource Text2}" />
                 </TextBlock>
             </DockPanel>
             <c:SectionGrid Grid.Row="1" Grid.RowSpan="3" Section="files" Labels="Filters|Largest files" FillIndex="1" Margin="0,8,0,0">
@@ -26,21 +26,21 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <c:SearchBox x:Name="Search" Tag="Filter by name, size, or date" FilterChanged="Search_TextChanged"
-                             AutomationProperties.Name="Filter largest files"
-                             ToolTip="Examples: *.mp4, size:10mb..50mb, or date:2024-01..2024-06. Turn on .* for a regular expression." />
-                <c:Picker x:Name="Categories" Grid.Column="1" Caption="Kind" Margin="12,0,0,0" ToolTip="Show files that match any checked kind">
-                    <RadioButton x:Name="AllKinds" Content="All" IsChecked="True" Click="AllKinds_Click" />
+                <c:SearchBox x:Name="Search" Tag="{ui:Tr 'Filter by name, size, or date'}" FilterChanged="Search_TextChanged"
+                             AutomationProperties.Name="{ui:Tr 'Filter largest files'}"
+                             ToolTip="{ui:Tr 'Examples: *.mp4, size:10mb..50mb, or date:2024-01..2024-06. Turn on .* for a regular expression.'}" />
+                <c:Picker x:Name="Categories" Grid.Column="1" Caption="{ui:Tr 'Kind'}" Margin="12,0,0,0" ToolTip="{ui:Tr 'Show files that match any checked kind'}">
+                    <RadioButton x:Name="AllKinds" Content="{ui:Tr 'All'}" IsChecked="True" Click="AllKinds_Click" />
                 </c:Picker>
-                <c:Picker x:Name="Ages" Grid.Column="2" Caption="Last changed" Margin="12,0,0,0"
-                          ToolTip="For a custom date range, type date:2024-01..2024-06 in the search field.">
-                    <RadioButton x:Name="AgeAny" GroupName="age" IsChecked="True" Content="Any time" Checked="Filter_Changed" />
-                    <RadioButton GroupName="age" Content="Last 7 days" Tag="7days" Checked="Filter_Changed" />
-                    <RadioButton GroupName="age" Content="Last 30 days" Tag="30days" Checked="Filter_Changed" />
-                    <RadioButton GroupName="age" Content="Last 90 days" Tag="90days" Checked="Filter_Changed" />
-                    <RadioButton GroupName="age" Content="Older than 6 months" Tag="&lt;6months" Checked="Filter_Changed" />
-                    <RadioButton x:Name="AgeYear" GroupName="age" Content="Older than 1 year" Tag="&lt;1year" Checked="Filter_Changed" />
-                    <RadioButton GroupName="age" Content="Older than 3 years" Tag="&lt;3years" Checked="Filter_Changed" />
+                <c:Picker x:Name="Ages" Grid.Column="2" Caption="{ui:Tr 'Last changed'}" Margin="12,0,0,0"
+                          ToolTip="{ui:Tr 'For a custom date range, type date:2024-01..2024-06 in the search field.'}">
+                    <RadioButton x:Name="AgeAny" GroupName="age" IsChecked="True" Content="{ui:Tr 'Any time'}" Checked="Filter_Changed" />
+                    <RadioButton GroupName="age" Content="{ui:Tr 'Last 7 days'}" Tag="7days" Checked="Filter_Changed" />
+                    <RadioButton GroupName="age" Content="{ui:Tr 'Last 30 days'}" Tag="30days" Checked="Filter_Changed" />
+                    <RadioButton GroupName="age" Content="{ui:Tr 'Last 90 days'}" Tag="90days" Checked="Filter_Changed" />
+                    <RadioButton GroupName="age" Content="{ui:Tr 'Older than 6 months'}" Tag="&lt;6months" Checked="Filter_Changed" />
+                    <RadioButton x:Name="AgeYear" GroupName="age" Content="{ui:Tr 'Older than 1 year'}" Tag="&lt;1year" Checked="Filter_Changed" />
+                    <RadioButton GroupName="age" Content="{ui:Tr 'Older than 3 years'}" Tag="&lt;3years" Checked="Filter_Changed" />
                 </c:Picker>
             </Grid>
             <c:ActiveFilterBar x:Name="ActiveFilters" Margin="0,6,0,0" />
@@ -57,7 +57,7 @@
                         </ListView.ContextMenu>
                         <ListView.View>
                             <GridView>
-                                <GridViewColumn x:Name="NameColumn" Header="Name" Width="300">
+                                <GridViewColumn x:Name="NameColumn" Header="{ui:Tr 'Name'}" Width="300">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <DockPanel>
@@ -67,7 +67,7 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn x:Name="BarColumn" Header="Size Proportion" Width="128">
+                                <GridViewColumn x:Name="BarColumn" Header="{ui:Tr 'Size Proportion'}" Width="128">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <!-- size compared with the largest file in the list, coloured by kind of file -->
@@ -75,28 +75,28 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn x:Name="SizeColumn" Header="On disk" Width="84">
+                                <GridViewColumn x:Name="SizeColumn" Header="{ui:Tr 'On disk'}" Width="84">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding SizeText}" FontWeight="SemiBold" HorizontalAlignment="Right" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn x:Name="TypeColumn" Header="Type" Width="104">
+                                <GridViewColumn x:Name="TypeColumn" Header="{ui:Tr 'Type'}" Width="104">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding TypeText}" Foreground="{DynamicResource Text2}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn x:Name="AgeColumn" Header="Last change" Width="110">
+                                <GridViewColumn x:Name="AgeColumn" Header="{ui:Tr 'Last change'}" Width="110">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding AgeText}" Foreground="{DynamicResource Text2}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn x:Name="FolderColumn" Header="Folder" Width="460">
+                                <GridViewColumn x:Name="FolderColumn" Header="{ui:Tr 'Folder'}" Width="460">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding Folder}" Foreground="{DynamicResource Muted}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Folder}" />
@@ -118,10 +118,10 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel x:Name="BulkActions" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Visibility="Collapsed">
-                                <Button x:Name="PageActions" Content="This page" ContentTemplate="{StaticResource DropdownLabel}" Click="PageActions_Click" Margin="0,0,8,0"
-                                        ToolTip="Rename or move every file on this page." />
-                                <Button x:Name="MatchActions" Content="All matches" ContentTemplate="{StaticResource DropdownLabel}" Click="PageActions_Click" Margin="0,0,8,0"
-                                        ToolTip="Rename, move or export all matching files across every page." />
+                                <Button x:Name="PageActions" Content="{ui:Tr 'This page'}" ContentTemplate="{StaticResource DropdownLabel}" Click="PageActions_Click" Margin="0,0,8,0"
+                                        ToolTip="{ui:Tr 'Rename or move every file on this page.'}" />
+                                <Button x:Name="MatchActions" Content="{ui:Tr 'All matches'}" ContentTemplate="{StaticResource DropdownLabel}" Click="PageActions_Click" Margin="0,0,8,0"
+                                        ToolTip="{ui:Tr 'Rename, move or export all matching files across every page.'}" />
                             </StackPanel>
                             <c:ResultPager x:Name="Pages" Grid.Column="2" VerticalAlignment="Center"
                                            KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="0" />
@@ -139,17 +139,17 @@
                         VerticalAlignment="Center" Margin="0,12,0,0" MinHeight="32" Visibility="Hidden"
                         KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="1">
                 <StackPanel Orientation="Horizontal" Margin="0,0,8,0">
-                    <Button x:Name="CopyBtn" Style="{StaticResource ResultAction}" Tag="{DynamicResource IcCopy}" Content="Copy path"
+                    <Button x:Name="CopyBtn" Style="{StaticResource ResultAction}" Tag="{DynamicResource IcCopy}" Content="{ui:Tr 'Copy path'}"
                             Click="CopyPath_Click" ToolTip="{Binding Content, RelativeSource={RelativeSource Self}}" />
-                    <Button x:Name="OpenFolderBtn" Style="{StaticResource ResultAction}" Tag="{DynamicResource IcFolderOpen}" Content="Open folder"
-                            Click="OpenExplorer_Click" Margin="4,0,0,0" ToolTip="Select this item in File Explorer" />
-                    <Button x:Name="ExploreBtn" Style="{StaticResource ResultAction}" Tag="{DynamicResource IcTreemap}" Content="Show in Explore"
-                            Click="ShowInExplore_Click" Margin="4,0,0,0" ToolTip="Show this item in Explore. You can also double-click it." />
-                    <Button x:Name="DeleteBtn" Style="{StaticResource ResultDeleteAction}" Tag="{DynamicResource IcTrash}" Content="Delete..."
-                            Click="Delete_Click" Margin="4,0,0,0" ToolTip="Review the selected files before recycling them (Del) or deleting them permanently (Shift+Del)." />
+                    <Button x:Name="OpenFolderBtn" Style="{StaticResource ResultAction}" Tag="{DynamicResource IcFolderOpen}" Content="{ui:Tr 'Open folder'}"
+                            Click="OpenExplorer_Click" Margin="4,0,0,0" ToolTip="{ui:Tr 'Select this item in File Explorer'}" />
+                    <Button x:Name="ExploreBtn" Style="{StaticResource ResultAction}" Tag="{DynamicResource IcTreemap}" Content="{ui:Tr 'Show in Explore'}"
+                            Click="ShowInExplore_Click" Margin="4,0,0,0" ToolTip="{ui:Tr 'Show this item in Explore. You can also double-click it.'}" />
+                    <Button x:Name="DeleteBtn" Style="{StaticResource ResultDeleteAction}" Tag="{DynamicResource IcTrash}" Content="{ui:Tr 'Delete...'}"
+                            Click="Delete_Click" Margin="4,0,0,0" ToolTip="{ui:Tr 'Review the selected files before recycling them (Del) or deleting them permanently (Shift+Del).'}" />
                 </StackPanel>
-                <Button x:Name="RenameBtn" Content="Open in Rename" Click="Rename_Click" Margin="0,0,8,0" ToolTip="Preview new names for the selected files." />
-                <Button x:Name="MoveBtn" Content="Move…" Click="Move_Click" ToolTip="Open the selected files in Copy / Move to move or sort them." />
+                <Button x:Name="RenameBtn" Content="{ui:Tr 'Open in Rename'}" Click="Rename_Click" Margin="0,0,8,0" ToolTip="{ui:Tr 'Preview new names for the selected files.'}" />
+                <Button x:Name="MoveBtn" Content="{ui:Tr 'Move…'}" Click="Move_Click" ToolTip="{ui:Tr 'Open the selected files in Copy / Move to move or sort them.'}" />
             </StackPanel>
         </Grid>
     </Grid>

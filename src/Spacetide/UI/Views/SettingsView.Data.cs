@@ -32,13 +32,13 @@ namespace Spacetide.UI.Views
             // ---------------------------------------------------------------- history
             _historyUse = V.Text("", "Caption");
             _historyUse.VerticalAlignment = VerticalAlignment.Center;
-            _deleteHistory = V.Button("Delete history", (s, e) =>
+            _deleteHistory = V.Button(Words.Get("Delete history"), (s, e) =>
             {
-                if (!Dialogs.Confirm(Window.GetWindow(this), "Delete the whole scan history?",
-                        $"Permanently delete all snapshots ({_historyUse.Text}) from Changes? You can record new snapshots with your next scan.", "Delete history", danger: true)) return;
+                if (!Dialogs.Confirm(Window.GetWindow(this), Words.Get("Delete the whole scan history?"),
+                        $"Permanently delete all snapshots ({_historyUse.Text}) from Changes? You can record new snapshots with your next scan.", Words.Get("Delete history"), danger: true)) return;
                 Snapshots.DeleteAll();
                 Build();
-                _main.Toast("Scan history deleted");
+                _main.Toast(Words.Get("Scan history deleted"));
             }, "QuietDanger");
             _drives = new StackPanel();
             page.Children.Add(Section("IcHistory", "Scan history",
@@ -49,8 +49,8 @@ namespace Spacetide.UI.Views
                 Row("Older snapshots", "Keep every scan, or keep all scans for 24 hours, then one per day for a month and one per week after that.",
                     Choice("thin", S.HistoryThin, v =>
                     {
-                        if (v && !Dialogs.Confirm(Window.GetWindow(this), "Keep fewer of the older scans?",
-                                "After the first day, only one snapshot per day will remain. After the first month, only one per week will remain. This permanently deletes the others.", "Keep fewer snapshots", danger: true))
+                        if (v && !Dialogs.Confirm(Window.GetWindow(this), Words.Get("Keep fewer of the older scans?"),
+                                Words.Get("After the first day, only one snapshot per day will remain. After the first month, only one per week will remain. This permanently deletes the others."), Words.Get("Keep fewer snapshots"), danger: true))
                         {
                             Dispatcher.BeginInvoke(new Action(Build));
                             return;
@@ -59,15 +59,15 @@ namespace Spacetide.UI.Views
                         S.Apply();
                         if (v) Snapshots.ApplyRetention();
                         UpdateUsage();
-                    }, ("Every scan", false), ("Fewer older scans", true))),
+                    }, (Words.Get("Every scan"), false), (Words.Get("Fewer older scans"), true))),
                 Row("Delete snapshots older than", "A shorter limit takes effect immediately. Future scans clear snapshots past that age.",
                     Choice("keep", S.HistoryKeepDays, v =>
                     {
                         int before = S.HistoryKeepDays;
                         bool shorter = v != 0 && (before == 0 || v < before);
                         // a shorter period deletes scans: ask first, and put the choice back if the answer is no
-                        if (shorter && !Dialogs.Confirm(Window.GetWindow(this), "Delete older scans?",
-                                "Scans older than the new limit are deleted now. This cannot be undone.", "Delete them", danger: true))
+                        if (shorter && !Dialogs.Confirm(Window.GetWindow(this), Words.Get("Delete older scans?"),
+                                Words.Get("Scans older than the new limit are deleted now. This cannot be undone."), Words.Get("Delete them"), danger: true))
                         {
                             Dispatcher.BeginInvoke(new Action(Build));
                             return;
@@ -76,48 +76,48 @@ namespace Spacetide.UI.Views
                         S.Apply();
                         if (shorter) Snapshots.ApplyRetention();
                         UpdateUsage();
-                    }, ("Never", 0), ("1 year", 365), ("3 months", 92), ("1 month", 31))),
+                    }, (Words.Get("Never"), 0), (Words.Get("1 year"), 365), (Words.Get("3 months"), 92), (Words.Get("1 month"), 31))),
                 Wide("Recorded drives and folders", _drives))));
 
             // ---------------------------------------------------------------- storage
             _savedUse = V.Text("", "Caption");
             _savedUse.VerticalAlignment = VerticalAlignment.Center;
-            var deleteSaved = _deleteSaved = V.Button("Delete saved scans", (s, e) =>
+            var deleteSaved = _deleteSaved = V.Button(Words.Get("Delete saved scans"), (s, e) =>
             {
                 long bytes = ScanCache.TotalBytes();
-                if (bytes == 0 || !Dialogs.Confirm(Window.GetWindow(this), "Delete all saved scans?",
-                        $"Remove {Format.Bytes(bytes)} of saved scan results from this PC? You'll need to scan these locations again to reopen their results. Your snapshots on the Changes page are kept.", "Delete saved scans", danger: true)) return;
+                if (bytes == 0 || !Dialogs.Confirm(Window.GetWindow(this), Words.Get("Delete all saved scans?"),
+                        $"Remove {Format.Bytes(bytes)} of saved scan results from this PC? You'll need to scan these locations again to reopen their results. Your snapshots on the Changes page are kept.", Words.Get("Delete saved scans"), danger: true)) return;
                 ScanCache.DeleteAll();
                 UpdateUsage();
-                _main.Toast(_deleteSaved.IsEnabled ? "Some saved scans could not be deleted" : "Saved scans deleted");
+                _main.Toast(_deleteSaved.IsEnabled ? Words.Get("Some saved scans could not be deleted") : Words.Get("Saved scans deleted"));
             });
-            var openData = V.Button("Open folder", (s, e) => ShellOps.OpenFolder(App.DataDir));
+            var openData = V.Button(Words.Get("Open folder"), (s, e) => ShellOps.OpenFolder(App.DataDir));
             // the searches the Search page offers again while its box is empty
             int searches = Settings.Current.RecentSearches.Count;
-            var searchCount = V.Text(searches == 0 ? "None" : searches == 1 ? "1 search" : searches + " searches", "Caption");
+            var searchCount = V.Text(searches == 0 ? Words.Get("None") : searches == 1 ? Words.Get("1 search") : searches + " searches", "Caption");
             searchCount.VerticalAlignment = VerticalAlignment.Center;
             Button clearSearches = null;
-            clearSearches = V.Button("Clear searches", (s, e) =>
+            clearSearches = V.Button(Words.Get("Clear searches"), (s, e) =>
             {
-                if (!Dialogs.Confirm(Window.GetWindow(this), "Clear recent searches?", $"Remove {searchCount.Text} from the suggestions on the Search page?", "Clear searches", danger: true)) return;
+                if (!Dialogs.Confirm(Window.GetWindow(this), Words.Get("Clear recent searches?"), $"Remove {searchCount.Text} from the suggestions on the Search page?", Words.Get("Clear searches"), danger: true)) return;
                 RecentSearches.Clear();
-                searchCount.Text = "None";
+                searchCount.Text = Words.Get("None");
                 clearSearches.IsEnabled = false;
-                _main.Toast("Recent searches cleared");
+                _main.Toast(Words.Get("Recent searches cleared"));
             });
             clearSearches.IsEnabled = searches > 0;
             // the Drive health page's speed tests, kept so a drive's next test can be set beside them
             int tests = Core.Drives.SpeedHistory.Load().Count;
-            var testCount = V.Text(tests == 0 ? "None" : tests == 1 ? "1 test" : tests + " tests", "Caption");
+            var testCount = V.Text(tests == 0 ? Words.Get("None") : tests == 1 ? Words.Get("1 test") : tests + " tests", "Caption");
             testCount.VerticalAlignment = VerticalAlignment.Center;
             Button clearTests = null;
-            clearTests = V.Button("Clear results", (s, e) =>
+            clearTests = V.Button(Words.Get("Clear results"), (s, e) =>
             {
-                if (!Dialogs.Confirm(Window.GetWindow(this), "Clear speed test results?", $"Remove the results of {testCount.Text} from Drive health?", "Clear results", danger: true)) return;
+                if (!Dialogs.Confirm(Window.GetWindow(this), Words.Get("Clear speed test results?"), $"Remove the results of {testCount.Text} from Drive health?", Words.Get("Clear results"), danger: true)) return;
                 Core.Drives.SpeedHistory.Clear();
-                testCount.Text = "None";
+                testCount.Text = Words.Get("None");
                 clearTests.IsEnabled = false;
-                _main.Toast("Speed tests cleared");
+                _main.Toast(Words.Get("Speed tests cleared"));
             });
             clearTests.IsEnabled = tests > 0;
             page.Children.Add(Section("IcDrive", "Stored on this PC",
@@ -134,7 +134,7 @@ namespace Spacetide.UI.Views
             page.Children.Add(Section("IcUndo", "Undo history",
                 Row("Keep rename and move history", "Older runs lose Undo when this limit is reached.",
                     Choice("undo-history", S.UndoHistoryLimit, SetUndoHistoryLimit,
-                        ("All runs", 0), ("100", 100), ("1,000", 1000), ("10,000", 10000))),
+                        (Words.Get("All runs"), 0), ("100", 100), ("1,000", 1000), ("10,000", 10000))),
                 Wide("Rename and move history", CreateUndoHistory())));
         }
 
@@ -154,7 +154,7 @@ namespace Spacetide.UI.Views
         {
             if (_historyUse == null) return;
             long history = Snapshots.TotalBytes(out int count);
-            _historyUse.Text = count == 0 ? "Nothing recorded yet" : $"{Format.Bytes(history)} in {count:N0} scans";
+            _historyUse.Text = count == 0 ? Words.Get("Nothing recorded yet") : $"{Format.Bytes(history)} in {count:N0} scans";
             _deleteHistory.IsEnabled = count > 0;
             _drives.Children.Clear();
             foreach (var d in Snapshots.Drives())
@@ -177,11 +177,11 @@ namespace Spacetide.UI.Views
                 string root = d.RootPath;
                 string shown = set ? ScanSet.Label(d.RootPath) + " together" : root;
                 int n = d.Count;
-                var del = V.Button("Delete", (o, e) =>
+                var del = V.Button(Words.Get("Delete"), (o, e) =>
                 {
                     if (!Dialogs.Confirm(Window.GetWindow(this), "Delete the history of " + shown + "?",
                             $"Permanently delete {n:N0} recorded snapshots for {shown}?" + (set ? " Each location keeps its individual history." : "") +
-                            " You can still reopen the latest saved scan.", "Delete", danger: true)) return;
+                            " You can still reopen the latest saved scan.", Words.Get("Delete"), danger: true)) return;
                     Snapshots.DeleteDrive(root);
                     UpdateUsage();
                     _main.Toast("History of " + shown + " deleted");
@@ -191,10 +191,10 @@ namespace Spacetide.UI.Views
                 g.Children.Add(del);
                 _drives.Children.Add(g);
             }
-            if (_drives.Children.Count == 0) _drives.Children.Add(V.Text("No snapshots recorded yet.", "Caption"));
+            if (_drives.Children.Count == 0) _drives.Children.Add(V.Text(Words.Get("No snapshots recorded yet."), "Caption"));
             ShowRuns();
             long saved = ScanCache.TotalBytes();
-            _savedUse.Text = saved == 0 ? "None" : Format.Bytes(saved);
+            _savedUse.Text = saved == 0 ? Words.Get("None") : Format.Bytes(saved);
             if (_deleteSaved != null) _deleteSaved.IsEnabled = saved > 0;
             if (_storage == null) return;
             Show(_storage, history + saved > 0);

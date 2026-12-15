@@ -69,9 +69,9 @@ namespace Spacetide.UI
             }
             if (!full && Settings.Current.JournalRefresh && await RefreshAsync()) return;
             if (AppState.I.IsScanning || !ReferenceEquals(AppState.I.Tree, t)) return;
-            string why = full ? null : !Settings.Current.JournalRefresh ? "change-journal refresh is switched off"
+            string why = full ? null : !Settings.Current.JournalRefresh ? Words.Get("change-journal refresh is switched off")
                 : _lastRefresh.StartsWith("declined: ") ? _lastRefresh.Substring(10)
-                : !t.IsSet ? "no usable change journal for this scan" : null;
+                : !t.IsSet ? Words.Get("no usable change journal for this scan") : null;
             // Always the scan root: rescanning only the current folder would silently shrink the view.
             await StartScanAsync(t.Target, ScanMethod.Auto, folder, selected, forceFull: full || why != null, fullScanReason: why);
         }
@@ -94,11 +94,11 @@ namespace Spacetide.UI
             _choosingRefresh = true;
             try
             {
-                string action = full ? "Stop and rescan" : "Stop and refresh";
-                int choice = Dialogs.Choose(this, "Scan in progress",
+                string action = full ? Words.Get("Stop and rescan") : Words.Get("Stop and refresh");
+                int choice = Dialogs.Choose(this, Words.Get("Scan in progress"),
                     $"Restart the scan of {ScanSet.Label(target)}, or choose fewer locations to skip a slow drive. " +
                     "Stopping ends this run and leaves any previous results available.",
-                    new[] { action, "Choose locations…", "Stop scan", "Keep scanning" }, dismissWhen: foreground?.Task ?? quiet);
+                    new[] { action, Words.Get("Choose locations…"), Words.Get("Stop scan"), Words.Get("Keep scanning") }, dismissWhen: foreground?.Task ?? quiet);
                 if (choice < 0 || superseded()) return;
                 if (choice == 1)
                 {
@@ -114,7 +114,7 @@ namespace Spacetide.UI
                     _quietStopped = true;
                     _quietCts?.Cancel();
                 }
-                if (ScanFooter.IsVisible) ScanTitle.Text = "Stopping scan…";
+                if (ScanFooter.IsVisible) ScanTitle.Text = Words.Get("Stopping scan…");
                 if (foreground != null) await foreground.Task;
                 await quiet;
                 if (choice == 2 || superseded()) return;
@@ -178,7 +178,7 @@ namespace Spacetide.UI
             if (cancelled || cts.IsCancellationRequested || t.Version != version)
             {
                 _lastRefresh = "stopped";
-                if (cts.IsCancellationRequested) Toast("Change-journal check stopped");
+                if (cts.IsCancellationRequested) Toast(Words.Get("Change-journal check stopped"));
                 return true;
             }
             if (fresh == null || !ReferenceEquals(AppState.I.Tree, t))
@@ -224,11 +224,11 @@ namespace Spacetide.UI
         {
             int request = ++_locationRequest;
             string all;
-            using (Loading.Begin(ViewHost.Content as DependencyObject ?? this, "Reading available drives", delayBar: true))
+            using (Loading.Begin(ViewHost.Content as DependencyObject ?? this, Words.Get("Reading available drives"), delayBar: true))
                 all = await Task.Run(() => ScanSet.Canonical(ScanSet.LocalDrives().Select(d => d.Root)));
             if (IsClosed || request != _locationRequest) return;
             if (all.Length > 0) await OpenLocations("explore", all);
-            else Toast("No local drives are ready");
+            else Toast(Words.Get("No local drives are ready"));
         }
 
         internal async void ChooseLocations(string view, string initial, bool sharedFolder = false)
@@ -294,7 +294,7 @@ namespace Spacetide.UI
                     // The combined scan may still be copying this drive. Pages that can edit a scan get their own tree.
                     var source = part.Ready;
                     string page = _current;
-                    using var loading = Loading.Begin(ViewHost.Content as DependencyObject ?? this, "Opening scan results", delayBar: true);
+                    using var loading = Loading.Begin(ViewHost.Content as DependencyObject ?? this, Words.Get("Opening scan results"), delayBar: true);
                     var scope = await Task.Run(() =>
                     {
                         int root = source.FindByPath(target);
@@ -349,7 +349,7 @@ namespace Spacetide.UI
             if (view == "explore" && !IsBusy && Settings.Current.ReopenLastScan)
             {
                 string page = _current;
-                using var loading = Loading.Begin(ViewHost.Content as DependencyObject ?? this, "Opening saved scan results", delayBar: true);
+                using var loading = Loading.Begin(ViewHost.Content as DependencyObject ?? this, Words.Get("Opening saved scan results"), delayBar: true);
                 var options = Settings.Current.ScanOptionsFor(target);
                 var saved = await Task.Run(() => ScanCache.LoadComplete(target, options.Metric, options.RecentDays));
                 if (IsClosed || request != _locationRequest || page != _current || IsBusy) return;
@@ -366,7 +366,7 @@ namespace Spacetide.UI
             if (_foregroundFinished != null && !_oneAtATime)
             {
                 var finished = _foregroundFinished.Task;
-                using var loading = Loading.Begin(ViewHost.Content as DependencyObject ?? this, "Switching scan location", delayBar: true);
+                using var loading = Loading.Begin(ViewHost.Content as DependencyObject ?? this, Words.Get("Switching scan location"), delayBar: true);
                 if (t?.LiveSession == null)
                 {
                     _beforeSwitch = t;
@@ -494,7 +494,7 @@ namespace Spacetide.UI
                     part.PreviousRoot = node;
                     break;
                 }
-            LiveNotice.Text = "Scan in progress. Files, sizes, and charts are still updating.";
+            LiveNotice.Text = Words.Get("Scan in progress. Files, sizes, and charts are still updating.");
             UpdateStatus();
             ScanTitle.Text = (forceFull ? "Full scan of " : "Scanning ") + ScanSet.Label(path);
             ScanFiles.Text = ScanDirs.Text = "0";
@@ -568,7 +568,7 @@ namespace Spacetide.UI
                 QueueScanHistory(tree, progress.Live);
                 if ((original?.Version ?? 0) != originalVersion && ReferenceEquals(original, AppState.I.Tree))
                 {
-                    Toast("The open results changed during the scan. Your current results are still open.");
+                    Toast(Words.Get("The open results changed during the scan. Your current results are still open."));
                     return;
                 }
                 if (!ReferenceEquals(_liveTree, AppState.I.Tree) || !_browseLive)
@@ -599,7 +599,7 @@ namespace Spacetide.UI
                       (fullScanReason != null ? ". Full scan because " + fullScanReason : "") + MissingNote(tree));
                 done = tree;
             }
-            catch (OperationCanceledException) { if (!IsClosed) Toast("Scan stopped"); }
+            catch (OperationCanceledException) { if (!IsClosed) Toast(Words.Get("Scan stopped")); }
             catch (Exception ex)
             {
                 if (!IsClosed && !token.IsCancellationRequested)
@@ -843,11 +843,11 @@ namespace Spacetide.UI
             UpdateBrowseLocation();
             UpdateNavigation();
             bool separateSource = _current is "apps" or "drives" or "dupes" or "recover" or "rename" or "delete" or "copy" or "clean";
-            string prefix = separateSource ? "Explore scan of " : "";
+            string prefix = separateSource ? Words.Get("Explore scan") + (Words.Translated ? " · " : " of ") : "";
             if (t == null)
             {
                 StatusLeft.Text = ActiveScan != null ? "Live scan of " + ScanSet.Label(ActiveScan.Target)
-                    : separateSource ? "No Explore scan yet" : "Nothing scanned yet";
+                    : separateSource ? Words.Get("No Explore scan yet") : Words.Get("Nothing scanned yet");
                 StatusLeft.ToolTip = null;
                 return;
             }
@@ -871,12 +871,12 @@ namespace Spacetide.UI
             bool refreshed = t.RefreshCount > 0;   // the numbers come from a refresh: only changed folders were read
             ShowUpdating(_quietUpdate);
             // which kind of scan made the numbers is always in sight: a slow one is not taken for a fast one afterwards either
-            string kind = t.ScanMethod == ScanEngine.MixedMethod ? "Fast and standard scan" : Format.ScanName(t.ScanMethod);
+            string kind = t.ScanMethod == ScanEngine.MixedMethod ? "Fast and standard scan" : Words.Get(Format.ScanName(t.ScanMethod));
             string fresh = _quietUpdate ? $"results from {taken}, checking what changed..."
                 : t.FromCache ? $"saved results from {taken} (F5 to update)"
                 : t.LastRefreshElapsed.HasValue ? $"change journal checked in {Format.Duration(t.LastRefreshElapsed.Value)}"
                 : refreshed ? $"brought up to date in {Format.Duration(t.Elapsed)}"
-                : $"{kind} in {Format.Duration(t.Elapsed)}";
+                : $"{kind} {Words.Get("in")} {Format.Duration(t.Elapsed)}";
             if (scope != t.Root)
             {
                 StatusLeft.Text = $"{t.GetPath(scope)}, {Format.Bytes(t.Alloc[scope])} in {t.Files[scope]:N0} files";
@@ -886,7 +886,7 @@ namespace Spacetide.UI
             string unread = t.DeniedCount > 0 ? $", {t.DeniedCount:N0} folders could not be read" : "";
             string fileSystem = string.IsNullOrEmpty(t.FileSystem) ? "" : $" ({t.FileSystem})";
             string ready = t.IsSet ? $"{t.Parts.Length} of {t.Parts.Length + t.MissingParts.Length} locations ready, " : "";
-            StatusLeft.Text = $"{prefix}{t.RootPath}{fileSystem}, {ready}{Format.Bytes(t.Alloc[t.Root])} in {t.Files[t.Root]:N0} files, {fresh}{unread}";
+            StatusLeft.Text = $"{prefix}{t.RootPath}{fileSystem}, {ready}{Format.Bytes(t.Alloc[t.Root])} {Words.Get("in")} {t.Files[t.Root]:N0} {Words.Get("files")}, {fresh}{unread}";
             string nl = Environment.NewLine;
             StatusLeft.ToolTip =
                 (t.IsSet ? string.Join(nl, t.Parts) + (t.MissingParts.Length > 0 ? nl + "Not there: " + string.Join(", ", t.MissingParts) : "") : t.RootPath) + nl +
@@ -910,7 +910,7 @@ namespace Spacetide.UI
                 if (tree.DriveTimes.Length > 1) lines.Add("\nDrives scan at the same time. The total includes combining their results.");
             }
             if (tree.MissingParts.Length > 0) lines.Add("\nUnavailable locations\n" + string.Join("\n", tree.MissingParts));
-            Dialogs.Info(this, "Scan times", string.Join("\n", lines), review: true);
+            Dialogs.Info(this, Words.Get("Scan times"), string.Join("\n", lines), review: true);
         }
     }
 }

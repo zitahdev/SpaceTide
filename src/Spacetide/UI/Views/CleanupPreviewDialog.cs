@@ -48,7 +48,7 @@ namespace Spacetide.UI.Views
                 var label = new TextBlock { Margin = new Thickness(BarWidth + 8, 0, 0, 0) };
                 Child = label;
                 ClipToBounds = true;
-                ToolTip = "Share of the eligible space in this folder";
+                ToolTip = Words.Get("Share of the eligible space in this folder");
                 DataContextChanged += (s, e) =>
                 {
                     label.Text = e.NewValue is FilePreview.Entry || e.NewValue is FolderRow ? EntryOf(e.NewValue).Size : "";
@@ -80,7 +80,7 @@ namespace Spacetide.UI.Views
                 return (snapshot, snapshot.Children(snapshot.Root));
             }, token);
             var firstRead = Read();
-            var window = Dialogs.NewWindow(owner, "Preview files by size");
+            var window = Dialogs.NewWindow(owner, Words.Get("Preview files by size"));
             var stack = new StackPanel();
             stack.Children.Add(Dialogs.Header(item.Title, window.Close));
             var hint = V.Text($"Use Ctrl+click or Shift+click to select folders. Open a folder to choose or exclude individual subfolders. " +
@@ -98,9 +98,9 @@ namespace Spacetide.UI.Views
             double width = Math.Min(760, SystemParameters.WorkArea.Width / scale - 48);
             var view = new GridView();
             FilePreview.FolderSelection selection = null, confirmed = null;
-            var nameColumn = new GridViewColumn { Header = "File or folder", Width = 284, DisplayMemberBinding = new Binding("Name") };
-            var sizeColumn = new GridViewColumn { Header = "Eligible size", Width = 156, CellTemplate = new DataTemplate { VisualTree = new FrameworkElementFactory(typeof(SizeCell)) } };
-            var contentsColumn = new GridViewColumn { Header = "Contents", Width = 110, DisplayMemberBinding = new Binding("Contents") };
+            var nameColumn = new GridViewColumn { Header = Words.Get("File or folder"), Width = 284, DisplayMemberBinding = new Binding("Name") };
+            var sizeColumn = new GridViewColumn { Header = Words.Get("Eligible size"), Width = 156, CellTemplate = new DataTemplate { VisualTree = new FrameworkElementFactory(typeof(SizeCell)) } };
+            var contentsColumn = new GridViewColumn { Header = Words.Get("Contents"), Width = 110, DisplayMemberBinding = new Binding("Contents") };
             var browse = new FrameworkElementFactory(typeof(Button));
             browse.SetValue(ContentControl.ContentProperty, "Open");
             browse.SetValue(FrameworkElement.ToolTipProperty, "View this folder’s contents");
@@ -123,7 +123,7 @@ namespace Spacetide.UI.Views
             var bar = Loading.BarFor(window);
             var waiting = new StackPanel { Width = 220, VerticalAlignment = VerticalAlignment.Center };
             waiting.SetBinding(UIElement.VisibilityProperty, new Binding("Visibility") { Source = bar });
-            var reading = V.Text("Measuring eligible files…", weight: FontWeights.SemiBold);
+            var reading = V.Text(Words.Get("Measuring eligible files…"), weight: FontWeights.SemiBold);
             reading.HorizontalAlignment = HorizontalAlignment.Center;
             reading.Margin = V.Space(bottom: 10);
             waiting.Children.Add(reading);
@@ -134,13 +134,13 @@ namespace Spacetide.UI.Views
             stack.Children.Add(buttons);
             FilePreview preview = null;
             var trail = new Stack<FilePreview.Entry>();
-            var up = new Button { Content = "Up one level" };
-            var reveal = V.Button("Show in File Explorer", (s, e) =>
+            var up = new Button { Content = Words.Get("Up one level") };
+            var reveal = V.Button(Words.Get("Show in File Explorer"), (s, e) =>
             {
                 if (list.SelectedItems.Count == 1) ShellOps.ShowInExplorer(EntryOf(list.SelectedItem).Path);
             });
             IEnumerable<string> Paths() => list.SelectedItems.Cast<object>().Select(row => EntryOf(row).Path);
-            var copy = V.Button("Copy path", (s, e) => Actions.CopyPath(PathCopy.Format(Paths(), PathCopy.Form.Full), window));
+            var copy = V.Button(Words.Get("Copy path"), (s, e) => Actions.CopyPath(PathCopy.Format(Paths(), PathCopy.Form.Full), window));
             foreach (var button in new[] { up, reveal, copy })
             {
                 button.Margin = V.Space(right: 8);
@@ -149,10 +149,10 @@ namespace Spacetide.UI.Views
             }
             bool canClean = !item.NeedsAdmin || Elevation.IsAdministrator;
             var footer = new DockPanel { Margin = V.Space(top: 14) };
-            var summary = V.Text(canClean ? "No folders selected" : "Restart SpaceTide as administrator to clean Windows Temp.", "Caption");
+            var summary = V.Text(canClean ? Words.Get("No folders selected") : Words.Get("Restart SpaceTide as administrator to clean Windows Temp."), "Caption");
             summary.VerticalAlignment = VerticalAlignment.Center;
             string FileCount(int count) => count == 1 ? "1 file" : $"{count:N0} files";
-            var review = V.Button(canClean ? "Review selection…" : "Restart as administrator…", (s, e) =>
+            var review = V.Button(canClean ? Words.Get("Review selection…") : Words.Get("Restart as administrator…"), (s, e) =>
             {
                 if (!canClean)
                 {
@@ -163,10 +163,10 @@ namespace Spacetide.UI.Views
                 if (selection == null || selection.Files == 0) return;
                 if (item.Blocked) { Dialogs.Info(window, "Close " + item.BlockingName + " first", item.Description); return; }
                 string paths = string.Join("\n", selection.Rules.Select(r => (r.Include ? "Include    " : "Exclude    ") + r.Folder.Path));
-                if (!Dialogs.Confirm(window, "Clean the selected folders?",
+                if (!Dialogs.Confirm(window, Words.Get("Clean the selected folders?"),
                     $"Permanently delete up to {FileCount(selection.Files)} from this preview ({Format.Bytes(selection.Bytes)})? " +
                     "These files bypass the Recycle Bin. Newer or locked files stay in place.\n\n" + paths,
-                    "Delete permanently", danger: true, review: true)) return;
+                    Words.Get("Delete permanently"), danger: true, review: true)) return;
                 confirmed = selection;
                 window.Close();
             }, "Primary");
@@ -201,7 +201,7 @@ namespace Spacetide.UI.Views
             {
                 if (!canClean || selection == null) return;
                 int count = selection.Files;
-                summary.Text = count == 0 ? "No folders selected" : $"{FileCount(count)} selected ({Format.Bytes(selection.Bytes)})";
+                summary.Text = count == 0 ? Words.Get("No folders selected") : $"{FileCount(count)} selected ({Format.Bytes(selection.Bytes)})";
                 review.IsEnabled = count > 0;
                 ListSelection.ShowActions(review, count > 0);
             }
@@ -209,7 +209,7 @@ namespace Spacetide.UI.Views
             {
                 reveal.IsEnabled = list.SelectedItems.Count == 1;
                 copy.IsEnabled = list.SelectedItems.Count > 0;
-                copy.Content = list.SelectedItems.Count > 1 ? "Copy paths" : "Copy path";
+                copy.Content = list.SelectedItems.Count > 1 ? Words.Get("Copy paths") : Words.Get("Copy path");
                 if (syncing || !canClean || selection == null) return;
                 var added = e.AddedItems.OfType<FolderRow>();
                 var removed = e.RemovedItems.OfType<FolderRow>();
@@ -242,7 +242,7 @@ namespace Spacetide.UI.Views
 
             async Task Display(FilePreview.Entry? folder)
             {
-                using var loading = Loading.Begin(window, "Listing files");
+                using var loading = Loading.Begin(window, Words.Get("Listing files"));
                 up.IsEnabled = false;
                 list.Visibility = Visibility.Collapsed;
                 syncing = true;
@@ -251,7 +251,7 @@ namespace Spacetide.UI.Views
                 {
                     location.Text = folder.Value.Path;
                     status.Text = "";
-                    reading.Text = "Loading folder contents…";
+                    reading.Text = Words.Get("Loading folder contents…");
                 }
                 try
                 {
@@ -288,7 +288,7 @@ namespace Spacetide.UI.Views
                     list.ReplaceSelection(selected);
                     UpdateSummary();
                     if (folder.HasValue && rows.Length > 0) list.ScrollIntoView(list.Items[0]);
-                    status.Text = rows.Length == 0 ? "No eligible files found here." : $"{Format.Bytes(current.Bytes)} in {current.Contents}";
+                    status.Text = rows.Length == 0 ? Words.Get("No eligible files found here.") : $"{Format.Bytes(current.Bytes)} in {current.Contents}";
                 }
                 catch (OperationCanceledException) { }
                 catch (Exception ex) { status.Text = "Could not preview this folder. " + ex.Message; }

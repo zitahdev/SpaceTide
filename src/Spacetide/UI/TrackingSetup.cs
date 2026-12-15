@@ -29,7 +29,7 @@ namespace Spacetide.UI
             if (driveNeedsSetup && AppData.IsHeld(drive.Root))
             {
                 Dialogs.Info(main, "Recover is searching " + drive.Letter + ":",
-                    "Change tracking takes room in the drive's free space, where the deleted files are. Turn it on after you leave Recover.");
+                    Words.Get("Change tracking takes room in the drive's free space, where the deleted files are. Turn it on after you leave Recover."));
                 return false;
             }
             if (!Dialogs.ConfirmTracking(main, drive.Letter, driveNeedsSetup, appNeedsSetup)) return false;
@@ -39,7 +39,7 @@ namespace Spacetide.UI
                 started();
                 if (driveNeedsSetup)
                 {
-                    using var loading = Loading.Begin(page, "Setting up change tracking");
+                    using var loading = Loading.Begin(page, Words.Get("Setting up change tracking"));
                     int error = await Task.Run(() => UsnJournal.EnableTracking(drive.Letter, drive.JournalVolumeName));
                     if (error == UsnJournal.Cancelled) return true;
                     if (error != 0) throw new Win32Exception(error);

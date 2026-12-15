@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using Spacetide.Core;
 using Spacetide.Core.Scanning;
+using Spacetide.UI.Controls;
 
 namespace Spacetide.UI.Views
 {
@@ -12,6 +13,17 @@ namespace Spacetide.UI.Views
         /// Explorer's shortcut, and putting every preference back as it was at first.</summary>
         void AddGeneral(Panel page)
         {
+            var languages = new (string Label, string Code)[Words.Languages.Length + 1];
+            languages[0] = (Words.Get("Use Windows display language"), "");
+            Array.Copy(Words.Languages, 0, languages, 1, Words.Languages.Length);
+            page.Children.Add(Section("IcCog", "Language",
+                Row("Display language", "Restart SpaceTide to use the new language.",
+                    Picker.Of("", "settings-language", S.DisplayLanguage, code =>
+                    {
+                        S.DisplayLanguage = code;
+                        S.Save();
+                    }, languages))));
+
             page.Children.Add(Section("IcPlay", "Startup and File Explorer",
                 Row("Save and reopen scans", "Keep results on this PC and open the last scan at startup.",
                     Toggle(S.ReopenLastScan, v =>
@@ -52,7 +64,7 @@ namespace Spacetide.UI.Views
                     {
                         S.OneJobAtATime = v;
                         _main.ApplyWorkMode();
-                    }, ("Parallel tasks", false), ("Queued tasks", true))),
+                    }, (Words.Get("Parallel tasks"), false), (Words.Get("Queued tasks"), true))),
                 Row("Keep running in the system tray",
                     "Keep tasks running after the window closes and enable disk space alerts. Reopen from the icon by the clock.",
                     Toggle(S.TrayMode, v =>
@@ -68,20 +80,20 @@ namespace Spacetide.UI.Views
                     Toggle(S.StartInTray, v => { S.StartInTray = v; BackgroundTasks.Apply(); })),
                 !S.TrayMode ? null : Row("Disk space alerts",
                     "Warn about low space only, or also when used space grows by this much between checks.",
-                    Choice("alert", S.AlertGB, v => S.AlertGB = v, ("Low space only", 0), ("1 GB", 1), ("5 GB", 5), ("20 GB", 20))),
+                    Choice("alert", S.AlertGB, v => S.AlertGB = v, (Words.Get("Low space only"), 0), ("1 GB", 1), ("5 GB", 5), ("20 GB", 20))),
                 !S.TrayMode ? null : Row("Low space warning",
                     "Warn when a drive drops below this much free space. The warning only repeats after space recovers.",
                     Choice("low-space", S.LowSpacePercent, v => S.LowSpacePercent = v,
                         ("5%", 5), ("10%", 10), ("15%", 15), ("20%", 20)))));
 
-            var reset = V.Button("Restore defaults", (s, e) => RestoreDefaults());
+            var reset = V.Button(Words.Get("Restore defaults"), (s, e) => RestoreDefaults());
             page.Children.Add(Section("IcUndo", "Reset",
                 Row("Restore default settings", "Keep the ignore list, saved locations, results, history, searches, chart presets and the File Explorer shortcut.", reset)));
         }
 
         void RestoreDefaults()
         {
-            if (!Dialogs.Confirm(Window.GetWindow(this), "Restore default settings?", "Reset app preferences, including the theme, scan schedule and run mode. The ignore list, saved locations, results, search history, chart presets and the File Explorer shortcut are kept.", "Restore defaults")) return;
+            if (!Dialogs.Confirm(Window.GetWindow(this), Words.Get("Restore default settings?"), Words.Get("Reset app preferences, including the theme, scan schedule and run mode. The ignore list, saved locations, results, search history, chart presets and the File Explorer shortcut are kept."), Words.Get("Restore defaults"))) return;
             if (S.FollowChanges)
             {
                 string problem = JournalFollower.SetEnabled(false);
@@ -110,7 +122,7 @@ namespace Spacetide.UI.Views
             ExploreScope.I.FiltersChanged();
             AppState.I.NotifyDataChanged();
             Build();
-            _main.Toast("Settings restored to their defaults");
+            _main.Toast(Words.Get("Settings restored to their defaults"));
         }
     }
 }

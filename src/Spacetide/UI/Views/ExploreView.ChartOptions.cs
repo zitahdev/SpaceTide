@@ -59,21 +59,21 @@ namespace Spacetide.UI.Views
         {
             int max = ChartDisplay.MaxLevels(kind);
             if (max == 0) return;
-            var menu = new MenuItem { Header = "Levels" };
+            var menu = new MenuItem { Header = Words.Get("Levels") };
             items.Add(menu);
             int selected = DisplayFor(kind, panel).Levels;
             bool treemap = kind == ChartKind.Treemap;
             int shortcuts = treemap ? 3 : max;
-            var reset = Choice(menu.Items, treemap ? "Automatic" : "Default", () => SetChartLevels(kind, panel, 0), selected == 0);
-            if (treemap) reset.ToolTip = "Show as many levels as fit.";
+            var reset = Choice(menu.Items, treemap ? Words.Get("Automatic") : Words.Get("Default"), () => SetChartLevels(kind, panel, 0), selected == 0);
+            if (treemap) reset.ToolTip = Words.Get("Show as many levels as fit.");
             for (int i = 1; i <= shortcuts; i++)
             {
                 int levels = i;
-                Choice(menu.Items, levels == 1 ? "1 level" : levels + " levels",
+                Choice(menu.Items, levels == 1 ? Words.Get("1 level") : levels + " levels",
                     () => SetChartLevels(kind, panel, levels), selected == levels);
             }
             if (treemap)
-                Choice(menu.Items, selected > shortcuts ? $"Custom ({selected} levels)…" : "Custom…",
+                Choice(menu.Items, selected > shortcuts ? $"Custom ({selected} levels)…" : Words.Get("Custom…"),
                     () => CustomTreemapLevels(panel, selected, max), selected > shortcuts);
         }
 
@@ -88,10 +88,10 @@ namespace Spacetide.UI.Views
             AutomationProperties.SetLabeledBy(input, label);
             DockPanel.SetDock(input, Dock.Right);
             var field = new DockPanel { Children = { input, label } };
-            var cancel = V.Button("Cancel", (s, e) => window.Close());
+            var cancel = V.Button(Words.Get("Cancel"), (s, e) => window.Close());
             cancel.IsCancel = true;
             cancel.Margin = V.Space(right: 8);
-            var apply = V.Button("Apply", (s, e) => window.DialogResult = true, "Primary");
+            var apply = V.Button(Words.Get("Apply"), (s, e) => window.DialogResult = true, "Primary");
             apply.IsDefault = true;
             input.TextChanged += (s, e) => apply.IsEnabled = int.TryParse(input.Text, out levels) && levels >= 1 && levels <= max;
             var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right,
@@ -115,21 +115,21 @@ namespace Spacetide.UI.Views
         void AddColorMenu(ItemCollection items, ChartKind kind, ChartPanel panel)
         {
             if (kind == ChartKind.FolderMap) return;
-            var menu = new MenuItem { Header = "Color" };
+            var menu = new MenuItem { Header = Words.Get("Color") };
             items.Add(menu);
             var selected = DisplayFor(kind, panel).Coloring;
-            Choice(menu.Items, "Default", () => SetPaneColoring(kind, panel, null), !selected.HasValue);
+            Choice(menu.Items, Words.Get("Default"), () => SetPaneColoring(kind, panel, null), !selected.HasValue);
             void Color(string label, ChartColoring value) =>
                 Choice(menu.Items, label, () => SetPaneColoring(kind, panel, value), selected == value);
-            if (kind == ChartKind.Treemap) Color("Extensions", ChartColoring.Extensions);
-            Color("Items", ChartColoring.Items);
+            if (kind == ChartKind.Treemap) Color(Words.Get("Extensions"), ChartColoring.Extensions);
+            Color(Words.Get("Items"), ChartColoring.Items);
             if (kind == ChartKind.Sunburst)
             {
-                Color("Folders", ChartColoring.Folders);
-                Color("Files", ChartColoring.Files);
+                Color(Words.Get("Folders"), ChartColoring.Folders);
+                Color(Words.Get("Files"), ChartColoring.Files);
             }
-            Color("File types", ChartColoring.FileTypes);
-            Color("Activity", ChartColoring.Activity);
+            Color(Words.Get("File types"), ChartColoring.FileTypes);
+            Color(Words.Get("Activity"), ChartColoring.Activity);
         }
 
         void AddSpaceOptions(ItemCollection items, ChartKind kind, ChartPanel panel, string freeSpaceLabel = "Show drive free space")
@@ -139,7 +139,7 @@ namespace Spacetide.UI.Views
             if (kind != ChartKind.Treemap) return;
             var display = DisplayFor(kind, panel);
             bool other = display.OtherSpace ?? Settings.Current.TreemapOtherSpace;
-            Choice(items, "Show unaccounted space", () =>
+            Choice(items, Words.Get("Show unaccounted space"), () =>
             {
                 var updated = DisplayFor(kind, panel);
                 updated.OtherSpace = !other;
@@ -153,7 +153,7 @@ namespace Spacetide.UI.Views
             var menu = new ContextMenu();
             var items = menu.Items;
             bool labels = DisplayFor(kind, panel).Labels ?? Settings.Current.ChartNames;
-            Choice(items, kind == ChartKind.Cloud ? "Show sizes" : "Show labels",
+            Choice(items, kind == ChartKind.Cloud ? Words.Get("Show sizes") : Words.Get("Show labels"),
                 () => SetChartLabels(kind, panel, !labels), labels);
             AddLevelsMenu(items, kind, panel);
             AddColorMenu(items, kind, panel);
@@ -162,17 +162,17 @@ namespace Spacetide.UI.Views
             if (panel == null && kind == ChartKind.Treemap) AddLegendOption(items);
             items.Add(new Separator());
             if (panel == null && _room != ChartRoom.Screen)
-                Choice(items, "Hide folder list and navigation",
+                Choice(items, Words.Get("Hide folder list and navigation"),
                     () => SetRoom(_room == ChartRoom.Page ? ChartRoom.Window : ChartRoom.Page), _room != ChartRoom.Page);
-            Choice(items, "Full screen", () => ToggleFullScreen(panel), _room == ChartRoom.Screen);
-            Choice(items, "Add chart", () => AddChartPanel()).IsEnabled = AddChartBtn.IsEnabled;
+            Choice(items, Words.Get("Full screen"), () => ToggleFullScreen(panel), _room == ChartRoom.Screen);
+            Choice(items, Words.Get("Add chart"), () => AddChartPanel()).IsEnabled = AddChartBtn.IsEnabled;
             return menu;
         }
 
         void AddLegendOption(ItemCollection items)
         {
             bool on = DisplayFor(ChartKind.Treemap).Legend ?? Settings.Current.TreemapLegend;
-            Choice(items, "Show legend", () =>
+            Choice(items, Words.Get("Show legend"), () =>
             {
                 var display = DisplayFor(ChartKind.Treemap);
                 display.Legend = !on;

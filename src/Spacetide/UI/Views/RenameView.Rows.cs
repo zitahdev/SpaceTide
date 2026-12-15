@@ -123,11 +123,11 @@ namespace Spacetide.UI.Views
                 string note = null, icon = null;
                 switch (state)
                 {
-                    case FileState.Pending: _brush = muted; note = "Select to preview"; break;
+                    case FileState.Pending: _brush = muted; note = Words.Get("Select to preview"); break;
                     case FileState.Ready: icon = "IcArrowRight"; _brush = V.Res("Accent2"); break;
-                    case FileState.Numbered: icon = "IcArrowRight"; _brush = V.Res("Warning"); note = "a number added: the name was taken"; break;
-                    case FileState.Taken: icon = "IcAlert"; _brush = V.Res("Warning"); note = "this name is taken"; break;
-                    case FileState.Ring: icon = "IcAlert"; _brush = V.Res("Warning"); note = "names would swap. Rename one item to a temporary name first"; break;
+                    case FileState.Numbered: icon = "IcArrowRight"; _brush = V.Res("Warning"); note = Words.Get("a number added: the name was taken"); break;
+                    case FileState.Taken: icon = "IcAlert"; _brush = V.Res("Warning"); note = Words.Get("this name is taken"); break;
+                    case FileState.Ring: icon = "IcAlert"; _brush = V.Res("Warning"); note = Words.Get("names would swap. Rename one item to a temporary name first"); break;
                     case FileState.Invalid: icon = "IcAlert"; _brush = V.Res("DangerText"); note = RuleError(plan.Note[i]); break;
                     case FileState.Protected: icon = "IcShield"; _brush = V.Res("Warning"); note = folder.Why ?? (directory ? "protected or linked folder" : "a file Windows uses: not renamed"); break;
                     case FileState.Gone: icon = "IcClose"; _brush = muted; note = folder.Why ?? "no longer there"; break;

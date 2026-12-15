@@ -153,7 +153,7 @@ namespace Spacetide.UI.Views
                     Query.Focus();
                 };
                 var menu = new ContextMenu();
-                var remove = new MenuItem { Header = "Remove from recent searches" };
+                var remove = new MenuItem { Header = Words.Get("Remove from recent searches") };
                 remove.Click += (s, e) => RecentSearches.Remove(q);
                 menu.Items.Add(remove);
                 b.ContextMenu = menu;
@@ -224,7 +224,7 @@ namespace Spacetide.UI.Views
                 _settle.Stop();
                 Main.Visibility = Visibility.Collapsed;
                 Empty.Visibility = Visibility.Visible;
-                Empty.Content = V.NeedScan(_main, "Search the Explore scan", "Choose drives or folders to scan, then search their files and folders here.", "search");
+                Empty.Content = V.NeedScan(_main, Words.Get("Search the Explore scan"), Words.Get("Choose drives or folders to scan, then search their files and folders here."), "search");
                 Locations.SetTarget(null);
                 _scopeTree = null;
                 _within = null;
@@ -348,7 +348,7 @@ namespace Spacetide.UI.Views
                 Show(t, null, 0, 0, q, null, options);
                 return;
             }
-            using var loading = Loading.Begin(this, "Searching file names");
+            using var loading = Loading.Begin(this, Words.Get("Searching file names"));
             using var cts = _cts = new CancellationTokenSource();
             var clock = System.Diagnostics.Stopwatch.StartNew();
             int total = 0;
@@ -407,12 +407,12 @@ namespace Spacetide.UI.Views
             problem = problem ?? q.Problem;
             Hint.Visibility = _rows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
             bool scanning = t?.LiveSession != null;
-            HintTitle.Text = problem != null ? "That pattern cannot be used" : searched ? (scanning ? "No matches yet" : "Nothing found") : "Search this location";
-            string what = _shown.Kind == NameSearch.Kind.Files ? "file" : _shown.Kind == NameSearch.Kind.Folders ? "folder" : "file or folder";
+            HintTitle.Text = problem != null ? Words.Get("That pattern cannot be used") : searched ? (scanning ? Words.Get("No matches yet") : Words.Get("Nothing found")) : Words.Get("Search this location");
+            string what = _shown.Kind == NameSearch.Kind.Files ? "file" : _shown.Kind == NameSearch.Kind.Folders ? "folder" : Words.Get("file or folder");
             HintText.Text = problem != null ? problem
-                : searched && scanning ? "Matches appear as the scan finds them."
+                : searched && scanning ? Words.Get("Matches appear as the scan finds them.")
                 : searched ? "No " + what + " in this location" + (q.IsRegex ? " matches this pattern." : q.HasFilters ? " matches these filters." : " matches your search.")
-                : Query.RegexEnabled ? @"Enter a regular expression. For example, \.mp4$ finds names ending in .mp4." : "Enter part of a file or folder name. Use *.mp4 to find MP4 files.";
+                : Query.RegexEnabled ? @"Enter a regular expression. For example, \.mp4$ finds names ending in .mp4." : Words.Get("Enter part of a file or folder name. Use *.mp4 to find MP4 files.");
             // (what else can be asked, in a quieter line under it - only while nothing is asked yet)
             HintMore.Visibility = problem == null && !searched && !Query.RegexEnabled ? Visibility.Visible : Visibility.Collapsed;
             // Nothing found, and what was typed reads like the other kind of search: a regular expression typed as words
@@ -428,7 +428,7 @@ namespace Spacetide.UI.Views
             _otherWayRegex = !q.IsRegex && typed.IndexOfAny(new[] { '\\', '^', '$', '[', '(', '{', '|', '+' }) >= 0;
             bool asWords = q.IsRegex && !slashed && problem != null && typed.IndexOfAny(new[] { '*', '?' }) >= 0 && typed.IndexOfAny(new[] { '\\', '(', '[', '|' }) < 0;
             OtherWay.Visibility = searched && _rows.Count == 0 && (_otherWayRegex || asWords) ? Visibility.Visible : Visibility.Collapsed;
-            OtherWay.Content = _otherWayRegex ? "Try as a regular expression" : "Try as a wildcard pattern";
+            OtherWay.Content = _otherWayRegex ? Words.Get("Try as a regular expression") : Words.Get("Try as a wildcard pattern");
             string note = Query.PatternNotice != null ? " · " + Query.PatternNotice : q.IsRegex ? " (regular expression)" : "";
             Summary.Text = !searched || total == 0 ? "" : $"{total:N0} found in {Math.Max(1, ms):N0} ms" + note;
             Bar.Visibility = _rows.Count > 0 ? Visibility.Visible : Visibility.Hidden;
@@ -482,8 +482,8 @@ namespace Spacetide.UI.Views
                 RenameBtn.Content = $"Rename {count:N0} selected…";
                 MoveBtn.Content = $"Move {files:N0} selected…";
                 MoveBtn.Visibility = files > 0 ? Visibility.Visible : Visibility.Collapsed;
-                RenameBtn.ToolTip = "Preview new names for the selected files and folders.";
-                MoveBtn.ToolTip = "Open the selected files in Copy / Move to move or sort them.";
+                RenameBtn.ToolTip = Words.Get("Preview new names for the selected files and folders.");
+                MoveBtn.ToolTip = Words.Get("Open the selected files in Copy / Move to move or sort them.");
                 ListSelection.UpdateButtons(count, CopyBtn, OpenFolderBtn, ExploreBtn, DeleteBtn);
             }
             ListSelection.ShowActions(ResultActions, count > 0, reserveSpace: false);
@@ -568,7 +568,7 @@ namespace Spacetide.UI.Views
                 if (_pageLoad != null || !Pages.IsEnabled) return;
                 var query = _shownQuery.WithoutPathCache();
                 using var pending = _pageLoad = new CancellationTokenSource();
-                using var loading = Loading.Begin(this, move ? "Gathering files to move" : "Gathering items to rename");
+                using var loading = Loading.Begin(this, move ? Words.Get("Gathering files to move") : Words.Get("Gathering items to rename"));
                 MatchActions.IsEnabled = Pages.IsEnabled = false;
                 try
                 {
@@ -594,7 +594,7 @@ namespace Spacetide.UI.Views
                 }
             }
             if (t != AppState.I.Tree || t != _shownTree || version != t.Version || displayed != _hits) return;
-            if (picked.Count == 0) { _main.Toast("No matching files to open."); return; }
+            if (picked.Count == 0) { _main.Toast(Words.Get("No matching files to open.")); return; }
             Used(options.Asked);
             if (move) _main.MoveFiles(t, picked);
             else _main.RenameFiles(t, picked);

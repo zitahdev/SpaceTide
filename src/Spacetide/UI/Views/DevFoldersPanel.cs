@@ -53,7 +53,7 @@ namespace Spacetide.UI.Views
             _main = main;
             _owner = owner;
             PathCopy.Attach<ListBoxItem>(_list, row => (row.Tag as DevFolder)?.Path);
-            var h = V.Text("Project build folders", "H2");
+            var h = V.Text(Words.Get("Project build folders"), "H2");
             h.Margin = V.Space(2, 24, 0, 10);
             Children.Add(h);
             var card = new Border { Style = V.StyleOf("Card"), Padding = new Thickness(0) };
@@ -70,10 +70,10 @@ namespace Spacetide.UI.Views
             hs.Children.Add(desc);
             _sourceButton.Click += async (s, e) =>
             {
-                string folder = FolderPicker.Pick(Window.GetWindow(this), "Choose a drive or folder for project build folders");
+                string folder = FolderPicker.Pick(Window.GetWindow(this), Words.Get("Choose a drive or folder for project build folders"));
                 if (folder != null) await SetSource(folder);
             };
-            _sourceButton.SetSummary("Choose a project folder…", "Look for project build folders here");
+            _sourceButton.SetSummary(Words.Get("Choose a project folder…"), Words.Get("Look for project build folders here"));
             hs.Children.Add(_sourceButton);
             _summary = V.Text("", "Caption");
             _summary.Margin = V.Space(top: 6);
@@ -81,10 +81,10 @@ namespace Spacetide.UI.Views
             hs.Children.Add(Loading.BarFor(this));
             head.Children.Add(hs);
             var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = V.Space(16, 8, 16, 12) };
-            _selectOld = V.Button("Select untouched 3+ months", (s, e) => SelectInactive());
-            _selectNone = V.Button("Clear", (s, e) => _list.UnselectAll());
+            _selectOld = V.Button(Words.Get("Select untouched 3+ months"), (s, e) => SelectInactive());
+            _selectNone = V.Button(Words.Get("Clear"), (s, e) => _list.UnselectAll());
             _selectNone.Margin = V.Space(left: 6);
-            _delete = V.Button("Delete selected", (s, e) => DeleteSelected(), "Danger", "IcTrash");
+            _delete = V.Button(Words.Get("Delete selected"), (s, e) => DeleteSelected(), "Danger", "IcTrash");
             _delete.Margin = V.Space(left: 10);
             _delete.IsEnabled = false;
             _delete.Visibility = Visibility.Hidden;
@@ -106,7 +106,7 @@ namespace Spacetide.UI.Views
         {
             _readingSource?.Cancel();
             using var read = _readingSource = new CancellationTokenSource();
-            using var busy = Loading.Begin(this, "Reading project folders");
+            using var busy = Loading.Begin(this, Words.Get("Reading project folders"));
             IsEnabled = false;
             try
             {
@@ -151,30 +151,30 @@ namespace Spacetide.UI.Views
             ListSelection.ShowActions(_delete, false);
             if (t == null)
             {
-                _summary.Text = "Choose a drive or folder to find project build folders.";
+                _summary.Text = Words.Get("Choose a drive or folder to find project build folders.");
                 SetButtons(false);
                 IsReady = true;
                 return;
             }
-            using var loading = Loading.Begin(this, "Finding build folders");
+            using var loading = Loading.Begin(this, Words.Get("Finding build folders"));
             using var stop = new CancellationTokenSource();
             var pause = new WorkPause();
             void Report() => _main.ShowToolActivity(_owner, "clean", "Finding project build folders", () => { stop.Cancel(); Report(); },
                 stop.IsCancellationRequested, operation: "build-folders", pause: pause);
-            using var turn = _main.ScheduleWork("clean", "Find project build folders", stop.Token, "build-folders");
+            using var turn = _main.ScheduleWork("clean", Words.Get("Find project build folders"), stop.Token, "build-folders");
             _finding = true;
             IsReady = false;
-            _summary.Text = turn.Waiting ? "Build folder search queued" : "Looking through the scan...";
+            _summary.Text = turn.Waiting ? Words.Get("Build folder search queued") : Words.Get("Looking through the scan...");
             SetButtons(false);
             // the installed apps' folders as nodes of this tree: a project folder read on its own is a tree of its own
             var apps = t == AppState.I.Tree ? AppState.I.Apps : AppState.I.Apps.ForMeasurement(t);
             List<DevFolder> found;
-            using var history = new ScanHistory.BackgroundRun("Find project build folders", t.Target);
+            using var history = new ScanHistory.BackgroundRun(Words.Get("Find project build folders"), t.Target);
             try
             {
                 if (!await turn.Ready) throw new OperationCanceledException();
                 Report();
-                _summary.Text = "Looking through the scan...";
+                _summary.Text = Words.Get("Looking through the scan...");
                 found = await Task.Run(() => WorkPause.Run(pause, () =>
                     DevFolders.Find(t, t.Root, DevFolders.DefaultExclusions(), apps.IsInstallFolder, 1L << 20, stop.Token)));
                 await history.FinishAsync("Completed", $"{found.Count:N0} build folders found.");
@@ -182,7 +182,7 @@ namespace Spacetide.UI.Views
             catch (OperationCanceledException)
             {
                 found = null;
-                _summary.Text = "Build folder search stopped.";
+                _summary.Text = Words.Get("Build folder search stopped.");
                 await history.FinishAsync("Stopped", _summary.Text);
             }
             catch (Exception ex)
@@ -257,7 +257,7 @@ namespace Spacetide.UI.Views
             bool inactive = f.LastChange > 0 && now - f.LastChange > InactiveTicks;
             var age = V.Text(f.LastChange > 0 ? Format.Age(f.LastChange) : "", "Caption");
             age.VerticalAlignment = VerticalAlignment.Center;
-            age.ToolTip = "Last change anywhere in the project";
+            age.ToolTip = Words.Get("Last change anywhere in the project");
             if (!inactive) age.Foreground = V.Res("Text2");
             Grid.SetColumn(age, 1);
             g.Children.Add(age);
@@ -268,7 +268,7 @@ namespace Spacetide.UI.Views
             size.ToolTip = $"{f.Files:N0} files" + (f.Total > f.Reclaimable ? $". {Format.Bytes(f.Total - f.Reclaimable)} is hard-linked elsewhere and would not be freed" : "");
             Grid.SetColumn(size, 2);
             g.Children.Add(size);
-            var show = V.Button("Show", (s, e) => Show(f));
+            var show = V.Button(Words.Get("Show"), (s, e) => Show(f));
             show.VerticalAlignment = VerticalAlignment.Center;
             Grid.SetColumn(show, 3);
             g.Children.Add(show);
@@ -319,7 +319,7 @@ namespace Spacetide.UI.Views
             _delete.IsEnabled = sel.Count > 0 && !_finding;
             ListSelection.ShowActions(_delete, _delete.IsEnabled);
             var label = FindLabel(_delete);
-            if (label != null) label.Text = sel.Count == 0 ? "Delete selected" : $"Delete {sel.Count:N0} ({Format.Bytes(sel.Sum(f => f.Reclaimable))})";
+            if (label != null) label.Text = sel.Count == 0 ? Words.Get("Delete selected") : $"Delete {sel.Count:N0} ({Format.Bytes(sel.Sum(f => f.Reclaimable))})";
         }
 
         static TextBlock FindLabel(Button b) => (b.Content as StackPanel)?.Children.OfType<TextBlock>().FirstOrDefault() ?? null;
@@ -339,27 +339,27 @@ namespace Spacetide.UI.Views
             }
             if (chosen.Count == 0)
             {
-                if (protectedOnes.Count > 0) Dialogs.Info(owner, "Protected", string.Join("\n", protectedOnes));
+                if (protectedOnes.Count > 0) Dialogs.Info(owner, Words.Get("Protected"), string.Join("\n", protectedOnes));
                 return;
             }
-            using var turn = _main.ScheduleWork("clean", "Delete selected build folders", operation: "delete-build-folders", resource: MainWindow.WorkResource.FileChanges);
+            using var turn = _main.ScheduleWork("clean", Words.Get("Delete selected build folders"), operation: "delete-build-folders", resource: MainWindow.WorkResource.FileChanges);
             int version = t.Version;
             if (!await turn.Ready) return;
-            if (_sourceTree != t || t.Version != version) { _main.Toast("The scan changed. Select the build folders again."); return; }
+            if (_sourceTree != t || t.Version != version) { _main.Toast(Words.Get("The scan changed. Select the build folders again.")); return; }
             ScannedDelete.Stamp[] reviewed;
             try
             {
                 reviewed = await Task.Run(() => chosen.Select(c => ScannedDelete.Review(t, c.Node, c.Path)).ToArray());
             }
-            catch (Exception ex) { Dialogs.Info(owner, "Review the build folders again", ex.Message); return; }
+            catch (Exception ex) { Dialogs.Info(owner, Words.Get("Review the build folders again"), ex.Message); return; }
             long bytes = chosen.Sum(c => c.Reclaimable);
             long files = chosen.Sum(c => (long)c.Files);
             string skip = protectedOnes.Count > 0 ? $"\n\n{protectedOnes.Count:N0} protected folders will be skipped." : "";
             if (!Dialogs.Confirm(owner, $"Delete {chosen.Count:N0} build folders?",
                     $"{Format.Bytes(bytes)} in {files:N0} scanned files will be deleted permanently, with everything else in these folders. Your build tools recreate them the next time you build or restore, but not files you saved there yourself.{skip}",
-                    "Delete permanently", danger: true, review: true, paths: chosen.Select(c => c.Path).ToArray()))
+                    Words.Get("Delete permanently"), danger: true, review: true, paths: chosen.Select(c => c.Path).ToArray()))
                 return;
-            if (_sourceTree != t || t.Version != version) { _main.Toast("The scan changed. Select the build folders again."); return; }
+            if (_sourceTree != t || t.Version != version) { _main.Toast(Words.Get("The scan changed. Select the build folders again.")); return; }
 
             using var history = Actions.History("Build folders");
             var progress = new FastDelete.Progress { Removed = (path, size) => history.Record(FileHistory.Deleted, path, size) };
@@ -367,7 +367,7 @@ namespace Spacetide.UI.Views
             var pause = new WorkPause();
             var sw = Stopwatch.StartNew();
             long totalFiles = Math.Max(1, files);
-            using var busy = _main.ShowBusy("clean", "Deleting build folders...", () => cts.Cancel(), pause: pause);
+            using var busy = _main.ShowBusy("clean", Words.Get("Deleting build folders..."), () => cts.Cancel(), pause: pause);
             string current = "";
             var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(120) };
             timer.Tick += (s, e) =>
@@ -420,7 +420,7 @@ namespace Spacetide.UI.Views
             {
                 string msg = (cancelled ? "Stopped. " : "") + $"{removed:N0} folders were removed, {failed:N0} could not be removed completely" +
                              (errors.Count > 0 ? ":\n\n" + string.Join("\n", errors.Take(8)) : ".") + "\n\nRescan to refresh the sizes.";
-                Dialogs.Info(owner, cancelled ? "Stopped" : "Not everything was removed", msg);
+                Dialogs.Info(owner, cancelled ? Words.Get("Stopped") : Words.Get("Not everything was removed"), msg);
             }
             else _main.Toast($"Deleted {removed:N0} build folders - {Format.Bytes(freed)} freed in {Format.Duration(pause.Without(sw.Elapsed))}");
             Refresh(force: true);

@@ -30,7 +30,7 @@ namespace Spacetide.UI.Controls
             _history = history;
             Width = 300;
             Margin = new Thickness(2, 4, 2, 4);
-            Children.Add(Text("Memory SpaceTide is using", 13, "Text", semi: true));
+            Children.Add(Text(Words.Get("Memory SpaceTide is using"), 13, "Text", semi: true));
             Children.Add(_about = Text("", 11.5, "Muted"));
             _about.Margin = new Thickness(0, 2, 0, 0);
 
@@ -42,19 +42,19 @@ namespace Spacetide.UI.Controls
             Children.Add(now);
 
             Children.Add(_graph = new MemoryGraph(history) { Height = 92, Margin = new Thickness(0, 6, 0, 0) });
-            AutomationProperties.SetName(_graph, "Memory SpaceTide used in the last 5 minutes");
+            AutomationProperties.SetName(_graph, Words.Get("Memory SpaceTide used in the last 5 minutes"));
 
             var rows = new Grid { Margin = new Thickness(0, 10, 0, 0) };
             rows.ColumnDefinitions.Add(new ColumnDefinition());
             rows.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            _highest = Row(rows, "Highest in the last 5 minutes");
-            _workingSet = Row(rows, "With the Windows files it shares");
-            _setAside = Row(rows, "Set aside for it (Commit size)");
+            _highest = Row(rows, Words.Get("Highest in the last 5 minutes"));
+            _workingSet = Row(rows, Words.Get("With the Windows files it shares"));
+            _setAside = Row(rows, Words.Get("Set aside for it (Commit size)"));
             _setAsideRow = new UIElement[] { rows.Children[rows.Children.Count - 2], _setAside };
-            _objects = Row(rows, "Held in .NET objects");
+            _objects = Row(rows, Words.Get("Held in .NET objects"));
             Children.Add(rows);
 
-            var footer = Text("Read once a second while the window shows. Turn off “Memory use” in Settings, under Appearance, to hide it.", 11.5, "Muted");
+            var footer = Text(Words.Get("Read once a second while the window shows. Turn off “Memory use” in Settings, under Appearance, to hide it."), 11.5, "Muted");
             footer.Margin = new Thickness(0, 10, 0, 0);
             Children.Add(footer);
         }
@@ -93,8 +93,8 @@ namespace Spacetide.UI.Controls
             {
                 _privateWorkingSet = usage.PrivateWorkingSet;
                 _about.Text = usage.PrivateWorkingSet
-                    ? "Its own memory in RAM, counted the way Task Manager’s Memory column counts it."
-                    : "The memory Windows has set aside for it (Task Manager’s Commit size). This version of Windows does not count a program’s own memory in RAM.";
+                    ? Words.Get("Its own memory in RAM, counted the way Task Manager’s Memory column counts it.")
+                    : Words.Get("The memory Windows has set aside for it (Task Manager’s Commit size). This version of Windows does not count a program’s own memory in RAM.");
                 // on older Windows the figure is the memory set aside: it would say the same twice
                 foreach (var e in _setAsideRow) e.Visibility = usage.PrivateWorkingSet ? Visibility.Visible : Visibility.Collapsed;
             }

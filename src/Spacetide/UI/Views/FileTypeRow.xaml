@@ -1,5 +1,5 @@
-<GridView xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
-    <GridViewColumn Header="Extension" Width="150">
+<GridView xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:ui="clr-namespace:Spacetide.UI">
+    <GridViewColumn Header="{ui:Tr 'Extension'}" Width="150">
         <GridViewColumn.CellTemplate>
             <DataTemplate>
                 <DockPanel Margin="12,6,2,6" MinHeight="20">
@@ -9,21 +9,21 @@
             </DataTemplate>
         </GridViewColumn.CellTemplate>
     </GridViewColumn>
-    <GridViewColumn Header="Type" Width="170">
+    <GridViewColumn Header="{ui:Tr 'Type'}" Width="170">
         <GridViewColumn.CellTemplate>
             <DataTemplate>
                 <TextBlock Text="{Binding TypeName}" Foreground="{DynamicResource Text2}" TextTrimming="CharacterEllipsis" />
             </DataTemplate>
         </GridViewColumn.CellTemplate>
     </GridViewColumn>
-    <GridViewColumn Header="On disk" Width="100">
+    <GridViewColumn Header="{ui:Tr 'On disk'}" Width="100">
         <GridViewColumn.CellTemplate>
             <DataTemplate>
                 <TextBlock Text="{Binding SizeText}" FontWeight="SemiBold" HorizontalAlignment="Right" />
             </DataTemplate>
         </GridViewColumn.CellTemplate>
     </GridViewColumn>
-    <GridViewColumn Header="Size Proportion" Width="132">
+    <GridViewColumn Header="{ui:Tr 'Size Proportion'}" Width="132">
         <GridViewColumn.CellTemplate>
             <DataTemplate>
                 <Grid Height="6" Margin="0,0,10,0" VerticalAlignment="Center">
@@ -39,14 +39,14 @@
             </DataTemplate>
         </GridViewColumn.CellTemplate>
     </GridViewColumn>
-    <GridViewColumn Header="Files" Width="90">
+    <GridViewColumn Header="{ui:Tr 'Files'}" Width="90">
         <GridViewColumn.CellTemplate>
             <DataTemplate>
                 <TextBlock Text="{Binding FilesText}" Foreground="{DynamicResource Text2}" HorizontalAlignment="Right" />
             </DataTemplate>
         </GridViewColumn.CellTemplate>
     </GridViewColumn>
-    <GridViewColumn Header="Average" Width="100">
+    <GridViewColumn Header="{ui:Tr 'Average'}" Width="100">
         <GridViewColumn.CellTemplate>
             <DataTemplate>
                 <TextBlock Text="{Binding AvgText}" Foreground="{DynamicResource Text2}" HorizontalAlignment="Right" />

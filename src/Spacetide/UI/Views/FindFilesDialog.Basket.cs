@@ -193,15 +193,15 @@ namespace Spacetide.UI.Views
         readonly HashSet<string> _excluded = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         readonly Dictionary<FileTree, (int Version, BitArray Nodes)> _listedNodes = new Dictionary<FileTree, (int, BitArray)>();
         readonly CancellationTokenSource _checking = new CancellationTokenSource();
-        readonly TextBlock _basketTitle = V.Text("Items to add", weight: FontWeights.SemiBold);
+        readonly TextBlock _basketTitle = V.Text(Words.Get("Items to add"), weight: FontWeights.SemiBold);
         readonly TextBlock _dropHint = V.Text("", "Sub");
         readonly TextBlock _problem = V.Text("", "Caption");
         readonly TextBlock _summary = V.Text("", "Caption");
         readonly TextBlock _ruleNote = V.Text("", "Caption");
-        readonly TextBlock _ruleHeading = V.Text("From each folder, add", weight: FontWeights.SemiBold);
+        readonly TextBlock _ruleHeading = V.Text(Words.Get("From each folder, add"), weight: FontWeights.SemiBold);
         readonly TextBox _paths = new TextBox { AcceptsReturn = true, VerticalContentAlignment = VerticalAlignment.Center, MinHeight = 34,
             MaxLines = 3, Padding = V.Space(8, 0, 8, 0), VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
-            ToolTip = "Separate paths with semicolons or new lines (Shift+Enter). Put quotes around paths containing a semicolon." };
+            ToolTip = Words.Get("Separate paths with semicolons or new lines (Shift+Enter). Put quotes around paths containing a semicolon.") };
         readonly StackPanel _ruleBox = new StackPanel { Margin = V.Space(top: 10), Visibility = Visibility.Collapsed };
         Button _clear, _takePaths, _add;
         CheckBox _deepBox, _firstRule;
@@ -227,7 +227,7 @@ namespace Spacetide.UI.Views
         {
             _rule = rule;
             var top = new DockPanel { MinHeight = 28, Margin = V.Space(bottom: 8) };
-            _clear = V.Button("Clear", (s, e) => ClearBasket(), "LinkButton");
+            _clear = V.Button(Words.Get("Clear"), (s, e) => ClearBasket(), "LinkButton");
             _clear.VerticalAlignment = VerticalAlignment.Center;
             DockPanel.SetDock(_clear, Dock.Right);
             top.Children.Add(_clear);
@@ -237,14 +237,14 @@ namespace Spacetide.UI.Views
             DockPanel.SetDock(top, Dock.Top);
 
             var typed = new DockPanel { Margin = V.Space(bottom: 8) };
-            _takePaths = V.Button("Add", (s, e) => TakeTyped());
+            _takePaths = V.Button(Words.Get("Add"), (s, e) => TakeTyped());
             _takePaths.Margin = V.Space(left: 6);
-            _takePaths.ToolTip = "Put the typed paths among the items to add.";
-            AutomationProperties.SetName(_takePaths, "Add typed paths");
+            _takePaths.ToolTip = Words.Get("Put the typed paths among the items to add.");
+            AutomationProperties.SetName(_takePaths, Words.Get("Add typed paths"));
             DockPanel.SetDock(_takePaths, Dock.Right);
             typed.Children.Add(_takePaths);
-            AutomationProperties.SetName(_paths, "File and folder paths");
-            var placeholder = V.Text("Type or paste paths", "Caption");
+            AutomationProperties.SetName(_paths, Words.Get("File and folder paths"));
+            var placeholder = V.Text(Words.Get("Type or paste paths"), "Caption");
             placeholder.Margin = V.Space(10, 0, 2, 0);
             placeholder.VerticalAlignment = VerticalAlignment.Center;
             placeholder.IsHitTestVisible = false;
@@ -289,7 +289,7 @@ namespace Spacetide.UI.Views
                 _ruleBox.Children.Add(choices);
                 _ruleNote.Text = RuleNote;
             }
-            else _ruleNote.Text = "A folder is added with everything inside it.";
+            else _ruleNote.Text = Words.Get("A folder is added with everything inside it.");
             _ruleBox.Children.Add(_ruleNote);
 
             var chosen = new ItemsControl { Style = BasketStyle, ItemsSource = _entries };
@@ -325,7 +325,7 @@ namespace Spacetide.UI.Views
             if (_compact)
             {
                 // Dropped on the page: the question comes first, then what it applies to.
-                _dropHint.Text = "Drop files and folders here.";
+                _dropHint.Text = Words.Get("Drop files and folders here.");
                 _ruleBox.Margin = V.Space(bottom: 14);
                 tray.MinHeight = 76;
                 DockPanel.SetDock(_ruleBox, Dock.Top);
@@ -362,8 +362,8 @@ namespace Spacetide.UI.Views
             var menu = new ContextMenu { PlacementTarget = at, Placement = PlacementMode.Bottom };
             AutomationProperties.SetName(menu, "What to add from " + entry.Name);
             var boxes = new List<MenuItem>();
-            var same = new MenuItem { Header = "Same as the other folders", IsEnabled = entry.HasChoice,
-                ToolTip = "Follow the choice below the items to add." };
+            var same = new MenuItem { Header = Words.Get("Same as the other folders"), IsEnabled = entry.HasChoice,
+                ToolTip = Words.Get("Follow the choice below the items to add.") };
             foreach (var (label, flag, tip) in Choices)
             {
                 var box = new MenuItem { Header = label, IsCheckable = true, IsChecked = (entry.Own ?? _rule).HasFlag(flag), StaysOpenOnClick = true, ToolTip = tip };
@@ -441,7 +441,7 @@ namespace Spacetide.UI.Views
             AutomationProperties.SetLiveSetting(_summary, AutomationLiveSetting.Polite);
             Grid.SetColumn(_summary, 1);
             footer.Children.Add(_summary);
-            _add = V.Button("Add items", (s, e) => Accept(), "Primary");
+            _add = V.Button(Words.Get("Add items"), (s, e) => Accept(), "Primary");
             _add.IsEnabled = false;
             _add.IsDefault = _compact;   // in the picker, Enter belongs to the search and the path box
             _add.MinWidth = 150;
@@ -570,7 +570,7 @@ namespace Spacetide.UI.Views
                 _byPath[fresh.Path] = fresh;
                 _entries[i] = fresh;
             }
-            if (dropped) Problem("The location was scanned again. Search again to add those results.");
+            if (dropped) Problem(Words.Get("The location was scanned again. Search again to add those results."));
             BasketChanged();
         }
 
@@ -619,7 +619,7 @@ namespace Spacetide.UI.Views
                     folders++;
                     if (entry.HasChoice) own++;
                 }
-                _ruleHeading.Text = own == 0 ? "From each folder, add" : "From the other folders, add";
+                _ruleHeading.Text = own == 0 ? Words.Get("From each folder, add") : Words.Get("From the other folders, add");
                 // With one folder the boxes are its choice. With more, each can have its own.
                 _ruleNote.Text = folders > 1 ? RuleNote + " To choose differently for one folder, use the arrow beside it." : RuleNote;
             }
@@ -702,14 +702,14 @@ namespace Spacetide.UI.Views
             try
             {
                 var token = _checking.Token;
-                using var loading = Loading.Begin(_window, "Checking paths", report: false, delayBar: true);
+                using var loading = Loading.Begin(_window, Words.Get("Checking paths"), report: false, delayBar: true);
                 var found = await Task.Run(() => paths.Select(path =>
                 {
                     token.ThrowIfCancellationRequested();
                     return Inspect(path);
                 }).ToArray(), token);
                 if (_closed) return;
-                if (found.Length == 0) { Problem("Enter a file or folder path."); return; }
+                if (found.Length == 0) { Problem(Words.Get("Enter a file or folder path.")); return; }
                 foreach (var (path, folder) in found) Put(EntryFor(path, folder));
                 if (typed) _paths.Clear();
                 Problem(null);
@@ -795,7 +795,7 @@ namespace Spacetide.UI.Views
         // The line under search results taken whole.
         static (string Detail, bool Warn) Batch(int added, int existing, int skipped, int kept, string why)
         {
-            string text = added == 0 ? "Nothing to add" : "Adds " + Counted(added, "item", "items");
+            string text = added == 0 ? Words.Get("Nothing to add") : "Adds " + Counted(added, "item", "items");
             if (existing > 0) text += $", {existing:N0} already in list";
             if (skipped > 0) text += $", {skipped:N0} skipped";
             if (kept > 0) text += $", {kept:N0} {why}";
@@ -1009,7 +1009,7 @@ namespace Spacetide.UI.Views
                             whole.TryGetValue(parent.TrimEnd('\\'), out above);
                     if (above != null) tally.Details[entry] = ("Included with " + above.Name, false);
                     else if (entry.Blocked != null) tally.Details[entry] = (entry.Blocked, true);
-                    else if (entry.Listed) tally.Details[entry] = ("Already in list", true);
+                    else if (entry.Listed) tally.Details[entry] = (Words.Get("Already in list"), true);
                     else
                     {
                         tally.Known++;
@@ -1028,7 +1028,7 @@ namespace Spacetide.UI.Views
                         {
                             items.Add(entry.Path);
                             if (entry.IsFolder) folderPaths.Add(entry.Path);
-                            tally.Details[entry] = (entry.IsFolder ? "With everything inside" : null, false);
+                            tally.Details[entry] = (entry.IsFolder ? Words.Get("With everything inside") : null, false);
                         }
                     }
                 }
@@ -1113,7 +1113,7 @@ namespace Spacetide.UI.Views
                     else if (own)
                     {
                         // An earlier folder already brought it in.
-                        tally.Details[entry] = ("Included with a folder above", false);
+                        tally.Details[entry] = (Words.Get("Included with a folder above"), false);
                         if (!contents) continue;
                         own = false;
                     }
@@ -1226,8 +1226,8 @@ namespace Spacetide.UI.Views
             if (own) return (some ? "Folder name and " + char.ToLowerInvariant(counted[0]) + counted.Substring(1) :
                 contents && above > 0 && existing == 0 && skipped == 0 ? "Folder name. What is inside is already among the items to add." :
                 contents ? "Folder name. " + counted : "Folder name", false);
-            string whyNot = !wantSelf ? null : entry.Listed ? "Already in list" :
-                ScanSet.IsDriveRoot(entry.Path) ? "A drive can’t be renamed" : "This folder can’t be renamed";
+            string whyNot = !wantSelf ? null : entry.Listed ? Words.Get("Already in list") :
+                ScanSet.IsDriveRoot(entry.Path) ? Words.Get("A drive can’t be renamed") : Words.Get("This folder can’t be renamed");
             if (some) return (whyNot == null ? counted : counted + ". " + whyNot + ".", false);
             // Another item to add gave everything this folder would: nothing is wrong, and nothing comes twice.
             if (contents && above > 0 && existing == 0 && skipped == 0) return ((whyNot == null ? "" : whyNot + ". ") + "What is inside is already among the items to add.", false);
@@ -1272,7 +1272,7 @@ namespace Spacetide.UI.Views
                         if (_counting == work && now > 0) _summary.Text = $"Reading folders… {now:N0} items so far";
                     };
                     watch.Start();
-                    using var loading = Loading.Begin(_window, "Counting folder contents", report: false, delayBar: true);
+                    using var loading = Loading.Begin(_window, Words.Get("Counting folder contents"), report: false, delayBar: true);
                     tally = await Task.Run(() => Count(entries, rule, excluded, work.Token, found => Interlocked.Add(ref read, found)), work.Token);
                 }
                 if (_closed || work.IsCancellationRequested) return;
@@ -1306,12 +1306,12 @@ namespace Spacetide.UI.Views
                 _takePaths.Visibility = draft ? Visibility.Visible : Visibility.Collapsed;
             }
             _add.IsEnabled = any && !counting && !draft && !_busy && _loading == null;
-            _add.Content = _busy ? "Checking…" : counting ? "Counting…" : !any ? "Add items" : count == 1 ? "Add 1 item" : $"Add {count:N0} items";
-            string where = _rename ? "the Rename preview" : _copy ? "the Copy / Move list" : "the Delete list";
-            _summary.Text = counting ? "Counting the items to add…" :
-                draft ? "Choose Add next to the typed paths to put them among the items to add." :
+            _add.Content = _busy ? Words.Get("Checking…") : counting ? Words.Get("Counting…") : !any ? Words.Get("Add items") : count == 1 ? Words.Get("Add 1 item") : $"Add {count:N0} items";
+            string where = _rename ? Words.Get("the Rename preview") : _copy ? Words.Get("the Copy / Move list") : Words.Get("the Delete list");
+            _summary.Text = counting ? Words.Get("Counting the items to add…") :
+                draft ? Words.Get("Choose Add next to the typed paths to put them among the items to add.") :
                 _entries.Count == 0 ? "" :
-                !any ? "Nothing to add yet. Check the notes under the items to add." :
+                !any ? Words.Get("Nothing to add yet. Check the notes under the items to add.") :
                 // a large folder was counted from a scan: Add lists it from the disk, so the number may differ a little
                 (_tally.FromScan ? $"About {count:N0} items" : count == 1 ? "1 item" : $"{count:N0} items") + " will be added to " + where + ".";
         }
@@ -1340,7 +1340,7 @@ namespace Spacetide.UI.Views
             if (stale)
             {
                 BasketChanged();
-                Problem("A scan changed. Check the items to add, then choose Add again.");
+                Problem(Words.Get("A scan changed. Check the items to add, then choose Add again."));
                 return;
             }
             var tally = _tally;
@@ -1349,7 +1349,7 @@ namespace Spacetide.UI.Views
             try
             {
                 var token = _checking.Token;
-                using var loading = Loading.Begin(_window, "Checking items to add", report: false, delayBar: true);
+                using var loading = Loading.Begin(_window, Words.Get("Checking items to add"), report: false, delayBar: true);
                 if (outside.Length > 0)
                     await Task.Run(() =>
                     {
@@ -1382,7 +1382,7 @@ namespace Spacetide.UI.Views
                         if (tally.Details.TryGetValue(entry, out var line)) entry.Describe(line.Detail, line.Warn);
                     if (tally.Known == 0)
                     {
-                        Problem("These folders hold nothing to add now.");
+                        Problem(Words.Get("These folders hold nothing to add now."));
                         return;
                     }
                 }

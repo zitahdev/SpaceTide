@@ -38,7 +38,7 @@ namespace Spacetide.UI
             var column = RootGrid.ColumnDefinitions[0];
             bool hidden = Settings.Current.SidebarHidden || _chartRoom != ChartRoom.Page;
             NavRail.Visibility = hidden ? Visibility.Collapsed : Visibility.Visible;
-            SidebarButton.ToolTip = hidden ? "Show sidebar (Ctrl+B)" : "Hide sidebar (Ctrl+B)";
+            SidebarButton.ToolTip = hidden ? Words.Get("Show sidebar (Ctrl+B)") : Words.Get("Hide sidebar (Ctrl+B)");
             SidebarIcon.Data = Visuals.Icon(hidden ? "IcShowSidebar" : "IcHideSidebar");
             column.MinWidth = hidden ? 0 : SidebarMin;
             column.Width = new GridLength(hidden ? 0 : Settings.Current.SidebarWidth);
@@ -377,10 +377,10 @@ namespace Spacetide.UI
 
         void ShowAccessStatus(bool administrator)
         {
-            AccessStatus.Text = administrator ? "Running as administrator" : "Running with standard permissions";
+            AccessStatus.Text = administrator ? Words.Get("Running as administrator") : Words.Get("Running with standard permissions");
             AccessStatus.ToolTip = administrator
-                ? "SpaceTide has permission to read drive indexes directly for Fast scan on supported drives."
-                : "SpaceTide can scan folders your Windows account can open. Fast scan needs administrator access.";
+                ? Words.Get("SpaceTide has permission to read drive indexes directly for Fast scan on supported drives.")
+                : Words.Get("SpaceTide can scan folders your Windows account can open. Fast scan needs administrator access.");
         }
 
         /// <summary>Fast scan is in use when the app has administrator rights and standard scans were not asked for.</summary>
@@ -397,7 +397,7 @@ namespace Spacetide.UI
                 s.ScanWith = ScanMethod.Auto;
                 s.Save();
             }
-            if (Elevation.IsAdministrator) Toast("Fast scan is on");
+            if (Elevation.IsAdministrator) Toast(Words.Get("Fast scan is on"));
             else RequestElevation();
             UpdateScanModeControls();
         }
@@ -445,11 +445,11 @@ namespace Spacetide.UI
         public void RequestElevation()
         {
             if (Elevation.IsAdministrator) return;
-            if (!Dialogs.Confirm(this, "Restart as administrator?",
+            if (!Dialogs.Confirm(this, Words.Get("Restart as administrator?"),
                     (ViewHost.Content is RecoverView ? "Recover needs administrator rights to read deleted files from the selected drives." :
                     "Fast scan needs administrator rights to read the drive’s file index directly. It also includes folders you normally can’t open.") +
                     "\n\nWindows will ask for permission (UAC).",
-                    "Restart as administrator"))
+                    Words.Get("Restart as administrator")))
                 return;
             RestartAsAdmin();
         }

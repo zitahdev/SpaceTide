@@ -56,10 +56,10 @@ namespace Spacetide.UI
                 // The first close asks: close, or wait in the notification area?  The answer is kept (Settings changes it).
                 if (!timingTest && !Settings.Disabled && !BackgroundTasks.Exiting && !Settings.Current.TrayAsked && !Settings.Current.TrayMode)
                 {
-                    int choice = Dialogs.Choose(this, "Keep SpaceTide running in the system tray?",
+                    int choice = Dialogs.Choose(this, Words.Get("Keep SpaceTide running in the system tray?"),
                         "Keep scans and other work running when you close the window. Click the icon by the clock to return." +
                         Environment.NewLine + Environment.NewLine + "SpaceTide remembers this choice. You can change it in Settings under Background work.",
-                        new[] { "Keep in tray", "Exit SpaceTide", "Cancel" }, -1, 0);
+                        new[] { Words.Get("Keep in tray"), Words.Get("Exit SpaceTide"), Words.Get("Cancel") }, -1, 0);
                     if (choice < 0)
                     {
                         e.Cancel = true;        // Cancel or Esc: the window stays
@@ -401,10 +401,10 @@ namespace Spacetide.UI
             bool simple = Settings.Current.Simple;
             foreach (var kv in _navMap)
                 kv.Value.Visibility = !simple || Loading.GetPending(kv.Value) > 0 || kv.Key == _current || _opened.Contains(kv.Key) || Array.IndexOf(MainTools, kv.Key) >= 0 ? Visibility.Visible : Visibility.Collapsed;
-            NavMore.Content = simple ? "More tools" : "Fewer tools";
+            NavMore.Content = simple ? Words.Get("More tools") : Words.Get("Fewer tools");
             NavMore.Tag = FindResource(simple ? "IcChevronDown" : "IcChevronUp");
-            NavMore.ToolTip = simple ? "Show all tools and Explore chart controls"
-                                     : "Show only the main tools: Overview, Explore, Search and Rename";
+            NavMore.ToolTip = simple ? Words.Get("Show all tools and Explore chart controls")
+                                     : Words.Get("Show only the main tools: Overview, Explore, Search and Rename");
             if (_views.TryGetValue("explore", out var explore)) (explore as ExploreView)?.ApplySimple();
             if (_views.TryGetValue("home", out var home)) (home as HomeView)?.Refresh();
         }
@@ -548,7 +548,7 @@ namespace Spacetide.UI
 
         internal async void ReviewDeletion(FileTree tree, IList<int> nodes)
         {
-            if (!ReferenceEquals(tree, AppState.I.Tree)) { Toast("The scan changed. Select the files again."); return; }
+            if (!ReferenceEquals(tree, AppState.I.Tree)) { Toast(Words.Get("The scan changed. Select the files again.")); return; }
             ShowView("delete");
             await GetView<DeleteFilesView>("delete").AddSelection(tree, nodes);
         }
@@ -556,7 +556,7 @@ namespace Spacetide.UI
         /// <summary>Opens Copy / Move with these items of the open scan added to its list.</summary>
         internal void AddToCopy(FileTree tree, IList<int> nodes)
         {
-            if (!ReferenceEquals(tree, AppState.I.Tree)) { Toast("The scan changed. Select the files again."); return; }
+            if (!ReferenceEquals(tree, AppState.I.Tree)) { Toast(Words.Get("The scan changed. Select the files again.")); return; }
             ShowView("copy");
             GetView<CopyView>("copy").AddSelection(tree, nodes);
         }
@@ -564,7 +564,7 @@ namespace Spacetide.UI
         internal void MoveFiles(FileTree tree, IList<int> nodes)
         {
             tree = tree?.Source;
-            if (tree == null || tree != AppState.I.Tree) { Toast("The scan changed. Select the files again."); return; }
+            if (tree == null || tree != AppState.I.Tree) { Toast(Words.Get("The scan changed. Select the files again.")); return; }
             if (nodes.Count > 0 && GetView<CopyView>("copy").OpenMove(tree, nodes)) ShowView("copy");
         }
 

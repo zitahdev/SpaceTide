@@ -736,6 +736,10 @@ also names the copy kept. Removal records begin with this version. Existing move
 
 ## Settings
 
+Under **General → Display language**, keep **Use Windows display language** or choose a language by its native name.
+Restart SpaceTide to apply the change. Unsupported languages fall back to English. This choice affects interface text
+only. It leaves file names, search syntax and your regional date and number formats alone. Translations are in preview.
+
 Settings saves each change as you make it. The eight sections are grouped by task.
 
 - **Application** includes General, Appearance and Sizes and lists. In **Sizes and lists**, the example file

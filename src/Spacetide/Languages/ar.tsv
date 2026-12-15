@@ -1,0 +1,1981 @@
+% of folder	النسبة المئوية من المجلد
+% of location	النسبة المئوية للموقع
+% of parent	النسبة المئوية للوالدين
++ Add a rule	+ أضف قاعدة
+, is in a restore point.	, هو في نقطة استعادة.
+1 active filter	1 active filter
+1 entry	1 entry
+1 hour	1 hour
+1 item	1 item
+1 item already checked or skipped	1 item already checked or skipped
+1 item has its old name back	1 item has its old name back
+1 level	1 level
+1 month	1 month
+1 recovery task	1 recovery task
+1 rule on	1 rule on
+1 search	1 search
+1 selected	1 مختارة
+1 setting matches your search.	1 setting matches your search.
+1 test	1 test
+1 year	1 year
+12 hours	12 ساعة
+24 hours	24 ساعة
+3 months	3 أشهر
+6 hours	6 ساعات
+A balance between read speed and space saved.	توازن بين سرعة القراءة والمساحة الموفرة.
+A band is as wide as what it leads to is large	النطاق واسع بقدر ما يؤدي إليه من اتساع
+A circle's area is its size	مساحة الدائرة هي حجمها
+A drive can’t be renamed	لا يمكن إعادة تسمية محرك أقراص
+A drive letter is required for the speed test.	ويشترط اختبار السرعة على حامل رخصة القيادة.
+A file that is already there is replaced if the one copied was changed more recently.	ويُستبدل ملف موجود بالفعل إذا كان الملف الذي نُسخ قد تغير مؤخراً.
+A file that is already there is replaced, once its copy is whole and checked.	ويستعاض عن الملف الذي هو موجود بالفعل، بمجرد أن تكون نسخته كاملة ومدققة.
+A file that is already there stays as it is, and is not copied.	أما الملف الذي هو موجود بالفعل فيبقى كما هو، ولا يتم نسخه.
+A file that is already there stays as it is, and is not copied. Run the same copy again to add only what is missing.	الملف الذي هو هناك بالفعل يبقى كما هو، ولا يتم نسخه. قم بتشغيل نفس النسخة مرة أخرى لإضافة ما هو مفقود فقط.
+A folder is added with everything inside it.	يتم إضافة مجلد مع كل شيء داخله.
+A move always reads each copy back before its original is removed.	تقوم الحركة دائما بقراءة كل نسخة قبل إزالة النسخة الأصلية.
+A name, or a pattern such as *.jpg	اسم، أو نمط مثل *.jpg
+A rename is in progress. Add these items when it finishes.	عملية إعادة تسمية جارية، أضف هذه البنود عندما تنتهي.
+A scan changed. Check the items to add, then choose Add again.	تم تغيير مسح. حدد البنود التي تريد إضافتها، ثم اختر إضافة مرة أخرى.
+A scan changed. Choose the locations again.	لقد تغيرت عملية المسح اختار المواقع مجدداً
+A selected folder is unavailable. Choose the locations again.	المجلد المختار غير متاح. اختار المواقع مرة أخرى.
+A shorter limit takes effect immediately. Future scans clear snapshots past that age.	الحد الأقصى الأقصر يدخل حيز التنفيذ على الفور.
+About	حول البرنامج
+Accent	التشديد
+Accent color	لون التأكيد
+Access	إمكانية الوصول
+Access rules for the selected item	قواعد الوصول إلى البند المختار
+Action log	سجل الإجراءات
+Actions	الإجراءات
+Activity	النشاط
+Add	إضافة
+Add 1 item	Add 1 item
+Add Copy with SpaceTide and Move with SpaceTide for one file or folder. On Windows 11, choose Show more options.	أضف Copy with SpaceTide وMove with SpaceTid لملف أو مجلد واحد. في ويندوز 11، اختر Show more options.
+Add a number (2)	أضف رقما (2)
+Add a number to the name of the incoming file.	أضف رقما إلى اسم الملف الوارد.
+Add a rule at the end.	تضاف قاعدة في النهاية.
+Add a scan command to the right-click menu for folders and drives in your Windows account.	أضف أمر مسح إلى قائمة النقر الأيمن للمجلدات والمحركات في حساب ويندوز الخاص بك.
+Add a sequence in list order. For 001, 002, 003, set Digits to 3 in Options.	أضف تسلسلاً في ترتيب القائمة. بالنسبة لـ 001، 002، و 003، حدد الأرقام إلى 3 في الخيارات.
+Add all matching	أضف جميع المطابقات
+Add another chart of this folder	أضف رسماً بيانياً آخر لهذا المجلد
+Add chart	إضافة رسم بياني
+Add destination to ignore list	أضف وجهة إلى قائمة التجاهل
+Add files or folders	إضافة ملفات أو مجلدات
+Add files or folders, choose how to change their names, then review the results before confirming.	أضف الملفات أو المجلدات، واختار كيفية تغيير أسمائهم، ثم استعرض النتائج قبل التأكيد.
+Add files or folders, choose where they go, then copy or move them. Each copy is read back from the drive and compared.	أضف الملفات أو المجلدات، واختار المكان الذي ستذهب إليه، ثم قم بنسخها أو نقلها. كل نسخة تقرأ من المحرك وتقارن.
+Add files or folders, then review the list and deletion method before confirming.	أضف الملفات أو المجلدات، ثم استعرض طريقة القائمة والحذف قبل التأكيد.
+Add files or folders…	إضافة ملفات أو مجلدات…
+Add files…	أضف ملفات…
+Add folders	أضف مجلدات
+Add folders…	أضف مجلدات…
+Add items	إضافة بنود
+Add items to Copy / Move	أضف بنود إلى النسخ/النقل
+Add items to Delete	إضافة بنود إلى الحذف
+Add items to Rename	إضافة بنود إلى إعادة تسميتها
+Add items to copy or move	إضافة بنود للنسخ أو النقل
+Add items to preview new names	إضافة بنود لاستعراض الأسماء الجديدة
+Add items to review for deletion	إضافة بنود للاستعراض من أجل حذفها
+Add kept file to ignore list	إضافة ملف محفوظ لقائمة تجاهل
+Add original path to ignore list	أضف المسار الأصلي لقائمة تجاهل
+Add path	أضف مسار
+Add preset rules after the current rules. Check the preview before renaming.	أضف القواعد المحددة مسبقاً بعد القواعد الحالية. تحقق من العرض المسبق قبل إعادة التسمية.
+Add this folder	أضف هذا المجلد
+Add to Copy / Move…	أضف إلى القائمة…
+Add to Delete…	أضف إلى القائمة…
+Add to ignore list	أضف إلى قائمة التجاهل
+Add typed paths	أضف مسارات مطبوعة
+Adjust dividers ▾	تعديل الفاصلات ▾
+Adjust the grab area between columns and panes for all sections or for one section.	تعديل منطقة القبض بين الأعمدة والألواح لجميع الأقسام أو لقسم واحد.
+Adjust the highlights and shadows across the tiles.	تعديل الأضواء والظلال عبر البلاطات.
+Adjust the whole window with Ctrl and the mouse wheel or Ctrl +/−. Press Ctrl+0 to reset.	قم بتعديل النافذة بأكملها باستخدام Ctrl وعجلة الفأرة أو Ctrl +/−. اضغط على Ctrl+0 لإعادة التعيين.
+Administrator rights needed	حقوق المدير اللازمة
+Advanced scan options	خيارات المسح المتقدمة
+After a full scan, SpaceTide can check the Windows change journal when you refresh the results.	بعد مسح كامل، يمكن أن يتحقق SpaceTide من يومية التغييرات في ويندوز عندما تجدد النتائج.
+After name	بعد الاسم
+After one full scan, SpaceTide can use the NTFS change journal to check only what changed.	بعد مسح كامل واحد، يمكن لـ SpaceTide استخدام يومية التغيير NTFS للتحقق فقط مما تغير.
+After the first day, only one snapshot per day will remain. After the first month, only one per week will remain. This permanently deletes the others.	بعد اليوم الأول، لن تبقى سوى لقطة واحدة في اليوم. بعد الشهر الأول، لن يبقى سوى واحدة في الأسبوع. هذا يحذف الآخرين بشكل دائم.
+Age	العمر
+All	الجميع
+All changes	جميع التغييرات
+All charts	جميع الرسوم البيانية
+All drives	جميع المحركات
+All files and folders	جميع الملفات والمجلدات
+All folders	جميع الملفات
+All items	جميع البنود
+All levels	جميع المستويات
+All listed paths will be included again.	وستدرج جميع المسارات المدرجة مرة أخرى.
+All locations	جميع المواقع
+All matches	جميع المباريات
+All readings	جميع القراءات
+All results on every page with the current filters applied.	جميع النتائج على كل صفحة مع تطبيق المرشحات الحالية.
+All rules	جميع القواعد
+All runs	جميع الرحلات
+All scanned locations, files and folders, including entries hidden by view filters.	جميع المواقع والملفات والمجلدات التي تم مسحها، بما في ذلك القيودات المخفية بواسطة مرشحات العرض.
+All sections	جميع الأقسام
+All sources	جميع المصادر
+Allow	السماح
+Already in list	مدرج بالفعل في القائمة
+Already on this side	بالفعل على هذا الجانب
+Alternate zeros and ones for six passes, then write random data on the seventh.	أتبادل الأصفار والأحاديث لست مرات، ثم أكتب بيانات عشوائية على السابعة.
+Alternating (7 passes)	التناوب (7 مرات)
+Always shown. Choose what the tree measures with the button above it.	دائما يظهر. اختار ما تقيسه الشجرة مع الزر فوقها.
+Animate section swaps, page changes and notifications. Turn this off to show changes immediately.	حرك تبادلات الأقسام وتغييرات الصفحات والإخطارات. أطفئ هذا لعرض التغييرات فوراً.
+Animations	الرسوم المتحركة
+Another file uses part of its space. Reading the rest will show how much is left.	ملف آخر يستهلك جزء من مساحة الملف، وقراءة الباقي سيظهر لك كم مساحة متبقية.
+Another folder	مجلد آخر
+Another location already includes one folder.	ويتضمن موقع آخر بالفعل مجلدا واحدا.
+Any right	أي حق
+Any time	في أي وقت
+App	التطبيق
+Appearance	المظهر
+Application	التنفيذ
+Applies to the next scan you open.	ينطبق على المسح التالي الذي تفتحه.
+Applies when the scan finishes.	يطبق عندما ينتهي المسح.
+Apply	تطبيق
+Apply filter	تطبيق الفلتر
+Apply size	تطبيق الحجم
+Apps	التطبيقات
+Apps & games	التطبيقات والألعاب
+Apps from the Microsoft Store	تطبيقات من متجر مايكروسوفت
+Arrange chart shortcuts	ترتيب اختصارات الرسم البياني
+Arrange chart shortcuts…	ترتيب اختصارات الرسم البياني…
+Arrange charts	ترتيب الرسوم البيانية
+Arrange folder tree	ترتيب شجرة المجلد
+Arrange layout	ترتيب الواجهة
+Arrange the folder tree and the chart	ترتيب شجرة المجلد والمخطط البياني
+Ask Windows for permission at every launch, so Fast scan is ready without a restart.	يسأل ويندوز عن الإذن في كل إطلاق، لذا فإن المسح السريع جاهز دون إعادة التشغيل.
+At least	على الأقل
+Automatic	آلية
+Automatic fits your screen. Compact fits more content. Large makes text and controls bigger.	التلقائي يتناسب مع الشاشة. المضغوط يتناسب مع محتوى أكبر. الكبير يجعل النص والتحكمات أكبر.
+Automatic follows the Still setting for task icons. Other styles work independently.	التلقائي يتبع إعداد الثبات لأيقونات المهام. الأساليب الأخرى تعمل بشكل مستقل.
+Automatic picks a unit for each size. Choose a fixed unit to compare values across rows.	الاختيار التلقائي يختار وحدة لكل حجم. اختار وحدة ثابتة لمقارنة القيم عبر الصفوف.
+Automatic shows more digits for small numbers. Bytes are always whole.	يظهر الخيار التلقائي أرقاما أكثر للأعداد الصغيرة. البايت دائما كاملة.
+Automatic uses Fast scan on supported NTFS, FAT and exFAT drives as administrator. Otherwise it reads folder by folder.	التلقائي يستخدم المسح السريع على محرك الأقراص NTFS وFAT وexFAT المدعوم كمدير. وإلا فهو يقرأ المجلد على المجلد.
+Automatically checking examples	التحقق التلقائي من الأمثلة
+Average	المتوسط
+Back	إلى الوراء
+Back to preview	العودة إلى الصفحة الرئيسية
+Back to the previous folder (Alt+Left)	العودة إلى المجلد السابق (Alt+left)
+Back to the previous pane (Alt+Left)	العودة إلى النافذة السابقة (Alt+left)
+Background drive check	التحقق من خلفية السيارة
+Background work	الأعمال الأساسية
+Backup settings	إعدادات النسخ الاحتياطي
+Balanced	متوازنة
+Bands connect folders to their contents. Wider bands use more space.	تربط الأشرطة المجلدات بمحتوياتها. وتستخدم الأشرطة الأوسع مساحة أكبر.
+Bar color	اللون
+Bars	الحانات
+Best match	أفضل مطابقة
+Bigger wins	انتصارات أكبر
+Blocks	القطع
+Bold large folders	الملفات الكبيرة الثقيلة
+Both	كلاهما
+Browse scan	تصفح المسح
+Browse scans	نتائج الفحص
+Browse…	تصفح…
+Bubbles	فقاعات
+Build a new name	صنع اسم جديد
+Build folder search queued	بناء صف البحث في المجلد
+Build folder search stopped.	توقف البحث في مجلد البناء.
+By folder level	حسب مستوى الملف
+By kind	حسب النوع
+By year	حسب السنة
+By year and month	حسب السنة والشهر
+CSV export stopped.	توقفت عملية تصدير CSV.
+Caches, temp files and build folders.	الملفات المخزنة مؤقتا والملفات المؤقتة ومجلدات البناء.
+Cancel	إلغاء
+Cancel tree expansion	إلغاء توسيع الشجرة
+Change capitalization. Title Case turns summer trip into Summer Trip.	العنوان Case يغير السفر الصيفي إلى السفر الصيفى.
+Change location…	تغيير الموقع…
+Change permissions	تغيير الإذن
+Change the ending of a file name, such as .jpeg to .jpg. The file contents stay the same.	تغيير نهاية اسم الملف، مثل .jpeg إلى .jpg. تظل محتويات الملف كما هي.
+Change tracking takes room in the drive's free space, where the deleted files are. Turn it on after you leave Recover.	يتطلب تتبع التغييرات مساحة في المساحة الحرة للمحرك، حيث توجد الملفات المحذوفة. قم بتشغيله بعد مغادرة استرداد.
+Change tracking unavailable	تتبع التغييرات غير متاح
+Change-journal check stopped	توقف التحقق من سجل التغييرات
+Changes	التغييرات
+Changes over time	التغيرات على مر الزمن
+Changes save automatically.	يتم حفظ التغييرات تلقائيا.
+Changes shows history for the group and each location.	تظهر التغييرات تاريخ المجموعة وكل موقع.
+Changes will appear when this location finishes scanning.	ستظهر التغييرات عندما ينتهي هذا الموقع من المسح.
+Characters	الحروف
+Chart	الرسم البياني
+Chart image copied	صورة الرسم البياني المستنسخة
+Chart labels	علامات الرسم البياني
+Chart order	ترتيب الرسم البياني
+Chart settings	إعدادات الرسم البياني
+Chart shortcuts	اختصارات الرسم البياني
+Chart shortcuts, palettes and detail in Explore.	اختصارات الرسم البياني، واللوحات، والتفاصيل في استكشاف.
+Chart to customize	رسم بياني للتعديل
+Charts	الجداول البيانية
+Check	تحقق
+Check drive health and test read and write speeds	تحقق من صحة المحرك واختبار سرعات القراءة والكتابة
+Check drive health, temperature and speed.	تحقق من صحة المحرك، ودرجة الحرارة والسرعة.
+Check for changes while SpaceTide is open or in the tray. A missed check runs once when the app reopens.	التحقق من التغييرات بينما SpaceTide مفتوح أو في الشريحة. التحقق المفقود يجري مرة واحدة عندما يفتح التطبيق من جديد.
+Check now	تحقق الآن
+Check saved scan	تحقق من مسح محفوظ
+Check the Recycle Bin or look for permanently deleted files.	تحقق من سلة المهملات أو ابحث عن الملفات المحذوفة بشكل دائم.
+Check the copies you want to change. One copy in each set stays.	حدد النسخ التي تريد تغييرها. نسخة واحدة في كل مجموعة تبقى.
+Check the custom size	تحقق من الحجم العادي
+Check the last scan and saved groups from Overview. “Include all drives” also checks each drive separately.	تحقق من آخر مسح ومجموعات محفوظة من نظرة عامة. "إدراج جميع الأقراص" أيضا تحقق من كل محرك على حدة.
+Check the last scan for changes when SpaceTide opens. Press F5 to refresh at any time.	تحقق من آخر مسح للتغييرات عندما يفتح SpaceTide. اضغط على F5 لتجديد في أي وقت.
+Check the path	تحقق من المسار
+Check the rules	تحقق من القواعد
+Check the rules before applying the changes.	تحقق من القواعد قبل تطبيق التغييرات.
+Check the spelling, or try one of these:	تحقق من التهجئة، أو جرّب أحد هذه:
+Check this rule	تحقق من هذه القاعدة
+Checking existing scans	التحقق من عمليات المسح الضوئي القائمة
+Checking files	فحص الملفات
+Checking files and available space…	التحقق من الملفات والحيز المتاح…
+Checking for blocks of zeros…	التحقق من وجود مجموعات من الأصفار…
+Checking for existing scan results…	التحقق من نتائج المسح القائمة…
+Checking installed app folders	التحقق من مجلدات التطبيقات المركبة
+Checking items to add	تدقيق البنود التي ستضاف
+Checking items to rename	إعادة تسمية البنود
+Checking names for conflicts…	التحقق من الأسماء للتنازع…
+Checking paths	التحقق من المسارات
+Checking proposed moves	التحقق من عمليات النقل المقترحة
+Checking saved results. Files, sizes, and charts may change as drives finish.	التحقق من النتائج المحفوظة. قد تتغير الملفات والأحجام والرسوم البيانية مع انتهاء التشغيل.
+Checking selected items...	تحقق من البنود المختارة...
+Checking selected locations	التحقق من مواقع مختارة
+Checking the Recycle Bin	التحقق من سلة المهملات
+Checking the Windows change journal. You can keep using the current results.	يتم التحقق من سجلات التغييرات في ويندوز. يمكنك الاستمرار في استخدام النتائج الحالية.
+Checking where files will go	التحقق من المكان الذي ستذهب إليه الملفات
+Checking...	أتحقق...
+Checking…	أتحقق…
+Chomper	تشومبير
+Choose Add next to the typed paths to put them among the items to add.	اختر إضافة بجانب المسارات المطبوعة لوضعها بين البنود التي ستضاف.
+Choose Both to show the share of the location in front and the share of the parent folder behind it.	اختار كلاهما لإظهار تقاسم الموقع في الأمام وتقاسم المجلد الأم خلفه.
+Choose By folder level to edit the swatches. The first color represents the top folder.	اختار حسب مستوى المجلد لتحرير العينات. يمثل اللون الأول المجلد الأعلى.
+Choose Find duplicates to search again with the new exclusions.	انقر على البحث عن المكررات للبحث مرة أخرى مع الاستبعادات الجديدة.
+Choose Permanently deleted to search free space.	اختار محذوف بشكل دائم للبحث عن مساحة حرة.
+Choose Preview all names to check the remaining files and name conflicts. Rename stays disabled until the check finishes. Items missing a required value keep their names.	اختار استعراض جميع الأسماء للتحقق من الملفات المتبقية وتضارب الأسماء. تبقى إعادة التسمية معطلة حتى الانتهاء من التحقق. البنود التي تفتقر إلى قيمة مطلوبة تحتفظ بأسمائها.
+Choose a category or extension to open its files in Largest files.	اختار فئة أو امتداد لفتح ملفاتها في أكبر الملفات.
+Choose a chart or arrange shortcuts	اختيار رسم بياني أو ترتيب الاختصارات
+Choose a chart or arrange shortcuts (C shows the next chart)	اختار رسماً بيانياً أو رتب الاختصارات (يظهر الشكل جيم الرسم البياني التالي)
+Choose a chart to preview and edit.	اختار الرسم البياني لعرضه مسبقاً وتحريره.
+Choose a destination folder	اختار مجلداً للوصول إليه
+Choose a drive in Windows to optimize it or change its schedule.	اختار محرك أقراص في ويندوز لتحسينه أو تغيير جدوله الزمني
+Choose a drive or folder for project build folders	اختار محرك أو مجلد لمجلدات بناء المشاريع
+Choose a drive or folder to find project build folders.	اختار محرك أو مجلد للعثور على مجلدات بناء المشروع.
+Choose a drive to scan	اختار محرك الأقراص للمسح الضوئي
+Choose a folder	اختار مجلدا
+Choose a folder and preview how its files will be grouped by type or date.	اختار مجلدا و انظر كيف سيتم تجميع ملفاته حسب النوع أو التاريخ.
+Choose a folder on another drive	اختار مجلدا على محرك آخر
+Choose a folder pattern using file names, kinds or dates.	اختار نمط مجلد باستخدام أسماء الملفات أو الأنواع أو التواريخ.
+Choose a palette. Custom starts with the current colors.	اختار خليط ألوان . الشخصية تبدأ مع الألوان الحالية.
+Choose a project folder…	اختار مجلد مشروع…
+Choose a ready local drive or folder	اختار محرك أو مجلد محلي جاهز
+Choose a ready location above to see its changes. The combined comparison will appear when the scan finishes.	اختار موقع جاهز أعلاه لرؤية تغييراته. سوف تظهر المقارنة المجمعة عندما ينتهي المسح.
+Choose a scan after From.	اختار مسح بعد من.
+Choose a start scan, then select To to complete the range.	اختر بدء المسح، ثم اختر إلى لإكمال النطاق.
+Choose a start scan. Select To when you want to edit the end.	اختار بدء المسح. اختار إلى عندما تريد أن تعدل النهاية.
+Choose at least one day to schedule a scan.	اختار يوماً واحداً على الأقل لتحديد موعد للمسح.
+Choose columns, free space, unaccounted space, hard links, empty folders, filters and units	اختيار الأعمدة، والحيز الحر، والحيز غير المحسوب، والروابط الصلبة، والمجلدات الفارغة، والمرشحات، والوحدات
+Choose comparison dates and manage saved scans	اختيار تواريخ المقارنة وإدارة عمليات المسح الضوئي المحفوظة
+Choose drives or folders to scan, or open a drive below.	اختار محرك أو مجلد للمسح، أو افتح محرك أدناه.
+Choose drives or folders to scan, then search their files and folders here.	اختر الأقراص أو المجلدات التي تريد مسحها، ثم ابحث عن ملفاتها ومجلداتها هنا.
+Choose drives or folders to scan, then see their largest files here.	اختار محركات أو ملفات للمسح، ثم انظر إلى أكبر ملفاتها هنا.
+Choose files to ignore	اختار الملفات لتجاهلها
+Choose folders	اختار المجلد
+Choose folders and drives	اختار المجلدات والمحركات
+Choose folders and drives to scan together. Select Enable Fast scan on a drive below to scan large drives faster.	اختار المجلد ومحركات الأقراص لمسحها معا. انقر فوق تمكين المسح السريع على محرك أقراص أدناه لمسح الأقراص الكبيرة بسرعة أكبر.
+Choose folders to ignore	اختار المجلد لتجاهله
+Choose how light falls across file tiles.	اختار طريقة سقوط الضوء عبر بلاط الملف.
+Choose how tasks are scheduled	اختيار طريقة جدولة المهام
+Choose locations	اختار المواقع
+Choose locations for Duplicates	اختار المواقع للمكررات
+Choose locations for Recover	اختار مواقع الاسترداد
+Choose locations to search for permanently deleted files.	اختار المواقع للبحث عن الملفات المحذوفة بشكل دائم.
+Choose locations…	اختار موقعاً…
+Choose month	اختار الشهر
+Choose search locations	اختار مواقع البحث
+Choose size units and decimal places	اختار وحدات الحجم والكسور العشرية
+Choose source folders or drives.	اختار مجلدات أو أقراص المصدر.
+Choose source locations	اختيار مواقع المصدر
+Choose source locations to preview each file and its destination.	اختار مواقع المصدر لعرض كل ملف ووجهته مسبقاً.
+Choose the color of the outline around the selected tile.	اختار لون الخطوط المحيطة بالبلاطة المختارة.
+Choose the columns of the folder tree (or right-click a column header)	اختار أعمدة شجرة المجلد (أو انقر بزر الماوس الأيمن على عنوان عمود)
+Choose the date format and separator	اختار شكل التاريخ والفاصلة
+Choose the default color mode. A chart’s Explore menu can override it for that pane.	اختار طريقة اللون الافتراضية. قائمة استكشاف الرسم البياني يمكن أن تطغى عليها لذلك الباب.
+Choose the folder the items go into.	اختار المجلد الذي ستذهب إليه البنود.
+Choose the four charts on the Explore toolbar and the order of the chart menu.	اختار الرسوم البيانية الأربعة في شريط أدوات الاستكشاف وترتيب قائمة الرسوم البياني.
+Choose the small icon beside a running task or drive.	اختر الأيقونة الصغيرة بجانب المهمة أو المحرك الجاري.
+Choose what the chart colors represent	اختار ما تمثله ألوان الرسم البياني
+Choose what the folder tree measures	اختار ما تقيسه شجرة المجلد
+Choose what to add from this folder	اختار ما تريد إضافته من هذا المجلد
+Choose what to scan	اختار ما تريد مسحه
+Choose where the items go	اختار المكان الذي تذهب إليه البنود
+Choose where they go.	اختار أين يذهبون
+Choose where to look for duplicates	اختار مكان البحث عن المكررات
+Choose which copy to keep and mark the others. Program files are skipped.	اختار النسخة التي تريد الاحتفاظ بها و ضع علامة على النسخ الأخرى. سيتم تجاوز ملفات البرنامج.
+Choose year	اختار سنة
+Choose...	اختار...
+Classic	كلاسيكي
+Classic dark	داكنة كلاسيكية
+Classic layout	الشكل التقليدي
+Classic treemap	خريطة الشجرة الكلاسيكية
+Clean selected	تنظيف المختارة
+Clean selected items	تنظيف البنود المختارة
+Clean the selected folders?	هل تريد تنظيف المجلدات المختارة؟
+Clean the selected items together	تنظيف البنود المختارة معاً
+Clean up names in one step. Copy of Summer_trip (2) becomes Summer trip.	تنظيف الأسماء في خطوة واحدة. نسخة من Summer_trip (2) تصبح Summer trip.
+Cleanup	تنظيف
+Cleanup preview	التنظيف
+Clear	مسح
+Clear (Esc)	(إسقاط)
+Clear date	تاريخ واضح
+Clear filters	إزالة المرشحات
+Clear list	إفراغ القائمة
+Clear marks	علامات واضحة
+Clear recent searches on this PC	مسح البحث الأخير على هذا الكمبيوتر
+Clear recent searches?	هل تريد حذف البحث الأخير؟
+Clear results	نتائج واضحة
+Clear rules	قواعد واضحة
+Clear searches	إجراء عمليات بحث واضحة
+Clear selection	الاختيار الواضح
+Clear speed test results?	نتائج اختبار السرعة واضحة؟
+Clear the current selection	إزالة الاختيار الحالي
+Clear the ignore list?	هل تريد إزالة قائمة التجاهل؟
+Clear the search results and selection.	إزالة نتائج البحث والاختيار.
+Click the first column heading to group rows by status.	انقر على عنوان العمود الأول لتجميع الصفوف حسب الحالة.
+Close	إغلاق
+Close (Esc)	إغلاق (Esc)
+Close chart	إغلاق الرسم البياني
+Close message	إغلاق الرسالة
+Close scan history	إغلاق تاريخ المسح
+Close this chart	أغلق هذا الرسم البياني
+Close to refresh the scan.	أغلق لتجديد المسح.
+Closing the window stops scheduled checks. Turn on the system tray to keep checking and get low space warnings.	يوقف إغلاق النافذة عمليات التحقق المقررة. شغل شريط النظام لمواصلة التحقق والحصول على تحذيرات نقص المساحة.
+Cloud file - not stored on this PC.	ملف السحابة - غير مخزن على هذا الحاسوب.
+Cloud-only or compressed files here use much less space on disk than their size.	الملفات السحابية فقط أو الملفات المضغوطة هنا تستخدم مساحة أقل بكثير على القرص من حجمها.
+Collapse all	تضيق كلها
+Color	اللون
+Color by file type	اللون حسب نوع الملف
+Color by when items last changed	اللون حسب آخر تغيير للبنود
+Colors, icons, layout, zoom and motion.	الألوان، الأيقونات، التصميم، التقريب والحركة.
+Columns	الأعمدة
+Combining scan results	دمج نتائج المسح
+Compact	التعاقد
+Compare bars with	مقارنـة اﻷعمدة
+Compare file size with the date last changed.	قارن حجم الملف مع تاريخ آخر تغيير.
+Compare files across folders and drives. Games and apps may need a copy at every path.	مقارنة الملفات عبر المجلدات والمحركات. الألعاب والتطبيقات قد تحتاج إلى نسخة في كل مسار.
+Compare files and folders at one level by their share of space.	مقارنة الملفات والمجلدات على مستوى واحد حسب حصتها من المساحة.
+Compare folder sizes between scans or see which files changed recently.	مقارنة أحجام المجلدات بين عمليات المسح الضوئي أو رؤية الملفات التي تغيرت مؤخرا.
+Compare folder sizes in columns, one per level.	مقارنة أحجام المجلدات في أعمدة، واحد لكل مستوى.
+Compare installed apps by size.	مقارنة التطبيقات المركبة حسب الحجم.
+Compare with earlier scans.	مقارنة مع صور سابقة.
+Comparing completed locations	مقارنة المواقع المنجزة
+Comparing saved scans	مقارنة المسح الضوئي المحفظ
+Comparing...	مقارنة...
+Complete	كاملة
+Completed	أنجزت
+Completed transfers are kept. Check the destination before retrying.	يتم الاحتفاظ بالتحويلات المنجزة. تحقق من الوجهة قبل المحاولة مجدداً.
+Compress	الضغط
+Compressing…	الضغط…
+Connection	الربط
+Containing folders	تحتوي على ملفات
+Contains	يحتوي على
+Contents	المحتويات
+Continue in background	مواصلة العمل في الخلفية
+Copies	النسخ
+Copy	نسخ
+Copy / Move	نسخ / نقل
+Copy SDDL	نسخة من قائمة البيانات الجغرافية
+Copy and move in File Explorer	نسخ ونقل في مستكشف الملفات
+Copy as	نسخة بوصفها
+Copy chart image	نسخ صورة الرسم البياني
+Copy complete	نسخة كاملة
+Copy destination path	نسخ مسار الوجهة
+Copy extension	إصدار نسخة
+Copy kept file path	نسخ مسار الملف المحتفظ به
+Copy or move files fast, each copy read back and compared	نسخ أو نقل الملفات بسرعة، كل نسخة قراءة ومقارنة
+Copy original path	نسخ المسار الأصلي
+Copy path	نسخ المسار
+Copy paths	نسخ المسارات
+Copy row	صف النسخ
+Copy the full Windows security descriptor (SDDL), including restrictions and conditional rules	نسخ الوصف الأمني الكامل لنظام ويندوز، بما في ذلك القيود والقواعد المشروطة
+Copying	الاستنساخ
+Could not add this selection	لم يكن بالإمكان إضافة هذا الاختيار
+Could not be read without administrator rights - size may be incomplete.	لم يكن بالإمكان قراءته بدون حقوق المدير - قد يكون الحجم غير كامل.
+Could not copy the security descriptor	لم يكن بالإمكان نسخ وصف الأمن
+Could not delete preset	لم يكن من الممكن حذف المحدد مسبقاً
+Could not empty the Recycle Bin	لا يمكن إفراغ سلة المهملات
+Could not export chart	لا يمكن تصدير الرسم البياني
+Could not export permissions	لا يمكن تصدير الأذونات
+Could not export to CSV	لم يكن بالإمكان التصدير إلى CSV
+Could not read	لا يمكن قراءة
+Could not read the whole folder	تعذر قراءة المجلد بأكمله
+Could not read this folder	لا يمكن قراءة هذا المجلد
+Could not save preset	لم يكن بالإمكان حفظ القيمة المسبقة
+Could not save the ignore list. Your previous list is still in use.	لم يكن من الممكن حفظ قائمة التجاهل. قائمةك السابقة لا تزال مستخدمة.
+Could not uninstall	لم يكن بالإمكان إلغاء التثبيت
+Could not verify	لم يتسن التحقق
+Couldn’t open Optimize Drives	لا يمكن فتح Optimize Drives
+Couldn’t open this folder. Choose a different location.	لم يكن من الممكن فتح هذا المجلد. يرجى اختيار موقع مختلف.
+Count files in this folder and its subfolders	عدّ الملفات في هذا المجلد ومجلداتـه الفرعية
+Count the bytes in each file	عد البايت في كل ملف
+Counting files by type	عد الملفات حسب النوع
+Counting files in the scan…	عدّ الملفات في المسح…
+Counting folder contents	عدّ محتويات المجلدات
+Counting the items to add…	عدّ البنود المراد إضافتها…
+Counting…	العد…
+Create folders such as Images, Video and Documents.	إنشاء ملفات مثل الصور والفيديو والوثائق.
+Create subfolders beside each file, without choosing another destination.	إنشاء مجلدات فرعية بجانب كل ملف، دون اختيار وجهة أخرى.
+Created	المنشأة
+Creates folders such as Images, Video and Documents.	ينشئ مجلدات مثل الصور والفيديو والوثائق.
+Credits	الأرصدة الدائنة
+Current folders	الملفات الحالية
+Current path	المسار الحالي
+Current step	الرتبة الحالية
+Cushion	حاجز الأمان
+Custom	العرف
+Custom minimum size	الحجم الأدنى العرفي
+Custom range	النطاق المعياري
+Custom size	الحجم العادي
+Custom subfolders	المجلدات الفرعية المخصصة
+Customize a chart	تعديل رسم بياني
+Custom…	العرف…
+Daily	يوميا
+Daily average	المتوسط اليومي
+Damaged sectors	القطاعات المتضررة
+Dark	داكن
+Dark palette	اللون الأسود
+Darken or lighten every tile. 100% shows the colors as chosen.	تظليل أو إضاءة كل البلاطة. 100% تظهر الألوان كما تم اختيارها.
+Data folder	مجلد البيانات
+Date	التاريخ المحدد
+Date and time	التاريخ والوقت
+Date taken	تاريخ اتخاذ القرار
+Date, time and number formats	أشكال التاريخ والوقت والأرقام
+Day and time	التاريخ والوقت
+Day of the month	يوم الشهر
+Days and time	الأيام والوقت
+Decimal places	الكسور العشرية
+Decompress	إزالة الضغط
+Decompressing…	تخفيف الضغط…
+Default	الافتراضية
+Del removes rows from this list only. Ctrl+V adds copied files and folders.	Delete يزيل الصفوف من هذه القائمة فقط. Ctrl+V يضيف الملفات والمجلدات المنسوخة.
+Delete	حذف
+Delete a preset from all chart types. Any chart using it will return to its original colors.	حذف مسبقاً من جميع أنواع الرسم البياني. أي رسم بياني يستخدمه سيعود إلى ألوانه الأصلية.
+Delete all saved scans?	هل تريد حذف جميع المسح الضوئي المحفوظ؟
+Delete copies permanently?	هل تحذف النسخ بصفة دائمة؟
+Delete history	حذف التاريخ
+Delete older scans?	هل تحذف الصور القديمة؟
+Delete permanently	حذف نهائي
+Delete permanently...	تحذف بصفة دائمة ...
+Delete permanently?	هل تحذفها بصورة دائمة؟
+Delete preset	حذف المحدد مسبقاً
+Delete preset?	هل تحذف الإعداد المسبق؟
+Delete preset…	حذف المحدد مسبقاً…
+Delete saved scans	حذف المسح الضوئي المحفوظ
+Delete scan	حذف المسح
+Delete selected	تحذف الفقرات المختارة
+Delete selected build folders	حذف ملفات البناء المختارة
+Delete selected items	حذف البنود المختارة
+Delete snapshots older than	حذف الصور الفوتوغرافية القديمة
+Delete the whole scan history?	هل تحذف تاريخ المسح بأكمله؟
+Delete them	حذفها
+Delete this saved scan?	هل تحذف هذا المسح الضوئي المحفوظ؟
+Delete...	حذف...
+Deleting build folders...	حذف مجلدات البناء...
+Deletion interrupted	توقف الحذف
+Deletion stopped.	توقف الحذف.
+Deny	رفض
+Deselect a copy on each volume where you want to create hard links.	قم بإزالة الاختيار من نسخة على كل مجلد تريد إنشاء روابط صلبة.
+Destination	الوجهة
+Destination folder	مجلد الوجهة
+Device Manager	مدير الأجهزة
+Digits	الأرقام
+Disabled	المعوقون
+Disk sectors that were replaced or are hard to read.	قطاعات القرص التي تم استبدالها أو التي يصعب قراءتها.
+Disk space alerts	الإنذارات المتعلقة بحيز القرص
+Disk space, over time	حيز القرص، على مر الزمن
+Dismiss	رفض
+Dismiss dialog	إغلاق الحوار
+Display language	لغة العرض
+Divider size	حجم المقسم
+DoD-style (3 passes)	على غرار وزارة الدفاع (3 تصاريح)
+Done	أنجز
+Double-click a file to show it in File Explorer	انقر مرتين على ملف لعرضه في مستكشف الملفات
+Drag charts into order. The first four appear on the toolbar.	اسحب الرسوم البيانية في الترتيب. الأربعة الأولى تظهر على شريط الأدوات.
+Drag onto another section to swap places, or use the arrow keys.	اسحب إلى قسم آخر لتبادل الأماكن، أو استخدم مفاتيح السهم.
+Drag or use the arrow keys to resize. Double-click to restore sizes.	اسحب أو استخدم مفاتيح السهم لتغيير الحجم. انقر مرتين لاستعادة الأحجام.
+Drag the dot to where the light comes from. Glow and Cushion each keep their own.	اسحب النقطة إلى المكان الذي يأتي منه الضوء .الضوء و الوسادة كل منهما يحتفظ بنفسه
+Drag the sidebar edge for a custom width. Double-click it to return to Standard.	اسحب حافة الشريط الجانبي للحصول على عرض مخصص. انقر مرتين عليها للعودة إلى الوضع القياسي.
+Drag to a side of Explore or press an arrow key to dock here.	اسحب إلى جانب من الاستكشاف أو اضغط على مفتاح سهم للرسو هنا.
+Drag to resize the sidebar. Double-click for the standard width.	اسحب لتغيير حجم الشريط الجانبي. انقر مرتين للعرض القياسي.
+Drag to resize the tree and charts. Double-click to restore the split.	اسحب لتغيير حجم الشجرة والرسوم البيانية. انقر مرتين لاستعادة التقسيم.
+Draw a line between all tiles, in the color of your choice.	رسم خط بين جميع البلاطات، في اللون الذي تختاره.
+Draw folder slices. Files count toward their folder's size, and loose files share a Files here slice.	رسم شرائح المجلد. تحسب الملفات في حجم المجلد الخاص بها، وتشارك الملفات غير المترابطة في شرائح الملفات هنا.
+Drive	محرك الأقراص
+Drive details	تفاصيل السيارة
+Drive free space in the chart	مساحة حرة في الرسم البياني
+Drive health	صحة القرص
+Drive health check queued	تصفّح صحة المحرك في صفّ
+Drive health read stopped.	صحة المحرك تقول توقف.
+Drive health uses past results to compare a drive's speed over time.	تستخدم صحة المحرك النتائج السابقة لمقارنة سرعة المحرك على مر الزمن.
+Drive label	علامة المحرك
+Drive scans can take longer. Restart to make Fast scan available on supported drives.	قد يستغرق مسح الأقراص وقتاً أطول. أعد التشغيل لجعل المسح السريع متاحاً على الأقراص المدعومة.
+Drive speed test	اختبار سرعة القيادة
+Drives	محركات الأقراص
+Drives and folders	أقراص ومجلدات
+Drop files and folders here.	أسقط الملفات والمجلدات هنا
+Drop files or folders here, or paste with Ctrl+V.	أسقط الملفات أو المجلدات هنا، أو لصقها باستخدام Ctrl+V.
+Duplicate files	الملفات المزدوجة
+Duplicate names get a number.	الأسماء المزدوجة تحصل على رقم.
+Duplicate rule	قاعدة الازدواجية
+Duplicate search	ازدواجية البحث
+Duplicate search failed	فشل البحث المزدوج
+Duplicates	الملفات المكررة
+Each bar shows a folder's contents. Click a bar to zoom in or its title to go up.	يعرض كل شريط محتويات المجلد. انقر على الشريط للتكبير أو عنوانه للصعود.
+Each folder is a circle containing its files and subfolders.	كل مجلد هو دائرة تحتوي على ملفاته ومجلدات فرعية.
+Each square represents the same amount of space.	كل مربع يمثل نفس القدر من المساحة.
+Each swatch colors one folder level. Select it to change its color.	كل عينة تلون مستوى مجلد واحد. انقر عليها لتغيير لونها.
+Edit	تحرير
+Edit filters…	تعديل المرشحات…
+Edit this group. The new group starts its own scan history.	تعديل هذه المجموعة. المجموعة الجديدة تبدأ تاريخ المسح الخاص بها.
+Editing From	التحرير من
+Editing To	التحرير إلى
+Eject	إخراج
+Eject requested. Wait for Windows to confirm you can remove the media.	طلب إخراج. انتظر حتى تؤكد ويندوز أنك تستطيع إزالة الوسائط.
+Eject…	أخرج…
+Elapsed time	الوقت المنقضي
+Elapsed time for this drive, excluding pauses. Drives run at the same time.	الوقت المنقضي لهذا المحرك، باستثناء فترات التوقف. المحركتان تعملان في نفس الوقت.
+Eligible size	الحجم المؤهل
+Emphasize folders at or above this share of the location, using the current size or file count.	ركز على المجلد عند أو فوق هذا القسم من المكان، باستخدام الحجم الحالي أو عدد الملفات.
+Empty Recycle Bin	أفرغ سلة المهملات
+Empty folder	المجلد الفارغ
+Empty name	الاسم فارغ
+Empty the Recycle Bin?	هل تريد إفراغ سلة المهملات؟
+Emptying the Recycle Bin...	تفريغ سلة المهملات...
+Enable Fast scan	تمكين المسح السريع
+Enable Fast scan…	تمكين المسح السريع…
+Enable faster rescans in SpaceTide?	هل تريد تمكين إعادة المسح السريع في SpaceTide؟
+Enable faster rescans…	تمكين إعادة المسح السريع…
+Enabled	تمكين
+Enter 1 to 35 passes.	أدخل من 1 إلى 35 تصاريح
+Enter a day from 1 to 31. Press Enter to save.	أدخل يوماً من 1 إلى 31. اضغط على Enter لحفظه.
+Enter a file or folder path.	أدخل مسار الملف أو المجلد.
+Enter a number of zero or more, such as 1.5. The size must be below 8 EB.	يدرج رقم صفر أو أكثر، مثل 1.5، ويجب أن يكون الحجم أقل من 8 EB.
+Enter a subfolder pattern.	أدخل نمط المجلد الفرعي.
+Enter a valid size.	أدخل حجماً صحيحاً.
+Enter a year from 1 to 9999.	أدخل سنة من 1 إلى 9999.
+Enter part of a file or folder name. Use *.mp4 to find MP4 files.	أدخل جزءاً من اسم ملف أو مجلد. استخدم *. mp4 للبحث عن ملفات MP4.
+Enter valid sizes with the minimum first.	أدخل الأحجام الصحيحة مع الحد الأدنى أولا.
+Entries per page	المدخلات في كل صفحة
+Erased	محذوفة
+Esc or F11 leaves full screen	Esc أو F11 يترك الشاشة كاملة
+Estimated from a folder with a matching name.	تم تقديره من مجلد به اسم مطابق.
+Every scan	كل مسح
+Everyday files	الملفات اليومية
+Everything else	كل شيء آخر
+Example	مثال
+Example file	ملف مثالي
+Example folders	أمثلة على الملفات
+Examples only. Select a file to preview it.	أمثلة فقط. اختار ملفا لعرضه مسبقا.
+Examples: *.mp4, size:10mb..50mb, or date:2024-01..2024-06. Turn on .* for a regular expression.	Examples: *.mp4, size:10mb..50mb, or date:2024-01..2024-06. Turn on .* for a regular expression.
+Exclude files and folders throughout SpaceTide.	استبعاد الملفات والمجلدات في جميع أنحاء SpaceTide.
+Execute or traverse	التنفيذ أو المرور
+Existing files are skipped.	الملفات القائمة يتم تجاوزها.
+Existing names are skipped.	الأسماء القائمة يتم تجاهلها.
+Exit	الخروج
+Exit SpaceTide	إغلاق SpaceTide
+Exit full screen (Esc)	الخروج من الشاشة الكاملة (Esc)
+Expand	توسيع
+Expand or collapse folder	توسيع أو تقليص المجلد
+Expand the folder tree to a depth, or collapse all folders	توسيع شجرة المجلد إلى عمق معين، أو تقليص جميع المجلد
+Explicit	صريحة
+Explore	استعراض
+Explore charts	استكشاف الرسوم البيانية
+Explore leaves out what the filters hide. Other pages show every file.	تظهر صفحة "استكشاف" ما تخفيه المرشحات، وتظهر صفحات أخرى كل ملف.
+Explore results	استكشاف النتائج
+Explore scan	استكشاف المسح
+Export	الصادرات
+Export chart, current view or full scan	تصدير الرسم البياني، العرض الحالي أو المسح الكامل
+Export current view to CSV…	تصدير العرض الحالي إلى CSV…
+Export full scan to CSV…	تصدير المسح الكامل إلى CSV…
+Export matching permission entries	مطابقة القيود المتعلقة بإذن التصدير
+Export report…	تقرير التصدير…
+Export stopped.	توقف التصدير.
+Exporting permissions	تراخيص التصدير
+Extension	التمديد
+Extensions	التمديدات
+Extensions to replace	التمديدات التي ستحل محلها
+Extra wide	عريضة جدا
+F5 uses the Windows change journal when available. Press Ctrl+F5 for a full scan.	F5 يستخدم يوميات التغييرات في ويندوز عندما تكون متاحة. اضغط على Ctrl+F5 لإجراء مسح كامل.
+Failed	فشلت
+Fast access	الوصول السريع
+Fast scan	المسح السريع
+Fast scan is off	المسح السريع معطل
+Fast scan is on	المسح السريع مشغل
+Fast scan reads the drive's file index.	المسح السريع يقرأ فهرس الملفات في المحرك.
+Fast scan reminder	تذكير بالمسح السريع
+Faster rescans enabled	تمكين إعادة المسح بسرعة أكبر
+Fewer older scans	عدد أقل من عمليات المسح القديمة
+Fewer options	خيارات أقل
+Fewer readings	قراءات أقل
+Fewer tools	أدوات أقل
+File	الملف
+File Explorer shortcut	اختصار مستكشف الملفات
+File Proportion	نسبة الملفات
+File action log	سجل إجراءات الملفات
+File and folder paths	مسارات الملفات والمجلدات
+File change tracking is off on this drive. See how it speeds up your next scan.	تعقب تغيير الملف معطل على هذا المحرك انظر كيف يسرع ذلك مسحك القادم
+File changes made by SpaceTide on this PC	تغييرات الملف التي أجراها SpaceTide على هذا الحاسوب
+File changes made by SpaceTide on this PC, newest first.	التغييرات التي أجراها برنامج (SpaceTide) على هذا الحاسوب، أحدثها أولاً.
+File changes missing from log	التغييرات في الملفات المفقودة من السجل
+File compression	ضغط الملفات
+File count	عدد الملفات
+File dates	تواريخ الملفات
+File or folder	الملف أو المجلد
+File size unavailable	حجم الملف غير متاح
+File sizes	أحجام الملفات
+File sizes, dates and the number of results per page.	أحجام الملفات والتواريخ وعدد النتائج في كل صفحة.
+File types	أنواع الملفات
+Files	الملفات
+Files SpaceTide could not read or recover, including files with only a name left	الملفات التي لم يستطع برنامج " SpaceTide " قراءتها أو استرجاعها، بما في ذلك الملفات التي لا يبقى منها سوى اسم
+Files and folders	الملفات والمجلدات
+Files and folders in permission report	الملفات والمجلدات في تقرير الإذن
+Files checked	الملفات التي جرى فحصها
+Files checked on searched drives	الملفات التي جرى التحقق منها في الأقراص التي جرى البحث فيها
+Files inside	الملفات داخل
+Files only	الملفات فقط
+Files stay in place and keep their names and contents.	وتظل الملفات في مكانها وتحتفظ بأسمائها ومحتوياتها.
+Filter by access, right or item status	الترشيح بحسب الوصول أو الحق أو حالة البند
+Filter by account name or security ID (SID)	الترشيح حسب اسم الحساب أو الهوية الأمنية (SID)
+Filter by date, drive or recovery status	الترشيح حسب التاريخ أو المحرك أو حالة الاسترداد
+Filter by installation location	مصنفة حسب موقع التركيب
+Filter by name or path	الترشيح حسب الاسم أو المسار
+Filter by name, size, or date	الترشيح حسب الاسم أو الحجم أو التاريخ
+Filter by owner	الترشيح بحسب المالك
+Filter by size. For folders, this is the total size of their contents.	تصفية حسب الحجم. بالنسبة للمجلدات، هذا هو الحجم الإجمالي لمحتوياتها.
+Filter folders...	مجلدات الترشيح...
+Filter largest files	ترشيح أكبر الملفات
+Filter listed names	الأسماء المصنفة
+Filter physical drives by volume	تصفية الأقراص المادية حسب الحجم
+Filter results	ترشيح النتائج
+Filter results by name	تصفية النتائج حسب الاسم
+Filter the listed items by size. A folder’s size includes its contents.	تصفية البنود المدرجة حسب الحجم. حجم المجلد يشمل محتوياته.
+Filter the results by drive	ترشيح النتائج حسب المحرك
+Filtered by	مصنفة حسب
+Filtering permissions	ترشيح الأذون
+Filtering renamed items	ترشيح البنود المعاد تسميتها
+Filters	المرشحات
+Filters apply when the scan finishes	تطبق المرشحات عندما ينتهي المسح
+Filters change only what Explore shows. Other pages and the scan keep every file.	المرشحات تغير فقط ما يظهره الاستكشاف. الصفحات الأخرى والمسح يحتفظون بكل ملف.
+Filters hide nothing here	المرشحات لا تخفي شيئاً هنا
+Filters need fixing	المرشحات بحاجة إلى إصلاح
+Filters paused	المرشحات المعلقة
+Find account or SID	العثور على حساب أو SID
+Find duplicates	العثور على الازدواجية
+Find duplicates in the selected locations (Enter).	العثور على المكررات في المواقع المختارة (الضغط على Enter).
+Find duplicates in this folder	ابحث عن مكررات في هذا المجلد
+Find files and folders by name (Ctrl+F).	ابحث عن الملفات والمجلدات حسب الاسم (Ctrl+F).
+Find part of a name and type its replacement. Leave the second box empty to remove the match.	ابحث عن جزء من الاسم وكتبه بدلاً منه. اترك المربع الثاني فارغاً لإزالة التوافق.
+Find project build folders	العثور على مجلدات بناء المشاريع
+Find text or pattern	العثور على نص أو نمط
+Find the text only with the same capitals	ابحث عن النص فقط بنفس الحروف الكبيرة
+Finding build folders	العثور على ملفات البناء
+Finding the largest files	العثور على أكبر الملفات
+Finish active tasks, then start waiting tasks one at a time.	إكمال المهام النشطة، ثم بدء المهام المنتظرة واحدة تلو الأخرى.
+Finish arranging (Esc). SpaceTide saves changes automatically.	إنهاء الترتيب (Esc). SpaceTide يحتفظ بالتغييرات تلقائياً.
+Finish the current file operation before adding more files.	أنجز عملية الملف الحالية قبل إضافة ملفات أخرى.
+Finished	أنجزت
+Finished with errors	انتهت بأخطاء
+Finishing	الانتهاء
+First day to include. Leave empty to include earlier dates.	اليوم الأول للإدراج، اتركه فارغا لإدراج تواريخ سابقة.
+Flat	مسطحة
+Flow	التدفق
+Fold these away again	طي هذه مرة أخرى
+Folder	المجلد
+Folder cleanup	تنظيف الملفات
+Folder contents reviewed	استعراض محتويات الملفات
+Folder highlights, proportion bars and filters.	تسليط الضوء على المجلدات، وأشرطة النسب والمرشحات.
+Folder list	قائمة المجلدات
+Folder map	خريطة المجلد
+Folder map drive capacity	سعة محرك خرائط المجلدات
+Folder map levels	مستويات خرائط المجلدات
+Folder map options	خيارات خريطة المجلد
+Folder paths	مسارات المجلد
+Folder shown in the chart	الملف المبين في الرسم البياني
+Folder totals from scan	المجموع الكلي للمجلدات من المسح الضوئي
+Folder tree	شجرة المجلدات
+Folder unavailable	المجلد غير متاح
+Folders	الملفات
+Folders inside	ملفات داخلية
+Folders only	الملفات فقط
+Folders read at once	الملفات التي تُقرأ في وقت واحد
+Folders with the largest changes appear first. Select one to open it in Explore.	المجلدات التي بها أكبر التغييرات تظهر أولا. اختر واحدة لفتحها في الاستكشاف.
+Follow Windows	متابعة ويندوز
+Follow Windows to use the same theme as your other apps.	اتبع ويندوز لاستخدام نفس الموضوع مثل تطبيقاتك الأخرى.
+Follow the choice below the items to add.	اتبع الاختيار الوارد أدناه للبنود المراد إضافتها.
+For a custom date range, type date:2024-01..2024-06 in the search field.	For a custom date range, type date:2024-01..2024-06 in the search field.
+For example, replace IMG with Trip, then add a number. Switch a rule off to compare, or use the arrows to change the order.	على سبيل المثال، استبدل IMG بـ Trip، ثم أضف رقماً. قم بتشغيل قاعدة للمقارنة، أو استخدم الأسهم لتغيير الترتيب.
+For frequently opened files that rarely change.	بالنسبة للملفات المفتوحة بشكل متكرر والتي نادرا ما تتغير.
+For moves to another drive, SpaceTide verifies each copy before deleting the original.	بالنسبة للانتقال إلى محرك آخر، يتحقق SpaceTide من كل نسخة قبل حذف الأصل.
+For older magnetic disks. Uses eight random passes and 27 shuffled recording patterns.	للأقراص المغناطيسية القديمة، يستخدم ثماني مرات عشوائية و 27 نمط تسجيل مختلط.
+For standard scans, Automatic chooses how many folders to read in parallel on each drive.	بالنسبة للمسح القياسي، يختار الخيار الآلي عدد المجلدات التي ستقرأ بالتوازي على كل محرك.
+Format	الشكل
+Found in the drive's records. Its folder and recovery information are being checked.	تم العثور عليه في سجلات المحرك يتم التحقق من مجلده ومعلومات الإستعادة
+Free space	الحيز الحر
+Free up space	تحرير الحيز
+Free-space search	البحث في الفضاء الحر
+Free-space search stopped.	توقف البحث عن الفضاء الحر.
+Frequency	التواتر
+From	من
+From and To are outside the chart range.	من وحتى خارج نطاق الرسم البياني.
+From date	اعتبارا من التاريخ
+From each folder, add	من كل مجلد، أضف
+From end	من نهاية
+From is outside the chart range.	من هو خارج نطاق الرسم البياني.
+From the other folders, add	من المجلدات الأخرى، يضاف
+From time	من الوقت
+Full control	السيطرة الكاملة
+Full file or folder path	المسار الكامل للملف أو المجلد
+Full preview in progress	قيد التنفيذ
+Full previews can skip unchanged photos without usable tags on local NTFS drives. SpaceTide saves only fingerprints of those files, without names, paths or photo contents.	Full previews can skip unchanged photos without usable tags on local NTFS drives. SpaceTide saves only fingerprints of those files, without names, paths or photo contents.
+Full screen	الشاشة الكاملة
+Games	الألعاب
+Games from Steam, Battle.net, Epic, GOG, EA, Ubisoft Connect, Riot and the Xbox app	ألعاب من Steam و Battle.net و Epic و GOG و EA و Ubisoft Connect و Riot و Xbox app
+Gathering files to move	تجميع الملفات للنقل
+Gathering items to rename	تجميع البنود لإعادة تسميتها
+General	عام
+Give each file extension a consistent color across folders	أعط كل امتداد ملف لون متسق عبر المجلد
+Give each file or folder at this level a color. Items inside a folder inherit its hue.	أعط كل ملف أو مجلد في هذا المستوى لوناً. البنود داخل المجلد ترث لونها.
+Give individual files colors and use a muted color for folders.	أعط الملفات الفردية ألواناً واستخدم لوناً مكتملاً للمجلدات.
+Glow	النور
+Go	إذهب
+Go to year	اذهب إلى السنة
+Goes to	يذهب إلى
+Grew	ازداد
+Guide to rules and variables	دليل القواعد والمتغيرات
+Gutmann (35 passes)	Gutmann (35 passes)
+Hard link - this file's space is counted at its other location.	وصلة صلبة - مساحة هذا الملف تحسب في موقعه الآخر.
+Hard links need a copy on the same drive	الروابط الصلبة تحتاج إلى نسخة على نفس المحرك
+Hard links work within a single volume.	وتعمل الروابط الصلبة داخل مجلد واحد.
+Health readings are unavailable. This is common for USB drives, memory cards and drives connected through RAID.	قراءات الصحة غير متوفرة. وهذا شائع بالنسبة لمحركات أقراص USB وبطاقات الذاكرة ومحركات الأقراص الموصولة عن طريق RAID.
+Held in .NET objects	المحتفظ بها في .NET Objects
+Hidden	مخفي
+Hidden files	الملفات المخفية
+Hidden folders	المجلدات المخفية
+Hide activity details	إخفاء تفاصيل النشاط
+Hide drive details	إخف تفاصيل المحرك
+Hide empty folders	إخفاء المجلد الفارغ
+Hide files by age	إخفاء الملفات حسب العمر
+Hide files by size	إخفاء الملفات حسب الحجم
+Hide folder list and navigation	إخفاء قائمة المجلدات والتصفح
+Hide hidden items	إخفاء البنود المخفية
+Hide rule details	إخفاء تفاصيل القاعدة
+Hide sidebar (Ctrl+B)	إخفاء الشريط الجانبي (Ctrl+B)
+Hide system items	إخفاء بنود النظام
+Higher: larger.  Further left: longer untouched	أعلى : أكبر . أبعد إلى اليسار : لم يمس لمدة أطول
+Highest in the last 5 minutes	أعلى مستوى في الـ 5 دقائق الأخيرة
+History and data	التاريخ والبيانات
+History on this PC	التاريخ على هذا الحاسوب
+Hold Ctrl to select multiple items.	اضغط على Ctrl لاختيار عدة بنود.
+How drives are scanned	كيفية مسح الأقراص
+How scanning works	كيف يعمل المسح
+If Fast scan is unavailable at startup, offer to restart as administrator or enable it.	إذا كان المسح السريع غير متاح عند بدء التشغيل، عرض إعادة التشغيل كمدير أو تمكينه.
+If a file is already there	إذا كان الملف موجوداً بالفعل
+If a name is taken	إذا أخذ اسم
+Ignore list	قائمة التجاهل
+Ignore list changed	قائمة تجاهل متغيرة
+Ignored paths	المسارات المتجاهلة
+In a restore point	في نقطة استعادة
+In shorter months, use the last day of the month.	وفي الأشهر الأقصر، يستخدم اليوم الأخير من الشهر.
+In the Recycle Bin	في سلة المهملات
+Include all drives	إدراج جميع الأقراص
+Include available space in the size and percentages of each whole drive when showing size on disk.	تشمل المساحة المتاحة في الحجم والنسب المئوية لكل محرك أقراص كاملة عند عرض الحجم على القرص.
+Include available space in the size and percentages of each whole drive. Choose Size on disk.	تشمل المساحة المتاحة في الحجم والنسب المئوية لكل محرك أقراص كامل. اختار الحجم على القرص.
+Include every ready local drive	إدراج كل محرك محلي جاهز
+Include extension	تشمل التمديد
+Include one level	تشمل مستوى واحدا
+Include subfolders	إدراج المجلدات الفرعية
+Include the extension when matching. For photo.jpeg, $ then matches the end of .jpeg.	يدرج الإمتداد عند المطابقة. ففي حالة photo.jpeg، يطابق $ عندئذ نهاية .jpeg.
+Included with a folder above	مدرجة مع ملف أعلاه
+Index locations for duplicates	المواقع المفهرسة للبيانات المكررة
+Inheritance	الميراث
+Inheritance disabled	المعوقون بسبب الميراث
+Inherited	موروثة
+Insert a copy below this rule.	تدرج نسخة تحت هذه المادة.
+Insert at the cursor or replace selected text	إدراج النص عند المؤشر أو الاستعاضة عنه بالنص المختار
+Insert variable…	يدرج المتغير…
+Inspect NTFS permissions	فحص أذونات NTFS
+Install location	موقع التركيب
+Installed	مركبة
+Installed app	التطبيق المركَّب
+Interface size	حجم الوصلة البينية
+Interval	النطاق
+Item no longer available	البند لم يعد متاحا
+Items	البنود
+Items return to their original locations. If a name is already in use, that item stays in the Recycle Bin.	تعود البنود إلى أماكنها الأصلية. إذا كان الاسم مستخدماً بالفعل، يبقى ذلك البند في سلة المهملات.
+Items to add	البنود التي ستضاف
+Its disk file is not there	ملف القرص الخاص به غير موجود
+Its own memory in RAM, counted the way Task Manager’s Memory column counts it.	ذاكرتها الخاصة في ذاكرة الوصول العشوائي، تم حسابها بالطريقة التي يحسبها بها عمود الذاكرة في مدير المهام.
+Jump to year	انتقل إلى السنة
+Junction / symbolic link - its target is counted where it really lives.	التقاطع/الوصلة الرمزية - يحسب هدفه حيث يعيش بالفعل.
+Just found: a .jpg of 4.59 MB, put together from 2 pieces	Just found: a .jpg of 4.59 MB, put together from 2 pieces
+Keep SpaceTide running in the system tray?	هل تريد إبقاء SpaceTide قيد التشغيل في شريط النظام؟
+Keep both	إبقي على الاثنين
+Keep every scan, or keep all scans for 24 hours, then one per day for a month and one per week after that.	احتفظ بكل مسح، أو إحتفظ بجميع المسحات لمدة 24 ساعة، ثم واحد في اليوم لمدة شهر وواحد في الأسبوع بعد ذلك.
+Keep fewer of the older scans?	الاحتفاظ بعدد أقل من الصور القديمة؟
+Keep fewer rename and move runs?	الاحتفاظ بعدد أقل من عمليات إعادة التسمية والنقل؟
+Keep fewer runs	احتفظ بعدد أقل من الرحلات
+Keep fewer snapshots	الاحتفاظ بعدد أقل من الصور
+Keep folder structure	الاحتفاظ بهيكل المجلد
+Keep in tray	احفظ في علبة
+Keep newest	احفظ الأحدث
+Keep oldest	الاحتفاظ بأقدم
+Keep rename and move history	الاحتفاظ بتاريخ إعادة التسمية والتحرك
+Keep results on this PC and open the last scan at startup.	احتفظ بالنتائج على هذا الحاسوب الشخصي و افتح آخر مسح عند البدء.
+Keep running in the system tray	إستمر في التشغيل في شريط المهام
+Keep scanning	إستمر في المسح
+Keep shortest path	الاحتفاظ بأقصر مسار
+Keep spaces	احتفظ بالمساحات
+Keep tasks running after the window closes and enable disk space alerts. Reopen from the icon by the clock.	إبقاء المهام قيد التشغيل بعد إغلاق النافذة وتفعيل تنبيهات مساحة القرص. إعادة الفتح من الأيقونة في اتجاه الساعة.
+Keep the details already read. No files will be renamed.	احتفظ بالتفاصيل التي تم قراءتها بالفعل. لن يتم إعادة تسمية أي ملفات.
+Keep the folder structure below the files' common parent.	إبقاء هيكل المجلد تحت الملفات المشتركة الأم.
+Keep the ignore list, saved locations, results, history, searches, chart presets and the File Explorer shortcut.	احتفظ بقائمة التجاهل، والمواقع المحفوظة، والنتائج، والتاريخ، والبحث، والمخططات المحددة مسبقاً، والاختصار في مستكشف الملفات.
+Keep the name and add a date. Choose its position and where the date comes from.	احتفظ بالاسم و أضف تاريخا . اختار موقعه و من أين يأتي التاريخ
+Keep the name and add the same text to every item. Include any spaces you want.	احتفظ بالاسم وإضافة نفس النص لكل بند. تشمل أي مساحات تريد.
+Keep the spaces the replacement leaves, including repeated spaces. Windows file names still cannot end in a space.	احتفظ بالفراغات التي يتركها الاستبدال، بما في ذلك الفراغات المتكررة. لا تزال أسماء ملفات ويندوز لا يمكن أن تنتهي بفراغ.
+Keeps every file name but stores the content only once (NTFS, same drive). Editing one copy changes all of them.	يحتفظ بكل اسم ملف ولكنه يخزن المحتويات مرة واحدة فقط (NTFS، نفس المحرك). تحرير نسخة واحدة يغيرها جميعاً.
+Kind	الطفل
+Kinds	أنواع
+Kinds of files in this folder	أنواع الملفات في هذا المجلد
+Labels	العلامات
+Language	اللغة
+Large	كبير
+Larger blocks for files you read less often.	كتل أكبر للملفات التي تقرأها بصورة أقل.
+Larger names show items that use more space.	وتبين الأسماء الأكبر حجما البنود التي تستهلك مساحة أكبر.
+Larger than	أكبر من
+Larger tiles show files that use more space.	تظهر البلاطات الأكبر حجما الملفات التي تستهلك مساحة أكبر.
+Largest	أكبر
+Largest files	أكبر الملفات
+Largest files in the Explore scan	أكبر الملفات في مسح الاستكشاف
+Largest files in this folder	أكبر الملفات في هذا المجلد
+Last 30 days	Last 30 days
+Last 7 days	Last 7 days
+Last 90 days	الـ 90 يوما الأخيرة
+Last change	آخر تغيير
+Last change anywhere in the project	آخر تغيير في أي مكان في المشروع
+Last changed	آخر تعديل
+Last day to include. Leave empty to include later dates.	اليوم الأخير للإدراج، اتركه فارغا لإدراج تواريخ لاحقة.
+Last hour	الساعة الأخيرة
+Last scan here	آخر مسح هنا
+Later rules are skipped for this item. Edit or turn off this rule.	القواعد اللاحقة لهذا البند سيتم تجاوزها. قم بتحرير أو تعطيل هذه القاعدة.
+Latest file	آخر ملف
+Layout	التصميم
+Leave blank to include every name. Turn on .* to match a regular expression.	اتركه فارغا لإدراج كل اسم. قم بتشغيل .* لمطابقة تعبير منتظم.
+Leave folders with these names, and everything in them, out of Explore. A full path hides one folder. Separate patterns with semicolons.	اترك المجلدات بهذه الأسماء، وكل شيء فيهم، خارج الاستكشاف. المسار الكامل يخفي مجلدا واحدا. فصل الأنماط بعلامة الفاصلة.
+Leave out files and folders that Windows marks as hidden.	استبعد الملفات والمجلدات التي تحددها ويندوز على أنها مخفية.
+Leave out files and folders that Windows marks as system files.	استبعد الملفات والمجلدات التي تضع عليها ويندوز علامة ملفات النظام.
+Leave out files below or above a size. Leave the size empty to show all sizes.	لا تظهر الملفات التي تقل أو تزيد عن حجم معين. اترك الحجم فارغا لعرض جميع الأحجام.
+Leave out files changed before or within a number of days. Leave it empty to show all.	أترك الملفات التي تغيرت قبل أو خلال عدد من الأيام. اتركه فارغا لعرض كل شيء.
+Leave out files with these names. In wildcard mode, use * for any text and ? for one character.	إغفل الملفات التي تحمل هذه الأسماء. في وضع الرمز الواسع، استخدم * لأي نص و? لرمز واحد.
+Leave the original where it is.	اترك الأصل حيث هو.
+Level colors	ألوان المستوى
+Levels	المستويات
+Life used	العمر المستخدم
+Light	فاتح
+Light or dark	خفيفة أو ثقيلة
+Light palette	الطيف الضوئي
+Link duplicate copies	الروابط النسخ المكررة
+Linux (WSL)	لينوكس (WSL)
+Linux freed this space, but its disk file has not shrunk.	لقد حرر لينكس هذا الحيز، ولكن ملفه على القرص لم ينكمش.
+Listing files	قائمة الملفات
+Listing files...	قائمة الملفات...
+Listing names, sizes and Windows dates	أسماء القوائم وأحجامها وتواريخها
+Listing names, sizes and Windows dates…	قائمة الأسماء والأحجام وتواريخ النوافذ…
+Listing source files	قائمة ملفات المصدر
+Live scan	مسح حي
+Loading app icons	تحميل أيقونات التطبيقات
+Loading file changes…	تحميل تغييرات الملف…
+Loading folder contents…	تحميل محتويات المجلد…
+Loading history…	تحميل التاريخ…
+Loading scan history…	تحميل تاريخ المسح…
+Loading search locations	تحميل مواقع البحث
+Loading the next page…	الصفحة التالية…
+Location	المكان
+Location progress	التقدم المحرز في الموقع
+Locations	المواقع
+Locations to check	المواقع التي يتعين التحقق منها
+Logical	المنطقي
+Logical size	الحجم المنطقي
+Look for deleted files	البحث عن الملفات المحذوفة
+Look for project build folders here	ابحث عن مجلدات بناء المشاريع هنا
+Look in	انظري
+Look up permission account names	ابحث عن أسماء حسابات الإذن
+Looking for local drives…	أبحث عن محرك محلي…
+Looking through the scan...	أنظر من خلال المسح...
+Looking up account names	البحث عن أسماء الحسابات
+Looking up account names…	البحث عن أسماء الحسابات…
+Looks complete	تبدو كاملة
+Low space only	الحيز المنخفض فقط
+Low space warning	الإنذار بالفضاء المنخفض
+Lower	أدنى
+Lower gives other apps more processor time. Scans may take longer.	تمنح التطبيقات الأخرى وقت معالجة أطول. قد تستغرق عمليات المسح وقتاً أطول.
+Made up	مختلقة
+Mark	(مارك)
+Mark every item on this page	علامة لكل بند في هذه الصفحة
+Mark extra copies	علامة النسخ الإضافية
+Mark extra copies using this rule. Program files are skipped.	ضع علامة على النسخ الإضافية باستخدام هذه القاعدة. يتم تخطّي ملفات البرنامج.
+Mark files with multiple names and list their paths together. Their space is counted once.	ضع علامة على الملفات ذات الأسماء المتعددة وقائمة مساراتها معاً. مساحاتها تحسب مرة واحدة.
+Mark files with several names and list their paths together. Space is counted once.	ضع علامة على الملفات بأسماء متعددة وقائمة مساراتها معاً. المساحة تحسب مرة واحدة.
+Mark this copy for removal or replacement with a hard link	ضع علامة على هذه النسخة لإزالتها أو استبدالها بوصلة صلبة
+Match	المباراة
+Match all words in the name, or use a pattern such as *.jpg or IMG_20??*.	تطابق جميع الكلمات في الاسم، أو استخدم نمطا مثل *.jpg أو IMG_20؟*.
+Match case	قضية مطابقة
+Match case, include the extension or keep spaces	تطابق الحروف الكبيرة والصغيرة، أو تضمن التمديد أو احتفظ بالمسافة
+Match the text, use the accent color or give tools distinct colors.	مطابقة النص، استخدام لون التأكيد أو إعطاء الأدوات ألوان متميزة.
+Matches appear as the scan finds them.	تظهر العوازل عندما يجدها المسح
+Matching files will appear here as they are found.	ستظهر الملفات المطابقة هنا عند العثور عليها.
+Matching rename variables	مطابقة متغيرات إعادة التسمية
+Maximize	تعظيم
+Maximum	الحد الأقصى
+Maximum size	الحجم الأقصى
+Maximum size unit	الحد الأقصى لحجم الوحدة
+Measure again	قياس مرة أخرى
+Measure app sizes	قياس أحجام التطبيقات
+Measure cleanup items	قياس بنود التنظيف
+Measure install locations	مواقع تركيب المقاييس
+Measurement queued	القياس في طابور الانتظار
+Measuring cleanup items	قياس بنود التنظيف
+Measuring eligible files…	قياس الملفات المؤهلة…
+Measuring installed apps	قياس التطبيقات المركبة
+Measuring remaining files	قياس الملفات المتبقية
+Measuring...	قياس...
+Medium	متوسطة
+Memory	الذاكرة
+Memory SpaceTide is using	الذاكرة التي يستخدمها برنامج SpaceTide
+Memory SpaceTide used in the last 5 minutes	ذاكرة SpaceTide المستخدمة في الـ 5 دقائق الأخيرة
+Memory use	استخدام الذاكرة
+Method	الطريقة
+Minimize	تقليص
+Minimum size	الحد الأدنى للحجم
+Missing album	الألبوم المفقود
+Missing artist	الفنان المفقود
+Missing camera model	نموذج الكاميرا المفقود
+Missing date taken	التاريخ المفقود
+Missing title	العنوان المفقود
+Missing track number	رقم المسار المفقود
+Mixed scan methods	أساليب المسح المختلطة
+Modified	المعدلة
+Monthly	شهريا
+More	أكثر
+More filters	مزيد من المرشحات
+More legend entries	مزيد من مدخلات الشرح
+More room for the chart	مزيد من المساحة للرسم البياني
+More room for the tree	مزيد من المساحة للشجرة
+More space	حيز إضافي
+More tools	المزيد من الأدوات
+Motion and status	الطلب والمركز
+Move	نقل
+Move and sort files	نقل الملفات وفرزها
+Move complete	تم الانتهاء من النقل
+Move copies to the Recycle Bin?	هل تريد نقل النسخ إلى سلة المهملات؟
+Move down	تحرك للأسفل
+Move down (Alt+Down). Hold Ctrl to move to the bottom.	تحرك للأسفل (Alt+Down). امسك Ctrl للتحرك إلى الأسفل.
+Move files on this page…	تحرك الملفات على هذه الصفحة…
+Move matching files…	نقل الملفات المتطابقة…
+Move or sort...	نقل أو ترتيب...
+Move rule down	نقل القاعدة إلى أسفل
+Move rule up	نقل القاعدة إلى الأعلى
+Move the selected chart down (Alt+Down)	تحرك الرسم البياني المختار إلى الأسفل (Alt+Down)
+Move the selected chart up (Alt+Up)	تحرك الرسم البياني المختار إلى الأعلى (Alt+Up)
+Move to Recycle Bin	نقل إلى سلة المهملات
+Move to Recycle Bin?	هل تريد التحرك إلى سلة المهملات؟
+Move up	تحرك للأعلى
+Move up (Alt+Up). Hold Ctrl to move to the top.	تحرك للأعلى (Alt+Up). امسك مفتاح Ctrl للتحرك إلى الأعلى.
+Move...	تحرك...
+Move…	تحرك…
+Moving	الانتقال
+Moving chomper	شاحنة متنقلة
+Moving files	نقل الملفات
+Moving files there would write them into the free space where the deleted files are. Recover what you need and leave Recover first, then move them.	نقل الملفات إلى هناك سيكتبها في المساحة الحرة حيث الملفات المحذوفة. استرد ما تحتاجه واترك استرداد أولاً، ثم نقلها.
+Moving to the Recycle Bin...	الانتقال إلى سلة المهملات...
+Multicolor	متعدد الألوان
+Music and document tags	علامات الموسيقى والوثائق
+My presets	إعداداتي المسبقة
+My rules	قواعدي
+NTFS file-system metadata (managed by Windows).	البيانات الفوقية لنظام الملفات NTFS (تدار بواسطة ويندوز).
+NTFS permissions	أذون NTFS
+Name	الاسم
+Name cloud	سحابة الأسماء
+Name filter	مرشح الأسماء
+Name only	الاسم فقط
+Name or *.jpg	الاسم أو *.jpg
+Names only	الأسماء فقط
+Narrow	ضيق
+Needs administrator rights.	يحتاج إلى حقوق المدير.
+Nested folders by size, with a color for each level	المجلدات المتداخلة حسب الحجم، مع لون لكل مستوى
+Neutral	محايد
+Never	أبدا
+New extension	تمديد جديد
+New name	الاسم الجديد
+New name with variables	اسم جديد مع متغيرات
+Newer than	أحدث من
+Newest	أحدث
+Newest first	أحدث أولاً
+Next	التالي
+Next page of matching files	الصفحة التالية من الملفات المطابقة
+Next range	النطاق التالي
+Next scan for the selected endpoint (Right arrow)	المسح التالي للنقطة النهائية المختارة (السهم إلى اليمين)
+No	لا
+No Explore scan yet	لا يوجد مسح استكشاف بعد
+No change	ﻻ تغيير
+No duplicates found	لم يُعثر على أي بيانات مزدوجة
+No earlier scans of this set of drives and folders.	لا يوجد مسح سابق لهذه المجموعة من الأقراص والمجلدات
+No earlier scans yet	لا توجد مسحات سابقة بعد
+No eligible files found here.	لا توجد ملفات مؤهلة هنا.
+No eligible files in this selection	لا توجد ملفات مؤهلة في هذا الاختيار
+No explicit entries.	لا توجد قيود صريحة.
+No file changes match these filters.	لا توجد تغييرات في الملف تتطابق مع هذه المرشحات.
+No files changed.	لم تتغير الملفات.
+No files found	لا توجد ملفات
+No files match this name filter.	لا توجد ملفات تتطابق مع مرشح الاسم هذا.
+No files to move	لا توجد ملفات للنقل
+No files to move or sort.	لا توجد ملفات للنقل أو الترتيب.
+No files were changed.	لم تتغير الملفات.
+No filters are on.	لا توجد مرشحات
+No folder changed by 1 MB or more.	لم يتغير أي مجلد بمقدار 1 ميغابايت أو أكثر.
+No folder matches these filters.	لا يوجد مجلد يتطابق مع هذه المرشحات.
+No folders selected	لم يتم اختيار أي مجلدات
+No health issues reported.	لم يبلغ عن أي مشاكل صحية.
+No ignored paths	لا مسارات متجاهلة
+No inherited entries.	لا توجد مدخلات موروثة.
+No installed apps found.	لا توجد تطبيقات مثبتة.
+No items match these filters.	لا توجد بنود تتطابق مع هذه المرشحات.
+No local drives are ready	لا توجد محركات محلية جاهزة
+No local drives are ready.	لا توجد محركات محلية جاهزة.
+No locations selected	لم يقع الاختيار على أي موقع
+No matches yet	لا توجد توافقات بعد
+No matching files to open.	لا توجد ملفات متطابقة لفتحها.
+No matching items	لا توجد بنود متطابقة
+No matching variable. Try name, number or date.	لا يوجد متغير مطابق، حاول الاسم أو الرقم أو التاريخ.
+No new paths to ignore. See Settings → Ignore list.	لا توجد مسارات جديدة لتجاهلها. انظر الإعدادات → قائمة تجاهل.
+No older scans.	لا توجد صور مسح قديمة
+No physical drive matches the selected locations.	لا يوجد محرك مادي يتطابق مع المواقع المختارة.
+No renames or moves recorded yet.	لم تسجل أي عمليات إعادة تسمية أو نقل بعد.
+No rules	لا توجد قواعد
+No saved results	لا توجد نتائج محفوظة
+No saved scans in this year.	لا توجد مسحات محفوظة في هذا العام.
+No scans recorded yet.	لا توجد مسحات مسجلة بعد
+No shell commands are available.	لا توجد أوامر قشرة متاحة.
+No size is known for this app.	لا يوجد حجم معروف لهذا التطبيق.
+No snapshots recorded yet.	لم تسجل أي لقطات بعد.
+No subfolders	لا توجد ملفات فرعية
+No suggestions from the readings available for this drive.	لا توجد اقتراحات من القراءات المتاحة لهذا المحرك.
+None	لا شيء
+Normal	عادية
+Not checked yet	لم يتم التحقق منها بعد
+Not enough room	لا يوجد مساحة كافية
+Not everything was removed	لم يتم إزالة كل شيء
+Not set	لم تحدد
+Nothing found	لم يُعثر على شيء
+Nothing in this scan matches.	لا شيء في هذا المسح يطابق.
+Nothing is replaced: a copy whose name is taken gets a number after it.	لا يستبدل أي شيء: النسخة التي يأخذ اسمها تحصل على رقم بعدها.
+Nothing recorded yet	لم يسجل شيء بعد
+Nothing scanned yet	لم يتم مسح أي شيء بعد
+Nothing significant was written in this period.	لم يتم كتابة أي شيء هام في هذه الفترة.
+Nothing to add	ليس هناك ما أضيفه
+Nothing to add yet. Check the notes under the items to add.	لا يوجد ما يضاف بعد، يرجى التحقق من الملاحظات الواردة تحت البنود المراد إضافتها.
+Nothing to clean	لا شيء للتنظيف
+Nothing to compare with yet	لا شيء للمقارنة معه بعد
+Nothing to show here	لا شيء للعرض هنا
+Nothing was restored	لم يسترد أي شيء
+Now	الآن
+Numbers follow the list: click a column header to sort it.	تتبع الأرقام القائمة: انقر على عنوان عمود للترتيب.
+OK	حسناً
+Of location	من الموقع
+Of parent	من الوالدين
+Off	غير متاح
+Offer your last searches again on the Search page. Turn this off to stop keeping new ones.	عرض آخر بحثك مرة أخرى على صفحة البحث. أطفئ هذا لوقف الاحتفاظ بالبحثات الجديدة.
+Older runs lose Undo when this limit is reached.	التشغيلات القديمة تفقد التراجع عند الوصول إلى هذا الحد.
+Older snapshots	لقطات سابقة
+Older than	أكبر من
+Older than 1 year	Older than 1 year
+Older than 3 years	أكثر من 3 سنوات
+Older than 6 months	أكثر من 6 أشهر
+On	على
+On disk	على القرص
+On disk shows space used on the drive. Logical shows the full file size, including cloud-only content.	على القرص يظهر المساحة المستخدمة على المحرك. منطقي يظهر حجم الملف الكامل، بما في ذلك المحتوى السحابي فقط.
+One level below the chart root	مستوى واحد أدنى من جذر الرسم البياني
+One ring per folder level. Larger slices use more space.	حلقة واحدة لكل مستوى مجلد. الشرائح الأكبر تستهلك مساحة أكبر.
+Only files listed in this scan are included. Folder settings stay the same.	الملفات المدرجة في هذا المسح فقط هي المدرجة. تبقى إعدادات المجلد كما هي.
+Only files named	الملفات المسماة فقط
+Only items with a known size can match a size filter. Choose Any size to include unmeasured folders.	فقط البنود مع الحجم المعروف يمكن مطابقة مرشح الحجم. اختار أي حجم لتشمل المجلات غير مقيسة.
+Only matching items are included. Enter words or a pattern, or turn on .* for a regular expression.	تتضمن فقط البنود المتطابقة. أدخل كلمات أو نمط، أو شغل * لتعبير منتظم.
+Open	مفتوح
+Open Optimize Drives	افتح تحسين محركات الأقراص
+Open SpaceTide	فتح SpaceTide
+Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	مفتوح SpaceTide
+Open a chart before exporting it.	افتح الرسم البياني قبل تصديره.
+Open calendar	جدول زمني مفتوح
+Open current permissions and the option to copy the security descriptor	فتح الأذون الحالية وخيار نسخ الموجز الأمني
+Open folder	فتح المجلد
+Open folder in Rename	افتح المجلد في إعادة تسمية
+Open in Explorer	افتح في مستكشف الملفات
+Open in File Explorer	افتح في مستكشف الملفات
+Open in Rename	افتح في إعادة تسمية
+Open inspector	مفتش مفتوح
+Open its files in Rename	افتح ملفاته في إعادة تسمية
+Open locations	المواقع المفتوحة
+Open results	النتائج المفتوحة
+Open saved results or scan the group again.	افتح النتائج المحفوظة أو مسح المجموعة مرة أخرى.
+Open the list of installed apps in Windows Settings	افتح قائمة التطبيقات المركبة في إعدادات ويندوز
+Open the selected files in Copy / Move to move or sort them.	افتح الملفات المختارة في نسخ / نقل لنقلها أو ترتيبها.
+Opening saved scan results	فتح نتائج المسح المخزنة
+Opening scan results	فتح نتائج المسح
+Opening the folder…	فتح المجلد…
+Optimize Drives	تحسين محركات الأقراص
+Optional local time, using the 24-hour clock.	التوقيت المحلي اختياري، باستخدام ساعة 24 ساعة.
+Optional local time. Includes the entire minute.	التوقيت المحلي الاختياري، ويشمل الدقيقة الكاملة.
+Options	الخيارات
+Ordering the remaining files	ترتيب الملفات المتبقية
+Ordering the remaining search results	ترتيب نتائج البحث المتبقية
+Original folder	المجلد الأصلي
+Other variables	متغيرات أخرى
+Overview	نظرة عامة
+Overwrite and delete	الكتابة فوق البيانات والحذف
+Overwrite passes	تصاريح الاستبدال
+Overwrite with random data	استبدال ببيانات عشوائية
+Overwrite with zeros	استبدال بأصفار
+Overwritten	استبدال
+Owner	المالك
+Owner name or SID	اسم المالك أو SID
+Parallel tasks	المهام المتوازية
+Parent folder	المجلد الرئيسي
+Partial	جزئيا
+Partial files	الملفات الجزئية
+Partially saved	تم إنقاذها جزئيا
+Path	المسار
+Pause	إيقاف مؤقت
+Pause filters	وقف المرشحات
+Pause the scan	إيقاف المسح
+Paused	معلقة
+Paused. Explore shows everything.	توقف، يظهر "الاستكشاف" كل شيء.
+Per folder	لكل مجلد
+Percentage	النسبة المئوية
+Percentage of the drive's rated write life used. It can still work past 100%.	النسبة المئوية لعمر الكتابة المقدر للمحرك المستخدم. لا يزال بإمكانه العمل بعد 100%.
+Percentage of the parent folder, using the last selected size measure	النسبة المئوية للمجلد الرئيسي، باستخدام آخر مقياس للحجم تم اختياره
+Permanent deletion cannot be undone.	لا يمكن التراجع عن الحذف النهائي.
+Permanently deleted	حذفت بصفة نهائية
+Permission entries	القيود المتعلقة بالتصاريح
+Permission report	تقرير الإذن
+Permission report for selected items…	تقرير الإذن بالنسبة لبنود مختارة…
+Permission report…	تقرير الإذن…
+Permissions	الإذن
+Photo EXIF original date, then date digitized, or video creation time. A scan can record the scanning date.	التاريخ الأصلي للصورة EXIF، ثم التاريخ الرقمي، أو وقت إنشاء الفيديو. يمكن للمسح أن يسجل تاريخ المسح.
+Photos	الصور الفوتوغرافية
+Pick From or To, then click a scan dot or drag a marker.	اختار من أو إلى، ثم انقر على نقطة مسح أو اسحب علامة.
+Pick a marked day	اختار يوما محددا
+Pick a value for each item. Insert at the cursor or replace the selected text.	اختار قيمة لكل بند. أضف عند المؤشر أو استبدل النص المختار.
+Pie	فطيرة
+Place a shaded treemap below the tree. Each color represents a file extension, ranked by size.	ضع خريطة شجرية مظللة تحت الشجرة. كل لون يمثل امتداد ملف، مرتبة حسب الحجم.
+Powered on	تشغيل الطاقة
+Preparing examples…	إعداد أمثلة…
+Preparing folder review	إعداد استعراض الملفات
+Preparing preview…	إعداد العرض الأولي…
+Preparing rename preview…	إعداد مسبق لإعادة التسمية…
+Preparing results	إعداد النتائج
+Preparing the full preview…	إعداد العرض الكامل…
+Preparing the preview…	إعداد العرض الأولي…
+Preparing to copy	الإعداد للنسخ
+Preparing to move	الاستعداد للانتقال
+Preset name	اسم المحدد مسبقا
+Preset saved in My presets.	تم حفظ الإعداد المسبق في إعداداتي المسبقة.
+Preset to delete	القيمة المسبقة للحذف
+Presets…	المحددات المسبقة…
+Press F5 to refresh your last scan.	اضغط على F5 لتجديد آخر مسح لك.
+Press F5 to scan this location. Changes appear once it has two recorded scans.	اضغط على F5 لمسح هذا الموقع. ستظهر التغييرات بمجرد أن يكون لديه مسحين مسجلين.
+Press Find duplicates to try again.	اضغط على إيجاد المكررات لمحاولة مرة أخرى.
+Preview	العرض المسبق
+Preview all names	استعراض جميع الأسماء
+Preview and choose an animation for running tasks.	استعراض واختيار حركة للمهام الجارية.
+Preview and rename multiple files	استعراض وإعادة تسمية الملفات المتعددة
+Preview files by size	استعراض الملفات حسب الحجم
+Preview new names for the selected files and folders.	استعراض أسماء جديدة للملفات والمجلدات المختارة.
+Preview new names for the selected files.	استعراض أسماء جديدة للملفات المختارة.
+Preview paused	تم إيقاف العرض التمهيدي
+Preview paused. Edit or turn off this rule to continue.	تم إيقاف الاستعراض. قم بتعديل أو تعطيل هذه القاعدة للاستمرار.
+Preview the rules using the current file names	استعراض القواعد باستخدام أسماء الملفات الحالية
+Preview while the amount of work is unknown	استعراض مسبق بينما حجم العمل غير معروف
+Previous	السابق
+Previous page of matching files	الصفحة السابقة من الملفات المطابقة
+Previous range	النطاق السابق
+Previous scan for the selected endpoint (Left arrow)	المسح السابق للنقطة النهائية المختارة (السهم إلى اليسار)
+Progress bar preview	استعراض شريط التقدم
+Progress bars	أشرطة التقدم
+Project build folders	ملفات بناء المشاريع
+Properties	العقارات
+Protected	محمية
+Protected item	بند محمي
+Pulse	النبض
+Put every match, on every page, among the items to add.	ضع كل توافق، في كل صفحة، بين البنود التي ستضاف.
+Put numbered months inside each year.	ضع الأشهر المرقمة داخل كل سنة.
+Put the typed paths among the items to add.	ضع المسارات المطبوعة بين البنود المراد إضافتها.
+Putting files back	إعادة الملفات
+Putting items back...	أعيد الأشياء...
+Putting the files back...	أعيد الملفات
+Queued	في الصف
+Queued tasks	المهام المدرجة في قائمة الانتظار
+Quoted paths	المسارات المذكورة
+RECENT SEARCHES	أبحاث حديثة
+Read	قراءة
+Read drive health	قراءة صحة المحرك
+Read duplicates directly from the drive	قراءة النسخ المكررة مباشرة من المحرك
+Read each copy back from the drive and compare it with the original. A copy that differs is removed and reported.	تقرأ كل نسخة من المحرك وتقارنها بالنسخة الأصلية، وتزال النسخة التي تختلف عنها وتبلغ.
+Read once a second while the window shows. Turn off “Memory use” in Settings, under Appearance, to hide it.	تقرأ مرة واحدة في الثانية بينما تظهر النافذة. أطفئ "استخدام الذاكرة" في الإعدادات، تحت المظهر، لإخفائه.
+Read or list	قراءة أو قائمة
+Read selected files first to check what can be recovered.	قراءة الملفات المختارة أولا للتحقق مما يمكن استعادته.
+Read the remaining file details and check all names. You can review them before renaming.	اقرأ تفاصيل الملف المتبقية وتحقق من جميع الأسماء. يمكنك مراجعتها قبل إعادة تسميتها.
+Read the whole file back and compare its contents before deleting it.	اقرأ الملف بأكمله وقارنه بمحتوياته قبل حذفه
+Reading Recycle Bin items	قراءة بنود سلة المهملات
+Reading available drives	قراءة الأقراص المتاحة
+Reading drive health	صحة محرك القراءة
+Reading file headers	قراءة عناوين الملفات
+Reading file history	قراءة تاريخ الملف
+Reading file record	قراءة سجل الملف
+Reading file tags	قراءة علامات الملف
+Reading folder contents	قراءة محتويات المجلد
+Reading folder…	قراءة المجلد…
+Reading installed apps and games	قراءة التطبيقات والألعاب المركبة
+Reading permissions	أذون القراءة
+Reading permissions and accounts	أذون القراءة والحسابات
+Reading permissions…	أذونات القراءة…
+Reading project folders	قراءة ملفات المشاريع
+Reading scan history	قراءة تاريخ المسح الضوئي
+Reading the drives...	...قراءة الأقراص
+Reading the full file index can take longer on a hard disk.	وقد تستغرق قراءة الفهرس الكامل للملفات وقتاً أطول على القرص الصلب.
+Reading the list of apps and games...	قراءة قائمة التطبيقات والألعاب
+Reading the selected locations	قراءة المواقع المختارة
+Reading undo history	قراءة تاريخ التراجع
+Reads inside files once. Items missing a value keep their names.	تقرأ داخل الملفات مرة واحدة. البنود التي تفتقر إلى قيمة تحتفظ بأسمائها.
+Ready	جاهز
+Ready to browse	جاهز للتصفح
+Ready to compare files	جاهز لمقارنة الملفات
+Ready to restore	جاهزة للاستعادة
+Ready to scan	جاهز للمسح الضوئي
+Ready, scanned	جاهز، مسح
+Recent	حديثة
+Recent scan groups	مجموعات المسح الأخيرة
+Recent searches	عمليات البحث الأخيرة
+Recent searches cleared	عمليات التفتيش التي تمت مؤخرا
+Recent writes	كتابات حديثة
+Recently written data	بيانات مكتوبة حديثا
+Reclaimable space	الحيز القابل للاسترداد
+Record every scan	تسجيل كل مسح
+Recorded drives and folders	أقراص ومجلدات مسجلة
+Records found	السجلات التي عُثر عليها
+Recover	استعادة
+Recover is searching that drive	يبحث "الاستعادة" عن ذلك المحرك
+Recover is searching that drive. Choose a different drive for the CSV.	يسترد يبحث ذلك المحرك. اختار محرك مختلف ل CSV.
+Recover is searching that drive. Finish recovery before moving files there.	يسترد يبحث ذلك المحرك. استكمل الاسترداد قبل نقل الملفات هناك.
+Recovery status	حالة الاسترداد
+Recreate the folders below the files’ common parent at the destination.	أعيد إنشاء المجلدات تحت الملفات المشتركة الأبوية في الوجهة.
+Recycle Bin	سلة المهملات
+Recycle Bin emptied	أفرغت سلة المهملات
+Recycle Bin left as it is	تركت سلة المهملات كما هي
+Recycle selected items	إعادة تدوير البنود المختارة
+Refresh	تحديث
+Refresh changed folders	تجديد المجلدات المتغيرة
+Refresh health, temperature and free space for each drive	تجديد الصحة، درجة الحرارة، والمساحة الحرة لكل محرك أقراص
+Refresh on startup	تجديد عند البدء
+Refresh permissions	تجديد الإذن
+Refresh readings	تجديد القراءات
+Refresh scan	تجديد المسح
+Refresh scan results (F5). During a scan, choose whether to stop or restart. Ctrl+F5 runs a full scan.	تجديد نتائج المسح (F5). أثناء المسح، اختر ما إذا كنت تريد إيقافه أو إعادة تشغيله. Ctrl+F5 يقوم بإجراء مسح كامل.
+Refreshing results	نتائج مستكملة
+Refreshing saved results	تجديد النتائج المحفوظة
+Regular expression	التعبير المنتظم
+Remember recent searches	تذكر البحث الأخير
+Remove	حذف
+Remove all rules and keep the items in the preview.	إزالة جميع القواعد والإبقاء على البنود في الاستعراض.
+Remove compression	إزالة الضغط
+Remove duplicate copies	حذف النسخ المكررة
+Remove from list	إزالة من القائمة
+Remove from recent searches	إزالة من البحث الأخير
+Remove from selection	حذف من الاختيار
+Remove from the items to add	تحذف من البنود التي ستضاف
+Remove marked copies…	حذف النسخ المحددة…
+Remove rule	تحذف القاعدة
+Remove selected	حذف المختار
+Remove the selected rule. To pause it, use its switch.	إزالة القاعدة المختارة. لتعليقها، استخدم مفتاحها.
+Remove this filter	أزل هذا المرشح
+Remove this group from Overview. Its scan history is kept.	إزالة هذه المجموعة من العرض العام. تاريخ مسحها محفوظة.
+Removed from queue.	أزيلت من الطابور.
+Removed only	أزيلت فقط
+Removing the saved scan	إزالة المسح الضوئي المحفوظ
+Rename	إعادة تسمية
+Rename and move history	إعادة تسمية التاريخ ونقله
+Rename applies to matching items across all pages.	تنطبق إعادة التسمية على البنود المتطابقة عبر جميع الصفحات.
+Rename files on this page…	إعادة تسمية الملفات على هذه الصفحة…
+Rename is disabled until the check finishes.	إعادة تسمية معطلة حتى الانتهاء من التحقق.
+Rename matching files…	أعيد تسمية الملفات المتطابقة…
+Rename matching folders…	إعادة تسمية المجلدات المتطابقة…
+Rename or move every file on this page.	أعيد تسمية أو نقل كل ملف على هذه الصفحة.
+Rename preview	إعادة تسمية العرض التمهيدي
+Rename rules	قواعد إعادة التسمية
+Rename rules in order	إعادة تسمية القواعد حسب الترتيب
+Rename, move or export all matching files across every page.	إعادة تسمية أو نقل أو تصدير جميع الملفات المتطابقة عبر كل صفحة.
+Rename, move or export all matching results across every page.	إعادة تسمية أو نقل أو تصدير جميع النتائج المتطابقة عبر كل صفحة.
+Reopen the latest results for each location without scanning again.	أعيد فتح آخر النتائج لكل موقع دون مسح مرة أخرى.
+Replace	استبدال
+Replace copies with hard links?	استبدال النسخ بوصلات صلبة؟
+Replace extension	تغيير الامتداد
+Replace it	استبدله
+Replace it if older	يستعاض عنه إذا كان أقدم
+Replace list	الاستعاضة عن القائمة
+Replace preset	الاستعاضة عن المحدد مسبقاً
+Replace preset?	استبدال المحدد مسبقاً؟
+Replace with hard links	يستعاض عنها بوصلات ثابتة
+Replacement text	نص بديل
+Report stopped.	التقرير توقف.
+Reselect child	إعادة اختيار الطفل
+Reset	إعادة تعيين
+Reset app preferences, including the theme, scan schedule and run mode. The ignore list, saved locations, results, search history, chart presets and the File Explorer shortcut are kept.	إعادة تفضيلات التطبيق، بما في ذلك الموضوع، وجدول المسح وطريقة التشغيل. قائمة التجاهل، والمواقع المحفوظة، والنتائج، وتاريخ البحث، والمخططات المحددة مسبقًا، و اختصار مستكشف الملفات يتم الاحتفاظ بها.
+Reset layout	إعادة التصميم
+Reset level colors	إعادة ألوان المستوى
+Reset light direction	إعادة توجيه الضوء
+Reset order	إعادة الترتيب
+Reset zoom	إعادة التقريب
+Reset zoom to 100%	إعادة التقريب إلى 100%
+Resize panes horizontally	إعادة حجم الألواح أفقياً
+Resize panes vertically	تغيير حجم الألواح عمودياً
+Resize sidebar	تغيير حجم الشريط الجانبي
+Restart SpaceTide as administrator to clean Windows Temp.	إعادة تشغيل SpaceTide كمدير لتنظيف Windows Temp.
+Restart SpaceTide to use the new language.	أعد تشغيل SpaceTide لاستخدام اللغة الجديدة.
+Restart as administrator	إعادة التشغيل كمسؤول
+Restart as administrator to read the drive’s file index directly.	ابدأ مجدداً كمدير لقراءة فهرس الملفات مباشرة.
+Restart as administrator to scan the drive’s file index directly.	ابدأ مجدداً كمدير لمسح فهرس ملفات المحرك مباشرة.
+Restart as administrator to search the drive for permanently deleted files.	أعد التشغيل كمدير للبحث في المحرك عن الملفات المحذوفة بشكل دائم.
+Restart as administrator?	هل تريد إعادة التشغيل كمدير؟
+Restart as administrator…	أعد التشغيل كمدير…
+Restart numbering in each folder	إعادة البدء بالترقيم في كل مجلد
+Restore	استعادة
+Restore default lighting	استعادة الإضاءة الافتراضية
+Restore default settings	استعادة الإعدادات الافتراضية
+Restore default settings?	هل تريد استعادة الإعدادات الافتراضية؟
+Restore defaults	استعادة الافتراضات
+Restore files from the Recycle Bin until you empty it to free the space.	استعادة الملفات من سلة المهملات إلى أن تفرغها لتحرير المساحة.
+Restore into a folder on another drive	استعادة إلى مجلد على محرك آخر
+Restore items from the Recycle Bin or look for deleted files	استعادة العناصر من سلة المهملات أو البحث عن الملفات المحذوفة
+Restore items to their original locations. Files deleted from removable or network drives may have skipped the Recycle Bin.	استعادة البنود إلى أماكنها الأصلية الملفات المحذوفة من محرك الأقراص المنقولة أو الشبكة قد تكون قد تجاوزت سلة المهملات.
+Restore the light, brightness, heights, grid and outline.	استعادة الضوء، السطوع، الارتفاعات، الشبكة والخطوط العريضة.
+Restore the original locations. You can also undo later in Settings.	استعادة المواقع الأصلية. يمكنك أيضا إلغاء لاحقا في الإعدادات.
+Restore the original names and locations of verified items.	استعادة الأسماء والمواقع الأصلية للأصناف التي تم التحقق منها.
+Restore the original names and locations? SpaceTide reports items it skips when they changed, moved again or their original name is taken.	هل تريد استعادة الأسماء والمواقع الأصلية؟ تبلغ " SpaceTide " عن البنود التي تتخطاها عندما تتغير أو تنتقل مرة أخرى أو يعاد تسميتها.
+Restore the original names. You can also undo later in Settings.	استعادة الأسماء الأصلية. يمكنك أيضا إلغاء لاحقا في الإعدادات.
+Restore this page’s original section order and sizes	استعادة ترتيب وأحجام الأقسام الأصلية لهذه الصفحة
+Restore uncompressed storage. Requires free space.	استعادة تخزين غير مضغوط. يتطلب مساحة حرة.
+Restore...	استعادة...
+Restored	أعيدت
+Restoring original names	إعادة الأسماء الأصلية
+Resume	متابعة
+Resume the task to continue reading this location.	استأنف المهمة لمواصلة قراءة هذا الموقع.
+Retention and recorded locations	الاحتفاظ بالمواقع والمواقع المسجلة
+Retry undo	حاول التراجع مجدداً
+Return to the folder list (Esc)	العودة إلى قائمة المجلدات (Esc)
+Reuse scanned locations and read only missing ones. New or resized files can be missed. Matching content is checked now.	إعادة استخدام المواقع الممسوحة وقراءة تلك المفقودة فقط. يمكن إغفال الملفات الجديدة أو التي تم تغيير حجمها. يتم التحقق من المحتويات المطابقة الآن.
+Review and apply the names shown in the preview (Enter or Ctrl+Enter).	استعراض وتطبيق الأسماء الواردة في العرض المسبق (الضغط على Enter أو Ctrl+Enter).
+Review deletion options…	استعراض خيارات الحذف…
+Review destinations before moving. Protected files stay in place. Undo is available in Settings.	استعراض الوجهة قبل التحرك. الملفات المحمية تبقى في مكانها. التراجع متاح في الإعدادات.
+Review files inside the listed folders and their subfolders. The folders themselves stay in place.	استعراض الملفات داخل المجلدات المدرجة ومجلداتها الفرعية. المجلدات نفسها تبقى في مكانها.
+Review marked copies before recycling or permanently deleting them. At least one copy in each set stays.	استعراض النسخ الموسومة قبل إعادة تدويرها أو حذفها نهائيا، ويبقى نسخة واحدة على الأقل في كل مجموعة.
+Review move	إعادة النظر في الإجراء
+Review move…	استعراض الحركة…
+Review selection…	استعراض الاختيار…
+Review stopped. No items added.	توقفت المراجعة ولم تضاف أي بنود.
+Review temporary files and caches for this Windows installation.	استعراض الملفات المؤقتة والمخزن المؤقت لهذا Windows تركيب.
+Review the build folders again	استعراض مجلدات البناء مرة أخرى
+Review the paths before confirming (Enter).	استعراض المسارات قبل التأكيد (الضغط على Enter).
+Review the results	استعراض النتائج
+Review the selected files before recycling them (Del) or deleting them permanently (Shift+Del).	استعراض الملفات المختارة قبل إعادة تدويرها (Del) أو حذفها بشكل دائم (Shift+Del).
+Review the selection again	استعراض الاختيار مرة أخرى
+Review the selection before moving it to the Recycle Bin (Del) or deleting it permanently (Shift+Del).	استعراض الاختيار قبل نقله إلى سلة المهملات (Del) أو حذفه بشكل دائم (Shift + Del).
+Review what will be removed.	استعراض ما سيزال.
+Review, recycle or overwrite files in bulk	استعراض الملفات أو إعادة تدويرها أو استبدالها بالجملة
+Reviewing current folder contents	استعراض محتويات المجلدات الحالية
+Right	اليمين
+Right-click a file or folder and choose “Add to ignore list”. Ignoring a path never deletes it.	انقر بزر الماوس الأيمن على ملف أو مجلد واختر "اضف إلى قائمة التجاهل".
+Rules that need details inside files automatically sample up to eight files and the selected file. Select a file to see its example.	القواعد التي تحتاج إلى تفاصيل داخل الملفات تقوم تلقائياً باختيار عينة من ثمانية ملفات والملف المختار. انقر على ملف لرؤية مثاله.
+Run SpaceTide as administrator to include items marked ADMIN in the cleanup estimate.	تشغيل SpaceTide كمدير لإدراج البنود الموسومة ADMIN في تقدير التنظيف.
+Run independent tasks together or one at a time. File changes always run one at a time.	تشغيل المهام المستقلة معاً أو واحدة تلو الأخرى. تشغيل تغييرات الملفات دائماً واحدة تلو أخرى.
+Run on the selected days at this PC's local time.	تشغيل في الأيام المختارة بالتوقيت المحلي لهذا الكمبيوتر.
+Running as administrator	التشغيل كمدير
+Running with standard permissions	التشغيل مع الإذن القياسي
+SUGGESTED CLEANUP ESTIMATE	تقديرات التطهير المقترحة
+Same as the other folders	نفس الملفات الأخرى
+Sample	عينة
+Sampling	أخذ العينات
+Save	حفظ
+Save PNG…	حفظ PNG…
+Save a chart image or export the current view or full scan to CSV	حفظ صورة الرسم البياني أو تصدير العرض الحالي أو المسح الكامل إلى CSV
+Save a snapshot of folder sizes after each scan so you can compare them on the Changes page.	حفظ لقطة سريعة لأحجام المجلد بعد كل مسح لكي تتمكن من مقارنتها على صفحة التغييرات.
+Save and reopen scans	حفظ المسح الضوئي وإعادة فتحه
+Save every file and folder in all scanned locations, regardless of the view or filters.	حفظ كل ملف ومجلد في جميع المواقع الممسوحة، بغض النظر عن العرض أو المرشحات.
+Save high-resolution PNG (2×)…	حفظ صورة PNG عالية الوضوح (2×)…
+Save preset	حفظ المحدد مسبقاً
+Save preset…	حفظ المحدد مسبقاً…
+Save recovered files to a drive outside this selection.	حفظ الملفات المستردة إلى محرك خارج هذا الاختيار.
+Save the selected rule or the full sequence for later.	حفظ القاعدة المختارة أو التسلسل الكامل لفترة لاحقة.
+Saved locations	المواقع المحفوظة
+Saved scan deleted	حذف مسح محفوظ
+Saved scan results	نتائج المسح المخزنة
+Saved scans deleted	حذفت الصور الممسوحة المسجلة
+Saved scans, undo history and other data on this PC.	مسح محفوظ، تاريخ التراجع وبيانات أخرى على هذا الحاسوب.
+Saving chart image	حفظ صورة الرسم البياني
+Scan	فحص
+Scan This PC	فحص هذا الكمبيوتر
+Scan a drive or folder to explore its files by size.	مسح محرك أو مجلد لاستكشاف ملفاته حسب الحجم.
+Scan a drive or folder, then scan it again to compare folder sizes.	مسح محرك أو مجلد، ثم مسحه مرة أخرى لمقارنة أحجام المجلدات.
+Scan a drive to see which kinds of files take the most space.	مسح محرك أقراص لمعرفة أي أنواع الملفات تأخذ أكبر مساحة.
+Scan again	مسح مرة أخرى
+Scan all drives together	مسح جميع الأقراص معا
+Scan and open	مسح وفتح
+Scan changed	تم تغيير المسح
+Scan history	سجل الفحص
+Scan history deleted	تم حذف تاريخ المسح
+Scan history is turned off in Settings.	تاريخ المسح مطفأ في الإعدادات.
+Scan in progress	المسح جار
+Scan in progress. Files, sizes, and charts are still updating.	المسح جارٍ الملفات والأحجام والرسوم البيانية لا تزال في طور التحديث
+Scan locations	مواقع المسح
+Scan locations…	تحديد مواقع الفحص…
+Scan method	طريقة المسح
+Scan method and performance	طريقة المسح وأداؤه
+Scan priority	أولوية المسح
+Scan progress	تقدم المسح
+Scan refresh	تجديد المسح
+Scan schedule	الجدول الزمني للمسح
+Scan speed, refresh and access to files.	سرعة المسح، وتجديد الملفات والوصول إليها.
+Scan stopped	تم إيقاف المسح
+Scan the selected locations to measure installed apps on disk.	مسح المواقع المختارة لقياس التطبيقات المركبة على القرص.
+Scan time	وقت المسح
+Scan times	أوقات المسح
+Scanning	المسح الضوئي
+Scanning folders	مسح الملفات
+Scanning location	موقع المسح الضوئي
+Scans and storage	المسح والتخزين
+Scans older than the new limit are deleted now. This cannot be undone.	يتم حذف المسح الضوئي القديم أكثر من الحد الجديد الآن. لا يمكن إلغاء هذا.
+Scans read folder by folder, which takes longer. Turn Fast scan on to read supported drives directly.	مسح قراءة المجلد حسب المجلد، الذي يستغرق وقتاً أطول. تشغيل مسح سريع لقراءة الأقراص المدعومة مباشرة.
+Scans show up here from the next one on.	الصور ستظهر هنا من المرة القادمة
+Scatter	التشتيت
+Scheduled scans	عمليات المسح المقررة
+Scope	النطاق
+Search	بحث
+Search a scan, browse or paste paths.	البحث عن مسح أو تصفح أو لصق المسارات.
+Search apps by name or publisher	البحث عن التطبيقات حسب الاسم أو الناشر
+Search by name	البحث بحسب الاسم
+Search by name or publisher…	البحث حسب الاسم أو الناشر…
+Search by name, size, or date	البحث حسب الاسم أو الحجم أو التاريخ
+Search every folder below the open one.	ابحث في كل مجلد تحت المجلد المفتوح.
+Search for	البحث عن
+Search for files and folders	البحث عن الملفات والمجلدات
+Search free space	البحث عن الحيز المتاح
+Search interrupted	توقف البحث
+Search paused	البحث مؤجل
+Search progress and locations of files found	التقدم المحرز في البحث وأماكن الملفات التي عُثر عليها
+Search scanned files and folders by name (Ctrl+F)	البحث عن الملفات والمجلدات الممسوحة حسب الاسم (Ctrl+F)
+Search settings	إعدادات البحث
+Search settings (Ctrl+F)	إعدادات البحث (Ctrl+F)
+Search stopped	توقف البحث
+Search stopped.	توقف البحث
+Search suggests these terms when its search box is empty.	يقترح البحث هذه المصطلحات عندما يكون مربع البحث فارغا.
+Search the Explore scan	البحث في مسح الاستكشاف
+Search this location	البحث في هذا المكان
+Search...	البحث...
+Searching drives	البحث في الأقراص
+Searching file names	البحث عن أسماء الملفات
+Searching for deleted files	البحث عن الملفات المحذوفة
+Searching for duplicates	البحث عن الازدواجية
+See all extensions and sizes in this folder	انظر جميع الإضافات والأحجام في هذا المجلد
+See what changed	انظر ما الذي تغير
+See what uses space on your drives.	انظر ما الذي يستهلك مساحة على محرك الأقراص الخاص بك.
+See which folders contain recently changed files, even on your first scan.	انظر أي المجلدات تحتوي على الملفات التي تغيرت مؤخراً، حتى في مسحك الأول.
+See which folders use the most space.	انظر أي المجلدات تستخدم أكبر مساحة.
+Select Find duplicates to compare files in these locations.	انقر على البحث عن الملفات المزدوجة لمقارنة الملفات في هذه المواقع.
+Select a swatch to edit its color.	حدد عينة لتحرير لونها.
+Select a whole drive and use Look for deleted files first. Files found in free space have no original folder.	اختار محرك أقراص كامل واستخدم البحث عن الملفات المحذوفة أولاً. الملفات التي توجد في مساحة حرة لا تحتوي على مجلد أصلي.
+Select date	اختار تاريخا
+Select folders	انتقِ المجلدات
+Select items to clean together, or use the button beside an item.	انتقِ الأصناف التي تريد تنظيفها معاً، أو استخدم الزر الموجود بجانب البند.
+Select none	انتخب لا شيء
+Select one or more drives or folders above.	انتقِ واحداً أو أكثر من المحركات أو المجلدات أعلاه.
+Select parent	اختيار الوالد
+Select suggested	اختار المقترح
+Select text to replace it or place the cursor where you want a variable. The extension stays.	انتقِ النص لاستبداله أو وضع المؤشر حيث تريد أن يكون المتغير. يبقى الإمتداد.
+Select this item in File Explorer	انتق هذا البند في مستكشف الملفات
+Select this rule to edit it or turn it off.	انقر على هذه القاعدة لتحريرها أو تعطيلها.
+Select to preview	انتقِ للاستعراض
+Select untouched 3+ months	أكثر من 3 أشهر
+Select up to 65,535 items at a time.	اختار ما يصل إلى 535 65 بندا في وقت واحد.
+Selected drives	وحدات قيادة مختارة
+Selected folders	ملفات مختارة
+Selected items	بنود مختارة
+Selecting this row includes the entire Temp location. Use Choose folders to select specific folders.	إن اختيار هذا الصف يشمل المكان المؤقت بأكمله. استخدم إختيار المجلد لاختيار مجلدات محددة.
+Sentence case	قضية الحكم
+Separate paths with semicolons or new lines (Shift+Enter). Put quotes around paths containing a semicolon.	فصل المسارات بفاصلة أو سطر جديد (Shift+Enter). وضع اقتباسات حول المسارات التي تحتوي على فاصلة.
+Separator	فاصل
+Set aside for it (Commit size)	(حجم الالتزام)
+Set how high each tile rises in the middle. Lower is flatter.	حدد مدى ارتفاع كل بلاط في الوسط. أقل هو أكثر استواء.
+Set how high tiles inside a folder rise compared with the folder. Lower makes the folders stand out.	يحدد مدى ارتفاع البلاطات داخل المجلد مقارنة بالمجلد. إن كان أقل يجعل المجلدات تبرز.
+Set how many levels of subfolders appear on the map.	حدد عدد مستويات المجلدات الفرعية التي تظهر على الخريطة.
+Set the number of digits, separator and numbering per folder	حدد عدد الأرقام والفاصلة والترقيم لكل مجلد
+Setting up change tracking	إنشاء نظام لتتبع التغيير
+Settings	الإعدادات
+Settings restored to their defaults	أُعيدت الإعدادات إلى حالتها الافتراضية
+Share of the eligible space in this folder	حصة الحيز المسموح به في هذا المجلد
+Shared color presets	الألوان المحددة مسبقاً المشتركة
+Show	عرض
+Show Overview, Explore, Search and Rename. Select More tools for the full sidebar and chart controls.	أظهر نظرة عامة، استكشاف، البحث وإعادة تسمية. انقر فوق أدوات أخرى للشريط الجانبي الكامل والتحكم في الرسم البياني.
+Show activity details	عرض تفاصيل النشاط
+Show all	أظهر كل شيء
+Show all locations on this PC	أظهر جميع المواقع على هذا الحاسوب
+Show all tools and Explore chart controls	أظهر جميع الأدوات واستكشف ضوابط الرسم البياني
+Show as many levels as fit.	أظهر كل المستويات الممكنة.
+Show chart	عرض الرسم البياني
+Show chart labels (N)	أظهر علامات الرسم البياني (N)
+Show complete files, including copies found in restore points	أظهر الملفات الكاملة، بما في ذلك النسخ الموجودة في نقاط الاستعادة
+Show current memory use in the title bar. Point to it for a five-minute graph.	أظهر استخدام الذاكرة الحالي في شريط العنوان. أشير إليه للحصول على رسم بياني لمدة خمس دقائق.
+Show drive details	أظهر تفاصيل المحرك
+Show drives	أظهر الأقراص
+Show empty folders	أظهر المجلد الفارغ
+Show everything in Explore for now and keep the filters for later.	أظهر كل شيء في استكشاف الآن واحتفظ بالمرشحات فيما بعد.
+Show file, folder and size filters.	أظهر مرشحات الملف والمجلد والحجم.
+Show files that can be partly recovered. Recoverable parts are saved in a separate folder.	أظهر الملفات التي يمكن استردادها جزئياً. الأجزاء القابلة للاسترداد يتم حفظها في مجلد منفصل.
+Show files that match any checked kind	أظهر الملفات التي تتطابق مع أي نوع مرشح
+Show filters	أظهر المرشحات
+Show free and unaccounted space in the on-disk view of a whole drive.	أظهر المساحة الحرة وغير المحسوبة في عرض القرص لمحرك أقراص كامل.
+Show free space	أظهر المساحة الحرة
+Show free space when viewing a whole drive by size on disk.	أظهر المساحة الحرة عند عرض محرك أقراص كامل حسب الحجم على القرص.
+Show hard links	أظهر الروابط الصلبة
+Show in Explore	أظهر في الاستكشاف
+Show in File Explorer	أظهر في مستكشف الملفات
+Show in chart	أظهر في الرسم البياني
+Show installed programs. Games and Microsoft Store apps have separate filters.	أظهر البرامج المركبة. الألعاب وتطبيقات متجر مايكروسوفت لديها مرشحات منفصلة.
+Show labels	أظهر العلامات
+Show legend	أظهر الشرح
+Show more legend entries	أظهر المزيد من مدخلات الشرح
+Show names in NTFS permission reports. Turn this off to use security IDs without contacting a domain controller.	أظهر الأسماء في تقارير الإذن NTFS. أطفئ هذا لاستخدام هويات الأمن دون الاتصال بمراقب النطاق.
+Show only files with these names. Leave empty to show all files.	أظهر فقط الملفات ذات هذه الأسماء. اترك فارغا لعرض جميع الملفات.
+Show only the main tools: Overview, Explore, Search and Rename	أظهر فقط الأدوات الرئيسية: استعراض عام، استكشاف، البحث وإعادة تسمية
+Show or hide permission filters	إظهار أو إخفاء مرشحات الإذن
+Show or hide progress for each location	إظهار أو إخفاء التقدم المحرز بالنسبة لكل موقع
+Show progress during startup refresh. Turn this off to browse saved results while they update.	أظهر التقدم أثناء تحديث البدء. أطفئ هذا لتصفح النتائج المحفوظة أثناء تحديثها.
+Show progress or stop the refresh	أظهر التقدم أو أوقف التحديث
+Show reminder at startup	إظهار تذكير عند البدء
+Show rule details	أظهر تفاصيل القاعدة
+Show sidebar (Ctrl+B)	أظهر الشريط الجانبي (Ctrl+B)
+Show sizes	أظهر الأحجام
+Show sizes below names (N)	أظهر الأحجام تحت الأسماء (ن)
+Show space in use outside the files in a completed, unfiltered drive scan. Choose Size on disk.	أظهر المساحة المستعملة خارج الملفات في مسح محرك غير مرشح كامل. اختار الحجم على القرص.
+Show startup scan progress	أظهر تقدم مسح البدء
+Show the age or local date and time in Explore, Search, Largest files and Rename.	أظهر العمر أو التاريخ والوقت المحليين في استكشاف، البحث، أكبر الملفات وإعادة تسمية.
+Show the calendar day of the current scan	أظهر اليوم التقويمي للمسح الحالي
+Show the chart full screen (F11). Press Esc to return.	عرض الرسم البياني على الشاشة الكاملة (F11). اضغط على Esc للعودة.
+Show the color key under the chart.	أظهر مفتاح اللون تحت الرسم البياني.
+Show the commands Windows and installed apps provide for this selection.	أظهر الأوامر التي توفرها ويندوز والتطبيقات المركبة لهذا الاختيار.
+Show the drive's free space in the chart	أظهر المساحة الحرة للمحرك في الرسم البياني
+Show the time spent scanning each drive	أظهر الوقت المنفق في مسح كل محرك
+Show the usual columns at their usual widths	أظهر الأعمدة المعتادة بعرضها المعتاد
+Show this item in Explore. You can also double-click it.	أظهر هذا البند في الاستكشاف. يمكنك أيضاً النقر مرتين عليه.
+Show this message when SpaceTide starts without Fast scan.	أظهر هذه الرسالة عندما يبدأ SpaceTide بدون مسح سريع.
+Show unaccounted space	أظهر الحيز غير المحسوب
+Show used space outside the scanned files, such as restore points. Applies to whole drives by size on disk.	أظهر المساحة المستعملة خارج الملفات الممسوحة، مثل نقاط الاستعادة. ينطبق على أقراص كاملة حسب الحجم على القرص.
+Show used space the scan could not match to files.	أظهر المساحة المستعملة التي لا يمكن للمسح أن يطابقها مع الملفات.
+Shown where this location has installed apps.	يظهر المكان الذي تم فيه تثبيت التطبيقات في هذا الموقع.
+Shrank	تشرانك
+Sidebar icon colors	ألوان أيقونات الشريط الجانبي
+Sidebar width	عرض الشريط الجانبي
+Simple view	نظرة بسيطة
+Size	الحجم
+Size Proportion	نسبة الحجم
+Size and layout	الحجم والتصميم
+Size in the starting and ending scans	الحجم في مسح البداية والمسح النهائي
+Size in the starting scan and the current scan	الحجم في المسح الأولي والمسح الحالي
+Size labels in name cloud	حجم العلامات في سحابة الأسماء
+Size on disk	الحجم على القرص
+Size reported by the installer. Scan the drive to measure it.	الحجم الذي أبلغ عنه برنامج التركيب. مسح القرص لقياسه.
+Size unit	وحدة الحجم
+Sizes	الأحجام
+Sizes and lists	الأحجام والقوائم
+Sizes so far	اﻷحجام حتى اﻵن
+Skip Windows, Program Files, ProgramData and app data folders. Apps may need those copies.	تجنب Windows, Program Files, ProgramData و مجلدات بيانات التطبيقات. قد تحتاج التطبيقات إلى هذه النسخ.
+Skip automatic refresh the next time SpaceTide opens. The current refresh continues.	تجنب التحديث التلقائي في المرة القادمة التي يفتح فيها SpaceTide. يستمر التحديث الحالي.
+Skip empty folders in the list.	تجنب المجلدات الفارغة في القائمة.
+Skip file	تخطّي الملف
+Skip files smaller than this size.	تجاهل الملفات الأصغر من هذا الحجم.
+Skip it	تخطيه
+Skip system folders	تجاهل مجلدات النظام
+Skip the Recycle Bin. Recovery software may still find the file contents.	تجنب سلة المهملات. قد تجد برامج الاستعادة محتويات الملف.
+Skip the Recycle Bin. This cannot be undone.	تجاهل سلة المهملات. هذا لا يمكن إلغاؤه.
+Slower compression for files you rarely open.	ضغط أبطأ للملفات التي نادراً ما تفتحها.
+Smaller than	أقل من
+Smallest file	أصغر ملف
+Soft	مرنة
+Some copies were skipped	تم تجنب بعض النسخ
+Some files were not restored	لم تسترد بعض الملفات
+Some items could not be removed (they may be in use).	ولم يتسن إزالة بعض البنود (ربما كانت قيد الاستخدام).
+Some items could not be restored	تعذر استعادة بعض البنود
+Some items were not added	لم تضاف بعض البنود
+Some items were not moved	لم تنقل بعض البنود
+Some older undo records could not be removed yet	لم يتسن بعد حذف بعض السجلات القديمة التي تم إلغاؤها
+Some saved scans could not be deleted	لم يكن من الممكن حذف بعض الصور الممسوحة المسجلة
+Sort	الترتيب
+Sort files into subfolders…	رتب الملفات في مجلدات فرعية…
+Sort in current folders	الترتيب في المجلدات الحالية
+Sort into	رتب حسب
+Sort the files in here...	رتب الملفات هنا...
+Source	المصدر
+Source code	شفرة المصدر
+Space available on this drive at scan time.	المساحة المتاحة على هذا المحرك في وقت المسح.
+Space by kind of file	الحيز المتاح حسب نوع الملف
+Space by the size of the files it is in	مساحة بحسب حجم الملفات التي يوجد فيها
+Space by when its files were last changed	الفراغ بتاريخ آخر تغيير لملفاته
+Space the files actually occupy on disk	المساحة التي تحتلها الملفات فعلاً على القرص
+Space used by each file type.	المساحة التي يستخدمها كل نوع من أنواع الملفات.
+Space used by files in each size range.	المساحة التي تستخدمها الملفات في كل نطاق من نطاقات الحجم.
+Space used by month or year of last change.	الحيز المستخدم حسب شهر أو سنة آخر تغيير.
+Space used by the app's folder in this scan.	المساحة المستخدمة من قبل مجلد التطبيق في هذا المسح.
+SpaceTide can scan folders your Windows account can open. Fast scan needs administrator access.	يمكن لـ SpaceTide مسح المجلدات التي يمكن لحساب ويندوز فتحها. ويحتاج المسح السريع إلى حق الوصول الإداري.
+SpaceTide checks each file to see what remains.	"SpaceTide" يتحقق من كل ملف ليرى ما تبقى منه.
+SpaceTide could not read the rename and move history.	لم يستطع برنامج SpaceTide قراءة تاريخ إعادة التسمية والتحرك.
+SpaceTide could not scan this location.	لم يستطع (SpaceTide) مسح هذا المكان
+SpaceTide could not tell whether this drive erases deleted data. It checks each file it finds.	لم يستطع (SpaceTide) معرفة ما إذا كان هذا المحرك يمحو البيانات المحذوفة، فهو يتحقق من كل ملف يجد.
+SpaceTide has permission to read drive indexes directly for Fast scan on supported drives.	SpaceTide لديه الإذن لقراءة مؤشرات المحرك مباشرة من أجل المسح السريع على محركات مدعومة.
+SpaceTide is checking this location’s saved scan for changes.	و " SpaceTide " تتحقق من مسح هذا الموقع المحفوظ للتحقق من التغييرات .
+SpaceTide is reading this location. The results update as it scans.	(SpaceTide) يقرأ هذا الموقع النتائج تتحديث مع مسحها
+SpaceTide is running without administrator rights	SpaceTide يعمل بدون حقوق المدير
+SpaceTide reads each file and frees whole 64 KB blocks containing only zeros. The file keeps its full length. This helps with partially filled disk images and other files with large empty regions.	يقرأ برنامج SpaceTide كل ملف ويحرر كتلة كاملة من 64 كيلوبايت تحتوي على صفر فقط. يحتفظ الملف بطوله الكامل. وهذا يساعد مع صور الأقراص المملوءة جزئياً والملفات الأخرى ذات المناطق الفارغة الكبيرة.
+SpaceTide reads this Linux distribution from its folder on the Windows drive.	SpaceTide يقرأ توزيع لينكس هذا من مجلده على محرك ويندوز.
+SpaceTide skips these paths in results and file tools. Ignoring a folder also hides its contents.	SpaceTide يتخطى هذه المسارات في النتائج وأدوات الملف. تجاهل المجلد أيضاً يخفي محتوياته.
+SpaceTide starts the Linux distribution if needed and reads its file list.	SpaceTide يبدأ توزيع لينكس إذا لزم الأمر ويقرأ قائمة ملفاته.
+Sparsify	تشتيت
+Sparsify files	ملفات Sparsify
+Sparsify…	تشتيت…
+Speed test results	نتائج اختبار السرعة
+Speed test stopped.	توقف اختبار السرعة
+Speed tests cleared	اختبارات السرعة التي تمت الموافقة عليها
+Speed up duplicate searches as administrator. SpaceTide still compares files byte for byte before removal.	تسريع عمليات البحث المزدوجة كمدير. SpaceTide لا يزال يقارن الملفات بايت بايت قبل الإزالة.
+Spinner	غسالة
+Split equally	مقسمة بالتساوي
+Squares	المربعات
+Standard	المعيارية
+Standard NTFS compression. Stays on as you edit.	ضغط NTFS القياسي. يبقى مفعلاً أثناء التحرير.
+Standard scan	مسح عادي
+Start	البدء
+Start (Enter).	(إدخال)
+Start a helper at Windows sign-in to remember changed folders. This helps standard scans refresh after a long break.	إبدأ مساعد عند تسجيل دخول ويندوز لتذكر المجلدات المتغيرة. هذا يساعد على تجديد عمليات المسح القياسية بعد توقف طويل.
+Start a new move?	تبدأ خطوة جديدة؟
+Start as administrator	ابدأ كمدير
+Start at	تبدأ في
+Start in the tray at sign-in	ابدأ في شريط المهام عند الدخول
+Start independent tasks as soon as they are ready.	:: بدء المهام المستقلة حالما تكون جاهزة.
+Start now	ابدأ الآن
+Start scan	بدء المسح
+Start uninstaller	إبدأ برنامج إزالة التثبيت
+Start with Presets for a common task, or choose + Add a rule. A rule makes one change to every matching name. Select a file to follow it through the rules from top to bottom.	ابدأ مع الإعدادات المسبقة لمهمة مشتركة ، أو اختر + أضف قاعدة. القاعدة تقوم بتغيير واحد لكل اسم متطابق. اختر ملف لمتابعته عبر القواعد من الأعلى إلى الأسفل.
+Starting...	بدء...
+Startup and File Explorer	بدء التشغيل ومستكشف الملفات
+Startup refresh is off. Press F5 in scan results to refresh.	تم تعطيل تحديث البدء. اضغط على F5 في نتائج المسح للتحديث.
+Startup, background tasks and Windows integration.	بدء التشغيل والمهام الخلفية وإدماج نظام ويندوز.
+State	الدولة
+Static	ثابتة
+Status	الحالة الراهنة
+Step progress	التقدم المحرز في الخطوة
+Still	لا يزال
+Stop	إيقاف
+Stop after the current item.	توقف بعد البند الحالي.
+Stop and refresh	إيقاف وتجديد
+Stop and rescan	توقف وإعادة المسح
+Stop preview	إيقاف العرض المسبق
+Stop review	وقف الاستعراض
+Stop scan	إيقاف المسح
+Stop searching all selected drives and pause file checks. Results from finished drives stay available.	توقف البحث عن جميع الأقراص المختارة وتعليق فحص الملفات. تظل النتائج من الأقراص المنتهية متاحة.
+Stop the scan	إيقاف المسح
+Stopped	توقفت
+Stopping scan…	أوقف المسح…
+Stopping search	وقف البحث
+Stopping search…	أوقف البحث…
+Stopping the location read…	توقّف الموقع…
+Stopping…	أتوقف…
+Store	المخزن
+Stored on this PC	مخزنة على هذا الحاسوب
+Strong	قوي
+Sunburst	أشعة الشمس
+Swap tree and chart	شجرة التبادل والرسم البياني
+Sweep	مسح
+Switch to Fast scan	انتقل إلى المسح السريع
+Switching scan location	تغيير موقع المسح
+System tray and alerts	صحيفة النظام والإنذارات
+TRIM is on. This SSD can erase permanently deleted files before recovery software can read them.	TRIM is on. This SSD can erase permanently deleted files before recovery software can read them.
+Take every item off the list, including those a filter hides. Nothing on the disk changes.	إزالة كل بند من القائمة، بما في ذلك تلك التي يخفيها المرشح. لا شيء على القرص يتغير.
+Task animation	رسوم متحركة للمهام
+Task animation…	حركة المهمة…
+Task scheduling	جدولة المهام
+Temperature	درجة الحرارة
+Test again	اختبر مرة أخرى
+Test speed	سرعة الاختبار
+Testing drive speed	اختبار سرعة المحرك
+That pattern cannot be used	هذا النمط لا يمكن استخدامه
+That scan is no longer in history	ذلك المسح لم يعد في التاريخ
+The 1995 DoD 5220.22-M pattern writes zeros, then ones, then a repeated random byte. The final pass is read back before deletion.	النمط 5220.22-M لوزارة الدفاع لعام 1995 يكتب الأصفار، ثم الواحدات، ثم بايت عشوائي متكرر، ويتم قراءة المرحلة الأخيرة قبل الحذف.
+The DoD-style preset always reads back and verifies the final write.	المحدد مسبقاً على غرار وزارة الدفاع يقرأ دائماً ويحقق من الكتابة النهائية.
+The Windows clipboard is unavailable. Try copying again.	قلم رصاص ويندوز غير متاح. حاول النسخ مرة أخرى.
+The check found damage but could not locate it within the file.	ووجدت عملية التفتيش تلفاً ولكن لم يتسن تحديد مكانه في الملف.
+The copy gets a number after its name, such as Report (2).docx.	وتحصل النسخة على رقم بعد اسمها، مثل تقرير (2).docx.
+The copy takes the place of the file that is there only when it was changed more recently.	وتحل النسخة محل الملف الذي لا يكون موجودا إلا عندما يكون قد تغير مؤخرا.
+The copy takes the place of the file that is there, once it is whole and checked. You confirm how many files that is first.	النسخة تأخذ مكان الملف الذي هو هناك، بمجرد أن يكون كاملا ومدققا. أنت تؤكد كم ملف هو أولاً.
+The current folder and everything under it that passes the Explore filters.	المجلد الحالي وكل شيء تحته الذي يمر بمرشحات الاستكشاف.
+The desktop did not open the menu. Try starting SpaceTide without administrator rights.	لم يفتح سطح المكتب القائمة. حاول إطلاق SpaceTide بدون حقوق الإدارية.
+The drive reports no health issues.	لم تبلغ الحملة عن أي مشاكل صحية.
+The drive reused this file's record. SpaceTide can still check restore points for a copy.	المحرك أعاد استخدام سجل هذا الملف SpaceTide لا يزال بإمكانه التحقق من نقاط الاستعادة للحصول على نسخة.
+The file changed since review. Add it again.	تغير الملف منذ مراجعته أضفه مرة أخرى
+The file's space is free. A check will show what can be recovered.	المساحة في الملف خالية. سيظهر التحقق ما يمكن استعادته.
+The folder the items go into. It is made if it is not there.	المجلد الذي تذهب إليه البنود. يتم إنشاؤه إذا لم يكن هناك.
+The free space is shown with sizes on disk. Choose On disk to see it.	تظهر المساحة الحرة بأحجام على القرص. اختر على القرص لرؤيتها.
+The interval starts after each location's last scan or check.	تبدأ الفترة الفاصلة بعد آخر مسح أو فحص لكل موقع.
+The item changed. Refresh and select it again.	البند تغير، تحديث وانتخبه مرة أخرى.
+The item is in the Recycle Bin and can be restored to its original location.	البند في سلة المهملات ويمكن استعادته إلى موقعه الأصلي.
+The larger the name, the more space	كلما كان الاسم أكبر، كلما كان هناك مساحة أكبر
+The largest items in order, with each bar showing its contents.	أكبر البنود في الترتيب، مع كل شريط يظهر محتوياته.
+The location was scanned again. Search again to add those results.	تم مسح الموقع مجدداً، أبحث مرة أخرى لإضافة تلك النتائج.
+The memory Windows has set aside for it (Task Manager’s Commit size). This version of Windows does not count a program’s own memory in RAM.	الذاكرة التي خصصتها ويندوز له (حجم التعهد لمدير المهام). هذه النسخة من ويندوز لا تحسب ذاكرة البرنامج الخاصة به في ذاكرة الوصول العشوائي.
+The open results changed during the scan. Your current results are still open.	النتائج المفتوحة تغيرت أثناء المسح. نتائجك الحالية لا تزال مفتوحة.
+The originals stay where they are.	تبقى الوثائق الأصلية حيثما كانت.
+The pattern takes too long on some names.	النمط يستغرق وقتا طويلا جدا على بعض الأسماء.
+The preset will be saved when recovery releases the drive.	سيتم حفظ الإعداد المسبق عندما يقوم الاسترجاع بإطلاق المحرك.
+The results changed. Choose the files again.	لقد تغيرت النتائج , اختر الملفات مرة أخرى
+The scan changed. Export the updated results again.	تغير المسح التصدير النتائج المستكملة مرة أخرى.
+The scan changed. Open the matching files again.	لقد تغير المسح، افتح الملفات المطابقة مجدداً.
+The scan changed. Select the build folders again.	تغيرت عملية المسح، انقر على مجلدات البناء مرة أخرى.
+The scan changed. Select the files again.	تغيرت عملية المسح، اختر الملفات مرة أخرى.
+The scan changed. Select the item again.	لقد تغير المسح انقر على البند مجدداً
+The scan changed. Select the items again.	لقد تغير المسح، اختر العناصر مرة أخرى.
+The scan changed. Select those items again.	لقد تغير المسح، اختر تلك الأشياء مجدداً
+The search stopped before it finished checking these locations.	وتوقف البحث قبل أن ينتهي من التحقق من هذه المواقع.
+The selected folder is unavailable.	المجلد المختار غير متاح.
+The selection changed. Select the files again.	تغيرت الاختيارات. اختار الملفات مرة أخرى.
+The test file could overwrite deleted data. Recover any files you need before testing this drive.	قد يقوم ملف الاختبار بكتابة البيانات المحذوفة. استرد أي ملفات تحتاجها قبل اختبار هذا المحرك.
+The treemap is zoomed to this folder	خريطة الشجرة مكبرة إلى هذا المجلد
+Theme	الموضوع
+Theme colors	ألوان الموضوع
+These drives and folders over time	هذه الأقراص والمجلدات مع مرور الوقت
+These files have no common parent. Choose files on one drive or turn off Keep folder structure.	هذه الملفات ليس لها والد مشترك. اختار الملفات على محرك واحد أو أطفئ حفظ هيكل المجلد.
+These folders hold nothing to add now.	لا يوجد في هذه الملفات ما أضيفه الآن.
+This PC	هذا الحاسوب
+This SSD supports TRIM, but Windows has it turned off. Deleted data may remain until its space is reused.	هذا SSD يدعم TRIM، ولكن ويندوز لديها مطفأة. البيانات المحذوفة قد تبقى حتى إعادة استخدام حيزها.
+This cannot be copied	لا يمكن نسخ هذا
+This cannot be moved	لا يمكن نقل هذا
+This drive is asleep.	هذا المحرك نائم
+This drive's file system	نظام الملفات لهذا المحرك
+This file changed since the scan. Refresh and select it again.	تغير هذا الملف منذ الفحص. تحديث وانتخبه مرة أخرى.
+This file has more than one name (hard links). Its space is counted once, here.	هذا الملف له أكثر من اسم واحد (روابط صلبة). مساحة الملف تُحسب مرة واحدة، هنا.
+This folder can’t be renamed	لا يمكن إعادة تسمية هذا المجلد
+This folder has its own choice. Change what it adds	هذا المجلد له اختياره الخاص. غير ما يضيف
+This folder is empty.	هذا المجلد فارغ
+This folder is not in the scan. Choose Refresh scan, or go up one folder.	هذا المجلد غير موجود في المسح. اختر تحديث المسح، أو انتقل إلى أعلى المجلد.
+This folder over time	هذا المجلد عبر الزمن
+This item changed since the scan. Select it again.	تغير هذا البند منذ المسح. حدد هذا البند مرة أخرى.
+This location has finished scanning. Its results are ready to browse.	انتهى هذا الموقع من المسح الضوئي. نتائجه جاهزة للتصفح.
+This page	هذه الصفحة
+This scan is already in the activity list	هذا المسح موجود بالفعل في قائمة النشاط
+This year is outside the date range.	هذا العام هو خارج نطاق التواريخ.
+Through	من خلال
+Through date	حتى تاريخه
+Through time	عبر الزمن
+Time between checks	الفترة الفاصلة بين عمليات التحقق
+Timeline	الجدول الزمني
+Title Case	العنوان القضية
+To filter by size, try *.zip size:10mb..50mb for ZIP files between 10 and 50 MB.	للترشيح حسب الحجم، جرب *.zip size:10mb..50mb لملفات ZIP بين 10 و 50 ميغابايت.
+Today	اليوم
+Too little free space for a test file.	مساحة حرة قليلة جداً لملف اختبار.
+Toolbar	شريط الأدوات
+Tools	الأدوات
+Top-level files	الملفات العليا
+Total written	المجموع الكتابي
+Track changes while SpaceTide is closed	تتبع التغييرات بينما SpaceTide مغلقة
+Transfer progress	التقدم المحرز في النقل
+Tray settings	إعدادات الصفيحة
+Tree options	خيارات الشجرة
+Treemap	خريطة الشجرة
+Treemap brightness	سطوع الخريطة الشجرية
+Treemap free space	المساحة الحرة في خريطة الشجرة
+Treemap gradient	تدرج الخريطة الشجرية
+Treemap gradient strength	قوة تدرج الخريطة الشجرية
+Treemap grid	شبكة خريطة الشجرة
+Treemap inner tile height	ارتفاع البلاطة الداخلية للخريطة الشجرية
+Treemap legend	شجرة
+Treemap light direction	اتجاه الضوء
+Treemap lighting defaults	إضاءة الخريطة الشجرية الافتراضية
+Treemap options	خيارات خريطة الشجرة
+Treemap selection outline	مخطط اختيار الخريطة الشجرية
+Treemap tile height	ارتفاع بلاط الخريطة الشجرية
+Treemap unaccounted space	المساحة غير المحسوبة في خريطة الشجرة
+Trim a fixed number of characters. Removing the first 4 turns IMG_1234 into 1234.	Trim a fixed number of characters. Removing the first 4 turns IMG_1234 into 1234.
+Try a preset for dates, numbering or name cleanup.	جرب إعداداً مسبقاً للتواريخ أو الترقيم أو تنظيف الأسماء.
+Try as a regular expression	حاول كتعبير منتظم
+Try as a wildcard pattern	حاول كنمط رمز غريب
+Turn off startup refresh	إطفاء تحديث البدء
+Turn on Fast scan	تشغيل المسح السريع
+Turn on “Record every scan” in Settings to compare future scans.	تشغيل "تسجيل كل مسح" في الإعدادات لمقارنة المسح في المستقبل.
+Turn this rule on or off.	تفعيل أو تعطيل هذه القاعدة.
+Type	النوع
+Type or paste a full path	اكتب أو لصق المسار الكامل
+Type or paste folder paths separated by semicolons	اكتب أو لصق مسارات المجلد المفصولة بعلامة الفاصلة
+Type or paste paths	أدخل أو لصق المسارات
+UPPER CASE	الحروف الكبيرة
+Unavailable	غير متاحة
+Undo	إلغاء
+Undo completed	تم إلغاء الإجراء
+Undo file moves	إلغاء نقل الملفات
+Undo here or in Settings to restore the original names.	إرجع هنا أو في الإعدادات لاستعادة الأسماء الأصلية.
+Undo history	إلغاء التاريخ
+Undo record unavailable	سجل إلغاء غير متاح
+Undo restores names and locations when SpaceTide can verify the items. Restore recycled items from the Recycle Bin.	يعيد التراجع الأسماء والمواقع عندما يستطيع SpaceTide التحقق من الأصناف. يستعيد الأصناف المعاد تدويرها من سلة المهملات.
+Undo the last run	إلغاء التشغيل الأخير
+Uninstall	إلغاء التثبيت
+Units	الوحدات
+Unknown	غير معروف
+Unknown date	تاريخ غير معروف
+Unreadable	غير مقروء
+Up one folder	مجلد إلى الأعلى
+Up one folder (Alt+Up)	إلى الأعلى مجلداً (Alt+أعلى)
+Up one folder (Backspace)	مجلد إلى الأعلى (Backspace)
+Up one level	زيادة رتبة واحدة
+Upcoming scans in local time	عمليات المسح المقبلة بالتوقيت المحلي
+Updating	تحديث البيانات
+Updating folder tree	تحديث شجرة المجلدات
+Updating preview…	تحديث العرض التمهيدي…
+Updating undo history	تحديث تاريخ التراجع
+Uppercase	الحروف الكبيرة
+Use Windows display language	لغة Windows
+Use classic treemap	استخدام الخريطة الشجرية الكلاسيكية
+Use current scan	استخدام المسح الحالي
+Use default	استخدام الافتراض
+Use existing scan	استخدام المسح القائم
+Use local time, for example 14:30. Press Enter to save.	استخدم التوقيت المحلي، على سبيل المثال 14: 30. اضغط على Enter لحفظ.
+Use locations	مواقع الاستخدام
+Use one color or a separate color for each folder level.	استخدم لون واحد أو لون منفصل لكل مستوى مجلد.
+Use square corners and tighter spacing without changing text size.	استخدام زوايا مربعة ومسافات أضيق دون تغيير حجم النص.
+Use the drive’s file index for faster full scans.	استخدم فهرس ملفات المحرك لإجراء مسح كامل أسرع.
+Use the recorded date when available. Otherwise use Windows date modified. Check the source below the editor.	استخدم التاريخ المسجل عندما يكون متاحاً. وإلا استخدم تاريخ تعديل ويندوز. تحقق من المصدر تحت المحرر.
+Use the same style for tools, charts, files and folders.	استخدام نفس الأسلوب للأدوات والرسوم البيانية والملفات والمجلدات.
+Use the year each file was last changed.	استخدم سنة آخر تغيير لكل ملف.
+Use this PC's local time.	إستخدم التوقيت المحلي لهذا الكمبيوتر.
+Use this completed location in Explore and the other tools	استخدام هذا الموقع المكتمل في استكشاف والأدوات الأخرى
+Used	مستعملة
+Used space outside the scanned files, such as restore points, protected files and file system reserves.	الحيز المستخدم خارج الملفات الممسوحة، مثل نقاط الاستعادة، والملفات المحمية، واحتياطيات نظام الملفات.
+Uses the deletion or Recycle Bin date when known, otherwise the last change or a date recorded in the file.	يستخدم تاريخ الحذف أو تاريخ سلة المهملات إذا كان معروفاً، وإلا فإنه يستخدم آخر تغيير أو تاريخ مسجل في الملف.
+Verify each copy	التحقق من كل نسخة
+Verify each copy (required)	التحقق من صحة كل نسخة (مطلوب)
+Verify each copy before removing the original	التحقق من صحة كل نسخة قبل إزالة النسخة الأصلية
+Verify final write	التحقق من الكتابة النهائية
+Verify final write (required)	التحقق من الكتابة النهائية (مطلوب)
+Verifying and linking duplicates...	التحقق من الازدواجية والربط بينها...
+Verifying duplicates...	التحقق من الازدواجيات...
+Version	النسخة
+View	انظر
+View file types in this folder	عرض أنواع الملفات في هذا المجلد
+View or remove individual filters	عرض أو إزالة المرشحات الفردية
+WSL 1	WSL 1
+WSL 1: Linux files kept as ordinary files in a folder of the Windows drive	WSL 1: ملفات لينوكس المحتفظ بها كملفات عادية في مجلد في محرك ويندوز
+WSL 2: a Linux file system inside one disk file on the Windows drive	WSL 2: نظام ملفات لينوكس داخل ملف قرص واحد على محرك ويندوز
+Wait for Copy / Move to finish before adding more.	انتظر حتى تنتهي عملية النسخ / التنقل قبل إضافة المزيد.
+Wait for the copy to finish before adding more.	انتظر حتى تنتهي النسخة قبل إضافة المزيد.
+Wait for the current drive speed test to finish.	انتظر الانتهاء من اختبار سرعة المحرك الحالي.
+Wait for the current scan or file operation to finish.	انتظر الانتهاء من عملية المسح أو الملف الحالية.
+Wait for the deleted file checks to finish.	انتظر حتى تنتهي عمليات التحقق من الملفات المحذوفة.
+Wait for the scan to finish.	انتظر حتى ينتهي المسح
+Waiting for Windows to finish the current operation. Completed changes will remain.	الانتظار حتى ينتهي ويندوز من العملية الحالية. ستبقى التغييرات المكتملة.
+Waiting for folder totals	في انتظار مجاميع المجلدات
+Waiting for the current file changes to finish	انتظار إتمام تغييرات الملف الحالي
+Waiting for the current scan to finish	الانتظار حتى الانتهاء من المسح الحالي
+Waiting for this location’s scan to start.	في انتظار بدء مسح هذا الموقع.
+Waiting in the queue	الانتظار في الصف
+Waiting in the queue…	انتظر في الطابور…
+Wake drive	حركة اليقظة
+Wake this drive to read its health. This can take a few seconds.	استيقظ هذا المحرك لقراءة صحته قد يستغرق هذا بضعة ثوان.
+Waking the drive	إيقاظ المحرك
+Warn about low space only, or also when used space grows by this much between checks.	تحذير عن المساحة المنخفضة فقط، أو أيضا عندما تنمو المساحة المستخدمة بهذا القدر بين عمليات التحقق.
+Warn when a drive drops below this much free space. The warning only repeats after space recovers.	تحذير عندما ينخفض محرك الأقراص إلى أقل من هذا القدر من المساحة الحرة. لا يتكرر التحذير إلا بعد استعادة المساحة.
+Weekly	أسبوعيا
+Weekly average	المتوسط الأسبوعي
+What each rule does	ماذا تفعل كل قاعدة
+What is using	ما هو المستعمل
+What you can do	ماذا يمكنك أن تفعل
+When Windows created this copy. Copying can change the date.	عندما أنشأ ويندوز هذه النسخة. النسخة يمكن أن تغير التاريخ.
+When to check for changes and which locations to scan.	متى يجب التحقق من التغييرات وأي المواقع يجب مسحها.
+Which date should I use?	أي تاريخ يجب أن أستخدمه؟
+Which files	أي الملفات
+Wide	عريضة
+Widest	أوسع
+Windows Explorer menu by folder	قائمة مستكشف ويندوز حسب المجلد
+Windows Explorer menu…	مستكشف ويندوز…
+Windows already tracks file changes on this drive. Let SpaceTide use that record when you scan again? This applies to every drive that supports it.	ويندوز بالفعل يتتبع تغييرات الملف على هذا المحرك. هل تسمح SpaceTide باستخدام هذا السجل عندما تقوم بالمسح مرة أخرى؟ هذا ينطبق على كل محرك يدعمه.
+Windows app settings	إعدادات تطبيقات ويندوز
+Windows compresses these files in place. Open and edit them as usual. Photos, video and archives often save little space.	ويقوم ويندوز بضغط هذه الملفات في مكانها، ويفتحها ويحررها كالمعتاد، وغالباً ما توفر الصور والفيديو والمحفوظات مساحة قليلة.
+Windows could not report whether it tracks changes on this drive.	لم يستطع ويندوز الإبلاغ عما إذا كان يتتبع التغييرات في هذا المحرك.
+Windows date modified (no date taken)	تاريخ تعديل النوافذ (لا يوجد تاريخ)
+Windows dates come from the folder listing. Date taken can take longer because SpaceTide opens each relevant file. It checks up to the first 64 KB of a photo or looks for the creation date in a video header.	تأتي تواريخ ويندوز من قائمة المجلدات. قد يستغرق التقاط التاريخ وقتاً أطول لأن SpaceTide يفتح كل ملف ذي صلة. وهو يتحقق من أول 64 كيلوبايت من الصورة أو يبحث عن تاريخ الإنشاء في عنوان الفيديو.
+Windows dates from the file or folder	تواريخ ويندوز من الملف أو المجلد
+Windows expands a file when you edit it. Use this for files that rarely change. Choose Everyday files for documents you edit often.	تقوم ويندوز بتوسيع الملف عندما تقوم بتحريرها. استخدم هذا للملفات التي نادراً ما تتغير. اختر ملفات يومية للمستندات التي تقوم بتغييرها كثيراً.
+Windows last change time. Shown in the Last change column.	وقت آخر تغيير للنوافذ. يظهر في عمود آخر تغيير.
+Windows tracks changes on this drive. Turn on faster rescans in SpaceTide to use them.	تتبع ويندوز التغييرات على هذا المحرك. قم بتشغيل إعادة المسح السريعة في SpaceTide لاستخدامها.
+Windows uses 1,024 MB per GB. Drive manufacturers use 1,000 MB per GB on the label.	ويستخدم نظام ويندوز 024 1 ميغابايت لكل جيغابايت، ويستخدم صانعو المحركات 000 1 ميجابايت لكل غيغابايت على العلامة.
+Windows will expand compressed files in place. Allow enough free space for their full size.	ستقوم ويندوز بتوسيع الملفات المضغوطة في مكانها. دع مساحة حرة كافية لحجمها الكامل.
+With everything inside	مع كل شيء داخل
+With seconds	مع ثانية
+With the Windows files it shares	مع ملفات ويندوز التي تتقاسمها
+Within one drive nothing is copied. To another drive, an original is removed only after its copy has been read back.	وﻻ يجري نسخ أي شيء داخل محرك واحد، وﻻ يسحب المحرك اﻷصلي من محرك آخر إﻻ بعد قراءة نسخته.
+Within one drive, items change folders and nothing is copied. To another drive, an original is removed only after its copy has been read back.	ففي محرك واحد، تتغير المجلدات ولا يجري نسخ أي شيء، أما في محرك آخر، فلا يزال الملف الأصلي إلا بعد قراءة نسخته.
+Write	اكتب
+Write each file 1 to 35 times before deleting it.	كتابة كل ملف 1 إلى 35 مرة قبل حذفه.
+Write new random data on each pass, then delete the file.	كتابة بيانات عشوائية جديدة على كل مرور، ثم حذف الملف.
+Write zeros across each file before deleting it. One pass covers its current contents on a conventional hard disk.	كتابة الصفر على كل ملف قبل حذفه. تمريرة واحدة تغطي محتوياته الحالية على قرص صلب تقليدي.
+Writing permission report…	كتابة تقرير الإذن…
+Yes	نعم
+Yesterday	أمس
+You can restore these items until the bin is emptied.	يمكنك استعادة هذه البنود إلى أن تفرغ سلة المهملات.
+Your drive over time	حركتك عبر الزمن
+Zoom	التقريب
+Zoom in	التقريب
+Zoom out	تضييق
+_Passes	_التصاريح
+_To	_إلى
+a number added: the name was taken	أضيف رقم : اﻻسم أخذ
+by name	حسب الاسم
+change-journal refresh is switched off	تم تعطيل تحديث يوميات التغيير
+done by Windows' own tools	أدوات ويندوز الخاصة
+edition only	طبعة واحدة فقط
+file	الملف
+file or folder	ملف أو مجلد
+files	الملفات
+files and folders	الملفات والمجلدات
+folder	المجلد
+folders	الملفات
+free	مجاني
+in	·
+in their current folders	في ملفاتها الحالية
+in this scan	في هذا المسح الضوئي
+item	البند
+items	البنود
+just now	الآن فقط
+keep	إبقي
+less than a day of history	أقل من يوم من التاريخ
+names would swap. Rename one item to a temporary name first	إعادة تسمية بند واحد إلى اسم مؤقت أولاً
+no scan from 30 days ago or earlier	لا يوجد مسح من 30 يوما أو أكثر
+no usable change journal for this scan	لا يوجد سجل تغيير قابل للاستخدام لهذا المسح
+of	/
+since the first scan	منذ المسح الأول
+subfolder	المجلد الفرعي
+subfolders	المجلدات الفرعية
+the Copy / Move list	قائمة النسخ/النقل
+the Delete list	حذف القائمة
+the Rename preview	إعادة تسمية مسبقة
+the size of its disk file	حجم ملف القرص
+this name is taken	هذا الاسم مأخوذ
+used	المستعملة
+used on the drive	المستخدمة في المحرك
+whole folder	المجلد بأكمله
+whole folders	ملفات كاملة
+yesterday	أمس
+↑ ↓  Select      Tab or Enter  Insert      Esc  Close	↑ ↓ اختيار Tab أو Enter إدخال Esc إغلاق

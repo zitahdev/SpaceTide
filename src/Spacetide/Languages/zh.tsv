@@ -1,0 +1,1981 @@
+% of folder	文件夹的百分比
+% of location	占地点百分比
+% of parent	占父母百分比
++ Add a rule	+ 添加一个规则
+, is in a restore point.	, 位于还原点中。
+1 active filter	1 个活跃过滤器
+1 entry	1个条目
+1 hour	1小时
+1 item	1个项目
+1 item already checked or skipped	1 项已选中或跳过
+1 item has its old name back	1 项已恢复原名
+1 level	1个职等
+1 month	1个月
+1 recovery task	1项恢复任务
+1 rule on	1条规则
+1 search	1次搜索
+1 selected	1个选定
+1 setting matches your search.	1 个设置符合您的搜索。
+1 test	1次测试
+1 year	1年
+12 hours	12小时
+24 hours	24小时
+3 months	3个月
+6 hours	6小时
+A balance between read speed and space saved.	读取速度和节省空间之间的平衡。
+A band is as wide as what it leads to is large	一个带的宽度等于它导致的大小
+A circle's area is its size	圆的面积是它的大小
+A drive can’t be renamed	驱动器无法重命名
+A drive letter is required for the speed test.	速度测试需要驱动器号。
+A file that is already there is replaced if the one copied was changed more recently.	如果复制的文件最近更改过,则已存在的文件将被替换。
+A file that is already there is replaced, once its copy is whole and checked.	已经存在的文件将被替换,一旦其副本完整并且被检查过。
+A file that is already there stays as it is, and is not copied.	已经存在的文件保持原样,不会复制。
+A file that is already there stays as it is, and is not copied. Run the same copy again to add only what is missing.	已经存在的文件保持原样,不会被复制。 再次运行相同的副本,只添加缺失的内容。
+A folder is added with everything inside it.	将添加一个文件夹,其中包含所有内容。
+A move always reads each copy back before its original is removed.	移动总是在删除原始文件之前读取每个副本。
+A name, or a pattern such as *.jpg	A name, or a pattern such as *.jpg
+A rename is in progress. Add these items when it finishes.	重命名正在进行中。 完成后添加这些项目。
+A scan changed. Check the items to add, then choose Add again.	扫描发生了变化。 选择要添加的项目,然后再次选取"添加 " 。
+A scan changed. Choose the locations again.	扫描发生了变化,请再次选择位置。
+A selected folder is unavailable. Choose the locations again.	选定的文件夹不可用,请再次选择位置。
+A shorter limit takes effect immediately. Future scans clear snapshots past that age.	更短的限制立即生效。 Future 扫描超过该年龄的清晰快照。
+About	关于
+Accent	口音
+Accent color	重色
+Access	准入
+Access rules for the selected item	选定项目的访问规则
+Action log	操作日志
+Actions	行动
+Activity	活动
+Add	增加
+Add 1 item	添加 1 个项目
+Add Copy with SpaceTide and Move with SpaceTide for one file or folder. On Windows 11, choose Show more options.	为一个文件或文件夹添加"使用 SpaceTide 复制"和"使用 Space Tide 移动 " 。 在 Windows 11 上,选择"显示更多选项 " 。
+Add a number (2)	添加一个数字(2)
+Add a number to the name of the incoming file.	在传入文件的名称中添加一个数字。
+Add a rule at the end.	在结尾添加一个规则。
+Add a scan command to the right-click menu for folders and drives in your Windows account.	将扫描命令添加到 Windows 帐户中文件夹和驱动器的右键单击菜单中。
+Add a sequence in list order. For 001, 002, 003, set Digits to 3 in Options.	按列表顺序添加序列。 对于 001、002、003,请在"选项"中将"数字"设置为 3。
+Add all matching	添加所有匹配项
+Add another chart of this folder	添加此文件夹的另一个图表
+Add chart	添加图表
+Add destination to ignore list	添加目的地到忽略列表
+Add files or folders	添加文件或文件夹
+Add files or folders, choose how to change their names, then review the results before confirming.	添加文件或文件夹,选择如何更改其名称,然后在确认之前查看结果。
+Add files or folders, choose where they go, then copy or move them. Each copy is read back from the drive and compared.	添加文件或文件夹,选择它们的位置,然后复制或移动它们。 每个副本都会从驱动器读取并进行比较。
+Add files or folders, then review the list and deletion method before confirming.	添加文件或文件夹,然后在确认之前查看列表和删除方法。
+Add files or folders…	添加文件或文件夹…
+Add files…	添加文件…
+Add folders	添加文件夹
+Add folders…	添加文件夹…
+Add items	增加项目
+Add items to Copy / Move	添加项目到复制/移动
+Add items to Delete	添加项目到删除
+Add items to Rename	添加项目到收藏夹
+Add items to copy or move	添加要复制或移动的项目
+Add items to preview new names	添加项目以预览新名称
+Add items to review for deletion	添加要审查删除的项目
+Add kept file to ignore list	添加保留的文件忽略列表
+Add original path to ignore list	添加原始路径到忽略列表
+Add path	添加路径
+Add preset rules after the current rules. Check the preview before renaming.	在当前规则后添加预设规则。 重命名前检查预览。
+Add this folder	添加此文件夹
+Add to Copy / Move…	添加到收藏夹…
+Add to Delete…	添加到收藏夹…
+Add to ignore list	添加到收藏夹
+Add typed paths	添加键入的路径
+Adjust dividers ▾	调整分隔符 ▾
+Adjust the grab area between columns and panes for all sections or for one section.	调整所有部分或一个部分的列和窗格之间的抓取区域。
+Adjust the highlights and shadows across the tiles.	调整瓷砖上的高光和阴影。
+Adjust the whole window with Ctrl and the mouse wheel or Ctrl +/−. Press Ctrl+0 to reset.	用 Ctrl 和鼠标滚轮或 Ctrl +/− 调整整个窗口,按 Ctrl+0 重置。
+Administrator rights needed	需要管理员权限
+Advanced scan options	高级扫描选项
+After a full scan, SpaceTide can check the Windows change journal when you refresh the results.	完成全面扫描后,当您刷新结果时,SpaceTide 可以检查 Windows 更改日志。
+After name	姓名后缀
+After one full scan, SpaceTide can use the NTFS change journal to check only what changed.	在一次全面扫描后,SpaceTide 可以使用 NTFS 更改日志仅检查更改内容。
+After the first day, only one snapshot per day will remain. After the first month, only one per week will remain. This permanently deletes the others.	第一天之后,每天只会保留一个快照。 第一个月之后,每周只会保持一个快照,这将永久删除其他快照。
+Age	年龄
+All	所有
+All changes	所有变动
+All charts	所有图表
+All drives	所有驱动器
+All files and folders	所有文件和文件夹
+All folders	所有文件夹
+All items	所有项目
+All levels	所有职等
+All listed paths will be included again.	所有列出的路径将再次包含在内。
+All locations	所有地点
+All matches	所有比赛
+All readings	所有读数
+All results on every page with the current filters applied.	应用当前过滤器的每个页面上的所有结果。
+All rules	所有规则
+All runs	所有赛事
+All scanned locations, files and folders, including entries hidden by view filters.	所有扫描的位置、文件和文件夹,包括由视图过滤器隐藏的条目。
+All sections	所有科目
+All sources	所有来源
+Allow	允许
+Already in list	已在列表中
+Already on this side	已经在这一边
+Alternate zeros and ones for six passes, then write random data on the seventh.	Alternate zeros and ones for six passes, then write random data on the seventh.
+Alternating (7 passes)	轮流(7次)
+Always shown. Choose what the tree measures with the button above it.	总是显示。 使用树上方的按钮选择树测量的内容。
+Animate section swaps, page changes and notifications. Turn this off to show changes immediately.	动画部分交换、页面更改和通知。 关闭此选项以立即显示更改。
+Animations	动画
+Another file uses part of its space. Reading the rest will show how much is left.	另一个文件占用了它的一部分空间,读取其余部分将显示剩余的空间。
+Another folder	另一个文件夹
+Another location already includes one folder.	另一个位置已包含一个文件夹。
+Any right	任何权利
+Any time	任何时候
+App	应用
+Appearance	外表
+Application	应用程序
+Applies to the next scan you open.	适用于您打开的下一个扫描。
+Applies when the scan finishes.	扫描完成时应用。
+Apply	申请
+Apply filter	应用过滤器
+Apply size	适用尺寸
+Apps	应用程序
+Apps & games	应用和游戏
+Apps from the Microsoft Store	来自 Microsoft 应用商店的应用程序
+Arrange chart shortcuts	排列图表快捷方式
+Arrange chart shortcuts…	排列图表快捷方式…
+Arrange charts	安排图表
+Arrange folder tree	安排文件夹树
+Arrange layout	调整布局
+Arrange the folder tree and the chart	排列文件夹树和图表
+Ask Windows for permission at every launch, so Fast scan is ready without a restart.	每次启动时请求 Windows 的许可,以便快速扫描无需重新启动即可使用。
+At least	至少
+Automatic	自动
+Automatic fits your screen. Compact fits more content. Large makes text and controls bigger.	自动适合你的屏幕。 紧凑适合更多的内容。 大使文本和控件更大。
+Automatic follows the Still setting for task icons. Other styles work independently.	自动 遵循任务图标的静止 设置。 其他样式独立工作。
+Automatic picks a unit for each size. Choose a fixed unit to compare values across rows.	自动 为每个大小选择一个单位。 选择固定单位来比较不同行的值。
+Automatic shows more digits for small numbers. Bytes are always whole.	自动显示小数字的更多位数。 字节总是整数。
+Automatic uses Fast scan on supported NTFS, FAT and exFAT drives as administrator. Otherwise it reads folder by folder.	自动以管理员身份在支持的 NTFS、FAT 和 exFAT 驱动器上使用快速扫描,否则它会逐个读取文件夹。
+Automatically checking examples	自动检查示例
+Average	平均
+Back	回来
+Back to preview	返回顶部
+Back to the previous folder (Alt+Left)	返回上一个文件夹(Alt+左)
+Back to the previous pane (Alt+Left)	返回到上一个窗格(Alt+左)
+Background drive check	后台驱动器检查
+Background work	背景工作
+Backup settings	备份设置
+Balanced	平衡
+Bands connect folders to their contents. Wider bands use more space.	带连接文件夹及其内容。 宽带占用更多空间。
+Bar color	条形颜色
+Bars	酒吧
+Best match	最佳匹配
+Bigger wins	更大的胜利
+Blocks	区块
+Bold large folders	粗体大文件夹
+Both	两者
+Browse scan	浏览扫描
+Browse scans	浏览扫描结果
+Browse…	浏览…
+Bubbles	泡沫
+Build a new name	创建新名称
+Build folder search queued	构建文件夹搜索队列
+Build folder search stopped.	构建文件夹搜索已停止。
+By folder level	按文件夹级别
+By kind	按类别分列
+By year	按年份
+By year and month	按年份和月份
+CSV export stopped.	CSV 导出停止。
+Caches, temp files and build folders.	缓存、临时文件和构建文件夹。
+Cancel	取消
+Cancel tree expansion	取消树展开
+Change capitalization. Title Case turns summer trip into Summer Trip.	标题案例将 summer trip 改为 Summer Trip。
+Change location…	更改位置…
+Change permissions	更改权限
+Change the ending of a file name, such as .jpeg to .jpg. The file contents stay the same.	更改文件名的后缀,例如 .jpeg 为 .jpg,文件内容保持不变。
+Change tracking takes room in the drive's free space, where the deleted files are. Turn it on after you leave Recover.	更改跟踪会占用驱动器的可用空间(删除文件的位置 ) 。 退出"恢复"后打开它。
+Change tracking unavailable	变更跟踪不可用
+Change-journal check stopped	变更日志检查已停止
+Changes	变化
+Changes over time	一段时间内的变化
+Changes save automatically.	更改会自动保存。
+Changes shows history for the group and each location.	更改 显示组和每个位置的历史记录。
+Changes will appear when this location finishes scanning.	当该位置完成扫描时,将显示更改。
+Characters	字符
+Chart	图表
+Chart image copied	图表图像复制
+Chart labels	图表标签
+Chart order	图表顺序
+Chart settings	图表设置
+Chart shortcuts	图表快捷方式
+Chart shortcuts, palettes and detail in Explore.	探索中的图表快捷方式、调色板和详细信息。
+Chart to customize	要自定义的图表
+Charts	图表
+Check	支票
+Check drive health and test read and write speeds	检查驱动器运行状况并测试读写速度
+Check drive health, temperature and speed.	检查驱动器健康状况、温度和速度。
+Check for changes while SpaceTide is open or in the tray. A missed check runs once when the app reopens.	当 SpaceTide 打开或在托盘中时检查更改。 应用程序重新打开时,会运行一次错过的检查。
+Check now	现在查看
+Check saved scan	检查保存的扫描
+Check the Recycle Bin or look for permanently deleted files.	检查回收站或查找永久删除的文件。
+Check the copies you want to change. One copy in each set stays.	检查要更改的副本。 每组中保留一个副本。
+Check the custom size	检查自定义尺寸
+Check the last scan and saved groups from Overview. “Include all drives” also checks each drive separately.	检查上次扫描和从概述中保存的组。 “包括所有驱动器”也会分别检查每个驱动器。
+Check the last scan for changes when SpaceTide opens. Press F5 to refresh at any time.	当SpaceTide打开时,检查最后一次扫描是否有变化。 随时按F5刷新。
+Check the path	检查路径
+Check the rules	查看规则
+Check the rules before applying the changes.	在应用更改之前检查规则。
+Check the spelling, or try one of these:	请检查您输入的网址是否正确。
+Check this rule	检查此规则
+Checking existing scans	检查现有扫描
+Checking files	检查文件
+Checking files and available space…	正在检查文件和可用空间…
+Checking for blocks of zeros…	检查是否有零块…
+Checking for existing scan results…	正在检查现有扫描结果…
+Checking installed app folders	检查已安装的应用程序文件夹
+Checking items to add	检查要添加的项目
+Checking items to rename	检查要重命名的项目
+Checking names for conflicts…	正在检查名称是否存在冲突 . . ,…
+Checking paths	检查路径
+Checking proposed moves	检查拟议移动
+Checking saved results. Files, sizes, and charts may change as drives finish.	检查保存的结果。 随着驱动器的完成,文件、大小和图表可能会发生变化。
+Checking selected items...	正在检查所选项目 . . ,
+Checking selected locations	检查选定的位置
+Checking the Recycle Bin	检查回收站
+Checking the Windows change journal. You can keep using the current results.	检查 Windows 更改日志。 您可以继续使用当前结果。
+Checking where files will go	检查文件将去哪里
+Checking...	正在检查...
+Checking…	正在检查…
+Chomper	尚佩尔
+Choose Add next to the typed paths to put them among the items to add.	选择键入的路径旁边的添加 ,将它们放在要添加的项目中。
+Choose Both to show the share of the location in front and the share of the parent folder behind it.	选择两者 显示前面位置的共享和后面父文件夹的共享。
+Choose By folder level to edit the swatches. The first color represents the top folder.	选择按文件夹级别 编辑样本。 第一种颜色表示顶部文件夹。
+Choose Find duplicates to search again with the new exclusions.	选择查找重复项 以使用新排除项重新搜索。
+Choose Permanently deleted to search free space.	选择"永久删除"以搜索可用空间。
+Choose Preview all names to check the remaining files and name conflicts. Rename stays disabled until the check finishes. Items missing a required value keep their names.	选择"预览所有名称"以检查剩余文件和名称冲突。 在检查完成之前,"重命名"保持禁用状态。
+Choose a category or extension to open its files in Largest files.	选择一个类别或扩展名,以在最大文件中打开其文件。
+Choose a chart or arrange shortcuts	选取图表或排列快捷方式
+Choose a chart or arrange shortcuts (C shows the next chart)	选取图表或排列快捷方式(C 显示下一个图表)
+Choose a chart to preview and edit.	选取要预览和编辑的图表。
+Choose a destination folder	选择目标文件夹
+Choose a drive in Windows to optimize it or change its schedule.	在Windows中选择一个驱动器来优化它或更改其时间表。
+Choose a drive or folder for project build folders	为项目构建文件夹选择驱动器或文件夹
+Choose a drive or folder to find project build folders.	选择驱动器或文件夹以查找项目构建文件夹。
+Choose a drive to scan	选择要扫描的驱动器
+Choose a folder	选择一个文件夹
+Choose a folder and preview how its files will be grouped by type or date.	选择一个文件夹并预览其文件将如何按类型或日期分组。
+Choose a folder on another drive	选择另一个驱动器上的文件夹
+Choose a folder pattern using file names, kinds or dates.	使用文件名、类型或日期选择文件夹模式。
+Choose a palette. Custom starts with the current colors.	选择调色板。 自定义从当前颜色开始。
+Choose a project folder…	选取一个项目文件夹…
+Choose a ready local drive or folder	选择一个准备好的本地驱动器或文件夹
+Choose a ready location above to see its changes. The combined comparison will appear when the scan finishes.	选择上面的一个位置,以查看其变化。 扫描完成后,将显示组合比较。
+Choose a scan after From.	在"来源"后选择扫描。
+Choose a start scan, then select To to complete the range.	选择开始扫描,然后选择到 以完成范围。
+Choose a start scan. Select To when you want to edit the end.	选择开始扫描。 当您想要编辑结束时,选择到。
+Choose at least one day to schedule a scan.	选择至少一天来安排扫描。
+Choose columns, free space, unaccounted space, hard links, empty folders, filters and units	选择列、可用空间、未计算空间、硬链接、空文件夹、过滤器和单位
+Choose comparison dates and manage saved scans	选择比较日期并管理已保存的扫描
+Choose drives or folders to scan, or open a drive below.	选择要扫描的驱动器或文件夹,或打开下面的驱动程序。
+Choose drives or folders to scan, then search their files and folders here.	选择要扫描的驱动器或文件夹,然后在此处搜索其文件和文件夹。
+Choose drives or folders to scan, then see their largest files here.	选择要扫描的驱动器或文件夹,然后在这里查看它们最大的文件。
+Choose files to ignore	选择要忽略的文件
+Choose folders	选择文件夹
+Choose folders and drives	选择文件夹和驱动器
+Choose folders and drives to scan together. Select Enable Fast scan on a drive below to scan large drives faster.	选择同时扫描的文件夹和驱动器。 选择下面的驱动器上的启用快速扫描 ,以更快地扫描大型驱动器
+Choose folders to ignore	选择要忽略的文件夹
+Choose how light falls across file tiles.	选择光线如何穿过文件图块。
+Choose how tasks are scheduled	选择如何安排任务
+Choose locations	选择地点
+Choose locations for Duplicates	选择重复的位置
+Choose locations for Recover	选择恢复的位置
+Choose locations to search for permanently deleted files.	选择位置来搜索永久删除的文件。
+Choose locations…	选择位置…
+Choose month	选择月份
+Choose search locations	选择搜索位置
+Choose size units and decimal places	选择大小单位和小数位
+Choose source folders or drives.	选择源文件夹或驱动器。
+Choose source locations	选择源位置
+Choose source locations to preview each file and its destination.	选择源位置以预览每个文件及其目标。
+Choose the color of the outline around the selected tile.	选择所选瓷砖周围的轮廓颜色。
+Choose the columns of the folder tree (or right-click a column header)	选择文件夹树的列(或右键单击列标题)
+Choose the date format and separator	选择日期格式和分隔符
+Choose the default color mode. A chart’s Explore menu can override it for that pane.	选取默认颜色模式。 图表的"探索"菜单可以覆盖该面板的默认颜料模式。
+Choose the folder the items go into.	选择项目所在的文件夹。
+Choose the four charts on the Explore toolbar and the order of the chart menu.	选择"探索"工具栏上的四个图表以及图表菜单的顺序。
+Choose the small icon beside a running task or drive.	选择正在运行的任务或驱动器旁边的小图标。
+Choose what the chart colors represent	选取图表颜色所代表的内容
+Choose what the folder tree measures	选择文件夹树的测量值
+Choose what to add from this folder	从此文件夹中选择要添加的内容
+Choose what to scan	选择要扫描的内容
+Choose where the items go	选择项目的位置
+Choose where they go.	选择他们去哪里。
+Choose where to look for duplicates	选择在哪里查找重复内容
+Choose which copy to keep and mark the others. Program files are skipped.	选择要保留的副本并标记其他副本。 程序文件将被跳过。
+Choose year	选择年份
+Choose...	选择...
+Classic	古典
+Classic dark	古典黑暗
+Classic layout	经典布局
+Classic treemap	经典树图
+Clean selected	清除已选项
+Clean selected items	清除所选项目
+Clean the selected folders?	清理所选文件夹?
+Clean the selected items together	将所选项目一起清理
+Clean up names in one step. Copy of Summer_trip (2) becomes Summer trip.	一步清理名称。 Summer_trip (2) 的副本变成 Summer trip。
+Cleanup	清理
+Cleanup preview	清理预览
+Clear	清除
+Clear (Esc)	清除(Esc)
+Clear date	清除日期
+Clear filters	清除过滤器
+Clear list	清空列表
+Clear marks	清晰标记
+Clear recent searches on this PC	清除此电脑上的最近搜索
+Clear recent searches?	清除最近的搜索?
+Clear results	明确的结果
+Clear rules	明确的规则
+Clear searches	清除搜索
+Clear selection	清除选择
+Clear speed test results?	清晰的速度测试结果?
+Clear the current selection	清除当前所选项
+Clear the ignore list?	清除忽略列表?
+Clear the search results and selection.	清除搜索结果和所选内容。
+Click the first column heading to group rows by status.	点按第一个列标题以按状态对行进行分组。
+Close	关闭
+Close (Esc)	关闭(Esc)
+Close chart	关闭图表
+Close message	关闭消息
+Close scan history	关闭扫描历史
+Close this chart	关闭此图表
+Close to refresh the scan.	关闭 以刷新扫描。
+Closing the window stops scheduled checks. Turn on the system tray to keep checking and get low space warnings.	关闭窗口将停止排定的检查。 打开系统托盘以继续检查并获得空间不足警告。
+Cloud file - not stored on this PC.	云文件 - 不存储在此 PC 上。
+Cloud-only or compressed files here use much less space on disk than their size.	这里的云端文件或压缩文件所占用的磁盘空间远远少于其大小。
+Collapse all	折叠所有
+Color	颜色
+Color by file type	按文件类型分类
+Color by when items last changed	按项目上次更改时间着色
+Colors, icons, layout, zoom and motion.	颜色、图标、布局、缩放和运动。
+Columns	列
+Combining scan results	合并扫描结果
+Compact	紧凑
+Compare bars with	比较带有
+Compare file size with the date last changed.	比较文件大小与最后更改日期。
+Compare files across folders and drives. Games and apps may need a copy at every path.	比较文件夹和驱动器中的文件。 游戏和应用程序可能需要在每个路径上都有一个副本。
+Compare files and folders at one level by their share of space.	比较一个级别的文件和文件夹的空间份额。
+Compare folder sizes between scans or see which files changed recently.	比较扫描之间的文件夹大小或查看最近更改的文件。
+Compare folder sizes in columns, one per level.	在列中比较文件夹大小,每个级别一个。
+Compare installed apps by size.	按大小比较已安装的应用程序。
+Compare with earlier scans.	与之前的扫描进行比较。
+Comparing completed locations	比较已完成的地点
+Comparing saved scans	比较已保存的扫描
+Comparing...	比较...
+Complete	完成
+Completed	已完成
+Completed transfers are kept. Check the destination before retrying.	已完成的传输将保留。 重试前请检查目标。
+Compress	压缩
+Compressing…	压缩…
+Connection	连接
+Containing folders	包含文件夹
+Contains	含有
+Contents	目 录
+Continue in background	在后台继续
+Copies	副本
+Copy	复制
+Copy / Move	复制 / 移动
+Copy SDDL	复制SDDL
+Copy and move in File Explorer	在文件资源管理器中复制和移动
+Copy as	复制为
+Copy chart image	复制图表图像
+Copy complete	复制完毕
+Copy destination path	复制目标路径
+Copy extension	复制扩展
+Copy kept file path	复制保存的文件路径
+Copy or move files fast, each copy read back and compared	快速复制或移动文件,每个副本都被读回并进行比较
+Copy original path	复制原始路径
+Copy path	复制路径
+Copy paths	复制路径
+Copy row	复制行
+Copy the full Windows security descriptor (SDDL), including restrictions and conditional rules	复制完整的 Windows 安全描述符 (SDDL ) , 包括限制和条件规则
+Copying	复制
+Could not add this selection	无法添加此选项
+Could not be read without administrator rights - size may be incomplete.	无法在没有管理员权限的情况下读取 - 大小可能不完整。
+Could not copy the security descriptor	无法复制安全描述符
+Could not delete preset	无法删除预设
+Could not empty the Recycle Bin	无法清空回收站
+Could not export chart	无法导出图表
+Could not export permissions	无法导出权限
+Could not export to CSV	无法导出到CSV
+Could not read	无法找到页面
+Could not read the whole folder	无法读取文件夹
+Could not read this folder	无法找到该文件夹
+Could not save preset	无法保存预设
+Could not save the ignore list. Your previous list is still in use.	无法保存忽略列表。 您之前的列表仍在使用中。
+Could not uninstall	无法卸载
+Could not verify	无法验证
+Couldn’t open Optimize Drives	无法打开优化驱动器
+Couldn’t open this folder. Choose a different location.	无法打开此文件夹,请选择其他位置。
+Count files in this folder and its subfolders	计数此文件夹及其子文件夹中的文件
+Count the bytes in each file	计算每个文件中的字节数
+Counting files by type	按类型计数文件
+Counting files in the scan…	在扫描中计数文件 . . ,…
+Counting folder contents	计数文件夹内容
+Counting the items to add…	正在计算要添加的项目…
+Counting…	正在计数…
+Create folders such as Images, Video and Documents.	创建文件夹,如图片,视频和文档。
+Create subfolders beside each file, without choosing another destination.	在每个文件旁边创建子文件夹,而无需选择其他目标。
+Created	设立
+Creates folders such as Images, Video and Documents.	创建文件夹,如图像,视频和文档。
+Credits	贷项
+Current folders	当前文件夹
+Current path	当前路径
+Current step	当前职等
+Cushion	缓冲
+Custom	定制
+Custom minimum size	自定义最小尺寸
+Custom range	自定义范围
+Custom size	定制尺寸
+Custom subfolders	自定义子文件夹
+Customize a chart	自定义图表
+Custom…	定制…
+Daily	每日
+Daily average	每日平均数
+Damaged sectors	受损地区
+Dark	深色
+Dark palette	暗色调色板
+Darken or lighten every tile. 100% shows the colors as chosen.	100% 显示所选择的颜色。
+Data folder	数据文件夹
+Date	日期
+Date and time	日期和时间
+Date taken	拍摄日期
+Date, time and number formats	日期、时间和数字格式
+Day and time	日期和时间
+Day of the month	月份的日子
+Days and time	日期和时间
+Decimal places	小数位
+Decompress	解压
+Decompressing…	解压…
+Default	默认值
+Del removes rows from this list only. Ctrl+V adds copied files and folders.	Ctrl+V 添加已复制的文件和文件夹。
+Delete	删除
+Delete a preset from all chart types. Any chart using it will return to its original colors.	从所有图表类型中删除预设。 使用该预设的任何图表都将恢复到原始颜色。
+Delete all saved scans?	删除所有已保存的扫描?
+Delete copies permanently?	永久删除副本?
+Delete history	删除历史记录
+Delete older scans?	删除旧的扫描?
+Delete permanently	永久删除
+Delete permanently...	永久删除
+Delete permanently?	永久删除?
+Delete preset	删除预设
+Delete preset?	删除预设?
+Delete preset…	删除预设…
+Delete saved scans	删除已保存的扫描
+Delete scan	删除扫描
+Delete selected	删除所选项
+Delete selected build folders	删除选定的构建文件夹
+Delete selected items	删除所选项目
+Delete snapshots older than	删除早于
+Delete the whole scan history?	删除整个扫描历史记录?
+Delete them	删除它们
+Delete this saved scan?	删除此已保存的扫描?
+Delete...	删除...
+Deleting build folders...	正在删除构建文件夹 . .
+Deletion interrupted	删除中断
+Deletion stopped.	删除停止。
+Deny	否定
+Deselect a copy on each volume where you want to create hard links.	取消选择要创建硬链接的每个卷上的一个副本。
+Destination	目的地
+Destination folder	目标文件夹
+Device Manager	设备管理器
+Digits	数字
+Disabled	残疾人
+Disk sectors that were replaced or are hard to read.	被替换或难以读取的磁盘扇区。
+Disk space alerts	磁盘空间警报
+Disk space, over time	随时间推移的磁盘空间
+Dismiss	撤销
+Dismiss dialog	关闭对话框
+Display language	显示语言
+Divider size	分隔尺寸
+DoD-style (3 passes)	国防部风格(3个通道)
+Done	完成
+Double-click a file to show it in File Explorer	双击文件以在文件资源管理器中显示
+Drag charts into order. The first four appear on the toolbar.	将图表拖到顺序中。 前四个图表会出现在工具栏中。
+Drag onto another section to swap places, or use the arrow keys.	拖动到另一个部分交换位置,或使用箭头键。
+Drag or use the arrow keys to resize. Double-click to restore sizes.	拖动或使用箭头键调整大小。 双击以恢复大小。
+Drag the dot to where the light comes from. Glow and Cushion each keep their own.	将点拖到光线来自的位置。 "发光"和"衬垫"各自保留自己的位置。
+Drag the sidebar edge for a custom width. Double-click it to return to Standard.	拖移边栏边缘以设定自定宽度。 连按它以返回到"标准 " 。
+Drag to a side of Explore or press an arrow key to dock here.	拖动到"探索"的某一侧,或按箭头键停靠在此处。
+Drag to resize the sidebar. Double-click for the standard width.	拖移以调整边栏大小。 连按以获取标准宽度。
+Drag to resize the tree and charts. Double-click to restore the split.	拖动以调整树和图表的大小。 双击以恢复分割。
+Draw a line between all tiles, in the color of your choice.	在所有砖块之间画一条线,颜色为您所选择的颜色。
+Draw folder slices. Files count toward their folder's size, and loose files share a Files here slice.	绘制文件夹片段。 文件计入其文件夹的大小,并且散列文件共享 Files Here 片段。
+Drive	驱动器
+Drive details	驱动器详细信息
+Drive free space in the chart	驱动器在图表中的可用空间
+Drive health	磁盘健康
+Drive health check queued	驱动器运行状况检查队列
+Drive health read stopped.	驱动器运行状况读取停止。
+Drive health uses past results to compare a drive's speed over time.	驱动器运行状况使用过去的结果来比较驱动器在一段时间内的速度。
+Drive label	驱动器标签
+Drive scans can take longer. Restart to make Fast scan available on supported drives.	驱动器扫描可能需要较长时间。 重新启动以使快速扫描在受支持的驱动器上可用。
+Drive speed test	驱动速度测试
+Drives	驱动器
+Drives and folders	驱动器和文件夹
+Drop files and folders here.	将文件和文件夹放在这里。
+Drop files or folders here, or paste with Ctrl+V.	将文件或文件夹拖放到这里,或使用 Ctrl+V 粘贴。
+Duplicate files	重复文件
+Duplicate names get a number.	重复的名字得到一个数字。
+Duplicate rule	重复规则
+Duplicate search	重复搜索
+Duplicate search failed	重复搜索失败
+Duplicates	重复文件
+Each bar shows a folder's contents. Click a bar to zoom in or its title to go up.	每个栏都显示文件夹的内容。 点按一个栏以放大,或点按其标题以向上移动。
+Each folder is a circle containing its files and subfolders.	每个文件夹是一个包含其文件和子文件夹的圆圈。
+Each square represents the same amount of space.	每个方格代表相同的空间。
+Each swatch colors one folder level. Select it to change its color.	每个样本对一个文件夹级别着色。 选择它以更改其颜色。
+Edit	编辑
+Edit filters…	编辑过滤器…
+Edit this group. The new group starts its own scan history.	编辑此组。 新组将启动自己的扫描历史记录。
+Editing From	编辑从
+Editing To	编辑到
+Eject	彈出
+Eject requested. Wait for Windows to confirm you can remove the media.	等待 Windows 确认您可以删除媒体。
+Eject…	弹出…
+Elapsed time	过去时间
+Elapsed time for this drive, excluding pauses. Drives run at the same time.	该驱动器的过去时间,不包括暂停。 驱动器同时运行。
+Eligible size	合格尺寸
+Emphasize folders at or above this share of the location, using the current size or file count.	使用当前大小或文件数量,突出显示位于位置的此共享或以上的文件夹。
+Empty Recycle Bin	清空回收站
+Empty folder	空文件夹
+Empty name	空名称
+Empty the Recycle Bin?	清空回收站?
+Emptying the Recycle Bin...	清空回收站
+Enable Fast scan	启用快速扫描
+Enable Fast scan…	启用快速扫描…
+Enable faster rescans in SpaceTide?	在 SpaceTide 中启用更快的重新扫描?
+Enable faster rescans…	启用更快速的重新扫描…
+Enabled	已启用
+Enter 1 to 35 passes.	输入1至35个通行证。
+Enter a day from 1 to 31. Press Enter to save.	输入从 1 到 31 的日期。 按 Enter 键保存。
+Enter a file or folder path.	输入文件或文件夹路径。
+Enter a number of zero or more, such as 1.5. The size must be below 8 EB.	输入数值为零或更大,例如 1.5。 大小必须小于 8 EB。
+Enter a subfolder pattern.	输入子文件夹模式。
+Enter a valid size.	输入有效的尺寸。
+Enter a year from 1 to 9999.	输入从 1 到 9999 的年份。
+Enter part of a file or folder name. Use *.mp4 to find MP4 files.	Enter part of a file or folder name. Use *.mp4 to find MP4 files.
+Enter valid sizes with the minimum first.	输入有效的尺寸,首先输入最小值。
+Entries per page	每页条目
+Erased	已删除
+Esc or F11 leaves full screen	Esc 或 F11 离开全屏
+Estimated from a folder with a matching name.	从具有匹配名称的文件夹中估计。
+Every scan	每次扫描
+Everyday files	日常文件
+Everything else	其他一切
+Example	例 子
+Example file	示例文件
+Example folders	文件夹示例
+Examples only. Select a file to preview it.	仅示例。 选择文件以预览。
+Examples: *.mp4, size:10mb..50mb, or date:2024-01..2024-06. Turn on .* for a regular expression.	Examples: *.mp4, size:10mb..50mb, or date:2024-01..2024-06. Turn on .* for a regular expression.
+Exclude files and folders throughout SpaceTide.	排除整个 SpaceTide 中的文件和文件夹。
+Execute or traverse	执行或转动
+Existing files are skipped.	现有文件将被跳过。
+Existing names are skipped.	跳过现有名称。
+Exit	退出
+Exit SpaceTide	关闭 SpaceTide
+Exit full screen (Esc)	退出全屏 (Esc)
+Expand	展开
+Expand or collapse folder	展开或折叠文件夹
+Expand the folder tree to a depth, or collapse all folders	将文件夹树展开到一定深度,或折叠所有文件夹
+Explicit	明示
+Explore	浏览
+Explore charts	探索图表
+Explore leaves out what the filters hide. Other pages show every file.	浏览 显示过滤器隐藏的内容。 其他页面显示每个文件。
+Explore results	探索结果
+Explore scan	探索扫描
+Export	出口
+Export chart, current view or full scan	导出图表、当前视图或完整扫描
+Export current view to CSV…	将当前视图导出为 CSV…
+Export full scan to CSV…	将完整扫描导出到 CSV…
+Export matching permission entries	导出匹配的权限条目
+Export report…	出口报告…
+Export stopped.	出口停止。
+Exporting permissions	导出权限
+Extension	延长
+Extensions	延长
+Extensions to replace	待更换的扩展名
+Extra wide	超宽
+F5 uses the Windows change journal when available. Press Ctrl+F5 for a full scan.	F5 使用 Windows 变更日志(如果有 ) 。 按 Ctrl+F5 进行全面扫描。
+Failed	失败
+Fast access	快速访问
+Fast scan	快速扫描
+Fast scan is off	快速扫描已关闭
+Fast scan is on	快速扫描已打开
+Fast scan reads the drive's file index.	快速扫描读取驱动器的文件索引。
+Fast scan reminder	快速扫描提醒
+Faster rescans enabled	启用更快的重新扫描
+Fewer older scans	较少的旧扫描
+Fewer options	较少的选择
+Fewer readings	读数较少
+Fewer tools	收起工具
+File	文件
+File Explorer shortcut	文件资源管理器快捷方式
+File Proportion	文件比例
+File action log	文件操作日志
+File and folder paths	文件和文件夹路径
+File change tracking is off on this drive. See how it speeds up your next scan.	文件更改跟踪在此驱动器上已关闭。 查看它如何加快您的下一次扫描。
+File changes made by SpaceTide on this PC	SpaceTide 在此 PC 上进行的文件更改
+File changes made by SpaceTide on this PC, newest first.	SpaceTide 在此 PC 上所做的文件更改,以最新为先。
+File changes missing from log	日志中缺少文件更改
+File compression	文件压缩
+File count	文件数量
+File dates	档案日期
+File or folder	文件或文件夹
+File size unavailable	文件大小
+File sizes	文件大小
+File sizes, dates and the number of results per page.	文件大小、日期和每页结果数量。
+File types	文件类型
+Files	文件
+Files SpaceTide could not read or recover, including files with only a name left	文件 SpaceTide 无法读取或恢复,包括仅剩名称的文件
+Files and folders	文件和文件夹
+Files and folders in permission report	权限报告中的文件和文件夹
+Files checked	检查的文件
+Files checked on searched drives	在搜索的驱动器上检查的文件
+Files inside	内部文件
+Files only	仅限文件
+Files stay in place and keep their names and contents.	文件保持原位,并保留其名称和内容。
+Filter by access, right or item status	按访问、权限或项目状态过滤
+Filter by account name or security ID (SID)	按帐户名称或安全 ID (SID) 过滤
+Filter by date, drive or recovery status	按日期、驱动器或恢复状态过滤
+Filter by installation location	按安装位置过滤
+Filter by name or path	按名称或路径过滤
+Filter by name, size, or date	按名称、大小或日期过滤
+Filter by owner	按所有者过滤
+Filter by size. For folders, this is the total size of their contents.	对于文件夹,这是其内容的总大小。
+Filter folders...	过滤文件夹
+Filter largest files	过滤最大文件
+Filter listed names	过滤列出的名字
+Filter physical drives by volume	按卷过滤物理驱动器
+Filter results	过滤结果
+Filter results by name	按名称筛选结果
+Filter the listed items by size. A folder’s size includes its contents.	按大小过滤列出的项目。 文件夹的大小包括其内容。
+Filter the results by drive	按驱动器过滤结果
+Filtered by	过滤器
+Filtering permissions	过滤权限
+Filtering renamed items	过滤重命名的项目
+Filters	过滤器
+Filters apply when the scan finishes	扫描完成后应用过滤器
+Filters change only what Explore shows. Other pages and the scan keep every file.	过滤器只会更改"探索"显示的内容。 其他页面和扫描保留所有文件。
+Filters hide nothing here	过滤器在这里不会隐藏任何内容
+Filters need fixing	过滤器需要修复
+Filters paused	暂停过滤
+Find account or SID	查找帐户或 SID
+Find duplicates	查找重复项
+Find duplicates in the selected locations (Enter).	在所选位置中查找重复文件(Enter ) 。
+Find duplicates in this folder	在此文件夹中查找重复文件
+Find files and folders by name (Ctrl+F).	按名称查找文件和文件夹(Ctrl+F ) 。
+Find part of a name and type its replacement. Leave the second box empty to remove the match.	查找名称的一部分并键入其替换项。 将第二个框留空以删除匹配项。
+Find project build folders	查找项目构建文件夹
+Find text or pattern	查找文本或图案
+Find the text only with the same capitals	只查找相同大写字母的文本
+Finding build folders	查找构建文件夹
+Finding the largest files	查找最大的文件
+Finish active tasks, then start waiting tasks one at a time.	完成活动任务,然后一次启动一个等待任务。
+Finish arranging (Esc). SpaceTide saves changes automatically.	完成排列(Esc ) 。 SpaceTide 会自动保存更改。
+Finish the current file operation before adding more files.	在添加更多文件之前完成当前文件操作。
+Finished	已完成
+Finished with errors	带有错误的结束
+Finishing	完工
+First day to include. Leave empty to include earlier dates.	要包括的第一天。 留空以包括更早的日期。
+Flat	平面
+Flow	流量
+Fold these away again	把这些折叠起来
+Folder	文件夹
+Folder cleanup	文件夹清理
+Folder contents reviewed	审查的文件夹内容
+Folder highlights, proportion bars and filters.	文件夹高亮显示、比例栏和过滤器。
+Folder list	文件夹列表
+Folder map	文件夹映射
+Folder map drive capacity	文件夹映射驱动器容量
+Folder map levels	文件夹映射级别
+Folder map options	文件夹映射选项
+Folder paths	文件夹路径
+Folder shown in the chart	图表中显示的文件夹
+Folder totals from scan	从扫描的文件夹总数
+Folder tree	文件夹树
+Folder unavailable	文件夹不可用
+Folders	文件夹
+Folders inside	内部文件夹
+Folders only	仅限文件夹
+Folders read at once	一次读取文件夹
+Folders with the largest changes appear first. Select one to open it in Explore.	首先显示更改最多的文件夹。 选择一个文件夹以在"探索"中打开它。
+Follow Windows	关注 Windows
+Follow Windows to use the same theme as your other apps.	按照 Windows 使用与其他应用程序相同的主题。
+Follow the choice below the items to add.	按照要添加的项目下方的选择。
+For a custom date range, type date:2024-01..2024-06 in the search field.	For a custom date range, type date:2024-01..2024-06 in the search field.
+For example, replace IMG with Trip, then add a number. Switch a rule off to compare, or use the arrows to change the order.	例如,将"IMG"替换为"Trip " , 然后添加一个数字。 关闭规则以进行比较,或使用箭头更改顺序。
+For frequently opened files that rarely change.	适用于经常打开且很少更改的文件。
+For moves to another drive, SpaceTide verifies each copy before deleting the original.	对于移动到另一个驱动器,SpaceTide 会在删除原始文件之前验证每个副本。
+For older magnetic disks. Uses eight random passes and 27 shuffled recording patterns.	适用于旧磁盘。 使用八个随机通道和27个随机录制模式。
+For standard scans, Automatic chooses how many folders to read in parallel on each drive.	对于标准扫描,自动 选择在每个驱动器上并行读取的文件夹数量。
+Format	格式
+Found in the drive's records. Its folder and recovery information are being checked.	在驱动器记录中找到。 正在检查其文件夹和恢复信息。
+Free space	可用空间
+Free up space	释放空间
+Free-space search	自由空间搜索
+Free-space search stopped.	空闲空间搜索停止。
+Frequency	频率
+From	从
+From and To are outside the chart range.	从和到位于图表范围之外。
+From date	从日期
+From each folder, add	从每个文件夹中添加
+From end	从结束
+From is outside the chart range.	从在图表范围之外。
+From the other folders, add	从其他文件夹中添加
+From time	从时间
+Full control	全面控制
+Full file or folder path	完整的文件或文件夹路径
+Full preview in progress	正在进行全面预览
+Full previews can skip unchanged photos without usable tags on local NTFS drives. SpaceTide saves only fingerprints of those files, without names, paths or photo contents.	完整预览可以跳过本地 NTFS 驱动器上没有可用标签的未更改照片。 SpaceTide 仅保存这些文件的指纹,而不保存名称、路径或照片内容。
+Full screen	全屏
+Games	游戏
+Games from Steam, Battle.net, Epic, GOG, EA, Ubisoft Connect, Riot and the Xbox app	来自 Steam、Battle.net、Epic、GOG、EA、育碧连接、Riot 和 Xbox 应用程序的游戏
+Gathering files to move	收集要移动的文件
+Gathering items to rename	收集要重命名的项目
+General	常规
+Give each file extension a consistent color across folders	在文件夹中给予每个文件扩展名一致的颜色
+Give each file or folder at this level a color. Items inside a folder inherit its hue.	给这个级别的每个文件或文件夹分配一个颜色。 文件夹内的项目继承其色调。
+Give individual files colors and use a muted color for folders.	给单个文件颜色,并使用静音颜色的文件夹。
+Glow	光芒
+Go	去吧
+Go to year	转到年份
+Goes to	转入
+Grew	格鲁
+Guide to rules and variables	规则和变量指南
+Gutmann (35 passes)	古特曼(35次)
+Hard link - this file's space is counted at its other location.	硬链接 - 此文件的空间在其其他位置计算。
+Hard links need a copy on the same drive	硬链接需要在同一驱动器上备份
+Hard links work within a single volume.	硬链接在单个卷内工作。
+Health readings are unavailable. This is common for USB drives, memory cards and drives connected through RAID.	对于 USB 驱动器、存储卡和通过 RAID 连接的驱动器而言,这种情况很常见。
+Held in .NET objects	在 .NET 对象中保存
+Hidden	隐藏
+Hidden files	隐藏文件
+Hidden folders	隐藏文件夹
+Hide activity details	隐藏活动详细信息
+Hide drive details	隐藏驱动器详细信息
+Hide empty folders	隐藏空文件夹
+Hide files by age	按年龄隐藏文件
+Hide files by size	按大小隐藏文件
+Hide folder list and navigation	隐藏文件夹列表和导航
+Hide hidden items	隐藏隐藏的项目
+Hide rule details	隐藏规则详细信息
+Hide sidebar (Ctrl+B)	隐藏侧边栏(Ctrl+B)
+Hide system items	隐藏系统项目
+Higher: larger.  Further left: longer untouched	更远左边:未触及时间更长
+Highest in the last 5 minutes	过去5分钟内最高
+History and data	历史和数据
+History on this PC	此 PC 上的历史记录
+Hold Ctrl to select multiple items.	按住 Ctrl 选择多个项目。
+How drives are scanned	如何扫描驱动器
+How scanning works	扫描如何工作
+If Fast scan is unavailable at startup, offer to restart as administrator or enable it.	如果快速扫描在启动时不可用,请提供以管理员身份重新启动或启用它。
+If a file is already there	如果文件已经存在
+If a name is taken	如果一个名字被占用
+Ignore list	忽略列表
+Ignore list changed	忽略列表更改
+Ignored paths	忽略路径
+In a restore point	在还原点中
+In shorter months, use the last day of the month.	在较短的月份,使用该月的最后一天。
+In the Recycle Bin	在回收站
+Include all drives	包括所有驱动器
+Include available space in the size and percentages of each whole drive when showing size on disk.	包括可用空间的大小和百分比的每个整个驱动器时,显示磁盘大小.
+Include available space in the size and percentages of each whole drive. Choose Size on disk.	在每个整个驱动器的大小和百分比中包括可用空间。 选择磁盘上的大小。
+Include every ready local drive	包括每个准备好本地驱动器
+Include extension	包括扩展
+Include one level	包括一个级别
+Include subfolders	包括子文件夹
+Include the extension when matching. For photo.jpeg, $ then matches the end of .jpeg.	对于 photo.jpeg,$ 将匹配 .jpeg 的末尾。
+Included with a folder above	包含在上面的文件夹
+Index locations for duplicates	重复的索引位置
+Inheritance	继承
+Inheritance disabled	遗产残疾
+Inherited	继承
+Insert a copy below this rule.	在此规则下面插入一个副本。
+Insert at the cursor or replace selected text	在光标处插入或替换所选文本
+Insert variable…	插入变量…
+Inspect NTFS permissions	检查 NTFS 权限
+Install location	安装位置
+Installed	安装
+Installed app	安装的应用程序
+Interface size	接口尺寸
+Interval	区间
+Item no longer available	产品不再供应
+Items	项目
+Items return to their original locations. If a name is already in use, that item stays in the Recycle Bin.	项目将返回到其原始位置。 如果某个名称已在使用中,该项目将保留在回收站中。
+Items to add	待增加项目
+Its disk file is not there	其磁盘文件不在那里
+Its own memory in RAM, counted the way Task Manager’s Memory column counts it.	它自己的内存在RAM中,计数的方式任务管理器的内存列计数。
+Jump to year	跳转到年份
+Junction / symbolic link - its target is counted where it really lives.	交叉/符号链接 - 其目标被计算在它真正居住的地方。
+Just found: a .jpg of 4.59 MB, put together from 2 pieces	刚刚发现: 一个 .jpg 的 4.59 MB, 由 2 件组成
+Keep SpaceTide running in the system tray?	保持 SpaceTide 在系统托盘中运行?
+Keep both	两个都保留
+Keep every scan, or keep all scans for 24 hours, then one per day for a month and one per week after that.	保留每次扫描,或保留所有扫描 24 小时,然后每天一次一个月,之后每周一次。
+Keep fewer of the older scans?	保留较少的旧扫描?
+Keep fewer rename and move runs?	保持更少的重命名和移动?
+Keep fewer runs	保持更少的运行
+Keep fewer snapshots	保留更少的快照
+Keep folder structure	保留文件夹结构
+Keep in tray	保存在托盘中
+Keep newest	保持最新
+Keep oldest	保留最古老的
+Keep rename and move history	保留重命名和移动历史记录
+Keep results on this PC and open the last scan at startup.	将结果保存在此 PC 上,并在启动时打开最后一次扫描。
+Keep running in the system tray	保持在系统托盘中运行
+Keep scanning	继续扫描
+Keep shortest path	保持最短路径
+Keep spaces	保留空格
+Keep tasks running after the window closes and enable disk space alerts. Reopen from the icon by the clock.	在窗口关闭后继续运行任务并启用磁盘空间警报。 从按时钟方向的图标重新打开。
+Keep the details already read. No files will be renamed.	保留已读取的详细信息。 不会重命名文件。
+Keep the folder structure below the files' common parent.	将文件夹结构保持在文件的共同父文件下。
+Keep the ignore list, saved locations, results, history, searches, chart presets and the File Explorer shortcut.	保留忽略列表、保存的位置、结果、历史记录、搜索、图表预设和文件资源管理器快捷方式。
+Keep the name and add a date. Choose its position and where the date comes from.	保留名称并添加日期。 选择其位置和日期的来源。
+Keep the name and add the same text to every item. Include any spaces you want.	保留名称,并在每个项目中添加相同的文本,包括您想要的任何空格。
+Keep the spaces the replacement leaves, including repeated spaces. Windows file names still cannot end in a space.	保留替换后留下的空格,包括重复的空格。 Windows 文件名仍然不能以空格结尾。
+Keeps every file name but stores the content only once (NTFS, same drive). Editing one copy changes all of them.	保留每个文件名,但只存储一次内容(NTFS,同一驱动器 ) 。 编辑一个副本会更改所有副本。
+Kind	儿童
+Kinds	种类
+Kinds of files in this folder	此文件夹中的文件类型
+Labels	标签
+Language	语言
+Large	大型
+Larger blocks for files you read less often.	较大的块用于较少读取的文件。
+Larger names show items that use more space.	较大的名称显示占用更多空间的项目。
+Larger than	大于
+Larger tiles show files that use more space.	较大的磁贴显示占用更多空间的文件。
+Largest	最大
+Largest files	最大文件
+Largest files in the Explore scan	浏览扫描中的最大文件
+Largest files in this folder	此文件夹中最大的文件
+Last 30 days	过去30天
+Last 7 days	过去7天
+Last 90 days	过去90天
+Last change	上次更改
+Last change anywhere in the project	项目中任意位置的最后更改
+Last changed	上次更改
+Last day to include. Leave empty to include later dates.	最后一天包括。 留空以包括后来的日期。
+Last hour	最后一小时
+Last scan here	最后一次扫描
+Later rules are skipped for this item. Edit or turn off this rule.	此项的后续规则将被跳过。 编辑或关闭此规则。
+Latest file	最新文件
+Layout	布局
+Leave blank to include every name. Turn on .* to match a regular expression.	留空以包含每个名称。 打开 * * 以匹配正则表达式。
+Leave folders with these names, and everything in them, out of Explore. A full path hides one folder. Separate patterns with semicolons.	将具有这些名称的文件夹及其所包含的所有内容保留在 Explore 之外。 完整路径隐藏一个文件夹。
+Leave out files and folders that Windows marks as hidden.	删除 Windows 标记为隐藏的文件和文件夹。
+Leave out files and folders that Windows marks as system files.	删除 Windows 标记为系统文件的文件和文件夹。
+Leave out files below or above a size. Leave the size empty to show all sizes.	删除大小小于或大于某个大小的文件。 将大小留空以显示所有大小。
+Leave out files changed before or within a number of days. Leave it empty to show all.	删除在某个天数之前或之内修改的文件。 保持空白以显示所有。
+Leave out files with these names. In wildcard mode, use * for any text and ? for one character.	在通配符模式下,使用 * 作为任何文本,使用 ? 作为一个字符。
+Leave the original where it is.	把原件留在原处。
+Level colors	等级颜色
+Levels	级别
+Life used	使用寿命
+Light	浅色
+Light or dark	光或黑暗
+Light palette	照明调色板
+Link duplicate copies	链接重复副本
+Linux (WSL)	Linux 操作系统(WSL)
+Linux freed this space, but its disk file has not shrunk.	Linux 释放了这一空间,但其磁盘文件没有缩小。
+Listing files	列表文件
+Listing files...	列出文件...
+Listing names, sizes and Windows dates	列出名称、大小和 Windows 日期
+Listing names, sizes and Windows dates…	列出名称、大小和 Windows 日期…
+Listing source files	列出源文件
+Live scan	实时扫描
+Loading app icons	加载应用程序图标
+Loading file changes…	加载文件更改…
+Loading folder contents…	正在加载文件夹内容…
+Loading history…	加载历史记录…
+Loading scan history…	加载扫描历史记录…
+Loading search locations	加载搜索位置
+Loading the next page…	加载下一页…
+Location	地点
+Location progress	地点进展情况
+Locations	地点
+Locations to check	要检查的地点
+Logical	逻辑
+Logical size	逻辑大小
+Look for deleted files	查找已删除的文件
+Look for project build folders here	在这里查找项目构建文件夹
+Look in	进去看看
+Look up permission account names	查找权限帐户名称
+Looking for local drives…	正在寻找本地驱动器…
+Looking through the scan...	通过扫描查看 . . ．
+Looking up account names	查找帐户名称
+Looking up account names…	正在查找帐户名称…
+Looks complete	看起来完整
+Low space only	仅限低空间
+Low space warning	空间不足警告
+Lower	低
+Lower gives other apps more processor time. Scans may take longer.	较低会让其他应用程序花费更多的处理器时间。
+Made up	捏造
+Mark	马克
+Mark every item on this page	标记此页面上的每个项目
+Mark extra copies	标记额外副本
+Mark extra copies using this rule. Program files are skipped.	使用此规则标记额外的副本。 程序文件被跳过。
+Mark files with multiple names and list their paths together. Their space is counted once.	标记多个名称的文件,并列出它们的路径。 它们的空间被计算一次。
+Mark files with several names and list their paths together. Space is counted once.	用多个名称标记文件并列出它们的路径。 空间计算一次。
+Mark this copy for removal or replacement with a hard link	用硬链接标记此副本以便删除或替换
+Match	匹配
+Match all words in the name, or use a pattern such as *.jpg or IMG_20??*.	Match all words in the name, or use a pattern such as *.jpg or IMG_20??*.
+Match case	匹配案
+Match case, include the extension or keep spaces	匹配大小写,包括扩展名或保留空格
+Match the text, use the accent color or give tools distinct colors.	匹配文本,使用突出显示颜色或给工具独特的颜色。
+Matches appear as the scan finds them.	当扫描找到匹配项时,匹配项会出现。
+Matching files will appear here as they are found.	找到匹配的文件后,将在此处显示。
+Matching rename variables	匹配重命名变量
+Maximize	最大化
+Maximum	最高
+Maximum size	最大尺寸
+Maximum size unit	最大尺寸单位
+Measure again	再次测量
+Measure app sizes	测量应用大小
+Measure cleanup items	衡量清理项目
+Measure install locations	测量安装位置
+Measurement queued	排队测量
+Measuring cleanup items	衡量清理项目
+Measuring eligible files…	测量合格文件 . . ,…
+Measuring installed apps	衡量安装的应用程序
+Measuring remaining files	测量剩余文件
+Measuring...	测量...
+Medium	中等
+Memory	記憶
+Memory SpaceTide is using	内存 SpaceTide 正在使用
+Memory SpaceTide used in the last 5 minutes	在过去5分钟内使用的内存 SpaceTide
+Memory use	内存使用率
+Method	方法
+Minimize	最小化
+Minimum size	最小尺寸
+Missing album	失落的專輯
+Missing artist	失踪艺术家
+Missing camera model	缺失相機型號
+Missing date taken	失踪日期
+Missing title	缺少标题
+Missing track number	缺少轨道编号
+Mixed scan methods	混合扫描方法
+Modified	修改
+Monthly	每月
+More	更多
+More filters	更多过滤器
+More legend entries	更多图例条目
+More room for the chart	为图表留出更多空间
+More room for the tree	为树提供更多空间
+More space	更多空间
+More tools	更多工具
+Motion and status	动议和状况
+Move	移动
+Move and sort files	移动和排序文件
+Move complete	移动完成
+Move copies to the Recycle Bin?	将副本移动到回收站?
+Move down	下移
+Move down (Alt+Down). Hold Ctrl to move to the bottom.	向下移动(Alt+向下 ) 。 按住Ctrl键移动到底部。
+Move files on this page…	移动此页面上的文件…
+Move matching files…	移动匹配的文件…
+Move or sort...	移动或排序
+Move rule down	向下移动规则
+Move rule up	向上移动规则
+Move the selected chart down (Alt+Down)	向下移动所选图表(Alt+向下)
+Move the selected chart up (Alt+Up)	向上移动所选图表(Alt+向上)
+Move to Recycle Bin	移动到回收站
+Move to Recycle Bin?	移动到回收站?
+Move up	向上移动
+Move up (Alt+Up). Hold Ctrl to move to the top.	向上移动(Alt+向上 ) 。 按住Ctrl键移动到顶部。
+Move...	移动...
+Move…	移动…
+Moving	移動
+Moving chomper	移動衝鋒槍
+Moving files	移動檔案
+Moving files there would write them into the free space where the deleted files are. Recover what you need and leave Recover first, then move them.	将文件移动到那里会将其写入已删除文件所在的可用空间。 恢复您需要的内容并先离开恢复,然后移动它们。
+Moving to the Recycle Bin...	移动到回收站 . .
+Multicolor	多色
+Music and document tags	音乐和文档标签
+My presets	我的预设
+My rules	我的规则
+NTFS file-system metadata (managed by Windows).	NTFS 文件系统元数据(由 Windows 管理 ) 。
+NTFS permissions	NTFS权限
+Name	名称
+Name cloud	名字云
+Name filter	名稱過濾器
+Name only	仅名称
+Name or *.jpg	Name or *.jpg
+Names only	只列出姓名
+Narrow	窄
+Needs administrator rights.	需要管理员权限。
+Nested folders by size, with a color for each level	按大小排列的嵌套文件夹,每个级别有一个颜色
+Neutral	中立
+Never	永不
+New extension	新的延长
+New name	新名称
+New name with variables	带变量的新名称
+Newer than	新的
+Newest	最新
+Newest first	最新的首先
+Next	下一个
+Next page of matching files	下一页的匹配文件
+Next range	下一个范围
+Next scan for the selected endpoint (Right arrow)	选定端点的下一次扫描(右箭头)
+No	没有
+No Explore scan yet	尚未进行探索扫描
+No change	无变动
+No duplicates found	没有找到重复的内容
+No earlier scans of this set of drives and folders.	此前没有扫描过此集驱动器和文件夹。
+No earlier scans yet	尚无早期扫描
+No eligible files found here.	这里没有合格的文件。
+No eligible files in this selection	此选择中没有合格的文件
+No explicit entries.	没有明确的条目。
+No file changes match these filters.	没有文件更改与这些过滤器匹配。
+No files changed.	没有更改文件。
+No files found	没有找到文件
+No files match this name filter.	没有文件与此名称过滤器匹配。
+No files to move	没有要移动的文件
+No files to move or sort.	没有文件要移动或排序。
+No files were changed.	没有文件被更改。
+No filters are on.	没有过滤器。
+No folder changed by 1 MB or more.	没有文件夹更改 1 MB 或更多。
+No folder matches these filters.	没有文件夹与这些过滤器匹配。
+No folders selected	未选择文件夹
+No health issues reported.	没有报告健康问题。
+No ignored paths	没有被忽略的路径
+No inherited entries.	没有继承的条目。
+No installed apps found.	没有找到已安装的应用程序。
+No items match these filters.	没有符合这些筛选条件的项目。
+No local drives are ready	没有本地驱动器准备好
+No local drives are ready.	没有本地驱动器准备就绪。
+No locations selected	未选择地点
+No matches yet	还没有匹配
+No matching files to open.	没有匹配的文件可打开。
+No matching items	没有匹配的项目
+No matching variable. Try name, number or date.	没有匹配的变量,请尝试名称、数字或日期。
+No new paths to ignore. See Settings → Ignore list.	没有新的路径要忽略。 参见设置 → 忽略列表。
+No older scans.	没有旧的扫描。
+No physical drive matches the selected locations.	没有物理驱动器与所选位置匹配。
+No renames or moves recorded yet.	尚未记录重命名或移动。
+No rules	没有规则
+No saved results	没有保存的结果
+No saved scans in this year.	今年没有保存的扫描。
+No scans recorded yet.	还没有扫描记录。
+No shell commands are available.	没有 shell 命令可用。
+No size is known for this app.	此应用没有已知的大小。
+No snapshots recorded yet.	尚未录制快照。
+No subfolders	没有子文件夹
+No suggestions from the readings available for this drive.	从此驱动器的读数中没有建议。
+None	无
+Normal	正常
+Not checked yet	尚未检查
+Not enough room	没有足够的空间
+Not everything was removed	并非一切都被移除
+Not set	未设定
+Nothing found	未找到任何内容
+Nothing in this scan matches.	此扫描中没有任何内容匹配。
+Nothing is replaced: a copy whose name is taken gets a number after it.	没有任何东西被替换:被取名字的副本在后面得到一个数字。
+Nothing recorded yet	还没有记录
+Nothing scanned yet	尚未扫描
+Nothing significant was written in this period.	没有什么重大的写在这一时期。
+Nothing to add	没有什么可补充的
+Nothing to add yet. Check the notes under the items to add.	还没有什么要添加的。 检查要添加项目下的注释。
+Nothing to clean	没有什么要清理
+Nothing to compare with yet	还没有什么可比较的
+Nothing to show here	这里没有任何东西要显示
+Nothing was restored	没有恢复任何东西
+Now	现在
+Numbers follow the list: click a column header to sort it.	数字跟随列表: 点按列标题以对其进行排序。
+OK	好吧
+Of location	地点
+Of parent	父母
+Off	关闭
+Offer your last searches again on the Search page. Turn this off to stop keeping new ones.	在搜索页面上再次提供您最近的搜索结果。 关闭此选项可停止保留新搜索结果
+Older runs lose Undo when this limit is reached.	当达到这个限制时,旧的运行将失去 Undo。
+Older snapshots	较早的快照
+Older than	年龄大于
+Older than 1 year	1年以上
+Older than 3 years	3年以上
+Older than 6 months	6个月以上
+On	上
+On disk	占用空间
+On disk shows space used on the drive. Logical shows the full file size, including cloud-only content.	磁盘上 显示驱动器上已用空间。 逻辑 显示完整文件大小,包括仅云端内容。
+One level below the chart root	在图表根下方一个水平
+One ring per folder level. Larger slices use more space.	每个文件夹级别有一个环。 较大的切片占用更多空间。
+Only files listed in this scan are included. Folder settings stay the same.	仅包括此扫描中列出的文件。 文件夹设置保持不变。
+Only files named	仅名为文件
+Only items with a known size can match a size filter. Choose Any size to include unmeasured folders.	只有具有已知大小的项目才能匹配大小过滤器。 选择任意大小 以包括未测量的文件夹。
+Only matching items are included. Enter words or a pattern, or turn on .* for a regular expression.	只包含匹配的项目。 输入单词或模式,或打开 . . ,以使用正则表达式。
+Open	开放
+Open Optimize Drives	打开优化驱动器
+Open SpaceTide	开放 SpaceTide
+Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	开放 SpaceTide
+Open a chart before exporting it.	在导出图表之前打开它。
+Open calendar	开放日历
+Open current permissions and the option to copy the security descriptor	打开当前权限和复制安全描述符的选项
+Open folder	打开文件夹
+Open folder in Rename	在 Rename 中打开文件夹
+Open in Explorer	在资源管理器中打开
+Open in File Explorer	在文件资源管理器中打开
+Open in Rename	在新窗口中打开
+Open inspector	开放检查器
+Open its files in Rename	在 Rename 中打开其文件
+Open locations	开放地点
+Open results	开放式结果
+Open saved results or scan the group again.	打开已保存的结果或重新扫描该组。
+Open the list of installed apps in Windows Settings	在 Windows 设置中打开安装的应用程序列表
+Open the selected files in Copy / Move to move or sort them.	在复制/移动中打开选定的文件以移动或对其进行排序。
+Opening saved scan results	打开保存的扫描结果
+Opening scan results	打开扫描结果
+Opening the folder…	打开文件夹…
+Optimize Drives	优化驱动器
+Optional local time, using the 24-hour clock.	可选的当地时间,使用24小时时钟。
+Optional local time. Includes the entire minute.	可选的本地时间。 包括整分钟。
+Options	备选方案
+Ordering the remaining files	排序剩余的文件
+Ordering the remaining search results	排序剩余的搜索结果
+Original folder	原始文件夹
+Other variables	其他变量
+Overview	概览
+Overwrite and delete	覆写并删除
+Overwrite passes	覆盖通道
+Overwrite with random data	用随机数据覆盖
+Overwrite with zeros	用零覆盖
+Overwritten	覆盖
+Owner	业主
+Owner name or SID	所有者名称或 SID
+Parallel tasks	平行任务
+Parent folder	父文件夹
+Partial	部分
+Partial files	部分档案
+Partially saved	部分保存
+Path	路径
+Pause	暂停
+Pause filters	暂停过滤器
+Pause the scan	暂停扫描
+Paused	暂停
+Paused. Explore shows everything.	暂停。 探索显示所有内容。
+Per folder	每个文件夹
+Percentage	百分比
+Percentage of the drive's rated write life used. It can still work past 100%.	使用的驱动器额定写入寿命的百分比。 它仍然可以工作超过 100 % 。
+Percentage of the parent folder, using the last selected size measure	父文件夹的百分比,使用上次选择的大小测量
+Permanent deletion cannot be undone.	永久删除后无法撤销。
+Permanently deleted	永久删除
+Permission entries	权限条目
+Permission report	权限报告
+Permission report for selected items…	选定项目的权限报告…
+Permission report…	权限报告…
+Permissions	权限
+Photo EXIF original date, then date digitized, or video creation time. A scan can record the scanning date.	照片EXIF原始日期,然后数字化日期,或视频创建时间。 扫描可以记录扫描日期。
+Photos	照片
+Pick From or To, then click a scan dot or drag a marker.	选取"来源"或"目标 " , 然后点按扫描点或拖移标记。
+Pick a marked day	选择一个标记的日子
+Pick a value for each item. Insert at the cursor or replace the selected text.	为每个项目选取一个值。 在光标处插入或替换所选文本。
+Pie	馅饼
+Place a shaded treemap below the tree. Each color represents a file extension, ranked by size.	在树下面放置一个阴影树图。 每种颜色代表一个文件扩展名,按大小排序。
+Powered on	电源开关
+Preparing examples…	准备示例…
+Preparing folder review	准备文件夹审查
+Preparing preview…	正在准备预览…
+Preparing rename preview…	正在准备重命名预览…
+Preparing results	编制结果
+Preparing the full preview…	正在准备完整预览…
+Preparing the preview…	正在准备预览…
+Preparing to copy	准备复制
+Preparing to move	准备搬家
+Preset name	预设名称
+Preset saved in My presets.	预设保存在我的预设中。
+Preset to delete	预设删除
+Presets…	预设…
+Press F5 to refresh your last scan.	按 F5 刷新最后一次扫描。
+Press F5 to scan this location. Changes appear once it has two recorded scans.	按 F5 扫描此位置。 一旦有两次记录扫描,就会显示更改。
+Press Find duplicates to try again.	按查找重复项 重试。
+Preview	预览
+Preview all names	预览所有名字
+Preview and choose an animation for running tasks.	预览并选择运行任务的动画。
+Preview and rename multiple files	预览和重命名多个文件
+Preview files by size	按大小预览文件
+Preview new names for the selected files and folders.	预览所选文件和文件夹的新名称。
+Preview new names for the selected files.	预览所选文件的新名称。
+Preview paused	暂停预览
+Preview paused. Edit or turn off this rule to continue.	预览暂停。 编辑或关闭此规则以继续。
+Preview the rules using the current file names	使用当前文件名预览规则
+Preview while the amount of work is unknown	工作量未知时预览
+Previous	上一页
+Previous page of matching files	上一页的匹配文件
+Previous range	以前的范围
+Previous scan for the selected endpoint (Left arrow)	选定端点的上次扫描(左箭头)
+Progress bar preview	进度条预览
+Progress bars	进度条
+Project build folders	项目构建文件夹
+Properties	属性
+Protected	受保护
+Protected item	受保护物品
+Pulse	脉冲
+Put every match, on every page, among the items to add.	将每个页面上的每个匹配项放在要添加的项目中。
+Put numbered months inside each year.	把编号的月份放在每一年内。
+Put the typed paths among the items to add.	将输入的路径放在要添加的项目中。
+Putting files back	将文件放回
+Putting items back...	把物品放回...
+Putting the files back...	把文件放回来...
+Queued	队列
+Queued tasks	排队任务
+Quoted paths	引号路径
+RECENT SEARCHES	最近的搜索
+Read	阅读
+Read drive health	读取驱动器健康状况
+Read duplicates directly from the drive	直接从驱动器读取重复文件
+Read each copy back from the drive and compare it with the original. A copy that differs is removed and reported.	从驱动器中读取每个副本,并将其与原始副本进行比较。 删除不同副本并报告。
+Read once a second while the window shows. Turn off “Memory use” in Settings, under Appearance, to hide it.	在窗口显示期间,每秒读取一次。 在"设置"中的"外观"下关闭"内存使用量"以隐藏它。
+Read or list	阅读或列表
+Read selected files first to check what can be recovered.	首先读取选定的文件,以检查可以恢复的内容。
+Read the remaining file details and check all names. You can review them before renaming.	阅读剩余的文件详细信息,并检查所有名称。 您可以在重命名之前查看它们。
+Read the whole file back and compare its contents before deleting it.	在删除之前,读取整个文件并比较其内容。
+Reading Recycle Bin items	读取回收站项目
+Reading available drives	读取可用驱动器
+Reading drive health	读取驱动器健康状况
+Reading file headers	读取文件头
+Reading file history	读取文件历史记录
+Reading file record	读取文件记录
+Reading file tags	读取文件标签
+Reading folder contents	读取文件夹内容
+Reading folder…	读取文件夹…
+Reading installed apps and games	读取已安装的应用程序和游戏
+Reading permissions	读取权限
+Reading permissions and accounts	读取权限和帐户
+Reading permissions…	阅读权限…
+Reading project folders	读取项目文件夹
+Reading scan history	读取扫描历史记录
+Reading the drives...	正在读取驱动器 . .
+Reading the full file index can take longer on a hard disk.	在硬盘上读取完整的文件索引可能需要更长的时间。
+Reading the list of apps and games...	阅读应用程序和游戏列表 . . ,
+Reading the selected locations	读取所选位置
+Reading undo history	读取撤销历史记录
+Reads inside files once. Items missing a value keep their names.	读取文件内部一次。 缺少值的项目保留其名称。
+Ready	准备
+Ready to browse	准备好浏览
+Ready to compare files	准备比较文件
+Ready to restore	准备恢复
+Ready to scan	准备扫描
+Ready, scanned	准备好，扫描
+Recent	最近
+Recent scan groups	最近的扫描组
+Recent searches	最近的搜索
+Recent searches cleared	最近搜索清除
+Recent writes	最近的写作
+Recently written data	最近写入的数据
+Reclaimable space	可回收空间
+Record every scan	记录每次扫描
+Recorded drives and folders	录制的驱动器和文件夹
+Records found	已找到记录
+Recover	恢复
+Recover is searching that drive	恢复正在搜索该驱动器
+Recover is searching that drive. Choose a different drive for the CSV.	恢复正在搜索该驱动器。 选择另一个驱动器作为 CSV。
+Recover is searching that drive. Finish recovery before moving files there.	恢复正在搜索该驱动器。 在将文件移动到那里之前完成恢复。
+Recovery status	恢复状况
+Recreate the folders below the files’ common parent at the destination.	重新创建目标文件的共同父文件夹下的文件夹。
+Recycle Bin	回收站
+Recycle Bin emptied	清空回收站
+Recycle Bin left as it is	回收站保持原样
+Recycle selected items	回收所选项目
+Refresh	刷新
+Refresh changed folders	刷新已更改的文件夹
+Refresh health, temperature and free space for each drive	刷新每个驱动器的运行状况、温度和可用空间
+Refresh on startup	启动时刷新
+Refresh permissions	刷新权限
+Refresh readings	刷新读数
+Refresh scan	刷新扫描
+Refresh scan results (F5). During a scan, choose whether to stop or restart. Ctrl+F5 runs a full scan.	刷新扫描结果(F5 ) 。 在扫描过程中,选择停止或重新启动。 Ctrl+F5 运行全面扫描。
+Refreshing results	令人耳目一新的结果
+Refreshing saved results	刷新保存的结果
+Regular expression	正则表达式
+Remember recent searches	记住最近的搜索
+Remove	删除
+Remove all rules and keep the items in the preview.	删除所有规则并保留预览中的项目。
+Remove compression	删除压缩
+Remove duplicate copies	删除重复副本
+Remove from list	从列表中移除
+Remove from recent searches	从最近搜索中删除
+Remove from selection	从选择中移除
+Remove from the items to add	从要添加的项目中删除
+Remove marked copies…	删除标记的副本…
+Remove rule	删除规则
+Remove selected	删除已选项
+Remove the selected rule. To pause it, use its switch.	移除所选规则。 若要暂停它,请使用其开关。
+Remove this filter	删除此过滤器
+Remove this group from Overview. Its scan history is kept.	从"概述"中删除此组。 将保留其扫描历史记录。
+Removed from queue.	从队列中移除。
+Removed only	仅删除
+Removing the saved scan	删除已保存的扫描
+Rename	重命名
+Rename and move history	重命名和移动历史记录
+Rename applies to matching items across all pages.	重命名适用于所有页面上的匹配项目。
+Rename files on this page…	重命名此页面上的文件…
+Rename is disabled until the check finishes.	在检查完成之前禁用重命名。
+Rename matching files…	重命名匹配的文件…
+Rename matching folders…	重命名匹配的文件夹…
+Rename or move every file on this page.	重命名或移动此页面上的每个文件。
+Rename preview	重命名预览
+Rename rules	重命名规则
+Rename rules in order	按顺序重命名规则
+Rename, move or export all matching files across every page.	重命名、移动或导出每个页面上的所有匹配文件。
+Rename, move or export all matching results across every page.	重命名、移动或导出每个页面上的所有匹配结果。
+Reopen the latest results for each location without scanning again.	重新打开每个位置的最新结果,而无需再次扫描。
+Replace	替换
+Replace copies with hard links?	用硬链接替换副本?
+Replace extension	改为延长
+Replace it	替换它
+Replace it if older	更换它,如果老
+Replace list	替换列表
+Replace preset	替换预设
+Replace preset?	替换预设?
+Replace with hard links	用硬链接替换
+Replacement text	替代案文
+Report stopped.	报告停止。
+Reselect child	重新选择子
+Reset	重置
+Reset app preferences, including the theme, scan schedule and run mode. The ignore list, saved locations, results, search history, chart presets and the File Explorer shortcut are kept.	重置应用程序首选项,包括主题、扫描时间表和运行模式,保留忽略列表、保存的位置、结果、搜索历史记录、图表预设和文件资源管理器快捷方式。
+Reset layout	重置布局
+Reset level colors	重置级别颜色
+Reset light direction	重置光线方向
+Reset order	重置顺序
+Reset zoom	重置缩放
+Reset zoom to 100%	重置缩放至100%
+Resize panes horizontally	水平调整窗格大小
+Resize panes vertically	垂直调整窗格大小
+Resize sidebar	调整侧边栏大小
+Restart SpaceTide as administrator to clean Windows Temp.	以管理员身份重新启动 SpaceTide 以清理 Windows Temp。
+Restart SpaceTide to use the new language.	重启 SpaceTide 以使用新语言。
+Restart as administrator	以管理员身份重启
+Restart as administrator to read the drive’s file index directly.	以管理员身份重新启动以直接读取驱动器的文件索引。
+Restart as administrator to scan the drive’s file index directly.	以管理员身份重新启动以直接扫描驱动器的文件索引。
+Restart as administrator to search the drive for permanently deleted files.	以管理员身份重新启动以搜索驱动器中永久删除的文件。
+Restart as administrator?	以管理员身份重新启动?
+Restart as administrator…	以管理员身份重新启动…
+Restart numbering in each folder	在每个文件夹中重新开始编号
+Restore	恢复
+Restore default lighting	恢复默认照明
+Restore default settings	恢复默认设置
+Restore default settings?	恢复默认设置?
+Restore defaults	恢复默认值
+Restore files from the Recycle Bin until you empty it to free the space.	从回收站恢复文件,直到您清空它以释放空间。
+Restore into a folder on another drive	还原到另一个驱动器上的文件夹
+Restore items from the Recycle Bin or look for deleted files	从回收站恢复项目或查找已删除的文件
+Restore items to their original locations. Files deleted from removable or network drives may have skipped the Recycle Bin.	将项目还原到其原始位置。 从可移动或网络驱动器中删除的文件可能已跳过回收站。
+Restore the light, brightness, heights, grid and outline.	恢复光线、亮度、高度、网格和轮廓。
+Restore the original locations. You can also undo later in Settings.	恢复原始位置。 您也可以稍后在"设置"中撤销。
+Restore the original names and locations of verified items.	恢复已验证项目的原始名称和位置。
+Restore the original names and locations? SpaceTide reports items it skips when they changed, moved again or their original name is taken.	恢复原始名称和位置? 当项目更改、重新移动或原始名字被使用时,SpaceTide 会报告它跳过的项目。
+Restore the original names. You can also undo later in Settings.	恢复原始名称。 您也可以稍后在"设置"中撤销。
+Restore this page’s original section order and sizes	恢复此页面的原始章节顺序和大小
+Restore uncompressed storage. Requires free space.	恢复未压缩存储。 需要可用空间。
+Restore...	恢复...
+Restored	恢复
+Restoring original names	恢复原来的名称
+Resume	继续
+Resume the task to continue reading this location.	恢复任务以继续读取此位置。
+Retention and recorded locations	保留和记录位置
+Retry undo	重试撤销
+Return to the folder list (Esc)	返回文件夹列表(Esc)
+Reuse scanned locations and read only missing ones. New or resized files can be missed. Matching content is checked now.	重复使用扫描的位置,并仅读取缺失的位置。 新的文件或调整大小的文件可能会被忽略。
+Review and apply the names shown in the preview (Enter or Ctrl+Enter).	查看并应用预览中显示的名称(Enter 或 Ctrl+Enter ) 。
+Review deletion options…	查看删除选项 . . ,…
+Review destinations before moving. Protected files stay in place. Undo is available in Settings.	在移动之前检查目标位置。 受保护的文件保持原位。
+Review files inside the listed folders and their subfolders. The folders themselves stay in place.	查看列出的文件夹及其子文件夹中的文件。 文件夹本身保持不变。
+Review marked copies before recycling or permanently deleting them. At least one copy in each set stays.	在回收或永久删除之前审查标记的副本。 每组中至少保留一个副本。
+Review move	审查移动
+Review move…	审查移动…
+Review selection…	审查所选项…
+Review stopped. No items added.	评论停止。 没有添加项目。
+Review temporary files and caches for this Windows installation.	查看此 Windows 安装的临时文件和缓存。
+Review the build folders again	再次查看构建文件夹
+Review the paths before confirming (Enter).	在确认(Enter)之前检查路径。
+Review the results	查看结果
+Review the selected files before recycling them (Del) or deleting them permanently (Shift+Del).	在回收(Del)或永久删除(Shift+Del)选定文件之前查看它们。
+Review the selection again	再次审查所选项
+Review the selection before moving it to the Recycle Bin (Del) or deleting it permanently (Shift+Del).	在将其移动到回收站(Del)或永久删除(Shift+Del)之前审查所选内容。
+Review what will be removed.	查看将被删除的内容。
+Review, recycle or overwrite files in bulk	批量审查、回收或覆盖文件
+Reviewing current folder contents	查看当前文件夹内容
+Right	右
+Right-click a file or folder and choose “Add to ignore list”. Ignoring a path never deletes it.	右键单击文件或文件夹,然后选择“添加到忽略列表 ” 。
+Rules that need details inside files automatically sample up to eight files and the selected file. Select a file to see its example.	需要文件内部详细信息的规则会自动采样最多八个文件和所选文件。 选择一个文件以查看其示例。
+Run SpaceTide as administrator to include items marked ADMIN in the cleanup estimate.	以管理员身份运行 SpaceTide,以便在清理估计值中包括标记为 ADMIN 的项目。
+Run independent tasks together or one at a time. File changes always run one at a time.	一起或一次一个运行独立的任务。 文件更改始终一次运行一个。
+Run on the selected days at this PC's local time.	在选定的日期按照此 PC 的本地时间运行。
+Running as administrator	以管理员身份运行
+Running with standard permissions	使用标准权限运行
+SUGGESTED CLEANUP ESTIMATE	建议的清理估计数
+Same as the other folders	与其他文件夹相同
+Sample	样本
+Sampling	抽样
+Save	保存
+Save PNG…	保存PNG…
+Save a chart image or export the current view or full scan to CSV	保存图表图像或将当前视图或完整扫描导出为 CSV
+Save a snapshot of folder sizes after each scan so you can compare them on the Changes page.	每次扫描后保存文件夹大小的快照,以便您可以在"更改"页面上进行比较。
+Save and reopen scans	保存和重新打开扫描
+Save every file and folder in all scanned locations, regardless of the view or filters.	保存所有扫描位置的每个文件和文件夹,无论视图或过滤器如何。
+Save high-resolution PNG (2×)…	保存为高分辨率PNG (2×)…
+Save preset	保存预设
+Save preset…	保存预设…
+Save recovered files to a drive outside this selection.	将恢复的文件保存到此选项之外的驱动器。
+Save the selected rule or the full sequence for later.	保存选定的规则或整个序列以备以后使用。
+Saved locations	已保存位置
+Saved scan deleted	保存的扫描删除
+Saved scan results	保存的扫描结果
+Saved scans deleted	删除保存的扫描
+Saved scans, undo history and other data on this PC.	在此 PC 上保存的扫描、撤销历史记录和其他数据。
+Saving chart image	保存图表图像
+Scan	扫描
+Scan This PC	扫描此电脑
+Scan a drive or folder to explore its files by size.	扫描驱动器或文件夹,按大小探索其文件。
+Scan a drive or folder, then scan it again to compare folder sizes.	扫描驱动器或文件夹,然后再次扫描以比较文件夹大小。
+Scan a drive to see which kinds of files take the most space.	扫描驱动器以查看哪些类型的文件占用了最多的空间。
+Scan again	再扫描一次
+Scan all drives together	一起扫描所有驱动器
+Scan and open	扫描并打开
+Scan changed	扫描更改
+Scan history	扫描历史
+Scan history deleted	已删除的扫描历史记录
+Scan history is turned off in Settings.	扫描历史记录在设置中关闭。
+Scan in progress	正在扫描
+Scan in progress. Files, sizes, and charts are still updating.	扫描正在进行中。 文件、尺寸和图表仍在更新中。
+Scan locations	扫描地点
+Scan locations…	选择扫描位置…
+Scan method	扫描法
+Scan method and performance	扫描方法和性能
+Scan priority	扫描优先级
+Scan progress	扫描进度
+Scan refresh	扫描刷新
+Scan schedule	扫描时间表
+Scan speed, refresh and access to files.	扫描速度、刷新和文件访问。
+Scan stopped	已停止扫描
+Scan the selected locations to measure installed apps on disk.	扫描所选位置以测量磁盘上安装的应用程序。
+Scan time	扫描时间
+Scan times	扫描时间
+Scanning	扫描
+Scanning folders	扫描文件夹
+Scanning location	扫描位置
+Scans and storage	扫描和存储
+Scans older than the new limit are deleted now. This cannot be undone.	现在将删除超过新限制的扫描。 这是不可撤销的。
+Scans read folder by folder, which takes longer. Turn Fast scan on to read supported drives directly.	扫描读取文件夹,这需要更长的时间。 打开快速扫描以直接读取支持的驱动器。
+Scans show up here from the next one on.	扫描显示在这里从下一个.
+Scatter	散射
+Scheduled scans	排定扫描
+Scope	范围
+Search	搜索
+Search a scan, browse or paste paths.	搜索扫描、浏览或粘贴路径。
+Search apps by name or publisher	按名称或发布商搜索应用程序
+Search by name	按名称搜索
+Search by name or publisher…	按名称或出版商搜索…
+Search by name, size, or date	按名称、大小或日期搜索
+Search every folder below the open one.	搜索打开的文件夹下面的每个文件夹。
+Search for	搜索 搜索
+Search for files and folders	搜索文件和文件夹
+Search free space	搜索可用空间
+Search interrupted	搜索中断
+Search paused	暂停搜索
+Search progress and locations of files found	搜索进度和找到的文件的位置
+Search scanned files and folders by name (Ctrl+F)	按名称搜索扫描的文件和文件夹(Ctrl+F)
+Search settings	搜索设置
+Search settings (Ctrl+F)	搜索设置(Ctrl+F)
+Search stopped	搜索已停止
+Search stopped.	搜索停止。
+Search suggests these terms when its search box is empty.	当搜索框为空时,搜索会建议这些词条。
+Search the Explore scan	搜索探索扫描
+Search this location	搜索此地点
+Search...	搜索...
+Searching drives	搜索驱动器
+Searching file names	搜索文件名
+Searching for deleted files	搜索已删除的文件
+Searching for duplicates	搜索重复文件
+See all extensions and sizes in this folder	查看此文件夹中的所有扩展名和大小
+See what changed	查看发生了什么变化
+See what uses space on your drives.	查看您的驱动器上占用空间的内容。
+See which folders contain recently changed files, even on your first scan.	即使在第一次扫描时,也可以查看哪些文件夹包含最近更改的文件。
+See which folders use the most space.	查看哪些文件夹占用了最多的空间。
+Select Find duplicates to compare files in these locations.	选择查找重复文件 以比较这些位置中的文件。
+Select a swatch to edit its color.	选择样本以编辑其颜色。
+Select a whole drive and use Look for deleted files first. Files found in free space have no original folder.	选择整个驱动器并使用查找已删除的文件 首先。 在可用空间中找到的文件没有原始文件夹。
+Select date	选择日期
+Select folders	选择文件夹
+Select items to clean together, or use the button beside an item.	选择要一起清洁的项目,或使用项目旁边的按钮。
+Select none	选择所有
+Select one or more drives or folders above.	选择一个或多个驱动器或文件夹。
+Select parent	选择父母
+Select suggested	选择建议
+Select text to replace it or place the cursor where you want a variable. The extension stays.	选择文本以替换它,或将光标放置在您想要的变量位置。
+Select this item in File Explorer	在文件资源管理器中选择此项目
+Select this rule to edit it or turn it off.	选择此规则以编辑或关闭它。
+Select to preview	选择以预览
+Select untouched 3+ months	选择未触及 3+ 个月
+Select up to 65,535 items at a time.	一次选择多达 65,535 个项目。
+Selected drives	选定驱动器
+Selected folders	选定的文件夹
+Selected items	选定项目
+Selecting this row includes the entire Temp location. Use Choose folders to select specific folders.	选择此行包括整个临时位置。 使用选择文件夹 选择特定文件夹。
+Sentence case	判刑案件
+Separate paths with semicolons or new lines (Shift+Enter). Put quotes around paths containing a semicolon.	用分号或新行(Shift+Enter)分隔路径。 将包含分号的路径置于引号中。
+Separator	分隔符
+Set aside for it (Commit size)	为它预留空间(提交大小)
+Set how high each tile rises in the middle. Lower is flatter.	设置每个瓷砖在中间升起的高度,越低越平。
+Set how high tiles inside a folder rise compared with the folder. Lower makes the folders stand out.	设置文件夹内的图块相对于文件夹的升高程度。 降低使文件夹脱颖而出。
+Set how many levels of subfolders appear on the map.	设置地图上显示的子文件夹级别数。
+Set the number of digits, separator and numbering per folder	设置每个文件夹的数字数量、分隔符和编号
+Setting up change tracking	设置更改跟踪
+Settings	设置
+Settings restored to their defaults	设置恢复到默认值
+Share of the eligible space in this folder	此文件夹中合格空间的份额
+Shared color presets	共享颜色预设
+Show	表演
+Show Overview, Explore, Search and Rename. Select More tools for the full sidebar and chart controls.	显示"概述 " 、 "探索 " 、"搜索"和"重新命名 " 。 选取"更多工具"以显示完整的边栏和图表控制。
+Show activity details	显示活动详情
+Show all	显示全部
+Show all locations on this PC	显示此 PC 上的所有位置
+Show all tools and Explore chart controls	显示所有工具和探索图表控件
+Show as many levels as fit.	显示尽可能多的水平。
+Show chart	显示图
+Show chart labels (N)	显示图表标签(N)
+Show complete files, including copies found in restore points	显示完整的文件,包括在还原点中找到的副本
+Show current memory use in the title bar. Point to it for a five-minute graph.	在标题栏中显示当前内存使用情况。
+Show drive details	显示驱动器详细信息
+Show drives	显示驱动器
+Show empty folders	显示空文件夹
+Show everything in Explore for now and keep the filters for later.	现在显示 Explore 中的所有内容,并保留过滤器以供以后使用。
+Show file, folder and size filters.	显示文件、文件夹和大小过滤器。
+Show files that can be partly recovered. Recoverable parts are saved in a separate folder.	显示可部分恢复的文件。 可恢复的部分保存在单独的文件夹中。
+Show files that match any checked kind	显示与任何选中类型匹配的文件
+Show filters	显示过滤器
+Show free and unaccounted space in the on-disk view of a whole drive.	在整个驱动器的磁盘视图中显示可用空间和未计算空间。
+Show free space	显示可用空间
+Show free space when viewing a whole drive by size on disk.	按磁盘大小查看整个驱动器时显示可用空间。
+Show hard links	显示硬链接
+Show in Explore	在探索中显示
+Show in File Explorer	在文件资源管理器中显示
+Show in chart	在图表中显示
+Show installed programs. Games and Microsoft Store apps have separate filters.	显示已安装的程序。 游戏和 Microsoft Store 应用程序有单独的过滤器。
+Show labels	显示标签
+Show legend	显示图例
+Show more legend entries	显示更多图例条目
+Show names in NTFS permission reports. Turn this off to use security IDs without contacting a domain controller.	在 NTFS 权限报告中显示名称。 关闭此选项可在不联系域控制器的情况下使用安全 ID。
+Show only files with these names. Leave empty to show all files.	仅显示具有这些名称的文件。 留空以显示所有文件。
+Show only the main tools: Overview, Explore, Search and Rename	仅显示主要工具:概述、探索、搜索和重命名
+Show or hide permission filters	显示或隐藏权限过滤器
+Show or hide progress for each location	显示或隐藏每个位置的进度
+Show progress during startup refresh. Turn this off to browse saved results while they update.	在启动刷新期间显示进度。 关闭此选项可在更新时浏览已保存的结果。
+Show progress or stop the refresh	显示进度或停止刷新
+Show reminder at startup	启动时显示提醒
+Show rule details	显示规则详细信息
+Show sidebar (Ctrl+B)	显示侧边栏(Ctrl+B)
+Show sizes	显示尺寸
+Show sizes below names (N)	显示名称下的尺寸 (N)
+Show space in use outside the files in a completed, unfiltered drive scan. Choose Size on disk.	在已完成的未过滤驱动器扫描中显示文件之外使用的空间。 选择磁盘上的大小。
+Show startup scan progress	显示启动扫描进度
+Show the age or local date and time in Explore, Search, Largest files and Rename.	在浏览、搜索、最大文件和重命名中显示年龄或本地日期和时间。
+Show the calendar day of the current scan	显示当前扫描的日历日
+Show the chart full screen (F11). Press Esc to return.	显示全屏图表(F11 ) 。 按 Esc 键返回。
+Show the color key under the chart.	显示图表下方的颜色键。
+Show the commands Windows and installed apps provide for this selection.	显示 Windows 和已安装的应用程序为此选项提供的命令。
+Show the drive's free space in the chart	在图表中显示驱动器的可用空间
+Show the time spent scanning each drive	显示扫描每个驱动器的时间
+Show the usual columns at their usual widths	以通常的宽度显示通常的列
+Show this item in Explore. You can also double-click it.	在"探索"中显示此项目。 您也可以连按它。
+Show this message when SpaceTide starts without Fast scan.	在没有快速扫描的情况下启动 SpaceTide 时显示此消息。
+Show unaccounted space	显示未计算的空间
+Show used space outside the scanned files, such as restore points. Applies to whole drives by size on disk.	显示扫描文件之外的已用空间,例如还原点。 适用于磁盘上的整个驱动器大小。
+Show used space the scan could not match to files.	显示已使用空间 扫描无法匹配文件。
+Shown where this location has installed apps.	显示此位置已安装应用的位置。
+Shrank	收缩
+Sidebar icon colors	侧边栏图标颜色
+Sidebar width	侧边栏宽度
+Simple view	简单视图
+Size	大小
+Size Proportion	大小占比
+Size and layout	规模和布局
+Size in the starting and ending scans	开始和结束扫描的大小
+Size in the starting scan and the current scan	开始扫描和当前扫描中的大小
+Size labels in name cloud	名称云中的大小标签
+Size on disk	磁盘上的大小
+Size reported by the installer. Scan the drive to measure it.	安装程序报告的大小。 扫描驱动器以测量大小。
+Size unit	尺寸单位
+Sizes	尺寸
+Sizes and lists	尺寸和列表
+Sizes so far	迄今为止的尺寸
+Skip Windows, Program Files, ProgramData and app data folders. Apps may need those copies.	跳过 Windows、程序文件、ProgramData 和应用程序数据文件夹。 应用可能需要这些副本。
+Skip automatic refresh the next time SpaceTide opens. The current refresh continues.	下次打开 SpaceTide 时跳过自动刷新。 当前刷新将继续。
+Skip empty folders in the list.	跳过列表中的空文件夹。
+Skip file	跳過檔案
+Skip files smaller than this size.	跳过小于此大小的文件。
+Skip it	跳过
+Skip system folders	跳过系统文件夹
+Skip the Recycle Bin. Recovery software may still find the file contents.	跳过回收站。 恢复软件仍然可以找到文件内容。
+Skip the Recycle Bin. This cannot be undone.	跳过回收站。 这是无法撤销的。
+Slower compression for files you rarely open.	对于您很少打开的文件,压缩速度较慢。
+Smaller than	小于
+Smallest file	最小文件
+Soft	软
+Some copies were skipped	一些副本被跳过
+Some files were not restored	一些文件没有恢复
+Some items could not be removed (they may be in use).	有些项目无法移除(它们可能正在使用中 ) 。
+Some items could not be restored	某些项目无法恢复
+Some items were not added	有些项目没有添加
+Some items were not moved	有些物品没有移动
+Some older undo records could not be removed yet	一些较旧的撤销记录尚未删除
+Some saved scans could not be deleted	一些已保存的扫描无法删除
+Sort	排序
+Sort files into subfolders…	将文件排序为子文件夹…
+Sort in current folders	在当前文件夹中排序
+Sort into	排序到
+Sort the files in here...	在这里排序文件 . . ,
+Source	来源
+Source code	源代码
+Space available on this drive at scan time.	扫描时此驱动器上的可用空间。
+Space by kind of file	各类文件空间
+Space by the size of the files it is in	按照文件大小的空间
+Space by when its files were last changed	文件上次更改时的空格
+Space the files actually occupy on disk	文件实际占用的磁盘空间
+Space used by each file type.	每个文件类型所使用的空间。
+Space used by files in each size range.	每个大小范围内的文件所占用的空间。
+Space used by month or year of last change.	按上次更改的月份或年份显示的已用空间。
+Space used by the app's folder in this scan.	此扫描中应用程序文件夹所使用的空间。
+SpaceTide can scan folders your Windows account can open. Fast scan needs administrator access.	SpaceTide 可以扫描您的 Windows 帐户可以打开的文件夹。 快速扫描需要管理员访问权限。
+SpaceTide checks each file to see what remains.	SpaceTide 会检查每个文件,以查看剩余内容。
+SpaceTide could not read the rename and move history.	SpaceTide 无法读取重命名和移动历史。
+SpaceTide could not scan this location.	SpaceTide 无法扫描此位置。
+SpaceTide could not tell whether this drive erases deleted data. It checks each file it finds.	SpaceTide 无法判断此驱动器是否会擦除已删除的数据,它会检查每个找到的文件。
+SpaceTide has permission to read drive indexes directly for Fast scan on supported drives.	SpaceTide 有权直接读取驱动器索引,以便在支持的驱动器上进行快速扫描。
+SpaceTide is checking this location’s saved scan for changes.	SpaceTide正在检查此位置的已保存扫描是否有变化。
+SpaceTide is reading this location. The results update as it scans.	SpaceTide正在读取这个位置 扫描时会更新结果
+SpaceTide is running without administrator rights	SpaceTide 无管理员权限运行
+SpaceTide reads each file and frees whole 64 KB blocks containing only zeros. The file keeps its full length. This helps with partially filled disk images and other files with large empty regions.	SpaceTide 读取每个文件,并释放整个 64 KB 块,其中仅包含零位。 文件保留其全长,这有助于处理部分填充的磁盘映像和其他有大量空白区域的文件。
+SpaceTide reads this Linux distribution from its folder on the Windows drive.	SpaceTide 从 Windows 驱动器上的文件夹中读取此 Linux 发行版。
+SpaceTide skips these paths in results and file tools. Ignoring a folder also hides its contents.	SpaceTide 在结果和文件工具中跳过这些路径。 忽略文件夹也会隐藏其内容。
+SpaceTide starts the Linux distribution if needed and reads its file list.	如果需要,SpaceTide 会启动 Linux 发行版并读取其文件列表。
+Sparsify	分散化
+Sparsify files	分散文件
+Sparsify…	分散化…
+Speed test results	速度测试结果
+Speed test stopped.	速度测试停止。
+Speed tests cleared	通过速度测试
+Speed up duplicate searches as administrator. SpaceTide still compares files byte for byte before removal.	作为管理员加快重复搜索速度。 SpaceTide 在删除文件之前仍然会逐字节比较文件。
+Spinner	旋转器
+Split equally	平分
+Squares	广场
+Standard	标准
+Standard NTFS compression. Stays on as you edit.	标准 NTFS 压缩。 编辑时保持开启。
+Standard scan	标准扫描
+Start	起点
+Start (Enter).	开始(输入)
+Start a helper at Windows sign-in to remember changed folders. This helps standard scans refresh after a long break.	在 Windows 登录时启动帮助程序,以记住更改的文件夹。 这有助于在长时间中断后刷新标准扫描。
+Start a new move?	开始一个新的动作?
+Start as administrator	以管理员身份启动
+Start at	开始时间
+Start in the tray at sign-in	登录时在托盘中启动
+Start independent tasks as soon as they are ready.	一旦他们准备就绪,立即开始独立任务。
+Start now	立即开始
+Start scan	开始扫描
+Start uninstaller	启动卸载程序
+Start with Presets for a common task, or choose + Add a rule. A rule makes one change to every matching name. Select a file to follow it through the rules from top to bottom.	对于常见任务,请从"预置"开始,或者选择"+ 添加规则 " 。 规则会对每个匹配的名称进行一次更改。 选择一个文件,从上到下按照规则进行操作。
+Starting...	开始...
+Startup and File Explorer	启动和文件管理器
+Startup refresh is off. Press F5 in scan results to refresh.	启动刷新已关闭。 在扫描结果中按 F5 以刷新。
+Startup, background tasks and Windows integration.	启动、后台任务和 Windows 集成。
+State	州
+Static	静态
+Status	现状
+Step progress	步骤进展
+Still	斯蒂尔
+Stop	停止
+Stop after the current item.	在当前项目后停止。
+Stop and refresh	停止并刷新
+Stop and rescan	停止并重新扫描
+Stop preview	停止预览
+Stop review	停止审查
+Stop scan	停止扫描
+Stop searching all selected drives and pause file checks. Results from finished drives stay available.	停止搜索所有选定的驱动器并暂停文件检查。 完成驱动器的结果仍然可用。
+Stop the scan	停止扫描
+Stopped	停止
+Stopping scan…	停止扫描…
+Stopping search	停止搜索
+Stopping search…	停止搜索…
+Stopping the location read…	停止读取位置 . . ,…
+Stopping…	停止…
+Store	商店
+Stored on this PC	存储在此 PC 上
+Strong	斯特朗
+Sunburst	日出
+Swap tree and chart	交换树和图表
+Sweep	扫荡
+Switch to Fast scan	切换到快速扫描
+Switching scan location	切换扫描位置
+System tray and alerts	系统托盘和警报
+TRIM is on. This SSD can erase permanently deleted files before recovery software can read them.	TRIM已打开。 此SSD可以在恢复软件可以读取之前删除永久删除的文件。
+Take every item off the list, including those a filter hides. Nothing on the disk changes.	从列表中删除所有项目,包括过滤器隐藏的项目。 磁盘上的任何内容都不会改变。
+Task animation	任务动画
+Task animation…	任务动画…
+Task scheduling	任务调度
+Temperature	温度
+Test again	再试一次
+Test speed	试验速度
+Testing drive speed	测试驱动器速度
+That pattern cannot be used	该模式无法使用
+That scan is no longer in history	那个扫描不再是历史
+The 1995 DoD 5220.22-M pattern writes zeros, then ones, then a repeated random byte. The final pass is read back before deletion.	The 1995 DoD 5220.22-M pattern writes zeros, then ones, then a repeated random byte. The final pass is read back before deletion.
+The DoD-style preset always reads back and verifies the final write.	DoD 风格的预设始终会读取并验证最终写入。
+The Windows clipboard is unavailable. Try copying again.	Windows 剪贴板不可用。 请重试复制。
+The check found damage but could not locate it within the file.	检查发现损坏,但无法在文件中找到它。
+The copy gets a number after its name, such as Report (2).docx.	副本名称后面会有一个数字,例如 Report (2 ) . docx。
+The copy takes the place of the file that is there only when it was changed more recently.	该副本取代仅在最近更改时存在的文件。
+The copy takes the place of the file that is there, once it is whole and checked. You confirm how many files that is first.	当文件完整并检查后,副本会取代原来的文件。 您可以确认有多少文件是首先被复制的。
+The current folder and everything under it that passes the Explore filters.	当前文件夹及其下通过探索过滤器的所有内容。
+The desktop did not open the menu. Try starting SpaceTide without administrator rights.	桌面没有打开菜单。 尝试在没有管理员权限的情况下启动 SpaceTide。
+The drive reports no health issues.	驱动器报告没有健康问题。
+The drive reused this file's record. SpaceTide can still check restore points for a copy.	驱动器重用了此文件的记录。 SpaceTide 仍然可以检查还原点是否有副本。
+The file changed since review. Add it again.	文件自审核以来发生了变化,请重新添加。
+The file's space is free. A check will show what can be recovered.	文件的空间是可用的。 检查将显示哪些可以恢复。
+The folder the items go into. It is made if it is not there.	文件夹的项目进入。 它是创建的,如果它不在那里。
+The free space is shown with sizes on disk. Choose On disk to see it.	可用空间显示为磁盘上的大小。 选择"磁盘上"以查看。
+The interval starts after each location's last scan or check.	该间隔在每个位置的最后一次扫描或检查后开始。
+The item changed. Refresh and select it again.	该项目已更改,请刷新并再次选择。
+The item is in the Recycle Bin and can be restored to its original location.	该项目位于回收站中,可以恢复到原始位置。
+The larger the name, the more space	名称越大,空间越多
+The largest items in order, with each bar showing its contents.	顺序中最大的项目,每个栏显示其内容。
+The location was scanned again. Search again to add those results.	该位置已再次扫描。 再次搜索以添加这些结果。
+The memory Windows has set aside for it (Task Manager’s Commit size). This version of Windows does not count a program’s own memory in RAM.	Windows 为其预留的内存(任务管理器的提交大小 ) 。 此版本的 Windows 不计算程序在 RAM 中的内存。
+The open results changed during the scan. Your current results are still open.	扫描期间,打开的结果发生了变化。 您当前的结果仍然打开。
+The originals stay where they are.	原件保留在原处。
+The pattern takes too long on some names.	模式需要太长的一些名字。
+The preset will be saved when recovery releases the drive.	当恢复释放驱动器时,预设将被保存。
+The results changed. Choose the files again.	结果发生了变化。 再次选择文件。
+The scan changed. Export the updated results again.	扫描发生了变化。 再次导出更新的结果。
+The scan changed. Open the matching files again.	扫描发生了变化。 再次打开匹配的文件。
+The scan changed. Select the build folders again.	扫描发生了变化。 再次选择构建文件夹。
+The scan changed. Select the files again.	扫描发生了变化。 再次选择文件。
+The scan changed. Select the item again.	扫描发生了变化。 再次选择该项目。
+The scan changed. Select the items again.	扫描发生了变化。 再次选择项目。
+The scan changed. Select those items again.	扫描发生了变化,请再次选择这些项目。
+The search stopped before it finished checking these locations.	搜索在检查完这些位置之前就停止了。
+The selected folder is unavailable.	所选文件夹不可用。
+The selection changed. Select the files again.	所选内容发生了变化。 再次选择文件。
+The test file could overwrite deleted data. Recover any files you need before testing this drive.	测试文件可能会覆盖已删除的数据。 在测试此驱动器之前恢复所需的任何文件。
+The treemap is zoomed to this folder	树图缩放到此文件夹
+Theme	主题
+Theme colors	主题颜色
+These drives and folders over time	这些驱动器和文件夹随着时间的推移
+These files have no common parent. Choose files on one drive or turn off Keep folder structure.	这些文件没有共同的父文件。 选择一个驱动器上的文件或关闭"保留文件夹结构 " 。
+These folders hold nothing to add now.	这些文件夹现在没有什么可添加的。
+This PC	此 PC
+This SSD supports TRIM, but Windows has it turned off. Deleted data may remain until its space is reused.	此 SSD 支持 TRIM,但 Windows 已关闭它。 删除的数据可能会保留,直到其空间被重新使用。
+This cannot be copied	无法找到该页面
+This cannot be moved	无法移动
+This drive is asleep.	此驱动器处于睡眠状态。
+This drive's file system	此驱动器的文件系统
+This file changed since the scan. Refresh and select it again.	此文件自扫描以来已更改。 刷新并再次选择它。
+This file has more than one name (hard links). Its space is counted once, here.	此文件有多个名称(硬链接 ) , 其空间在此处计算一次。
+This folder can’t be renamed	此文件夹无法重命名
+This folder has its own choice. Change what it adds	这个文件夹有自己的选择。 更改它添加的内容
+This folder is empty.	此文件夹是空的。
+This folder is not in the scan. Choose Refresh scan, or go up one folder.	此文件夹不在扫描中。 选择刷新扫描 或向上移动一个文件夹。
+This folder over time	随着时间的推移,此文件夹
+This item changed since the scan. Select it again.	自扫描以来,此项目已更改。 请再次选择它。
+This location has finished scanning. Its results are ready to browse.	此位置已完成扫描,其结果可供浏览。
+This page	此页面
+This scan is already in the activity list	此扫描已在活动列表中
+This year is outside the date range.	今年是日期范围之外。
+Through	通过
+Through date	截至日期
+Through time	穿越时间
+Time between checks	检查间隔时间
+Timeline	时间轴
+Title Case	标题案件
+To filter by size, try *.zip size:10mb..50mb for ZIP files between 10 and 50 MB.	To filter by size, try *.zip size:10mb..50mb for ZIP files between 10 and 50 MB.
+Today	今天
+Too little free space for a test file.	测试文件的可用空间太少。
+Toolbar	工具栏
+Tools	工具
+Top-level files	顶级文件
+Total written	书面共计
+Track changes while SpaceTide is closed	在 SpaceTide 关闭时跟踪变更
+Transfer progress	移交进展情况
+Tray settings	托盘设置
+Tree options	树选项
+Treemap	树图
+Treemap brightness	树图亮度
+Treemap free space	树图自由空间
+Treemap gradient	树图梯度
+Treemap gradient strength	树图梯度强度
+Treemap grid	树图网格
+Treemap inner tile height	Treemap 内部瓷砖高度
+Treemap legend	树图图例
+Treemap light direction	Treemap 光线方向
+Treemap lighting defaults	Treemap 照明默认值
+Treemap options	树图选项
+Treemap selection outline	树图选择大纲
+Treemap tile height	Treemap 瓷砖高度
+Treemap unaccounted space	树映射未计算空间
+Trim a fixed number of characters. Removing the first 4 turns IMG_1234 into 1234.	Trim a fixed number of characters. Removing the first 4 turns IMG_1234 into 1234.
+Try a preset for dates, numbering or name cleanup.	尝试预设日期、编号或名称清理。
+Try as a regular expression	正则表达式的定义
+Try as a wildcard pattern	尝试作为通配符模式
+Turn off startup refresh	关闭启动刷新
+Turn on Fast scan	打开快速扫描
+Turn on “Record every scan” in Settings to compare future scans.	在"设置"中打开"记录每次扫描"以比较未来的扫描。
+Turn this rule on or off.	打开或关闭此规则。
+Type	类型
+Type or paste a full path	键入或粘贴完整路径
+Type or paste folder paths separated by semicolons	键入或粘贴以分号分隔的文件夹路径
+Type or paste paths	键入或粘贴路径
+UPPER CASE	大写
+Unavailable	不详
+Undo	撤销
+Undo completed	撤销已完成
+Undo file moves	撤销文件移动
+Undo here or in Settings to restore the original names.	在此处或"设置"中撤销以恢复原始名称。
+Undo history	撤销历史
+Undo record unavailable	取消记录不可用
+Undo restores names and locations when SpaceTide can verify the items. Restore recycled items from the Recycle Bin.	当 SpaceTide 能够验证项目时,撤销将恢复名称和位置。 从回收站恢复回收项目。
+Undo the last run	撤销上次运行
+Uninstall	卸载
+Units	单位
+Unknown	未知
+Unknown date	日期不详
+Unreadable	不可读
+Up one folder	向上一个文件夹
+Up one folder (Alt+Up)	向上移动一个文件夹(Alt+向上)
+Up one folder (Backspace)	向上移动一个文件夹(Backspace)
+Up one level	上一级
+Upcoming scans in local time	当地时间即将进行的扫描
+Updating	更新
+Updating folder tree	更新文件夹树
+Updating preview…	正在更新预览…
+Updating undo history	更新撤销历史记录
+Uppercase	大写字母
+Use Windows display language	跟随 Windows
+Use classic treemap	使用经典树图
+Use current scan	使用当前扫描
+Use default	使用默认
+Use existing scan	使用现有扫描
+Use local time, for example 14:30. Press Enter to save.	使用当地时间,例如 14:30。 按 Enter 键保存。
+Use locations	使用地点
+Use one color or a separate color for each folder level.	每个文件夹级别使用一个颜色或单独的颜色。
+Use square corners and tighter spacing without changing text size.	使用方形角和更紧的间距,而不改变文本大小。
+Use the drive’s file index for faster full scans.	使用驱动器的文件索引进行更快的全面扫描。
+Use the recorded date when available. Otherwise use Windows date modified. Check the source below the editor.	如有可用,请使用记录的日期,否则请使用 Windows 日期修改。 查看编辑器下方的源代码。
+Use the same style for tools, charts, files and folders.	对工具、图表、文件和文件夹使用相同的样式。
+Use the year each file was last changed.	使用每个文件最后修改的年份。
+Use this PC's local time.	使用此 PC 的本地时间。
+Use this completed location in Explore and the other tools	在"探索"和其他工具中使用此完成的位置
+Used	使用
+Used space outside the scanned files, such as restore points, protected files and file system reserves.	扫描文件之外的已用空间,例如还原点、受保护文件和文件系统预留。
+Uses the deletion or Recycle Bin date when known, otherwise the last change or a date recorded in the file.	使用已知的删除或回收站日期,否则使用最后一次更改或文件中记录的日期。
+Verify each copy	验证每个副本
+Verify each copy (required)	验证每份副本(必填)
+Verify each copy before removing the original	在移除原件之前验证每个副本
+Verify final write	验证最终写入
+Verify final write (required)	验证最终写入(必填)
+Verifying and linking duplicates...	正在验证和链接重复的内容 . .
+Verifying duplicates...	正在验证重复项 . . ,
+Version	版本
+View	查看
+View file types in this folder	查看此文件夹中的文件类型
+View or remove individual filters	查看或删除单个过滤器
+WSL 1	WSL1
+WSL 1: Linux files kept as ordinary files in a folder of the Windows drive	WSL 1: Linux 文件作为普通文件保存在 Windows 驱动器的文件夹中
+WSL 2: a Linux file system inside one disk file on the Windows drive	WSL 2:在 Windows 驱动器上的一个磁盘文件内的 Linux 文件系统
+Wait for Copy / Move to finish before adding more.	等待复制/移动完成后再添加更多。
+Wait for the copy to finish before adding more.	在添加更多内容之前等待复制完成。
+Wait for the current drive speed test to finish.	等待当前驱动器速度测试完成。
+Wait for the current scan or file operation to finish.	等待当前扫描或文件操作完成。
+Wait for the deleted file checks to finish.	等待删除的文件检查完成。
+Wait for the scan to finish.	等待扫描完成。
+Waiting for Windows to finish the current operation. Completed changes will remain.	等待 Windows 完成当前操作。 完成的更改将保留。
+Waiting for folder totals	等待文件夹总数
+Waiting for the current file changes to finish	等待当前文件更改完成
+Waiting for the current scan to finish	等待当前扫描完成
+Waiting for this location’s scan to start.	等待此位置的扫描开始。
+Waiting in the queue	等待在队列
+Waiting in the queue…	等待在队列中…
+Wake drive	唤醒机
+Wake this drive to read its health. This can take a few seconds.	唤醒此驱动器以读取其状态,这可能需要几秒钟。
+Waking the drive	唤醒驱动器
+Warn about low space only, or also when used space grows by this much between checks.	仅警告空间不足,或者检查之间使用的空间增加了这么多。
+Warn when a drive drops below this much free space. The warning only repeats after space recovers.	当驱动器的可用空间低于此值时发出警告。 警告仅在空间恢复后重复显示。
+Weekly	每周
+Weekly average	每周平均
+What each rule does	每个规则的作用
+What is using	什么是使用
+What you can do	您可以做什么
+When Windows created this copy. Copying can change the date.	Windows 创建此副本的时间。 复制可能会更改日期。
+When to check for changes and which locations to scan.	何时检查变更以及扫描哪些位置。
+Which date should I use?	我应该使用哪个日期?
+Which files	哪些文件
+Wide	宽
+Widest	最宽
+Windows Explorer menu by folder	Windows资源管理器按文件夹菜单
+Windows Explorer menu…	Windows 资源管理器菜单…
+Windows already tracks file changes on this drive. Let SpaceTide use that record when you scan again? This applies to every drive that supports it.	Windows 已经跟踪此驱动器上的文件更改。 让 SpaceTide 在再次扫描时使用该记录? 这适用于支持它的每个驱动器。
+Windows app settings	Windows 应用设置
+Windows compresses these files in place. Open and edit them as usual. Photos, video and archives often save little space.	Windows 会将这些文件压缩到位,并按照正常方式打开和编辑它们。 照片、视频和存档通常不会节省太多空间。
+Windows could not report whether it tracks changes on this drive.	Windows 无法报告是否跟踪此驱动器上的更改。
+Windows date modified (no date taken)	Windows 修改日期(未采用日期)
+Windows dates come from the folder listing. Date taken can take longer because SpaceTide opens each relevant file. It checks up to the first 64 KB of a photo or looks for the creation date in a video header.	Windows 日期来自文件夹列表。 由于 SpaceTide 打开每个相关文件,因此拍摄日期可能需要更长的时间。 它检查照片的前 64 KB,或在视频标题中查找创建日期。
+Windows dates from the file or folder	Windows 从文件或文件夹中取消日期
+Windows expands a file when you edit it. Use this for files that rarely change. Choose Everyday files for documents you edit often.	编辑文件时,Windows 会展开文件。 对于很少更改的文件,请使用此选项。 对经常编辑的文稿,请选取"日常文件 " 。
+Windows last change time. Shown in the Last change column.	Windows 上次更改时间。 显示在"最后更改"列中。
+Windows tracks changes on this drive. Turn on faster rescans in SpaceTide to use them.	Windows 会跟踪此驱动器上的更改。 在 SpaceTide 中打开更快的重新扫描以使用它们。
+Windows uses 1,024 MB per GB. Drive manufacturers use 1,000 MB per GB on the label.	Windows uses 1,024 MB per GB. Drive manufacturers use 1,000 MB per GB on the label.
+Windows will expand compressed files in place. Allow enough free space for their full size.	Windows 会在压缩文件的位置进行扩展。 留出足够的可用空间以满足文件的大小。
+With everything inside	一切都在里面
+With seconds	带秒表
+With the Windows files it shares	与它共享的 Windows 文件
+Within one drive nothing is copied. To another drive, an original is removed only after its copy has been read back.	在一个驱动器中不会复制任何内容,而在另一个驱动器上,只有在读回原始文件副本后才会将其删除。
+Within one drive, items change folders and nothing is copied. To another drive, an original is removed only after its copy has been read back.	在一个驱动器中,项目会更改文件夹,但不会复制任何内容。 对于另一个驱动器,只有在读回其副本后才会删除原始文件。
+Write	写
+Write each file 1 to 35 times before deleting it.	在删除之前,写入每个文件 1 到 35 次。
+Write new random data on each pass, then delete the file.	在每个通道上写入新的随机数据,然后删除文件。
+Write zeros across each file before deleting it. One pass covers its current contents on a conventional hard disk.	在删除每个文件之前,在文件上写入零位。 一个通道覆盖常规硬盘上的当前内容。
+Writing permission report…	写入权限报告…
+Yes	是
+Yesterday	昨天
+You can restore these items until the bin is emptied.	您可以恢复这些项目,直到清空回收站。
+Your drive over time	您的驱动器随着时间的推移
+Zoom	缩放
+Zoom in	放大
+Zoom out	缩小
+_Passes	_通行证
+_To	目标位置(_T)
+a number added: the name was taken	a number added: 添加了一个数字
+by name	按名称
+change-journal refresh is switched off	change-journal 刷新被关闭
+done by Windows' own tools	由 Windows 自己的工具完成
+edition only	仅限英文版
+file	文件
+file or folder	文件或文件夹
+files	文件
+files and folders	文件和文件夹
+folder	文件夹
+folders	文件夹
+free	免费
+in	·
+in their current folders	在当前文件夹中
+in this scan	在此扫描中
+item	项目
+items	项目
+just now	刚才
+keep	保持
+less than a day of history	不到一天的历史
+names would swap. Rename one item to a temporary name first	首先将一个项目重命名为临时名称,然后重命名。
+no scan from 30 days ago or earlier	30 天前或更早没有扫描
+no usable change journal for this scan	此扫描没有可用的变更日志
+of	/
+since the first scan	自第一次扫描以来
+subfolder	子文件夹
+subfolders	子文件夹
+the Copy / Move list	复制/移动列表
+the Delete list	删除列表
+the Rename preview	重命名预览
+the size of its disk file	其磁盘文件的大小
+this name is taken	此名称已被占用
+used	已使用
+used on the drive	在驱动器上使用
+whole folder	整个文件夹
+whole folders	整个文件夹
+yesterday	昨天
+↑ ↓  Select      Tab or Enter  Insert      Esc  Close	↑ ↓ 选择 Tab 或 Enter 插入 Esc 关闭

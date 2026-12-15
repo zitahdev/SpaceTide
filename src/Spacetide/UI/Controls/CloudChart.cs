@@ -191,7 +191,7 @@ namespace Spacetide.UI.Controls
 
         protected override void DrawOver(DrawingContext dc)
         {
-            DrawHead(dc, ActualWidth, _left > 0 ? $"The larger the name, the more space ({_left:N0} smaller items hidden)" : "The larger the name, the more space");
+            DrawHead(dc, ActualWidth, _left > 0 ? $"The larger the name, the more space ({_left:N0} smaller items hidden)" : Words.Get("The larger the name, the more space"));
             foreach (var word in _words)
             {
                 double y = word.Box.Y + 2;

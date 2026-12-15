@@ -20,8 +20,8 @@ namespace Spacetide.UI.Controls
             ColumnDefinitions.Add(new ColumnDefinition());
             ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            Previous = V.Button("Previous", (s, e) => Turn?.Invoke(-1));
-            Next = V.Button("Next", (s, e) => Turn?.Invoke(1));
+            Previous = V.Button(Words.Get("Previous"), (s, e) => Turn?.Invoke(-1));
+            Next = V.Button(Words.Get("Next"), (s, e) => Turn?.Invoke(1));
             Previous.Margin = V.Space(left: 10);
             Next.Margin = V.Space(left: 4);
             Range = V.Text("", "Caption");

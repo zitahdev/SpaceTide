@@ -145,7 +145,7 @@ namespace Spacetide.UI.Views
             var apps = AppState.I.Apps.All.Where(a => !string.IsNullOrEmpty(a.DiskFolder)).Select(a => (a.DiskFolder, a.Name)).ToList();
             _protected = p => Safety.CannotOrganize(p, apps);
 
-            _w = Dialogs.NewWindow(main, "Move and sort files");
+            _w = Dialogs.NewWindow(main, Words.Get("Move and sort files"));
             double scale = MainWindow.UiScale;
             double w = Math.Max(820, Math.Min(1080, main.ActualWidth / scale - 60));
             double h = Math.Max(600, Math.Min(780, main.ActualHeight / scale - 40));
@@ -154,7 +154,7 @@ namespace Spacetide.UI.Views
             foreach (var height in new[] { GridLength.Auto, GridLength.Auto, new GridLength(1, GridUnitType.Star), GridLength.Auto })
                 grid.RowDefinitions.Add(new RowDefinition { Height = height });
 
-            grid.Children.Add(Dialogs.Header("Move and sort files", () => { if (!_busy) _w.Close(); }));
+            grid.Children.Add(Dialogs.Header(Words.Get("Move and sort files"), () => { if (!_busy) _w.Close(); }));
 
             // the three questions; scrolls when the window is small and every part is open
             var scroll = new ScrollViewer
@@ -170,8 +170,8 @@ namespace Spacetide.UI.Views
 
             // the preview: fixed in height (the card's), so even thousands of rows scroll smoothly
             var view = new GridView();
-            GridViewColumn state = StateColumn(), name = Column("Name", "Name", 330, null),
-                           goes = Column("Goes to", "Folder", 450, "FolderBrush"), size = Column("Size", "SizeText", 78, null, right: true);
+            GridViewColumn state = StateColumn(), name = Column(Words.Get("Name"), "Name", 330, null),
+                           goes = Column(Words.Get("Goes to"), "Folder", 450, "FolderBrush"), size = Column(Words.Get("Size"), "SizeText", 78, null, right: true);
             foreach (var column in new[] { state, name, goes, size }) view.Columns.Add(column);
             _list.View = view;
             PathCopy.Attach<Row>(_list, row => row.SourcePath, ignored: Replan);
@@ -269,7 +269,7 @@ namespace Spacetide.UI.Views
                 Replan();
                 return;
             }
-            using var loading = Loading.Begin(_w, "Searching file names");
+            using var loading = Loading.Begin(_w, Words.Get("Searching file names"));
             SetSearchNote("Searching...");
             var clock = System.Diagnostics.Stopwatch.StartNew();
             List<Source> files;
@@ -337,11 +337,11 @@ namespace Spacetide.UI.Views
                 ctx.Margin = new Thickness(choices.Count > 1 ? 12 : 0, 0, 0, 0);
                 row.Children.Add(ctx);
             }
-            if (row.Children.Count > 0) _options.Children.Add(Field("Which files", row, section: true));
+            if (row.Children.Count > 0) _options.Children.Add(Field(Words.Get("Which files"), row, section: true));
             if (_query != null && _from == From.Found)
             {
                 // the search, to change here: the files found and the preview follow as you type
-                var box = _queryBox = new SearchBox { Text = _query, RegexEnabled = _queryRegex, Width = 340, HorizontalAlignment = HorizontalAlignment.Left, Tag = "A name, or a pattern such as *.jpg" };
+                var box = _queryBox = new SearchBox { Text = _query, RegexEnabled = _queryRegex, Width = 340, HorizontalAlignment = HorizontalAlignment.Left, Tag = Words.Get("A name, or a pattern such as *.jpg") };
                 if (_queryRegex) box.ReadQuery();
                 box.FilterChanged += (s, e) =>
                 {
@@ -356,7 +356,7 @@ namespace Spacetide.UI.Views
                     else _searchDebounce.Start();
                 };
                 _searchStatus = V.Text(_searchNote, "Caption");
-                _options.Children.Add(Field("Search for", box, _searchStatus));
+                _options.Children.Add(Field(Words.Get("Search for"), box, _searchStatus));
             }
             if (_from != From.Folder) return;
 
@@ -370,19 +370,19 @@ namespace Spacetide.UI.Views
                 where.SetTarget(target);
                 ListFolder();
             };
-            _options.Children.Add(Field(row.Children.Count > 0 ? "Locations" : "Which files", where, section: row.Children.Count == 0));
+            _options.Children.Add(Field(row.Children.Count > 0 ? Words.Get("Locations") : Words.Get("Which files"), where, section: row.Children.Count == 0));
 
             var which = new StackPanel { Orientation = Orientation.Horizontal };
             which.Children.Add(V.Segments("organize-depth", _subfolders, v =>
             {
                 _subfolders = v;
                 ListFolder();
-            }, ("Top-level files", false), ("Include subfolders", true)));
-            var only = V.Text("Name filter", "Sub");
+            }, (Words.Get("Top-level files"), false), (Words.Get("Include subfolders"), true)));
+            var only = V.Text(Words.Get("Name filter"), "Sub");
             only.VerticalAlignment = VerticalAlignment.Center;
             only.Margin = V.Space(left: 16, right: 8);
             which.Children.Add(only);
-            var filter = _folderBox = new SearchBox { Text = _filter, RegexEnabled = _folderRegex, Width = 190, Tag = "Name or *.jpg" };
+            var filter = _folderBox = new SearchBox { Text = _filter, RegexEnabled = _folderRegex, Width = 190, Tag = Words.Get("Name or *.jpg") };
             filter.FilterChanged += (s, e) =>
             {
                 _filter = filter.Text;
@@ -396,10 +396,10 @@ namespace Spacetide.UI.Views
                 if (filter.InvalidQuery) ListFolder();
                 else _folderDebounce.Start();
             };
-            filter.ToolTip = "Leave blank to include every name. Turn on .* to match a regular expression.";
+            filter.ToolTip = Words.Get("Leave blank to include every name. Turn on .* to match a regular expression.");
             which.Children.Add(filter);
             _folderStatus = V.Text(_folderNote, "Caption");
-            _options.Children.Add(Field("Files", which, _folderStatus));
+            _options.Children.Add(Field(Words.Get("Files"), which, _folderStatus));
         }
 
         void BuildPlace()
@@ -410,29 +410,29 @@ namespace Spacetide.UI.Views
                 _elsewhere = v;
                 BuildOptions();
                 Replan();
-            }, ("Current folders", false), ("Another folder", true)));
-            _options.Children.Add(Field("Destination", to, section: true));
+            }, (Words.Get("Current folders"), false), (Words.Get("Another folder"), true)));
+            _options.Children.Add(Field(Words.Get("Destination"), to, section: true));
             if (_elsewhere)
             {
                 var dest = new StackPanel { Orientation = Orientation.Horizontal };
                 var box = Box(_destination, 340, t => _destination = t);
                 EndShown(box);
                 dest.Children.Add(box);
-                var choose = V.Button("Choose...", (s, e) =>
+                var choose = V.Button(Words.Get("Choose..."), (s, e) =>
                 {
-                    string p = FolderPicker.Pick(_w, "Choose a destination folder");
+                    string p = FolderPicker.Pick(_w, Words.Get("Choose a destination folder"));
                     if (!string.IsNullOrEmpty(p)) box.Text = p;
                 });
                 choose.Margin = V.Space(left: 8);
                 dest.Children.Add(choose);
-                var keep = new CheckBox { Content = "Keep folder structure", IsChecked = _keepFolders, Margin = V.Space(left: 14), VerticalAlignment = VerticalAlignment.Center,
-                                          ToolTip = "Keep the folder structure below the files' common parent." };
+                var keep = new CheckBox { Content = Words.Get("Keep folder structure"), IsChecked = _keepFolders, Margin = V.Space(left: 14), VerticalAlignment = VerticalAlignment.Center,
+                                          ToolTip = Words.Get("Keep the folder structure below the files' common parent.") };
                 keep.Click += (s, e) => { _keepFolders = keep.IsChecked == true; Replan(); };
                 dest.Children.Add(keep);
-                _options.Children.Add(Field("Folder", dest, V.Text("For moves to another drive, SpaceTide verifies each copy before deleting the original.", "Caption")));
+                _options.Children.Add(Field(Words.Get("Folder"), dest, V.Text(Words.Get("For moves to another drive, SpaceTide verifies each copy before deleting the original."), "Caption")));
             }
             var sort = new StackPanel { Orientation = Orientation.Horizontal };
-            var kindHint = V.Text("Creates folders such as Images, Video and Documents.", "Caption");
+            var kindHint = V.Text(Words.Get("Creates folders such as Images, Video and Documents."), "Caption");
             kindHint.Visibility = _sortBy == "kind" ? Visibility.Visible : Visibility.Collapsed;
             TextBox custom = null;
             sort.Children.Add(V.Segments("organize-sort", _sortBy, v =>
@@ -441,13 +441,13 @@ namespace Spacetide.UI.Views
                 kindHint.Visibility = v == "kind" ? Visibility.Visible : Visibility.Collapsed;
                 custom.Visibility = v == "custom" ? Visibility.Visible : Visibility.Collapsed;
                 Replan();
-            }, ("No subfolders", "none"), ("By kind", "kind"), ("By year", "year"), ("By year and month", "month"), ("Custom", "custom")));
+            }, (Words.Get("No subfolders"), "none"), (Words.Get("By kind"), "kind"), (Words.Get("By year"), "year"), (Words.Get("By year and month"), "month"), (Words.Get("Custom"), "custom")));
             custom = Box(_custom, 220, t => _custom = t);
             custom.Margin = V.Space(left: 12);
             custom.ToolTip = @"Folders from placeholders, such as {kind}\{date:yyyy} or Photos\{date:yyyy-MM}";
             custom.Visibility = _sortBy == "custom" ? Visibility.Visible : Visibility.Collapsed;
             sort.Children.Add(custom);
-            _options.Children.Add(Field("Sort into", sort, kindHint));
+            _options.Children.Add(Field(Words.Get("Sort into"), sort, kindHint));
         }
 
         MoveRule MoveRuleNow() => !_elsewhere && _sortBy == "none" ? null : new MoveRule
@@ -547,13 +547,13 @@ namespace Spacetide.UI.Views
             if (query.Problem != null) { SetFolderNote(query.Problem); return; }
             if (folder.Length == 0)
             {
-                SetFolderNote("Choose source folders or drives.");
+                SetFolderNote(Words.Get("Choose source folders or drives."));
                 return;
             }
-            using var loading = Loading.Begin(_w, "Listing source files");
+            using var loading = Loading.Begin(_w, Words.Get("Listing source files"));
             using var listing = new CancellationTokenSource();
             _listing = listing;
-            SetFolderNote("Listing files...");
+            SetFolderNote(Words.Get("Listing files..."));
             var clock = System.Diagnostics.Stopwatch.StartNew();
             List<Source> files;
             bool more;
@@ -580,13 +580,13 @@ namespace Spacetide.UI.Views
             if (version != _listVersion) return;
             if (files == null)
             {
-                SetFolderNote("A selected folder is unavailable. Choose the locations again.");
+                SetFolderNote(Words.Get("A selected folder is unavailable. Choose the locations again."));
                 ShowPlan(null);
                 return;
             }
             _folderFiles = files;
             _refreshed = true;   // read from the disk just now
-            SetFolderNote(files.Count == 0 ? (filter.Trim().Length > 0 ? "No files match this name filter." : "No files found" + (deep ? "." : ". Try including subfolders.")) :
+            SetFolderNote(files.Count == 0 ? (filter.Trim().Length > 0 ? Words.Get("No files match this name filter.") : "No files found" + (deep ? "." : ". Try including subfolders.")) :
                           $"{files.Count:N0} {(files.Count == 1 ? "file" : "files")}" + (more ? $" - the first {MostFiles:N0}; narrow it down with the filter" : ""));
             Replan();
         }
@@ -621,8 +621,8 @@ namespace Spacetide.UI.Views
                 ShowPlan(null);
                 return;
             }
-            using var loading = Loading.Begin(_w, "Checking proposed moves");
-            _summary.Text = "Preparing the preview…";
+            using var loading = Loading.Begin(_w, Words.Get("Checking proposed moves"));
+            _summary.Text = Words.Get("Preparing the preview…");
             var clock = System.Diagnostics.Stopwatch.StartNew();
             Plan plan;
             try
@@ -657,7 +657,7 @@ namespace Spacetide.UI.Views
             {
                 _rows = new List<Row>();
                 _list.ItemsSource = null;
-                _summary.Text = _from == From.Folder ? "Choose source locations to preview each file and its destination." : "No files to move or sort.";
+                _summary.Text = _from == From.Folder ? Words.Get("Choose source locations to preview each file and its destination.") : Words.Get("No files to move or sort.");
                 _problem.Text = "";
                 _takenNames = 0;
                 ShowFooter(result: false);
@@ -798,10 +798,10 @@ namespace Spacetide.UI.Views
             _apply = null;
             if (_busy)
             {
-                var background = V.Button("Continue in background", (s, e) => { _inBackground = true; _w.Hide(); }, "Ghost");
+                var background = V.Button(Words.Get("Continue in background"), (s, e) => { _inBackground = true; _w.Hide(); }, "Ghost");
                 background.Margin = V.Space(right: 10);
                 _footer.Children.Add(background);
-                var stop = V.Button("Stop", (s, e) => _cts?.Cancel());
+                var stop = V.Button(Words.Get("Stop"), (s, e) => _cts?.Cancel());
                 stop.MinWidth = 90;
                 _footer.Children.Add(stop);
                 return;
@@ -812,13 +812,13 @@ namespace Spacetide.UI.Views
                 // the only button, which someone wanting to close would click and so put everything back
                 if (_lastLog != null)
                 {
-                    var undo = V.Button("Undo", (s, e) => UndoLast());
+                    var undo = V.Button(Words.Get("Undo"), (s, e) => UndoLast());
                     undo.MinWidth = 90;
                     undo.Margin = V.Space(right: 10);
-                    undo.ToolTip = "Restore the original locations. You can also undo later in Settings.";
+                    undo.ToolTip = Words.Get("Restore the original locations. You can also undo later in Settings.");
                     _footer.Children.Add(undo);
                 }
-                var done = V.Button("Done", (s, e) => _w.Close(), "Primary");
+                var done = V.Button(Words.Get("Done"), (s, e) => _w.Close(), "Primary");
                 done.MinWidth = 110;
                 done.IsDefault = true;
                 _footer.Children.Add(done);
@@ -827,7 +827,7 @@ namespace Spacetide.UI.Views
             var plan = _plan;
             int n = plan?.Ready ?? 0;
             // the button says what it will do, also while there is nothing to do yet
-            string verb = _elsewhere ? "Move" : "Sort";
+            string verb = _elsewhere ? Words.Get("Move") : Words.Get("Sort");
             string label = n == 0 ? verb + " files"
                          : verb + " " + n.ToString("N0") + (n == 1 ? " file" : " files") +
                            (!_elsewhere ? " into folders" : "") +
@@ -837,11 +837,11 @@ namespace Spacetide.UI.Views
             // question for every move, though in most no name is taken.)
             if (_takenNames > 0 || _clash != ClashMode.AddNumber)
             {
-                var asks = V.Text("If a name is taken", "Caption");
+                var asks = V.Text(Words.Get("If a name is taken"), "Caption");
                 asks.VerticalAlignment = VerticalAlignment.Center;
                 asks.Margin = V.Space(right: 8);
                 _footer.Children.Add(asks);
-                var choice = V.Segments("organize-clash", _clash, v => { _clash = v; Replan(); }, ("Add a number (2)", ClashMode.AddNumber), ("Skip file", ClashMode.Skip));
+                var choice = V.Segments("organize-clash", _clash, v => { _clash = v; Replan(); }, (Words.Get("Add a number (2)"), ClashMode.AddNumber), (Words.Get("Skip file"), ClashMode.Skip));
                 choice.Margin = V.Space(right: 14);
                 _footer.Children.Add(choice);
             }
@@ -859,8 +859,8 @@ namespace Spacetide.UI.Views
             // files copied to another drive go into its free space, where Recover may be looking for deleted files
             if (_elsewhere && plan.CrossDriveBytes > 0 && AppData.IsHeld(_destination))
             {
-                Dialogs.Info(_w, "Recover is searching that drive",
-                    "Moving files there would write them into the free space where the deleted files are. Recover what you need and leave Recover first, then move them.");
+                Dialogs.Info(_w, Words.Get("Recover is searching that drive"),
+                    Words.Get("Moving files there would write them into the free space where the deleted files are. Recover what you need and leave Recover first, then move them."));
                 return;
             }
             // the choices are kept for the next time
@@ -872,7 +872,7 @@ namespace Spacetide.UI.Views
             _lastClash = _clash;
 
             _busy = true;
-            using var loading = Loading.Begin(_w, "Moving files");
+            using var loading = Loading.Begin(_w, Words.Get("Moving files"));
             _options.IsEnabled = false;
             _cts = new CancellationTokenSource();
             var progress = new OrganizeRun.Progress();
@@ -880,7 +880,7 @@ namespace Spacetide.UI.Views
             long bytes = plan.CrossDriveBytes;
             ShowFooter(false);
             using var turn = _main.ScheduleWork(_page, $"Move {total:N0} files", _cts.Token, resource: MainWindow.WorkResource.FileChanges);
-            if (turn.Waiting) _summary.Text = "Waiting in the queue";
+            if (turn.Waiting) _summary.Text = Words.Get("Waiting in the queue");
             if (!await turn.Ready || _cts.IsCancellationRequested)
             {
                 _busy = false;
@@ -943,9 +943,9 @@ namespace Spacetide.UI.Views
             _busy = true;
             _cts = new CancellationTokenSource();
             ShowFooter(false);
-            using var loading = Loading.Begin(_w, "Putting files back");
-            using var turn = _main.ScheduleWork(_page, "Undo file moves", _cts.Token, resource: MainWindow.WorkResource.FileChanges);
-            if (turn.Waiting) _summary.Text = "Waiting in the queue";
+            using var loading = Loading.Begin(_w, Words.Get("Putting files back"));
+            using var turn = _main.ScheduleWork(_page, Words.Get("Undo file moves"), _cts.Token, resource: MainWindow.WorkResource.FileChanges);
+            if (turn.Waiting) _summary.Text = Words.Get("Waiting in the queue");
             if (!await turn.Ready || _cts.IsCancellationRequested)
             {
                 _busy = false;
@@ -954,8 +954,8 @@ namespace Spacetide.UI.Views
                 return;
             }
             var pause = new WorkPause();
-            using var busy = _main.ShowBusy(_page, "Putting the files back...", _cts.Cancel, pause: pause);
-            _summary.Text = "Putting the files back...";
+            using var busy = _main.ShowBusy(_page, Words.Get("Putting the files back..."), _cts.Cancel, pause: pause);
+            _summary.Text = Words.Get("Putting the files back...");
             var progress = new OrganizeRun.Progress();
             List<string> problems = null;
             int back = 0;

@@ -265,12 +265,12 @@ namespace Spacetide.UI.Views
             var menu = new ContextMenu();
             var settings = Settings.Current;
             AddChartPositions(menu.Items);
-            Choice(menu.Items, "Swap tree and chart", SwapPanes);
+            Choice(menu.Items, Words.Get("Swap tree and chart"), SwapPanes);
             menu.Items.Add(new Separator());
             MenuHeading(menu.Items, "Room");
-            Choice(menu.Items, "More room for the tree", () => GiveTree(65));
-            Choice(menu.Items, "Split equally", SplitEqually);
-            Choice(menu.Items, "More room for the chart", () => GiveTree(35));
+            Choice(menu.Items, Words.Get("More room for the tree"), () => GiveTree(65));
+            Choice(menu.Items, Words.Get("Split equally"), SplitEqually);
+            Choice(menu.Items, Words.Get("More room for the chart"), () => GiveTree(35));
             menu.Items.Add(new Separator());
             MenuNote(menu.Items, "Choose Arrange layout, then drag the tree or charts to any side.");
             return menu;
@@ -285,7 +285,7 @@ namespace Spacetide.UI.Views
 
         MenuItem FolderMapMenu(ChartPanel panel = null)
         {
-            var menu = new MenuItem { Header = "Folder map options" };
+            var menu = new MenuItem { Header = Words.Get("Folder map options") };
             AddLevelsMenu(menu.Items, ChartKind.FolderMap, panel);
             AddSpaceOptions(menu.Items, ChartKind.FolderMap, panel);
             return menu;
@@ -320,8 +320,8 @@ namespace Spacetide.UI.Views
             // the free space is part of the drive's size on disk; with the files' own sizes there is nothing to set it against
             bool onDisk = CanShowFreeSpace;
             FreeSpaceToggle.IsEnabled = onDisk;
-            FreeSpaceToggle.ToolTip = onDisk ? "Show the drive's free space in the chart"
-                : "The free space is shown with sizes on disk. Choose On disk to see it.";
+            FreeSpaceToggle.ToolTip = onDisk ? Words.Get("Show the drive's free space in the chart")
+                : Words.Get("The free space is shown with sizes on disk. Choose On disk to see it.");
         }
 
         bool _syncingFreeSpace;
@@ -341,9 +341,9 @@ namespace Spacetide.UI.Views
 
         MenuItem TreemapOptionsMenu(ChartPanel panel)
         {
-            var menu = new MenuItem { Header = "Treemap options" };
+            var menu = new MenuItem { Header = Words.Get("Treemap options") };
             AddChartPositions(menu.Items);
-            Choice(menu.Items, "Split equally", SplitEqually);
+            Choice(menu.Items, Words.Get("Split equally"), SplitEqually);
             menu.Items.Add(new Separator());
             AddLevelsMenu(menu.Items, ChartKind.Treemap, panel);
             AddSpaceOptions(menu.Items, ChartKind.Treemap, panel, "Show free space");
@@ -351,8 +351,8 @@ namespace Spacetide.UI.Views
             {
                 AddLegendOption(menu.Items);
                 menu.Items.Add(new Separator());
-                Choice(menu.Items, "Use classic treemap", UseClassicTreemap);
-                Choice(menu.Items, "View file types in this folder", () => FileTypesRequested?.Invoke(S.Folder));
+                Choice(menu.Items, Words.Get("Use classic treemap"), UseClassicTreemap);
+                Choice(menu.Items, Words.Get("View file types in this folder"), () => FileTypesRequested?.Invoke(S.Folder));
             }
             return menu;
         }

@@ -1,6 +1,6 @@
 <UserControl x:Class="Spacetide.UI.Views.SearchView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:Spacetide.UI" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:c="clr-namespace:Spacetide.UI.Controls">
     <Grid>
         <ContentControl x:Name="Empty" Visibility="Collapsed" />
@@ -15,7 +15,7 @@
             <DockPanel>
                 <c:LocationButton x:Name="Locations" DockPanel.Dock="Right" Click="Locations_Click" />
                 <TextBlock Style="{StaticResource H1}" TextTrimming="CharacterEllipsis">
-                    <Run Text="Search&#x2002;"/><Run x:Name="Subtitle" FontSize="13" FontWeight="Normal" Foreground="{DynamicResource Text2}" />
+                    <Run Text="{ui:Tr 'Search'}"/><Run Text="&#x2002;"/><Run x:Name="Subtitle" FontSize="13" FontWeight="Normal" Foreground="{DynamicResource Text2}" />
                 </TextBlock>
             </DockPanel>
             <c:SectionGrid Grid.Row="1" Grid.RowSpan="3" Section="search" Labels="Search filters|Results" FillIndex="1" Margin="0,8,0,0">
@@ -26,19 +26,19 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <c:SearchBox x:Name="Query" Tag="Search by name, size, or date" FilterChanged="Query_TextChanged" AutomationProperties.Name="Search the Explore scan" />
+                <c:SearchBox x:Name="Query" Tag="{ui:Tr 'Search by name, size, or date'}" FilterChanged="Query_TextChanged" AutomationProperties.Name="{ui:Tr 'Search the Explore scan'}" />
                 <Border Grid.Column="1" Style="{StaticResource SegmentHost}" Margin="12,0,0,0">
                     <StackPanel Orientation="Horizontal">
-                        <RadioButton x:Name="KindAll" Style="{StaticResource Segment}" GroupName="searchkind" IsChecked="True" Content="All" Checked="Options_Changed" />
-                        <RadioButton x:Name="KindFiles" Style="{StaticResource Segment}" GroupName="searchkind" Content="Files" Checked="Options_Changed" />
-                        <RadioButton x:Name="KindFolders" Style="{StaticResource Segment}" GroupName="searchkind" Content="Folders" Checked="Options_Changed" />
+                        <RadioButton x:Name="KindAll" Style="{StaticResource Segment}" GroupName="searchkind" IsChecked="True" Content="{ui:Tr 'All'}" Checked="Options_Changed" />
+                        <RadioButton x:Name="KindFiles" Style="{StaticResource Segment}" GroupName="searchkind" Content="{ui:Tr 'Files'}" Checked="Options_Changed" />
+                        <RadioButton x:Name="KindFolders" Style="{StaticResource Segment}" GroupName="searchkind" Content="{ui:Tr 'Folders'}" Checked="Options_Changed" />
                     </StackPanel>
                 </Border>
                 <!-- which come first; a click on a column header does the same for any column, either way round -->
-                <c:Picker Grid.Column="2" Margin="12,0,0,0" Caption="Sort">
-                    <RadioButton x:Name="SortBest" GroupName="searchsort" IsChecked="True" Content="Best match" Checked="Sort_Changed" />
-                    <RadioButton x:Name="SortSize" GroupName="searchsort" Content="Largest" Checked="Sort_Changed" />
-                    <RadioButton x:Name="SortNew" GroupName="searchsort" Content="Newest" Checked="Sort_Changed" />
+                <c:Picker Grid.Column="2" Margin="12,0,0,0" Caption="{ui:Tr 'Sort'}">
+                    <RadioButton x:Name="SortBest" GroupName="searchsort" IsChecked="True" Content="{ui:Tr 'Best match'}" Checked="Sort_Changed" />
+                    <RadioButton x:Name="SortSize" GroupName="searchsort" Content="{ui:Tr 'Largest'}" Checked="Sort_Changed" />
+                    <RadioButton x:Name="SortNew" GroupName="searchsort" Content="{ui:Tr 'Newest'}" Checked="Sort_Changed" />
                 </c:Picker>
             </Grid>
             <c:ActiveFilterBar x:Name="ActiveFilters" Margin="0,6,0,0" />
@@ -52,7 +52,7 @@
                     <ListView x:Name="List" SelectionMode="Extended" MouseDoubleClick="List_MouseDoubleClick" SelectionChanged="List_SelectionChanged">
                         <ListView.View>
                             <GridView>
-                                <GridViewColumn x:Name="NameColumn" Header="Name" Width="300">
+                                <GridViewColumn x:Name="NameColumn" Header="{ui:Tr 'Name'}" Width="300">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <!-- the name gets the room the icon leaves, so that a long one is shortened where it
@@ -64,21 +64,21 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn x:Name="SizeColumn" Header="On disk" Width="90">
+                                <GridViewColumn x:Name="SizeColumn" Header="{ui:Tr 'On disk'}" Width="90">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding SizeText}" FontWeight="SemiBold" HorizontalAlignment="Right" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn x:Name="AgeColumn" Header="Last change" Width="110">
+                                <GridViewColumn x:Name="AgeColumn" Header="{ui:Tr 'Last change'}" Width="110">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding AgeText}" Foreground="{DynamicResource Text2}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn x:Name="FolderColumn" Header="Folder" Width="460">
+                                <GridViewColumn x:Name="FolderColumn" Header="{ui:Tr 'Folder'}" Width="460">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding Folder}" Foreground="{DynamicResource Muted}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Folder}" />
@@ -94,12 +94,12 @@
                             <Border Width="64" Height="64" CornerRadius="{DynamicResource Radius18}" Background="{DynamicResource AccentSoft}" HorizontalAlignment="Center">
                                 <Path Data="{DynamicResource IcSearch}" Width="26" Height="26" Stretch="Uniform" Fill="{DynamicResource AccentHover}" />
                             </Border>
-                            <TextBlock x:Name="HintTitle" Style="{StaticResource H2}" HorizontalAlignment="Center" Margin="0,18,0,6" Text="Search this location" />
+                            <TextBlock x:Name="HintTitle" Style="{StaticResource H2}" HorizontalAlignment="Center" Margin="0,18,0,6" Text="{ui:Tr 'Search this location'}" />
                             <TextBlock x:Name="HintText" Style="{StaticResource Sub}" TextAlignment="Center" TextWrapping="Wrap"
-                                       Text="Enter part of a file or folder name. Use *.mp4 to find MP4 files." />
+                                       Text="{ui:Tr 'Enter part of a file or folder name. Use *.mp4 to find MP4 files.'}" />
                             <!-- what else can be asked: shown while nothing is asked yet -->
                             <TextBlock x:Name="HintMore" Style="{StaticResource Sub}" Foreground="{DynamicResource Muted}" TextAlignment="Center" TextWrapping="Wrap" Margin="0,8,0,0"
-                                       Text="To filter by size, try *.zip size:10mb..50mb for ZIP files between 10 and 50 MB."
+                                       Text="{ui:Tr 'To filter by size, try *.zip size:10mb..50mb for ZIP files between 10 and 50 MB.'}"
                                        ToolTip="Size (size:=1mb, size:>1gb, size:&lt;500kb, size:10mb..50mb)&#10;Last changed (date:today, date:7days, date:2024, date:>2024-06-01)&#10;Extension (ext:jpg;png) or type (video: audio: pic: doc: zip: exe: code:)&#10;Files only (file:) or folders only (folder:)&#10;Parent folder (path:word or downloads\)&#10;Use !word to exclude a word, a|b for either word, or &quot;two words&quot; for a phrase." />
                             <!-- nothing found, and what was typed reads like the other kind of search: one click searches that way -->
                             <Button x:Name="OtherWay" Style="{StaticResource LinkButton}" HorizontalAlignment="Center" Margin="0,12,0,0" FontSize="13"
@@ -108,15 +108,15 @@
                             <StackPanel x:Name="RecentPanel" Margin="0,22,0,0" Visibility="Collapsed">
                                 <!-- centred like the rest of the hint, with Clear right beside the heading it belongs to -->
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                    <TextBlock Text="RECENT SEARCHES" Style="{StaticResource Label}" VerticalAlignment="Center" />
-                                    <Button Style="{StaticResource LinkButton}" Content="Clear" Margin="12,0,0,0" FontSize="11.5" VerticalAlignment="Center" Click="ClearRecent_Click"
-                                            ToolTip="Clear recent searches on this PC" />
+                                    <TextBlock Text="{ui:Tr 'RECENT SEARCHES'}" Style="{StaticResource Label}" VerticalAlignment="Center" />
+                                    <Button Style="{StaticResource LinkButton}" Content="{ui:Tr 'Clear'}" Margin="12,0,0,0" FontSize="11.5" VerticalAlignment="Center" Click="ClearRecent_Click"
+                                            ToolTip="{ui:Tr 'Clear recent searches on this PC'}" />
                                 </StackPanel>
                                 <WrapPanel x:Name="RecentList" Margin="0,10,0,0" HorizontalAlignment="Center" />
                             </StackPanel>
                             <Button x:Name="FolderLink" Style="{StaticResource LinkButton}" HorizontalAlignment="Center" Margin="0,14,0,0" Click="OrganizeFolder_Click"
-                                    Content="Sort files into subfolders…" FontSize="13"
-                                    ToolTip="Choose a folder and preview how its files will be grouped by type or date." />
+                                    Content="{ui:Tr 'Sort files into subfolders…'}" FontSize="13"
+                                    ToolTip="{ui:Tr 'Choose a folder and preview how its files will be grouped by type or date.'}" />
                         </StackPanel>
                     </ScrollViewer>
                     <!-- shown with results only: paging, selection and actions -->
@@ -128,9 +128,9 @@
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <Button x:Name="MatchActions" Grid.Column="1" Content="All matches" ContentTemplate="{StaticResource DropdownLabel}" Click="MatchActions_Click"
+                            <Button x:Name="MatchActions" Grid.Column="1" Content="{ui:Tr 'All matches'}" ContentTemplate="{StaticResource DropdownLabel}" Click="MatchActions_Click"
                                     Margin="0,0,8,0" VerticalAlignment="Center"
-                                    ToolTip="Rename, move or export all matching results across every page." />
+                                    ToolTip="{ui:Tr 'Rename, move or export all matching results across every page.'}" />
                             <c:ResultPager x:Name="Pages" Grid.Column="2" VerticalAlignment="Center"
                                            KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="0" />
                             <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
@@ -148,17 +148,17 @@
                         Visibility="Collapsed"
                         KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="1">
                 <StackPanel Orientation="Horizontal" Margin="0,0,8,0">
-                    <Button x:Name="CopyBtn" Style="{StaticResource ResultAction}" Tag="{DynamicResource IcCopy}" Content="Copy path"
+                    <Button x:Name="CopyBtn" Style="{StaticResource ResultAction}" Tag="{DynamicResource IcCopy}" Content="{ui:Tr 'Copy path'}"
                             Click="CopyPath_Click" ToolTip="{Binding Content, RelativeSource={RelativeSource Self}}" />
-                    <Button x:Name="OpenFolderBtn" Style="{StaticResource ResultAction}" Tag="{DynamicResource IcFolderOpen}" Content="Open folder"
-                            Click="OpenFolder_Click" Margin="4,0,0,0" ToolTip="Select this item in File Explorer" />
-                    <Button x:Name="ExploreBtn" Style="{StaticResource ResultAction}" Tag="{DynamicResource IcTreemap}" Content="Show in Explore"
-                            Click="ShowInExplore_Click" Margin="4,0,0,0" ToolTip="Show this item in Explore. You can also double-click it." />
-                    <Button x:Name="DeleteBtn" Style="{StaticResource ResultDeleteAction}" Tag="{DynamicResource IcTrash}" Content="Delete..."
-                            Click="Delete_Click" Margin="4,0,0,0" ToolTip="Review the selection before moving it to the Recycle Bin (Del) or deleting it permanently (Shift+Del)." />
+                    <Button x:Name="OpenFolderBtn" Style="{StaticResource ResultAction}" Tag="{DynamicResource IcFolderOpen}" Content="{ui:Tr 'Open folder'}"
+                            Click="OpenFolder_Click" Margin="4,0,0,0" ToolTip="{ui:Tr 'Select this item in File Explorer'}" />
+                    <Button x:Name="ExploreBtn" Style="{StaticResource ResultAction}" Tag="{DynamicResource IcTreemap}" Content="{ui:Tr 'Show in Explore'}"
+                            Click="ShowInExplore_Click" Margin="4,0,0,0" ToolTip="{ui:Tr 'Show this item in Explore. You can also double-click it.'}" />
+                    <Button x:Name="DeleteBtn" Style="{StaticResource ResultDeleteAction}" Tag="{DynamicResource IcTrash}" Content="{ui:Tr 'Delete...'}"
+                            Click="Delete_Click" Margin="4,0,0,0" ToolTip="{ui:Tr 'Review the selection before moving it to the Recycle Bin (Del) or deleting it permanently (Shift+Del).'}" />
                 </StackPanel>
-                <Button x:Name="RenameBtn" Content="Open in Rename" Click="Rename_Click" Margin="0,0,8,0" />
-                <Button x:Name="MoveBtn" Content="Move..." Click="Move_Click" />
+                <Button x:Name="RenameBtn" Content="{ui:Tr 'Open in Rename'}" Click="Rename_Click" Margin="0,0,8,0" />
+                <Button x:Name="MoveBtn" Content="{ui:Tr 'Move...'}" Click="Move_Click" />
             </StackPanel>
         </Grid>
     </Grid>

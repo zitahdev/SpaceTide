@@ -488,7 +488,7 @@ namespace Spacetide.UI.Controls
                 }
                 else
                 {
-                    infoExtra = $"{_tree.Files[_root]:N0} files";
+                    infoExtra = $"{_tree.Files[_root]:N0} {Words.Get("files")}";
                 }
 
                 if (_r0 >= 24) DrawCentre(dc, infoName, infoBytes, infoExtra, ppd);

@@ -27,7 +27,7 @@ namespace Spacetide.UI
             InitializeComponent();
             _move = move;
             _source = source;
-            Caption.Text = move ? "Move" : "Copy";
+            Caption.Text = move ? Words.Get("Move") : Words.Get("Copy");
             Go.Content = Caption.Text;
             Title = Caption.Text + " with SpaceTide";
             Headline.Text = Path.GetFileName(source);
@@ -36,7 +36,7 @@ namespace Spacetide.UI
             if (move)
             {
                 Mark.Data = (System.Windows.Media.Geometry)FindResource("IcArrowRight");
-                Verify.Content = "Verify each copy before removing the original";
+                Verify.Content = Words.Get("Verify each copy before removing the original");
                 Verify.IsEnabled = false;
             }
             Loaded += (s, e) => Destination.Focus();
@@ -46,7 +46,7 @@ namespace Spacetide.UI
 
         void Browse(object sender, RoutedEventArgs e)
         {
-            string folder = FolderPicker.Pick(this, "Choose a destination folder");
+            string folder = FolderPicker.Pick(this, Words.Get("Choose a destination folder"));
             if (folder != null) Destination.Text = folder;
         }
 
@@ -79,15 +79,15 @@ namespace Spacetide.UI
             _stop.Cancel();
             _pause.Set(false);
             Cancel.IsEnabled = Pause.IsEnabled = false;
-            Estimate.Text = "Stopping…";
+            Estimate.Text = Words.Get("Stopping…");
         }
 
         void TogglePause(object sender, RoutedEventArgs e)
         {
             _pause.Set(!_pause.Paused);
-            Pause.Content = _pause.Paused ? "Resume" : "Pause";
+            Pause.Content = _pause.Paused ? Words.Get("Resume") : Words.Get("Pause");
             _estimate.Reset();
-            Estimate.Text = _pause.Paused ? "Paused" : "";
+            Estimate.Text = _pause.Paused ? Words.Get("Paused") : "";
         }
 
         void BeginProgress(string target)
@@ -95,11 +95,11 @@ namespace Spacetide.UI
             Choices.Visibility = Go.Visibility = Visibility.Collapsed;
             Meter.Visibility = Visibility.Visible;
             Bar.IsIndeterminate = true;
-            Headline.Text = _move ? "Preparing to move" : "Preparing to copy";
+            Headline.Text = _move ? Words.Get("Preparing to move") : Words.Get("Preparing to copy");
             Origin.Text = Path.GetFileName(_source) + "  →  " + target;
             Origin.ToolTip = _source + "\n" + target;
-            Count.Text = "Checking files and available space…";
-            Cancel.Content = "Stop";
+            Count.Text = Words.Get("Checking files and available space…");
+            Cancel.Content = Words.Get("Stop");
         }
 
         void Display(string title, double fraction, string count, string speed, string estimate)
@@ -121,7 +121,7 @@ namespace Spacetide.UI
             Summary.Visibility = Visibility.Visible;
             Report.Text = text;
             Estimate.Text = Percent.Text = "";
-            Cancel.Content = "Close";
+            Cancel.Content = Words.Get("Close");
             Cancel.IsEnabled = true;
             Cancel.Focus();
         }
@@ -182,12 +182,12 @@ namespace Spacetide.UI
                     CopyRun.Run(plan, new CopyOptions { Move = _move, Verify = verify, Pause = _pause }, stop.Token, progress)));
                 var report = CopyStatus.Describe(result, watch.Elapsed - _pause.Held);
                 bool incomplete = result.Failed + result.Kept + result.Skipped + result.LinksLeft + result.StreamsLost > 0;
-                string title = result.Stopped ? "Stopped" : incomplete ? "Review the results" : _move ? "Move complete" : "Copy complete";
+                string title = result.Stopped ? Words.Get("Stopped") : incomplete ? Words.Get("Review the results") : _move ? Words.Get("Move complete") : Words.Get("Copy complete");
                 Finish(title, report.Summary + (string.IsNullOrEmpty(report.Details) ? "" : "\n\n" + report.Details));
             }
             catch (OperationCanceledException) when (stop.IsCancellationRequested)
             {
-                Finish("Stopped", started ? "Completed transfers are kept. Check the destination before retrying." : "No files were changed.");
+                Finish("Stopped", started ? Words.Get("Completed transfers are kept. Check the destination before retrying.") : Words.Get("No files were changed."));
             }
             catch (Exception ex)
             {
@@ -197,7 +197,7 @@ namespace Spacetide.UI
                 {
                     Choices.Visibility = Go.Visibility = Problem.Visibility = Visibility.Visible;
                     Meter.Visibility = Visibility.Collapsed;
-                    Cancel.Content = "Cancel";
+                    Cancel.Content = Words.Get("Cancel");
                     Cancel.IsEnabled = true;
                     Headline.Text = Path.GetFileName(_source);
                     Origin.Text = _source;

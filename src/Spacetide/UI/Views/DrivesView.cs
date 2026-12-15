@@ -50,9 +50,9 @@ namespace Spacetide.UI.Views
             _main = main;
             var page = new StackPanel();
             var titles = new StackPanel();
-            titles.Children.Add(V.Text("Drive health", "H1"));
+            titles.Children.Add(V.Text(Words.Get("Drive health"), "H1"));
             var detail = new DockPanel { Margin = V.Space(top: 4) };
-            detail.Children.Add(V.Text("Check drive health, temperature and speed.", "Sub"));
+            detail.Children.Add(V.Text(Words.Get("Check drive health, temperature and speed."), "Sub"));
             _status = V.Text("", "Sub");
             _status.Margin = V.Space(left: 14);
             _status.VerticalAlignment = VerticalAlignment.Center;
@@ -62,19 +62,19 @@ namespace Spacetide.UI.Views
             detail.Children.Add(_status);
             titles.Children.Add(detail);
             page.Children.Add(titles);
-            _again = V.Button("Refresh readings", (s, e) => Read(), "Quiet", "IcRefresh");
+            _again = V.Button(Words.Get("Refresh readings"), (s, e) => Read(), "Quiet", "IcRefresh");
             _again.VerticalAlignment = VerticalAlignment.Center;
-            _again.ToolTip = "Refresh health, temperature and free space for each drive";
+            _again.ToolTip = Words.Get("Refresh health, temperature and free space for each drive");
             var tools = new WrapPanel { VerticalAlignment = VerticalAlignment.Center };
             Locations.Changed += (s, e) =>
             {
                 _volumeRoots = Locations.Paths.Length == 0 ? null : new HashSet<string>(Locations.Paths, StringComparer.OrdinalIgnoreCase);
                 if (_drives != null) Build();
             };
-            var optimize = V.Button("Open Optimize Drives", (s, e) => OpenOptimizeDrives(), "Quiet");
-            optimize.ToolTip = "Choose a drive in Windows to optimize it or change its schedule.";
+            var optimize = V.Button(Words.Get("Open Optimize Drives"), (s, e) => OpenOptimizeDrives(), "Quiet");
+            optimize.ToolTip = Words.Get("Choose a drive in Windows to optimize it or change its schedule.");
             optimize.Margin = V.Space(right: 8);
-            var showDrives = V.Text("Show drives", "Caption");
+            var showDrives = V.Text(Words.Get("Show drives"), "Caption");
             showDrives.VerticalAlignment = VerticalAlignment.Center;
             tools.Children.Add(showDrives);
             Locations.Margin = V.Space(left: 6, right: 12);
@@ -107,27 +107,27 @@ namespace Spacetide.UI.Views
         async void Read()
         {
             if (_reading) return;
-            using var loading = Loading.Begin(this, "Reading drive health", report: false);
+            using var loading = Loading.Begin(this, Words.Get("Reading drive health"), report: false);
             using var stop = new System.Threading.CancellationTokenSource();
             var pause = new WorkPause();
-            using var turn = _main.ScheduleWork("drives", "Read drive health", stop.Token, "health");
+            using var turn = _main.ScheduleWork("drives", Words.Get("Read drive health"), stop.Token, "health");
             void Report() => _main.ShowToolActivity(this, "drives", "Reading drive health", stop.Cancel, stop.IsCancellationRequested, operation: "health",
                 pause: pause);
             using var stopping = stop.Token.Register(Report);
             _reading = true;
             _drivesChanged = false;
             _trackingRevision = TrackingSetup.Revision;
-            using var button = new Controls.RunningButton(_again, stop, "Stop");
-            _status.Text = turn.Waiting ? "Drive health check queued" : "Reading the drives...";
+            using var button = new Controls.RunningButton(_again, stop, Words.Get("Stop"));
+            _status.Text = turn.Waiting ? Words.Get("Drive health check queued") : Words.Get("Reading the drives...");
             var sw = System.Diagnostics.Stopwatch.StartNew();
             List<DriveHealth> found;
             List<SpeedResult> history;
-            using var historyRun = new ScanHistory.BackgroundRun("Read drive health", "Local drives");
+            using var historyRun = new ScanHistory.BackgroundRun(Words.Get("Read drive health"), "Local drives");
             try
             {
                 if (!await turn.Ready) throw new OperationCanceledException();
                 Report();
-                _status.Text = "Reading the drives...";
+                _status.Text = Words.Get("Reading the drives...");
                 (found, history, _windowsSendsTrim) = await Task.Run(() => WorkPause.Run(pause, () =>
                     (DriveReader.ReadAll(token: stop.Token), SpeedHistory.Load(), TrimStatus.WindowsSendsTrim())));
             }
@@ -136,7 +136,7 @@ namespace Spacetide.UI.Views
                 await historyRun.FinishAsync("Stopped", "Drive health read stopped.");
                 _reading = false;
                 _again.IsEnabled = true;
-                _status.Text = "Drive health read stopped.";
+                _status.Text = Words.Get("Drive health read stopped.");
                 return;
             }
             catch (Exception ex) when (!(ex is OutOfMemoryException))
@@ -176,7 +176,7 @@ namespace Spacetide.UI.Views
             }
             _status.Text = _volumeRoots == null ? _readSummary : $"Showing {_cardOf.Count} of {_drives.Count} physical drives";
             if (_volumeRoots != null && _cards.Children.Count == 0)
-                _cards.Children.Add(V.Text("No physical drive matches the selected locations.", "Sub"));
+                _cards.Children.Add(V.Text(Words.Get("No physical drive matches the selected locations."), "Sub"));
         }
 
         /// <summary>The drive's card, made anew in place (after a speed test, or reading a resting drive).</summary>
@@ -187,7 +187,7 @@ namespace Spacetide.UI.Views
             if (d.Asleep) sp.Children.Add(Resting(d));
             else if (!d.HasHealth)
             {
-                var none = V.Text("Health readings are unavailable. This is common for USB drives, memory cards and drives connected through RAID.", "Sub");
+                var none = V.Text(Words.Get("Health readings are unavailable. This is common for USB drives, memory cards and drives connected through RAID."), "Sub");
                 none.Margin = V.Space(top: 12);
                 sp.Children.Add(none);
             }
@@ -198,7 +198,7 @@ namespace Spacetide.UI.Views
             var advice = DriveAdvice.For(d, tests.FirstOrDefault(), tests.Skip(1).FirstOrDefault(), _windowsSendsTrim);
             sp.Children.Add(Section("WHAT WOULD HELP"));
             if (advice.Count == 0)
-                sp.Children.Add(Line("IcCheck", V.Res("Success"), d.HasHealth ? "No health issues reported." : "No suggestions from the readings available for this drive."));
+                sp.Children.Add(Line("IcCheck", V.Res("Success"), d.HasHealth ? Words.Get("No health issues reported.") : Words.Get("No suggestions from the readings available for this drive.")));
             foreach (var a in advice) sp.Children.Add(AdviceRow(a));
             foreach (var v in d.Volumes)
             {
@@ -212,14 +212,14 @@ namespace Spacetide.UI.Views
                 }, "Quiet");
                 setup.HorizontalAlignment = HorizontalAlignment.Left;
                 setup.IsEnabled = _test == null;
-                setup.ToolTip = "After one full scan, SpaceTide can use the NTFS change journal to check only what changed.";
+                setup.ToolTip = Words.Get("After one full scan, SpaceTide can use the NTFS change journal to check only what changed.");
                 sp.Children.Add(setup);
             }
 
             sp.Children.Add(Section("SPEED"));
             sp.Children.Add(SpeedPanel(d, tests));
             var readings = Readings(d);
-            if (readings != null) sp.Children.Add(V.Fold("drive-readings-" + d.Key, "All readings", "Fewer readings", false, readings));
+            if (readings != null) sp.Children.Add(V.Fold("drive-readings-" + d.Key, Words.Get("All readings"), Words.Get("Fewer readings"), false, readings));
             card.Child = sp;
         }
 
@@ -252,7 +252,7 @@ namespace Spacetide.UI.Views
                 _ => (V.Res("Track"), V.Res("Text2")),
             };
             var chip = V.Chip(d.VerdictText, bg, fg);
-            chip.ToolTip = d.Reasons.Count > 0 ? d.ReasonText : d.Verdict == HealthVerdict.Good ? "The drive reports no health issues." : null;
+            chip.ToolTip = d.Reasons.Count > 0 ? d.ReasonText : d.Verdict == HealthVerdict.Good ? Words.Get("The drive reports no health issues.") : null;
             ((TextBlock)chip.Child).FontSize = 12;
             Grid.SetColumn(chip, 2);
             g.Children.Add(chip);
@@ -269,15 +269,15 @@ namespace Spacetide.UI.Views
         FrameworkElement Resting(DriveHealth d)
         {
             var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = V.Space(top: 12) };
-            var t = V.Text("This drive is asleep.", "Sub");
+            var t = V.Text(Words.Get("This drive is asleep."), "Sub");
             t.VerticalAlignment = VerticalAlignment.Center;
             row.Children.Add(t);
-            var wake = V.Button("Wake drive", null, "Quiet");
+            var wake = V.Button(Words.Get("Wake drive"), null, "Quiet");
             wake.Margin = V.Space(left: 12);
-            wake.ToolTip = "Wake this drive to read its health. This can take a few seconds.";
+            wake.ToolTip = Words.Get("Wake this drive to read its health. This can take a few seconds.");
             wake.Click += async (s, e) =>
             {
-                using var loading = Loading.Begin(this, "Waking the drive");
+                using var loading = Loading.Begin(this, Words.Get("Waking the drive"));
                 wake.IsEnabled = false;
                 var fresh = await Task.Run(() => DriveReader.ReadOne(d, wake: true));
                 int i = _drives.IndexOf(d);
@@ -297,21 +297,21 @@ namespace Spacetide.UI.Views
             if (d.TempC is int t)
             {
                 var ink = d.TempCritC is int c && t >= c ? V.Res("DangerText") : t >= d.WarnAt ? V.Res("Warning") : null;
-                Tile(w, $"{t} °C", "Temperature", ink, $"It warns at {d.WarnAt} °C" + (d.TempCritC is int cc ? $" and is in danger at {cc} °C" : "") +
+                Tile(w, $"{t} °C", Words.Get("Temperature"), ink, $"It warns at {d.WarnAt} °C" + (d.TempCritC is int cc ? $" and is in danger at {cc} °C" : "") +
                      " - above that it slows itself down to cool off");
             }
             if (d.LifeUsedPercent is int used)
-                Tile(w, used + "%", "Life used", used >= 90 ? V.Res("Warning") : null,
-                     "Percentage of the drive's rated write life used. It can still work past 100%.");
+                Tile(w, used + "%", Words.Get("Life used"), used >= 90 ? V.Res("Warning") : null,
+                     Words.Get("Percentage of the drive's rated write life used. It can still work past 100%."));
             else if (d.Ssd == false && (d.Reallocated != null || d.Pending != null || d.Uncorrectable != null))
             {
                 long bad = (d.Reallocated ?? 0) + (d.Pending ?? 0) + (d.Uncorrectable ?? 0);
-                Tile(w, bad.ToString("N0"), "Damaged sectors", bad > 0 ? V.Res("Warning") : null,
-                     "Disk sectors that were replaced or are hard to read.");
+                Tile(w, bad.ToString("N0"), Words.Get("Damaged sectors"), bad > 0 ? V.Res("Warning") : null,
+                     Words.Get("Disk sectors that were replaced or are hard to read."));
             }
-            if (d.PowerOnHours is long h) Tile(w, DriveHealth.Hours(h), "Powered on", null, $"{h:N0} hours in all" + (d.PowerCycles is long pc ? $", started {pc:N0} times" : ""));
-            if (d.BytesWritten is long wr) Tile(w, DriveHealth.MakerBytes(wr), "Total written", null, d.BytesRead is long rd ? DriveHealth.MakerBytes(rd) + " read in total" : null);
-            if (d.Link.Length > 0) Tile(w, d.Link, "Connection", d.LinkSlower ? V.Res("Warning") : null,
+            if (d.PowerOnHours is long h) Tile(w, DriveHealth.Hours(h), Words.Get("Powered on"), null, $"{h:N0} hours in all" + (d.PowerCycles is long pc ? $", started {pc:N0} times" : ""));
+            if (d.BytesWritten is long wr) Tile(w, DriveHealth.MakerBytes(wr), Words.Get("Total written"), null, d.BytesRead is long rd ? DriveHealth.MakerBytes(rd) + " read in total" : null);
+            if (d.Link.Length > 0) Tile(w, d.Link, Words.Get("Connection"), d.LinkSlower ? V.Res("Warning") : null,
                 d.LinkSlower ? "It can do " + d.LinkMax : d.LinkMBps > 0 ? $"Carries up to about {d.LinkMBps:N0} MB/s" : null);
             return w;
         }
@@ -366,11 +366,11 @@ namespace Spacetide.UI.Views
             var row = (Grid)Line(icon, ink, a.Text);
             string label = a.Action switch
             {
-                AdviceAction.Backup => "Backup settings",
-                AdviceAction.Cleanup => "Free up space",
-                AdviceAction.LargestFiles => "Largest files",
-                AdviceAction.Optimize => "Optimize Drives",
-                AdviceAction.DeviceManager => "Device Manager",
+                AdviceAction.Backup => Words.Get("Backup settings"),
+                AdviceAction.Cleanup => Words.Get("Free up space"),
+                AdviceAction.LargestFiles => Words.Get("Largest files"),
+                AdviceAction.Optimize => Words.Get("Optimize Drives"),
+                AdviceAction.DeviceManager => Words.Get("Device Manager"),
                 _ => null,
             };
             if (label == null) return row;
@@ -400,7 +400,7 @@ namespace Spacetide.UI.Views
             string path = System.IO.Path.Combine(Environment.SystemDirectory, "dfrgui.exe");
             try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(path) { UseShellExecute = true })?.Dispose(); }
             catch (System.ComponentModel.Win32Exception ex) when (ex.NativeErrorCode == 1223) { } // UAC cancelled
-            catch (System.ComponentModel.Win32Exception ex) { Dialogs.Error(_main, "Couldn’t open Optimize Drives", ex.Message); }
+            catch (System.ComponentModel.Win32Exception ex) { Dialogs.Error(_main, Words.Get("Couldn’t open Optimize Drives"), ex.Message); }
         }
 
         /// <summary>Every reading, for those who want them all - under a fold, in two columns.</summary>

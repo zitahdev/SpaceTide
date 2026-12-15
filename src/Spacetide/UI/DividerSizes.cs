@@ -6,15 +6,15 @@ namespace Spacetide.UI
     {
         internal static readonly (string Key, string Label)[] Sections =
         {
-            ("default", "All sections"), ("explore", "Explore"), ("files", "Largest files"), ("search", "Search"),
-            ("apps", "Apps & games"), ("recover", "Recover"), ("rename", "Rename"), ("live-scan", "Live scan"),
-            ("types", "File types"), ("dupes", "Duplicates"), ("delete", "Delete"), ("copy", "Copy / Move"),
-            ("home", "Overview"), ("changes", "Changes"), ("clean", "Cleanup"), ("drives", "Drive health"),
-            ("settings", "Settings"), ("about", "About"), ("recent-changes", "Recently written data"),
-            ("cleanup-preview", "Cleanup preview"), ("organize", "Move and sort files"), ("file-picker", "Add files or folders")
+            ("default", Words.Get("All sections")), ("explore", Words.Get("Explore")), ("files", Words.Get("Largest files")), ("search", Words.Get("Search")),
+            ("apps", Words.Get("Apps & games")), ("recover", Words.Get("Recover")), ("rename", Words.Get("Rename")), ("live-scan", Words.Get("Live scan")),
+            ("types", Words.Get("File types")), ("dupes", Words.Get("Duplicates")), ("delete", Words.Get("Delete")), ("copy", Words.Get("Copy / Move")),
+            ("home", Words.Get("Overview")), ("changes", Words.Get("Changes")), ("clean", Words.Get("Cleanup")), ("drives", Words.Get("Drive health")),
+            ("settings", Words.Get("Settings")), ("about", Words.Get("About")), ("recent-changes", Words.Get("Recently written data")),
+            ("cleanup-preview", Words.Get("Cleanup preview")), ("organize", Words.Get("Move and sort files")), ("file-picker", Words.Get("Add files or folders"))
         };
 
-        internal static readonly (int Width, string Label)[] Sizes = { (10, "Standard"), (16, "Wide"), (24, "Extra wide") };
+        internal static readonly (int Width, string Label)[] Sizes = { (10, Words.Get("Standard")), (16, Words.Get("Wide")), (24, Words.Get("Extra wide")) };
 
         internal static void Apply()
         {

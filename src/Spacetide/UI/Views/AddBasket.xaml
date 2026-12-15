@@ -1,7 +1,7 @@
 <Style xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+       xmlns:ui="clr-namespace:Spacetide.UI" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
        xmlns:c="clr-namespace:Spacetide.UI.Controls" TargetType="ItemsControl">
-    <Setter Property="AutomationProperties.Name" Value="Items to add" />
+    <Setter Property="AutomationProperties.Name" Value="{ui:Tr 'Items to add'}" />
     <Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling" />
     <Setter Property="VirtualizingPanel.ScrollUnit" Value="Pixel" />
     <Setter Property="Template"><Setter.Value>
@@ -42,13 +42,13 @@
                                Margin="0,1,0,0" TextWrapping="Wrap" Foreground="{DynamicResource Text}" />
                 </StackPanel>
                 <Button x:Name="Choose" Grid.Column="2" Style="{StaticResource IconButton}" VerticalAlignment="Center"
-                        Tag="choose" Visibility="Collapsed" ToolTip="Choose what to add from this folder"
+                        Tag="choose" Visibility="Collapsed" ToolTip="{ui:Tr 'Choose what to add from this folder'}"
                         AutomationProperties.Name="{Binding Path, StringFormat=Choose what to add from {0}}">
                     <Path x:Name="ChooseMark" Data="{StaticResource IcChevronDown}" Width="11" Height="11" Stretch="Uniform"
                           Fill="{DynamicResource Text2}" />
                 </Button>
                 <Button Grid.Column="3" Style="{StaticResource IconButton}" VerticalAlignment="Center"
-                        ToolTip="Remove from the items to add"
+                        ToolTip="{ui:Tr 'Remove from the items to add'}"
                         AutomationProperties.Name="{Binding Label, StringFormat=Remove {0}}">
                     <Path Data="{StaticResource IcClose}" Width="10" Height="10" Stretch="Uniform"
                           Fill="{DynamicResource Text2}" />
@@ -65,7 +65,7 @@
                 </DataTrigger>
                 <DataTrigger Binding="{Binding HasChoice}" Value="True">
                     <Setter TargetName="ChooseMark" Property="Fill" Value="{DynamicResource Accent2}" />
-                    <Setter TargetName="Choose" Property="ToolTip" Value="This folder has its own choice. Change what it adds" />
+                    <Setter TargetName="Choose" Property="ToolTip" Value="{ui:Tr 'This folder has its own choice. Change what it adds'}" />
                 </DataTrigger>
                 <DataTrigger Binding="{Binding Warn}" Value="True">
                     <Setter TargetName="Detail" Property="Foreground" Value="{DynamicResource Warning}" />

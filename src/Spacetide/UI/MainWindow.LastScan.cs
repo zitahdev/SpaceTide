@@ -100,7 +100,7 @@ namespace Spacetide.UI
             if (info == null || BusyOverlay.Visibility == Visibility.Visible || (atStart && IsBusy)) return;
             int request = ++_locationRequest;
             string page = _current;
-            using var indicator = atStart ? null : Loading.Begin(ViewHost.Content as DependencyObject ?? this, "Opening saved scan results", delayBar: true);
+            using var indicator = atStart ? null : Loading.Begin(ViewHost.Content as DependencyObject ?? this, Words.Get("Opening saved scan results"), delayBar: true);
             using var busy = !atStart ? null : ShowBusy(page, "Opening your last scan of " + info.RootPath + "...");
             var sw = System.Diagnostics.Stopwatch.StartNew();
             FileTree t = null;
@@ -268,7 +268,7 @@ namespace Spacetide.UI
             UpdatingPopup.IsOpen = false;
             Settings.Current.UpdateAtStart = StartUpdate.Off;
             Settings.Current.Save();
-            Toast("Startup refresh is off. Press F5 in scan results to refresh.");
+            Toast(Words.Get("Startup refresh is off. Press F5 in scan results to refresh."));
         }
 
         Task _quietFinished = Task.CompletedTask;

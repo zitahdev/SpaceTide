@@ -187,7 +187,7 @@ namespace Spacetide.UI.Controls
             var grip = new SectionHandle
             {
                 Style = (Style)_host.FindResource("SectionGrip"), Tag = _names[id],
-                ToolTip = "Drag onto another section to swap places, or use the arrow keys."
+                ToolTip = Words.Get("Drag onto another section to swap places, or use the arrow keys.")
             };
             AutomationProperties.SetName(grip, "Rearrange " + _names[id]);
             Panel.SetZIndex(grip, 1);
@@ -250,7 +250,7 @@ namespace Spacetide.UI.Controls
                 ResizeBehavior = GridResizeBehavior.PreviousAndNext, KeyboardIncrement = 8,
                 ResizeDirection = columns ? GridResizeDirection.Columns : GridResizeDirection.Rows,
                 Cursor = columns ? Cursors.SizeWE : Cursors.SizeNS,
-                ToolTip = "Drag or use the arrow keys to resize. Double-click to restore sizes."
+                ToolTip = Words.Get("Drag or use the arrow keys to resize. Double-click to restore sizes.")
             };
             string key = columns || section == "explore" ? "Divider." : "SectionGap.";
             split.SetResourceReference(columns ? FrameworkElement.WidthProperty : FrameworkElement.HeightProperty, key + section);

@@ -1,0 +1,1981 @@
+% of folder	% da pasta
+% of location	% de localização
+% of parent	% do pai
++ Add a rule	+ Adicionar uma regra
+, is in a restore point.	, está em um ponto de restauração.
+1 active filter	1 filtro ativo
+1 entry	1 entry
+1 hour	1 hora
+1 item	1 item em stock
+1 item already checked or skipped	1 item já marcado ou ignorado
+1 item has its old name back	1 item tem seu nome antigo de volta
+1 level	1 nível
+1 month	1 mês
+1 recovery task	1 tarefa de recuperação
+1 rule on	1 regra sobre
+1 search	1 pesquisa
+1 selected	1 selecionado
+1 setting matches your search.	1 configuração corresponde à sua pesquisa.
+1 test	1 teste
+1 year	1 ano
+12 hours	12 horas
+24 hours	24 horas
+3 months	3 meses
+6 hours	6 horas
+A balance between read speed and space saved.	Um equilíbrio entre velocidade de leitura e espaço economizado.
+A band is as wide as what it leads to is large	Uma banda é tão larga quanto o que ela leva é grande
+A circle's area is its size	A área de um círculo é o seu tamanho
+A drive can’t be renamed	Uma unidade não pode ser renomeada
+A drive letter is required for the speed test.	Uma letra de unidade é necessária para o teste de velocidade.
+A file that is already there is replaced if the one copied was changed more recently.	Um arquivo que já está lá é substituído se o copiado foi alterado mais recentemente.
+A file that is already there is replaced, once its copy is whole and checked.	Um arquivo que já está lá é substituído, uma vez que sua cópia está inteira e verificada.
+A file that is already there stays as it is, and is not copied.	Um arquivo que já está lá permanece como está, e não é copiado.
+A file that is already there stays as it is, and is not copied. Run the same copy again to add only what is missing.	Um arquivo que já está lá fica como está, e não é copiado.Executar a mesma cópia novamente para adicionar apenas o que está faltando.
+A folder is added with everything inside it.	Uma pasta é adicionada com tudo dentro dela.
+A move always reads each copy back before its original is removed.	Um movimento sempre lê cada cópia de volta antes que o original seja removido.
+A name, or a pattern such as *.jpg	Um nome ou um padrão como *.jpg
+A rename is in progress. Add these items when it finishes.	Uma renomeação está em andamento. Adicione esses itens quando terminar.
+A scan changed. Check the items to add, then choose Add again.	Uma digitalização foi alterada. Marque os itens a adicionar e, em seguida, escolha Adicionar novamente.
+A scan changed. Choose the locations again.	Uma verificação foi alterada. Escolha os locais novamente.
+A selected folder is unavailable. Choose the locations again.	Uma pasta selecionada não está disponível. Escolha os locais novamente.
+A shorter limit takes effect immediately. Future scans clear snapshots past that age.	Um limite mais curto entra em vigor imediatamente. A verificação futura limpa instantâneos após essa idade.
+About	Sobre
+Accent	Sotaque
+Accent color	Cor do acento
+Access	Acesso
+Access rules for the selected item	Regras de acesso para o item seleccionado
+Action log	Registro de ações
+Actions	Acções
+Activity	Actividade
+Add	Adicionar
+Add 1 item	Adicionar 1 item
+Add Copy with SpaceTide and Move with SpaceTide for one file or folder. On Windows 11, choose Show more options.	Adicione Copiar com o SpaceTide e Mover com o Space Tide para um arquivo ou pasta.No Windows 11, escolha Mostrar mais opções.
+Add a number (2)	Adicionar um número (2)
+Add a number to the name of the incoming file.	Adicione um número ao nome do arquivo de entrada.
+Add a rule at the end.	Adicione uma regra no final.
+Add a scan command to the right-click menu for folders and drives in your Windows account.	Adicione um comando de verificação ao menu de clique direito para pastas e unidades em sua conta do Windows.
+Add a sequence in list order. For 001, 002, 003, set Digits to 3 in Options.	Add a sequence in list order. For 001, 002, 003, set Digits to 3 in Options.
+Add all matching	Adicionar todos os resultados
+Add another chart of this folder	Adicionar outro gráfico desta pasta
+Add chart	Adicionar um gráfico
+Add destination to ignore list	Adicionar destino à lista de ignorados
+Add files or folders	Adicionar arquivos ou pastas
+Add files or folders, choose how to change their names, then review the results before confirming.	Adicione arquivos ou pastas, escolha como alterar seus nomes e revise os resultados antes de confirmar.
+Add files or folders, choose where they go, then copy or move them. Each copy is read back from the drive and compared.	Adicione arquivos ou pastas, escolha onde eles vão e copie ou mova-os.Cada cópia é lida da unidade e comparada.
+Add files or folders, then review the list and deletion method before confirming.	Adicione arquivos ou pastas e revise a lista e o método de exclusão antes de confirmar.
+Add files or folders…	Adicionar arquivos ou pastas…
+Add files…	Adicionar arquivos…
+Add folders	Adicionar pastas
+Add folders…	Adicionar pastas…
+Add items	Adicionar itens
+Add items to Copy / Move	Adicionar itens para Copiar / Mover
+Add items to Delete	Adicionar itens para excluir
+Add items to Rename	Adicionar itens a Renomear
+Add items to copy or move	Adicionar itens para copiar ou mover
+Add items to preview new names	Adicionar itens para visualizar novos nomes
+Add items to review for deletion	Adicionar itens para revisão para exclusão
+Add kept file to ignore list	Adicionar arquivo mantido para ignorar a lista
+Add original path to ignore list	Adicionar caminho original para ignorar lista
+Add path	Adicionar caminho
+Add preset rules after the current rules. Check the preview before renaming.	Adicione regras predefinidas após as regras atuais. Verifique a visualização antes de renomear.
+Add this folder	Adicionar esta pasta
+Add to Copy / Move…	Copiar / Mover…
+Add to Delete…	Adicionar ao carrinho…
+Add to ignore list	Adicionar à lista de ignorados
+Add typed paths	Adicionar caminhos digitados
+Adjust dividers ▾	Ajustar divisores ▾
+Adjust the grab area between columns and panes for all sections or for one section.	Ajuste a área de captura entre colunas e painéis para todas as seções ou para uma seção.
+Adjust the highlights and shadows across the tiles.	Ajuste os destaques e sombras em todos os blocos.
+Adjust the whole window with Ctrl and the mouse wheel or Ctrl +/−. Press Ctrl+0 to reset.	Ajuste a janela inteira com Ctrl e a roda do mouse ou Ctrl +/−, pressione Ctrl+0 para redefinir.
+Administrator rights needed	Direitos de administrador necessários
+Advanced scan options	Opções avançadas de digitalização
+After a full scan, SpaceTide can check the Windows change journal when you refresh the results.	Após uma verificação completa, o SpaceTide pode verificar o registro de alterações do Windows quando você atualizar os resultados.
+After name	Depois do nome
+After one full scan, SpaceTide can use the NTFS change journal to check only what changed.	Após uma verificação completa, o SpaceTide pode usar o diário de alterações do NTFS para verificar apenas o que foi alterado.
+After the first day, only one snapshot per day will remain. After the first month, only one per week will remain. This permanently deletes the others.	Após o primeiro dia, apenas um instantâneo por dia permanecerá. Após o mês, apenas um por semana permanecerá, o que excluirá permanentemente os outros.
+Age	Idade
+All	Todos
+All changes	Todas as alterações
+All charts	Todos os gráficos
+All drives	Todas as unidades
+All files and folders	Todos os arquivos e pastas
+All folders	Todas as pastas
+All items	Todos os itens
+All levels	Todos os níveis
+All listed paths will be included again.	Todos os caminhos listados serão incluídos novamente.
+All locations	Todas as localizações
+All matches	Todos os jogos
+All readings	Todas as leituras
+All results on every page with the current filters applied.	Todos os resultados em cada página com os filtros atuais aplicados.
+All rules	Todas as regras
+All runs	Todas as corridas
+All scanned locations, files and folders, including entries hidden by view filters.	Todos os locais, arquivos e pastas verificados, incluindo entradas ocultas por filtros de exibição.
+All sections	Todas as secções
+All sources	Todas as fontes
+Allow	Permitir
+Already in list	Já na lista
+Already on this side	Já neste lado
+Alternate zeros and ones for six passes, then write random data on the seventh.	Alterne zeros e uns por seis passagens e, em seguida, escreva dados aleatórios na sétima.
+Alternating (7 passes)	Alternando (7 passes)
+Always shown. Choose what the tree measures with the button above it.	Sempre mostrado. Escolha o que a árvore mede com o botão acima.
+Animate section swaps, page changes and notifications. Turn this off to show changes immediately.	Animar trocas de seção, alterações de página e notificações. Desative isso para mostrar as alterações imediatamente.
+Animations	Animações
+Another file uses part of its space. Reading the rest will show how much is left.	Outro arquivo usa parte de seu espaço, lendo o resto você verá quanto resta.
+Another folder	Outra pasta
+Another location already includes one folder.	Outro local já inclui uma pasta.
+Any right	Qualquer direito
+Any time	A qualquer hora
+App	Aplicação
+Appearance	Aparência
+Application	Aplicação
+Applies to the next scan you open.	Aplica-se ao próximo escaneamento aberto.
+Applies when the scan finishes.	Aplica-se quando a verificação terminar.
+Apply	Aplicar
+Apply filter	Aplicar o filtro
+Apply size	Aplicar o tamanho
+Apps	Aplicações
+Apps & games	Apps e jogos
+Apps from the Microsoft Store	Aplicativos da Microsoft Store
+Arrange chart shortcuts	Organizar atalhos de gráfico
+Arrange chart shortcuts…	Organizar atalhos de gráfico…
+Arrange charts	Organizar os gráficos
+Arrange folder tree	Organizar árvore de pastas
+Arrange layout	Organizar
+Arrange the folder tree and the chart	Organizar a árvore de pastas e o gráfico
+Ask Windows for permission at every launch, so Fast scan is ready without a restart.	Peça permissão ao Windows a cada inicialização, para que a verificação rápida esteja pronta sem reinicialização.
+At least	Pelo menos
+Automatic	Automático
+Automatic fits your screen. Compact fits more content. Large makes text and controls bigger.	Automático se encaixa na tela. Compacto se encaixa em mais conteúdo. Grande torna o texto e os controles maiores.
+Automatic follows the Still setting for task icons. Other styles work independently.	Automático segue a configuração Still para ícones de tarefa. Outros estilos funcionam de forma independente.
+Automatic picks a unit for each size. Choose a fixed unit to compare values across rows.	Escolha uma unidade fixa para comparar valores entre linhas.Choose a fixed unit to compare values across rows.
+Automatic shows more digits for small numbers. Bytes are always whole.	Automático mostra mais dígitos para números pequenos. Os bytes são sempre inteiros.
+Automatic uses Fast scan on supported NTFS, FAT and exFAT drives as administrator. Otherwise it reads folder by folder.	Automático usa a verificação rápida em unidades NTFS, FAT e exFAT suportadas como administrador, caso contrário, ele lê pasta por pasta.
+Automatically checking examples	Verificando automaticamente exemplos
+Average	Média
+Back	De volta.
+Back to preview	Voltar para a visualização
+Back to the previous folder (Alt+Left)	Voltar para a pasta anterior (Alt+Esquerda)
+Back to the previous pane (Alt+Left)	Voltar ao painel anterior (Alt+Esquerda)
+Background drive check	Verificação da unidade em segundo plano
+Background work	Trabalho de fundo
+Backup settings	Configurações de backup
+Balanced	Equilibrado
+Bands connect folders to their contents. Wider bands use more space.	As faixas conectam pastas ao seu conteúdo. Faixas mais largas usam mais espaço.
+Bar color	Cor da barra
+Bars	Barras
+Best match	O melhor jogo
+Bigger wins	Ganhos maiores
+Blocks	Blocos
+Bold large folders	Pastas grandes em negrito
+Both	Ambos
+Browse scan	Procurar a digitalização
+Browse scans	Ver análises
+Browse…	Navegue por…
+Bubbles	Bolhas
+Build a new name	Crie um novo nome
+Build folder search queued	Criar fila de pesquisa de pasta
+Build folder search stopped.	Pesquisa de pasta de compilação interrompida.
+By folder level	Por nível de pasta
+By kind	Por espécie
+By year	Por ano de publicação
+By year and month	Por ano e mês
+CSV export stopped.	Exportação CSV interrompida.
+Caches, temp files and build folders.	Caches, arquivos temporários e pastas de compilação.
+Cancel	Cancelar
+Cancel tree expansion	Cancelar a expansão da árvore
+Change capitalization. Title Case turns summer trip into Summer Trip.	Mude a capitalização. Título Caso transforma viagem de verão em viagem de Verão.
+Change location…	Mudar de localização…
+Change permissions	Alterar as permissões
+Change the ending of a file name, such as .jpeg to .jpg. The file contents stay the same.	Altere a terminação de um nome de arquivo, como .jpeg para .jpg.O conteúdo do arquivo permanece o mesmo.
+Change tracking takes room in the drive's free space, where the deleted files are. Turn it on after you leave Recover.	O controlo de alterações ocupa espaço no espaço livre da unidade, onde se encontram os arquivos eliminados.
+Change tracking unavailable	Rastreamento de alterações indisponível
+Change-journal check stopped	Change-journal check stopped
+Changes	Alterações
+Changes over time	Mudanças ao longo do tempo
+Changes save automatically.	As alterações são salvas automaticamente.
+Changes shows history for the group and each location.	Alterações mostra o histórico do grupo e de cada local.
+Changes will appear when this location finishes scanning.	As alterações aparecerão quando este local terminar a digitalização.
+Characters	Caracteres
+Chart	Gráfico
+Chart image copied	Imagem do gráfico copiada
+Chart labels	Rótulos do gráfico
+Chart order	Ordem do gráfico
+Chart settings	Configurações do gráfico
+Chart shortcuts	Atalhos do gráfico
+Chart shortcuts, palettes and detail in Explore.	Atalhos de gráficos, paletas e detalhes no Explore.
+Chart to customize	Gráfico para personalizar
+Charts	Cartas
+Check	Verificação
+Check drive health and test read and write speeds	Verifique a integridade da unidade e teste as velocidades de leitura e gravação
+Check drive health, temperature and speed.	Verifique a integridade da unidade, temperatura e velocidade.
+Check for changes while SpaceTide is open or in the tray. A missed check runs once when the app reopens.	Verificar alterações enquanto o SpaceTide estiver aberto ou na bandeja.Uma verificação perdida é executada uma vez quando o aplicativo reabre.
+Check now	Verifique agora
+Check saved scan	Verificar digitalização salva
+Check the Recycle Bin or look for permanently deleted files.	Verifique a Lixeira ou procure por arquivos excluídos permanentemente.
+Check the copies you want to change. One copy in each set stays.	Marque as cópias que deseja alterar. Uma cópia em cada conjunto permanece.
+Check the custom size	Verifique o tamanho personalizado
+Check the last scan and saved groups from Overview. “Include all drives” also checks each drive separately.	Verifique a última verificação e os grupos salvos na Visão geral. "Incluir todas as unidades" também verifica cada unidade separadamente.
+Check the last scan for changes when SpaceTide opens. Press F5 to refresh at any time.	Verifique se houve alterações na última verificação quando o SpaceTide abrir. Pressione F5 para atualizar a qualquer momento.
+Check the path	Verifique o caminho
+Check the rules	Verifique as regras
+Check the rules before applying the changes.	Verifique as regras antes de aplicar as alterações.
+Check the spelling, or try one of these:	Verifique a ortografia ou tente um destes:
+Check this rule	Verifique esta regra
+Checking existing scans	Verificando digitalizações existentes
+Checking files	Verificando os arquivos
+Checking files and available space…	Verificando arquivos e espaço disponível…
+Checking for blocks of zeros…	Verificando blocos de zeros…
+Checking for existing scan results…	Verificando resultados de varredura existentes…
+Checking installed app folders	Verificando pastas de aplicativos instalados
+Checking items to add	Verificando itens para adicionar
+Checking items to rename	Marcar itens para renomear
+Checking names for conflicts…	Verificando nomes para conflitos…
+Checking paths	Verificando os caminhos
+Checking proposed moves	Verificando movimentos propostos
+Checking saved results. Files, sizes, and charts may change as drives finish.	Verificando os resultados salvos. Arquivos, tamanhos e gráficos podem mudar à medida que as unidades terminam.
+Checking selected items...	Verificando itens selecionados...
+Checking selected locations	Verificando locais selecionados
+Checking the Recycle Bin	Verificando a Lixeira
+Checking the Windows change journal. You can keep using the current results.	Verificando o registro de alterações do Windows. Você pode continuar usando os resultados atuais.
+Checking where files will go	Verificando para onde os arquivos irão
+Checking...	A verificar...
+Checking…	A verificar…
+Chomper	Chomper
+Choose Add next to the typed paths to put them among the items to add.	Escolha Adicionar ao lado dos caminhos digitados para colocá-los entre os itens a serem adicionados.
+Choose Both to show the share of the location in front and the share of the parent folder behind it.	Escolha Ambos para mostrar o compartilhamento do local à frente e o compartilhamentos da pasta pai atrás dele.
+Choose By folder level to edit the swatches. The first color represents the top folder.	Escolha Por nível de pasta para editar as amostras. A primeira cor representa a pasta superior.
+Choose Find duplicates to search again with the new exclusions.	Escolha Localizar duplicatas para pesquisar novamente com as novas exclusões.
+Choose Permanently deleted to search free space.	Escolha Excluído permanentemente para procurar espaço livre.
+Choose Preview all names to check the remaining files and name conflicts. Rename stays disabled until the check finishes. Items missing a required value keep their names.	Escolha Visualizar todos os nomes para verificar os arquivos restantes e os conflitos de nomes. A opção Renomear permanece desabilitada até que a verificação seja concluída.
+Choose a category or extension to open its files in Largest files.	Escolha uma categoria ou extensão para abrir seus arquivos em Arquivos maiores.
+Choose a chart or arrange shortcuts	Escolher um gráfico ou organizar atalhos
+Choose a chart or arrange shortcuts (C shows the next chart)	Escolha um gráfico ou organize atalhos (C mostra o próximo gráfico)
+Choose a chart to preview and edit.	Escolha um gráfico para visualizar e editar.
+Choose a destination folder	Escolha uma pasta de destino
+Choose a drive in Windows to optimize it or change its schedule.	Escolha uma unidade no Windows para otimizá-la ou alterar seu cronograma.
+Choose a drive or folder for project build folders	Escolha uma unidade ou pasta para as pastas de compilação do projeto
+Choose a drive or folder to find project build folders.	Escolha uma unidade ou pasta para encontrar pastas de compilação do projeto.
+Choose a drive to scan	Escolha uma unidade para digitalizar
+Choose a folder	Escolha uma pasta
+Choose a folder and preview how its files will be grouped by type or date.	Escolha uma pasta e visualize como seus arquivos serão agrupados por tipo ou data.
+Choose a folder on another drive	Escolha uma pasta em outra unidade
+Choose a folder pattern using file names, kinds or dates.	Escolha um padrão de pasta usando nomes de arquivos, tipos ou datas.
+Choose a palette. Custom starts with the current colors.	Escolha uma paleta. A personalização começa com as cores atuais.
+Choose a project folder…	Escolha uma pasta de projeto…
+Choose a ready local drive or folder	Escolha uma unidade ou pasta local pronta
+Choose a ready location above to see its changes. The combined comparison will appear when the scan finishes.	Escolha um local pronto acima para ver suas alterações.A comparação combinada aparecerá quando a verificação terminar.
+Choose a scan after From.	Escolha uma digitalização após De.
+Choose a start scan, then select To to complete the range.	Escolha um local para iniciar a digitalização e, em seguida, selecione Para para completar o intervalo.
+Choose a start scan. Select To when you want to edit the end.	Escolha um início de digitalização. Selecione Para quando você quiser editar o fim.
+Choose at least one day to schedule a scan.	Escolha pelo menos um dia para agendar uma verificação.
+Choose columns, free space, unaccounted space, hard links, empty folders, filters and units	Escolha colunas, espaço livre, espaço não contabilizado, links rígidos, pastas vazias, filtros e unidades
+Choose comparison dates and manage saved scans	Escolha datas de comparação e gerencie digitalizações salvas
+Choose drives or folders to scan, or open a drive below.	Escolha unidades ou pastas para digitalizar, ou abra uma unidade abaixo.
+Choose drives or folders to scan, then search their files and folders here.	Escolha unidades ou pastas para digitalizar e, em seguida, pesquise seus arquivos e pastas aqui.
+Choose drives or folders to scan, then see their largest files here.	Escolha unidades ou pastas para digitalizar e, em seguida, veja seus maiores arquivos aqui.
+Choose files to ignore	Escolha arquivos para ignorar
+Choose folders	Escolha as pastas
+Choose folders and drives	Escolha pastas e unidades
+Choose folders and drives to scan together. Select Enable Fast scan on a drive below to scan large drives faster.	Selecione Ativar verificação rápida em uma unidade abaixo para verificar unidades grandes mais rapidamente.Select Enable Fast scan on a drive below to scan large drives faster.
+Choose folders to ignore	Escolher pastas para ignorar
+Choose how light falls across file tiles.	Escolha como a luz cai sobre os blocos de arquivo.
+Choose how tasks are scheduled	Escolher como as tarefas são agendadas
+Choose locations	Escolha os locais
+Choose locations for Duplicates	Escolha locais para duplicatas
+Choose locations for Recover	Escolha locais para recuperar
+Choose locations to search for permanently deleted files.	Escolha locais para procurar arquivos excluídos permanentemente.
+Choose locations…	Escolha os locais…
+Choose month	Escolha o mês
+Choose search locations	Escolher localizações de pesquisa
+Choose size units and decimal places	Escolha unidades de tamanho e casas decimais
+Choose source folders or drives.	Escolha pastas ou unidades de origem.
+Choose source locations	Escolha locais de origem
+Choose source locations to preview each file and its destination.	Escolha locais de origem para visualizar cada arquivo e seu destino.
+Choose the color of the outline around the selected tile.	Escolha a cor do contorno ao redor do bloco selecionado.
+Choose the columns of the folder tree (or right-click a column header)	Escolha as colunas da árvore de pastas (ou clique com o botão direito em um cabeçalho de coluna)
+Choose the date format and separator	Escolha o formato e o separador da data
+Choose the default color mode. A chart’s Explore menu can override it for that pane.	Escolha o modo de cor padrão. O menu Explorar de um gráfico pode substituí-lo para esse painel.
+Choose the folder the items go into.	Escolha a pasta para a qual os itens vão.
+Choose the four charts on the Explore toolbar and the order of the chart menu.	Escolha os quatro gráficos na barra de ferramentas Explorar e a ordem do menu do gráfico.
+Choose the small icon beside a running task or drive.	Escolha o pequeno ícone ao lado de uma tarefa ou unidade em execução.
+Choose what the chart colors represent	Escolha o que as cores do gráfico representam
+Choose what the folder tree measures	Escolha o que a árvore de pastas mede
+Choose what to add from this folder	Escolha o que adicionar a partir desta pasta
+Choose what to scan	Escolha o que digitalizar
+Choose where the items go	Escolha onde os itens vão
+Choose where they go.	Escolha onde eles vão.
+Choose where to look for duplicates	Escolher onde procurar duplicatas
+Choose which copy to keep and mark the others. Program files are skipped.	Escolha qual cópia manter e marque as outras. Os arquivos do programa são ignorados.
+Choose year	Escolha o ano
+Choose...	Escolha o seu...
+Classic	Clássico
+Classic dark	O clássico escuro
+Classic layout	O layout clássico
+Classic treemap	Mapa de árvore clássico
+Clean selected	Limpar os selecionados
+Clean selected items	Limpar itens selecionados
+Clean the selected folders?	Limpar as pastas selecionadas?
+Clean the selected items together	Limpe os itens selecionados juntos
+Clean up names in one step. Copy of Summer_trip (2) becomes Summer trip.	Limpe os nomes em uma única etapa. Cópia de Summer_trip (2) se torna Summer trip.
+Cleanup	Limpeza
+Cleanup preview	Pré-visualização do Cleanup
+Clear	Limpar
+Clear (Esc)	Limpar (Esc)
+Clear date	Limpar a data
+Clear filters	Limpar os filtros
+Clear list	Limpar lista
+Clear marks	Marcas claras
+Clear recent searches on this PC	Limpar pesquisas recentes neste PC
+Clear recent searches?	Limpar pesquisas recentes?
+Clear results	Resultados claros
+Clear rules	Regras claras
+Clear searches	Limpar as pesquisas
+Clear selection	Limpar a seleção
+Clear speed test results?	Resultados claros do teste de velocidade?
+Clear the current selection	Limpar a seleção atual
+Clear the ignore list?	Limpar a lista de ignorados?
+Clear the search results and selection.	Limpar os resultados da pesquisa e seleção.
+Click the first column heading to group rows by status.	Clique no cabeçalho da primeira coluna para agrupar linhas por status.
+Close	Fechar
+Close (Esc)	Fechar (Esc)
+Close chart	Fechar o gráfico
+Close message	Fechar a mensagem
+Close scan history	Fechar o histórico de digitalização
+Close this chart	Fechar este gráfico
+Close to refresh the scan.	Feche para atualizar a verificação.
+Closing the window stops scheduled checks. Turn on the system tray to keep checking and get low space warnings.	Ative a bandeja do sistema para continuar verificando e receber avisos de espaço baixo.
+Cloud file - not stored on this PC.	Arquivo na nuvem - não armazenado neste PC.
+Cloud-only or compressed files here use much less space on disk than their size.	Os arquivos somente na nuvem ou compactados aqui usam muito menos espaço em disco do que seu tamanho.
+Collapse all	Recolher tudo
+Color	Cor
+Color by file type	Cor por tipo de arquivo
+Color by when items last changed	Cor por quando os itens foram alterados pela última vez
+Colors, icons, layout, zoom and motion.	Cores, ícones, layout, zoom e movimento.
+Columns	Colunas
+Combining scan results	Combinando resultados de digitalização
+Compact	Compacto
+Compare bars with	Compare barras com
+Compare file size with the date last changed.	Compare o tamanho do arquivo com a data da última alteração.
+Compare files across folders and drives. Games and apps may need a copy at every path.	Jogos e aplicativos podem precisar de uma cópia em todos os caminhos, mas não em todos os locais.
+Compare files and folders at one level by their share of space.	Compare arquivos e pastas em um nível por sua participação de espaço.
+Compare folder sizes between scans or see which files changed recently.	Compare tamanhos de pastas entre verificações ou veja quais arquivos foram alterados recentemente.
+Compare folder sizes in columns, one per level.	Compare tamanhos de pastas em colunas, uma por nível.
+Compare installed apps by size.	Compare aplicativos instalados por tamanho.
+Compare with earlier scans.	Compare com digitalizações anteriores.
+Comparing completed locations	Comparando locais concluídos
+Comparing saved scans	Comparando digitalizações salvas
+Comparing...	Carregando o jogo...
+Complete	Completo
+Completed	Concluído
+Completed transfers are kept. Check the destination before retrying.	As transferências concluídas são mantidas. Verifique o destino antes de tentar novamente.
+Compress	Comprimir
+Compressing…	A comprimir…
+Connection	Conexão
+Containing folders	Contendo pastas
+Contains	Contém
+Contents	Índice
+Continue in background	Continuar em segundo plano
+Copies	Cópias
+Copy	Copiar
+Copy / Move	Copiar / Mover
+Copy SDDL	Copiar SDDL
+Copy and move in File Explorer	Copiar e mover no Explorador de Arquivos
+Copy as	Copiar como
+Copy chart image	Copiar imagem do gráfico
+Copy complete	Cópia completa
+Copy destination path	Copiar caminho de destino
+Copy extension	Copiar a extensão
+Copy kept file path	Copiar caminho de arquivo mantido
+Copy or move files fast, each copy read back and compared	Copie ou mova arquivos rapidamente, cada cópia é lida e comparada
+Copy original path	Copiar caminho original
+Copy path	Copiar caminho
+Copy paths	Copiar caminhos
+Copy row	Copiar linha
+Copy the full Windows security descriptor (SDDL), including restrictions and conditional rules	Copiar o descritor de segurança completo do Windows (SDDL), incluindo restrições e regras condicionais
+Copying	Cópia
+Could not add this selection	Não foi possível adicionar esta seleção
+Could not be read without administrator rights - size may be incomplete.	Não foi possível ler sem direitos de administrador - o tamanho pode estar incompleto.
+Could not copy the security descriptor	Não foi possível copiar o descritor de segurança
+Could not delete preset	Não foi possível excluir a predefinição
+Could not empty the Recycle Bin	Não foi possível esvaziar a Lixeira
+Could not export chart	Não foi possível exportar o gráfico
+Could not export permissions	Não foi possível exportar permissões
+Could not export to CSV	Não foi possível exportar para CSV
+Could not read	Não foi possível ler
+Could not read the whole folder	Não foi possível ler a pasta inteira
+Could not read this folder	Não foi possível ler esta pasta
+Could not save preset	Não foi possível salvar a predefinição
+Could not save the ignore list. Your previous list is still in use.	Não foi possível salvar a lista de ignorados. Sua lista anterior ainda está em uso.
+Could not uninstall	Não foi possível desinstalar
+Could not verify	Não foi possível verificar
+Couldn’t open Optimize Drives	Não foi possível abrir o Optimize Drives
+Couldn’t open this folder. Choose a different location.	Não foi possível abrir esta pasta. Escolha um local diferente.
+Count files in this folder and its subfolders	Contar arquivos nesta pasta e suas subpastas
+Count the bytes in each file	Contar os bytes em cada arquivo
+Counting files by type	Contagem de arquivos por tipo
+Counting files in the scan…	Contando arquivos na digitalização…
+Counting folder contents	Contagem do conteúdo da pasta
+Counting the items to add…	Contando os itens a adicionar…
+Counting…	A contar…
+Create folders such as Images, Video and Documents.	Crie pastas como Imagens, Vídeo e Documentos.
+Create subfolders beside each file, without choosing another destination.	Crie subpastas ao lado de cada arquivo, sem escolher outro destino.
+Created	Criado
+Creates folders such as Images, Video and Documents.	Cria pastas como Imagens, Vídeo e Documentos.
+Credits	Créditos
+Current folders	Pastas atuais
+Current path	O caminho atual
+Current step	Passo atual
+Cushion	Almofada
+Custom	Personalizado
+Custom minimum size	Tamanho mínimo personalizado
+Custom range	Gama personalizada
+Custom size	Tamanho feito sob encomenda
+Custom subfolders	Subpastas personalizadas
+Customize a chart	Personalizar um gráfico
+Custom…	Personalizado…
+Daily	Diariamente
+Daily average	Média diária
+Damaged sectors	Setores danificados
+Dark	Escuro
+Dark palette	Paleta de escuro
+Darken or lighten every tile. 100% shows the colors as chosen.	Escureça ou clareie cada bloco. 100% mostra as cores como escolhidas.
+Data folder	Pasta de dados
+Date	Data
+Date and time	Data e hora
+Date taken	Data de tomada
+Date, time and number formats	Formatos de data, hora e número
+Day and time	Dia e hora
+Day of the month	Dia do mês
+Days and time	Dias e horas
+Decimal places	Lugares decimais
+Decompress	Descomprimir
+Decompressing…	A descomprimir…
+Default	Padrão
+Del removes rows from this list only. Ctrl+V adds copied files and folders.	Ctrl+V adiciona os arquivos e pastas copiados.Ctrl+V adds copied files and folders.
+Delete	Excluir
+Delete a preset from all chart types. Any chart using it will return to its original colors.	Excluir uma predefinição de todos os tipos de gráfico Qualquer gráfico que a utilize voltará às suas cores originais.
+Delete all saved scans?	Excluir todas as digitalizações salvas?
+Delete copies permanently?	Excluir cópias permanentemente?
+Delete history	Excluir o histórico
+Delete older scans?	Excluir digitalizações mais antigas?
+Delete permanently	Excluir permanentemente
+Delete permanently...	Excluir permanentemente...
+Delete permanently?	Excluir permanentemente?
+Delete preset	Excluir predefinição
+Delete preset?	Excluir predefinição?
+Delete preset…	Excluir predefinição…
+Delete saved scans	Excluir digitalizações salvas
+Delete scan	Excluir a digitalização
+Delete selected	Excluir os selecionados
+Delete selected build folders	Excluir pastas de compilação selecionadas
+Delete selected items	Excluir itens selecionados
+Delete snapshots older than	Excluir instantâneos mais antigos do que
+Delete the whole scan history?	Excluir todo o histórico de digitalização?
+Delete them	Apagá-los
+Delete this saved scan?	Excluir esta digitalização salva?
+Delete...	Excluir...
+Deleting build folders...	Excluindo pastas de compilação...
+Deletion interrupted	Eliminação interrompida
+Deletion stopped.	A eliminação foi interrompida.
+Deny	Negação
+Deselect a copy on each volume where you want to create hard links.	Desmarque uma cópia em cada volume onde você deseja criar links rígidos.
+Destination	Destino
+Destination folder	Pasta de destino
+Device Manager	Gerenciador de dispositivos
+Digits	Dígitos
+Disabled	Desabilitado
+Disk sectors that were replaced or are hard to read.	Setores de disco que foram substituídos ou são difíceis de ler.
+Disk space alerts	Alertas de espaço em disco
+Disk space, over time	Espaço em disco, ao longo do tempo
+Dismiss	Descartar
+Dismiss dialog	Descartar a caixa de diálogo
+Display language	Idioma de exibição
+Divider size	Tamanho do divisor
+DoD-style (3 passes)	Estilo DoD (3 passes)
+Done	Concluído
+Double-click a file to show it in File Explorer	Clique duas vezes em um arquivo para mostrá-lo no File Explorer
+Drag charts into order. The first four appear on the toolbar.	Arraste os gráficos em ordem. Os primeiros quatro aparecem na barra de ferramentas.
+Drag onto another section to swap places, or use the arrow keys.	Arraste para outra seção para trocar de lugar, ou use as teclas de seta.
+Drag or use the arrow keys to resize. Double-click to restore sizes.	Arraste ou use as teclas de seta para redimensionar. Clique duas vezes para restaurar os tamanhos.
+Drag the dot to where the light comes from. Glow and Cushion each keep their own.	Arraste o ponto para onde a luz vem.Glow e Cushion cada um mantém o seu próprio.
+Drag the sidebar edge for a custom width. Double-click it to return to Standard.	Arraste a borda da barra lateral para obter uma largura personalizada. Clique duas vezes nela para voltar ao padrão.
+Drag to a side of Explore or press an arrow key to dock here.	Arraste para um lado do Explore ou pressione uma tecla de seta para encaixar aqui.
+Drag to resize the sidebar. Double-click for the standard width.	Arraste para redimensionar a barra lateral. Clique duas vezes para a largura padrão.
+Drag to resize the tree and charts. Double-click to restore the split.	Arraste para redimensionar a árvore e os gráficos. Clique duas vezes para restaurar a divisão.
+Draw a line between all tiles, in the color of your choice.	Desenhe uma linha entre todas as peças, na cor de sua escolha.
+Draw folder slices. Files count toward their folder's size, and loose files share a Files here slice.	Os arquivos contam para o tamanho de sua pasta, e os arquivos soltos compartilham uma fatia de Arquivos aqui.
+Drive	Unidade
+Drive details	Detalhes da unidade
+Drive free space in the chart	Drive espaço livre no gráfico
+Drive health	Saúde do disco
+Drive health check queued	Verificação de integridade da unidade em fila
+Drive health read stopped.	A leitura da integridade da unidade foi interrompida.
+Drive health uses past results to compare a drive's speed over time.	A integridade da unidade usa resultados anteriores para comparar a velocidade de uma unidade ao longo do tempo.
+Drive label	Rótulo da unidade
+Drive scans can take longer. Restart to make Fast scan available on supported drives.	Reinicie o computador para tornar a verificação rápida disponível nas unidades suportadas.
+Drive speed test	Teste de velocidade da movimentação
+Drives	Unidades
+Drives and folders	Unidades e pastas
+Drop files and folders here.	Solte arquivos e pastas aqui.
+Drop files or folders here, or paste with Ctrl+V.	Solte arquivos ou pastas aqui, ou cole com Ctrl+V.
+Duplicate files	Arquivos duplicados
+Duplicate names get a number.	Nomes duplicados recebem um número.
+Duplicate rule	Regra duplicada
+Duplicate search	Duplicar a pesquisa
+Duplicate search failed	Falha na busca duplicada
+Duplicates	Duplicados
+Each bar shows a folder's contents. Click a bar to zoom in or its title to go up.	Cada barra mostra o conteúdo de uma pasta.Clique em uma barra para ampliar ou seu título para ir para cima.
+Each folder is a circle containing its files and subfolders.	Cada pasta é um círculo contendo seus arquivos e subpastas.
+Each square represents the same amount of space.	Cada quadrado representa a mesma quantidade de espaço.
+Each swatch colors one folder level. Select it to change its color.	Cada amostra colorirá um nível de pasta. Selecione-a para alterar sua cor.
+Edit	Editar
+Edit filters…	Editar filtros…
+Edit this group. The new group starts its own scan history.	Editar este grupo. O novo grupo inicia seu próprio histórico de verificação.
+Editing From	A editar a partir de
+Editing To	Editando para
+Eject	Ejectar
+Eject requested. Wait for Windows to confirm you can remove the media.	Aguarde que o Windows confirme que você pode remover a mídia.
+Eject…	Ejectar…
+Elapsed time	Tempo decorrido
+Elapsed time for this drive, excluding pauses. Drives run at the same time.	Tempo decorrido para esta unidade, excluindo pausas. As unidades são executadas ao mesmo tempo.
+Eligible size	Tamanho elegível
+Emphasize folders at or above this share of the location, using the current size or file count.	Enfatizar pastas acima ou abaixo desse compartilhamento do local, usando o tamanho atual ou a contagem de arquivos.
+Empty Recycle Bin	Esvaziar a Lixeira
+Empty folder	Pasta vazia
+Empty name	Nome vazio
+Empty the Recycle Bin?	Esvaziar a Lixeira?
+Emptying the Recycle Bin...	Esvaziando a Lixeira...
+Enable Fast scan	Ativar Fast scan
+Enable Fast scan…	Habilitar Fast scan…
+Enable faster rescans in SpaceTide?	Ativar rescans mais rápidos no SpaceTide?
+Enable faster rescans…	Habilite rescans mais rápidos…
+Enabled	Ativado
+Enter 1 to 35 passes.	Digite de 1 a 35 passes.
+Enter a day from 1 to 31. Press Enter to save.	Digite um dia de 1 a 31. Pressione Enter para salvar.
+Enter a file or folder path.	Insira um caminho de arquivo ou pasta.
+Enter a number of zero or more, such as 1.5. The size must be below 8 EB.	Insira um número igual ou maior que zero, como 1,5.O tamanho deve ser inferior a 8 EB.
+Enter a subfolder pattern.	Insira um padrão de subpasta.
+Enter a valid size.	Digite um tamanho válido.
+Enter a year from 1 to 9999.	Insira um ano de 1 a 9999.
+Enter part of a file or folder name. Use *.mp4 to find MP4 files.	Digite parte de um nome de arquivo ou pasta. Use *.mp4 para encontrar arquivos MP4.
+Enter valid sizes with the minimum first.	Insira tamanhos válidos com o mínimo primeiro.
+Entries per page	Entradas por página
+Erased	Apagado
+Esc or F11 leaves full screen	Esc ou F11 deixa a tela cheia
+Estimated from a folder with a matching name.	Estimado de uma pasta com um nome correspondente.
+Every scan	A cada digitalização
+Everyday files	Arquivos do dia a dia
+Everything else	Tudo o resto
+Example	Exemplo
+Example file	Exemplo de arquivo
+Example folders	Exemplo de pastas
+Examples only. Select a file to preview it.	Apenas exemplos. Selecione um arquivo para visualizá-lo.
+Examples: *.mp4, size:10mb..50mb, or date:2024-01..2024-06. Turn on .* for a regular expression.	Examples: *.mp4, size:10mb..50mb, or date:2024-01..2024-06. Turn on .* for a regular expression.
+Exclude files and folders throughout SpaceTide.	Exclua arquivos e pastas em todo o SpaceTide.
+Execute or traverse	Executar ou atravessar
+Existing files are skipped.	Os arquivos existentes são ignorados.
+Existing names are skipped.	Os nomes existentes são ignorados.
+Exit	Sair
+Exit SpaceTide	Fechar SpaceTide
+Exit full screen (Esc)	Sair de tela cheia (Esc)
+Expand	Expandir
+Expand or collapse folder	Expandir ou recolher pasta
+Expand the folder tree to a depth, or collapse all folders	Expandir a árvore de pastas para uma profundidade, ou recolher todas as pastas
+Explicit	Explícito
+Explore	Explorar
+Explore charts	Explore os gráficos
+Explore leaves out what the filters hide. Other pages show every file.	Explore deixa de fora o que os filtros escondem. Outras páginas mostram todos os arquivos.
+Explore results	Explore os resultados
+Explore scan	Explore o scan
+Export	Exportar
+Export chart, current view or full scan	Exportar gráfico, visualização atual ou digitalização completa
+Export current view to CSV…	Exportar vista atual para CSV…
+Export full scan to CSV…	Exportar digitalização completa para CSV…
+Export matching permission entries	Exportar entradas de permissão correspondentes
+Export report…	Relatório de exportação…
+Export stopped.	A exportação parou.
+Exporting permissions	Exportando permissões
+Extension	Extensão
+Extensions	Extensões
+Extensions to replace	Extensões para substituir
+Extra wide	Extra wide
+F5 uses the Windows change journal when available. Press Ctrl+F5 for a full scan.	F5 usa o registro de alterações do Windows quando disponível. Pressione Ctrl+F5 para uma verificação completa.
+Failed	Falhou
+Fast access	Acesso rápido
+Fast scan	Verificação rápida
+Fast scan is off	A verificação rápida está desligada
+Fast scan is on	A verificação rápida está ativada
+Fast scan reads the drive's file index.	A verificação rápida lê o índice de arquivos da unidade.
+Fast scan reminder	Lembrete rápido da varredura
+Faster rescans enabled	Reverificações mais rápidas ativadas
+Fewer older scans	Menos digitalizações mais antigas
+Fewer options	Menos de opções
+Fewer readings	Menos leituras
+Fewer tools	Menos ferramentas
+File	Arquivo
+File Explorer shortcut	Atalho do File Explorer
+File Proportion	Proporção do arquivo
+File action log	Log de ação de arquivo
+File and folder paths	Caminhos de arquivos e pastas
+File change tracking is off on this drive. See how it speeds up your next scan.	O rastreamento de alterações de arquivos está desativado nesta unidade. Veja como ele acelera sua próxima verificação.
+File changes made by SpaceTide on this PC	Alterações de arquivo feitas pelo SpaceTide neste PC
+File changes made by SpaceTide on this PC, newest first.	Alterações de arquivo feitas pelo SpaceTide neste PC, mais recentes primeiro.
+File changes missing from log	Alterações de arquivo faltando no log
+File compression	Compactação de arquivos
+File count	Contagem de arquivos
+File dates	Datas do arquivo
+File or folder	Arquivo ou pasta
+File size unavailable	Tamanho do arquivo indisponível
+File sizes	Tamanhos de arquivo
+File sizes, dates and the number of results per page.	Tamanhos de arquivo, datas e o número de resultados por página.
+File types	Tipos de arquivo
+Files	Arquivos
+Files SpaceTide could not read or recover, including files with only a name left	Arquivos SpaceTide não pôde ler ou recuperar, incluindo arquivos com apenas um nome deixado
+Files and folders	Arquivos e pastas
+Files and folders in permission report	Arquivos e pastas no relatório de permissões
+Files checked	Arquivos verificados
+Files checked on searched drives	Arquivos verificados em unidades pesquisadas
+Files inside	Arquivos dentro de
+Files only	Apenas os arquivos
+Files stay in place and keep their names and contents.	Os arquivos permanecem no lugar e mantêm seus nomes e conteúdos.
+Filter by access, right or item status	Filtrar por acesso, direito ou status do item
+Filter by account name or security ID (SID)	Filtrar por nome de conta ou ID de segurança (SID)
+Filter by date, drive or recovery status	Filtrar por data, unidade ou estado de recuperação
+Filter by installation location	Filtrar por local de instalação
+Filter by name or path	Filtrar por nome ou caminho
+Filter by name, size, or date	Filtrar por nome, tamanho ou data
+Filter by owner	Filtrar por proprietário
+Filter by size. For folders, this is the total size of their contents.	Filtrar por tamanho. Para pastas, este é o tamanho total de seu conteúdo.
+Filter folders...	Filtrar pastas...
+Filter largest files	Filtrar arquivos maiores
+Filter listed names	Filtrar nomes listados
+Filter physical drives by volume	Filtrar unidades físicas por volume
+Filter results	Filtrar os resultados
+Filter results by name	Filtrar resultados por nome
+Filter the listed items by size. A folder’s size includes its contents.	Filtrar os itens listados por tamanho. O tamanho de uma pasta inclui seu conteúdo.
+Filter the results by drive	Filtrar os resultados por unidade
+Filtered by	Filtrado por Categoria
+Filtering permissions	Filtrando as permissões
+Filtering renamed items	Filtrando itens renomeados
+Filters	Filtros
+Filters apply when the scan finishes	Os filtros são aplicados quando a verificação termina
+Filters change only what Explore shows. Other pages and the scan keep every file.	Os filtros alteram apenas o que o Explorar mostra. Outras páginas e a verificação mantêm todos os arquivos.
+Filters hide nothing here	Os filtros não escondem nada aqui
+Filters need fixing	Os filtros precisam de fixação
+Filters paused	Filtros em pausa
+Find account or SID	Localizar conta ou SID
+Find duplicates	Encontrar duplicatas
+Find duplicates in the selected locations (Enter).	Encontrar duplicatas nos locais selecionados (Enter).
+Find duplicates in this folder	Encontrar duplicatas nesta pasta
+Find files and folders by name (Ctrl+F).	Encontre arquivos e pastas pelo nome (Ctrl+F).
+Find part of a name and type its replacement. Leave the second box empty to remove the match.	Encontre parte de um nome e digite sua substituição, deixando a segunda caixa em branco para remover a correspondência.
+Find project build folders	Encontrar pastas de compilação de projetos
+Find text or pattern	Localizar texto ou padrão
+Find the text only with the same capitals	Encontrar o texto apenas com as mesmas maiúsculas
+Finding build folders	Encontrando pastas de compilação
+Finding the largest files	Encontrar os maiores arquivos
+Finish active tasks, then start waiting tasks one at a time.	Termine as tarefas ativas e, em seguida, inicie as tarefas pendentes, uma de cada vez.
+Finish arranging (Esc). SpaceTide saves changes automatically.	Termine a organização (Esc). O SpaceTide salva as alterações automaticamente.
+Finish the current file operation before adding more files.	Conclua a operação de arquivo atual antes de adicionar mais arquivos.
+Finished	Concluído
+Finished with errors	Terminado com erros
+Finishing	Acabamento
+First day to include. Leave empty to include earlier dates.	Primeiro dia a incluir. Deixe em branco para incluir datas anteriores.
+Flat	Plano
+Flow	Fluxo
+Fold these away again	Dobre isso novamente
+Folder	Pasta
+Folder cleanup	Limpeza de pastas
+Folder contents reviewed	Conteúdo da pasta revisado
+Folder highlights, proportion bars and filters.	Destaques de pastas, barras de proporção e filtros.
+Folder list	Lista de pastas
+Folder map	Mapa da pasta
+Folder map drive capacity	Capacidade de unidade de mapa de pastas
+Folder map levels	Níveis de mapa de pastas
+Folder map options	Opções de mapa de pastas
+Folder paths	Caminhos de pasta
+Folder shown in the chart	Pasta mostrada no gráfico
+Folder totals from scan	Totais de pastas a partir da verificação
+Folder tree	Árvore de pastas
+Folder unavailable	A pasta não está disponível
+Folders	Pastas
+Folders inside	Pastas dentro de
+Folders only	Apenas pastas
+Folders read at once	Pastas lidas de uma só vez
+Folders with the largest changes appear first. Select one to open it in Explore.	As pastas com as maiores alterações são exibidas primeiro. Selecione uma para abri-la no Explorar.
+Follow Windows	Siga o Windows
+Follow Windows to use the same theme as your other apps.	Siga o Windows para usar o mesmo tema que seus outros aplicativos.
+Follow the choice below the items to add.	Siga a escolha abaixo dos itens para adicionar.
+For a custom date range, type date:2024-01..2024-06 in the search field.	For a custom date range, type date:2024-01..2024-06 in the search field.
+For example, replace IMG with Trip, then add a number. Switch a rule off to compare, or use the arrows to change the order.	Por exemplo, substitua IMG por Viagem e adicione um número, desative uma regra para comparar ou use as setas para alterar a ordem.
+For frequently opened files that rarely change.	Para arquivos abertos com frequência que raramente mudam.
+For moves to another drive, SpaceTide verifies each copy before deleting the original.	Para movimentos para outra unidade, o SpaceTide verifica cada cópia antes de excluir o original.
+For older magnetic disks. Uses eight random passes and 27 shuffled recording patterns.	Para discos magnéticos mais antigos. Usa oito passagens aleatórias e 27 padrões de gravação aleatórios.
+For standard scans, Automatic chooses how many folders to read in parallel on each drive.	Para verificações padrão, Automático escolhe quantas pastas ler em paralelo em cada unidade.
+Format	Formato
+Found in the drive's records. Its folder and recovery information are being checked.	Encontrado nos registros da unidade. Suas informações de pasta e recuperação estão sendo verificadas.
+Free space	O espaço livre
+Free up space	Libere espaço
+Free-space search	Pesquisa de espaço livre
+Free-space search stopped.	Pesquisa de espaço livre interrompida.
+Frequency	Frequência
+From	De
+From and To are outside the chart range.	De e Para estão fora do intervalo do gráfico.
+From date	A partir da data
+From each folder, add	De cada pasta, adicione
+From end	A partir do fim
+From is outside the chart range.	De está fora do intervalo do gráfico.
+From the other folders, add	Das outras pastas, adicione
+From time	A partir do tempo
+Full control	Um controlo total
+Full file or folder path	Caminho completo de arquivo ou pasta
+Full preview in progress	Pré-visualização completa em andamento
+Full previews can skip unchanged photos without usable tags on local NTFS drives. SpaceTide saves only fingerprints of those files, without names, paths or photo contents.	Full previews can skip unchanged photos without usable tags on local NTFS drives. SpaceTide saves only fingerprints of those files, without names, paths or photo contents.
+Full screen	Tela cheia
+Games	Jogos
+Games from Steam, Battle.net, Epic, GOG, EA, Ubisoft Connect, Riot and the Xbox app	Jogos do Steam, Battle.net, Epic, GOG, EA, Ubisoft Connect, Riot e do aplicativo Xbox
+Gathering files to move	Reunindo arquivos para mover
+Gathering items to rename	Recolhendo itens para renomear
+General	Geral
+Give each file extension a consistent color across folders	Dê a cada extensão de arquivo uma cor consistente nas pastas
+Give each file or folder at this level a color. Items inside a folder inherit its hue.	Dê uma cor a cada arquivo ou pasta nesse nível.Itens dentro de uma pasta herdam sua tonalidade.
+Give individual files colors and use a muted color for folders.	Dê cores individuais aos arquivos e use uma cor silenciada para pastas.
+Glow	Brilho
+Go	Vai!
+Go to year	Ir para o ano
+Goes to	Vai para
+Grew	Cresceu
+Guide to rules and variables	Guia de regras e variáveis
+Gutmann (35 passes)	Gutmann (35 passes)
+Hard link - this file's space is counted at its other location.	Hard link - o espaço deste arquivo é contado em sua outra localização.
+Hard links need a copy on the same drive	Links rígidos precisam de uma cópia na mesma unidade
+Hard links work within a single volume.	Os links rígidos funcionam dentro de um único volume.
+Health readings are unavailable. This is common for USB drives, memory cards and drives connected through RAID.	Isso é comum para unidades USB, cartões de memória e unidades conectadas por meio de RAID.
+Held in .NET objects	Mantido em objetos .NET
+Hidden	Oculto
+Hidden files	Arquivos ocultos
+Hidden folders	Pastas ocultas
+Hide activity details	Ocultar detalhes da atividade
+Hide drive details	Ocultar detalhes da unidade
+Hide empty folders	Ocultar pastas vazias
+Hide files by age	Ocultar arquivos por idade
+Hide files by size	Ocultar arquivos por tamanho
+Hide folder list and navigation	Ocultar lista de pastas e navegação
+Hide hidden items	Ocultar itens ocultos
+Hide rule details	Ocultar detalhes da regra
+Hide sidebar (Ctrl+B)	Ocultar barra lateral (Ctrl+B)
+Hide system items	Ocultar itens do sistema
+Higher: larger.  Further left: longer untouched	Maior: maior. Mais à esquerda: mais intocado
+Highest in the last 5 minutes	Mais alto nos últimos 5 minutos
+History and data	História e dados
+History on this PC	Histórico neste PC
+Hold Ctrl to select multiple items.	Mantenha pressionada a tecla Ctrl para selecionar vários itens.
+How drives are scanned	Como as unidades são verificadas
+How scanning works	Como a digitalização funciona
+If Fast scan is unavailable at startup, offer to restart as administrator or enable it.	Se a verificação rápida não estiver disponível na inicialização, ofereça-se para reiniciar como administrador ou ative-a.
+If a file is already there	Se um arquivo já estiver lá
+If a name is taken	Se um nome é tomado
+Ignore list	Exclusões
+Ignore list changed	Ignorar lista alterada
+Ignored paths	Caminhos ignorados
+In a restore point	Em um ponto de restauração
+In shorter months, use the last day of the month.	Em meses mais curtos, use o último dia do mês.
+In the Recycle Bin	Na Lixeira
+Include all drives	Incluir todas as unidades
+Include available space in the size and percentages of each whole drive when showing size on disk.	Inclua o espaço disponível no tamanho e nas porcentagens de cada unidade inteira ao mostrar o tamanho no disco.
+Include available space in the size and percentages of each whole drive. Choose Size on disk.	Inclua o espaço disponível no tamanho e nas porcentagens de cada unidade inteira. Escolha Tamanho no disco.
+Include every ready local drive	Incluir todas as unidades locais prontas
+Include extension	Incluir a extensão
+Include one level	Incluir um nível
+Include subfolders	Incluir subpastas
+Include the extension when matching. For photo.jpeg, $ then matches the end of .jpeg.	Inclua a extensão ao fazer a correspondência. Para photo.jpeg, $ corresponde ao final de .jpeg.
+Included with a folder above	Incluído com uma pasta acima
+Index locations for duplicates	Localizações de índice para duplicatas
+Inheritance	Herança
+Inheritance disabled	Herança desativada
+Inherited	Herdado
+Insert a copy below this rule.	Insira uma cópia abaixo desta regra.
+Insert at the cursor or replace selected text	Inserir no cursor ou substituir o texto selecionado
+Insert variable…	Inserir variável…
+Inspect NTFS permissions	Inspecionar permissões NTFS
+Install location	Instalar a localização
+Installed	Instalado
+Installed app	Aplicação instalada
+Interface size	Tamanho da relação
+Interval	Intervalo
+Item no longer available	Produto não mais disponível
+Items	Itens
+Items return to their original locations. If a name is already in use, that item stays in the Recycle Bin.	Se um nome já estiver em uso, esse item permanecerá na Lixeira, mas não poderá ser removido.
+Items to add	Itens para adicionar
+Its disk file is not there	Seu arquivo de disco não está lá
+Its own memory in RAM, counted the way Task Manager’s Memory column counts it.	Sua própria memória na RAM, contada da maneira que a coluna de memória do Gerenciador de Tarefas a conta.
+Jump to year	Ir para o ano
+Junction / symbolic link - its target is counted where it really lives.	Junção / link simbólico - seu alvo é contado onde ele realmente vive.
+Just found: a .jpg of 4.59 MB, put together from 2 pieces	Acabei de encontrar: um .jpg de 4.59 MB, montado a partir de 2 peças
+Keep SpaceTide running in the system tray?	Manter o SpaceTide rodando na bandeja do sistema?
+Keep both	Mantenha os dois
+Keep every scan, or keep all scans for 24 hours, then one per day for a month and one per week after that.	Mantenha cada digitalização, ou mantenha todas as digitalizações por 24 horas, depois uma por dia por um mês e uma por semana depois disso.
+Keep fewer of the older scans?	Manter menos das digitalizações mais antigas?
+Keep fewer rename and move runs?	Mantenha menos renomear e mover corridas?
+Keep fewer runs	Mantenha menos corridas
+Keep fewer snapshots	Mantenha menos instantâneos
+Keep folder structure	Manter a estrutura da pasta
+Keep in tray	Mantenha na bandeja
+Keep newest	Mantenha o mais novo
+Keep oldest	Manter o mais antigo
+Keep rename and move history	Manter renomear e mover o histórico
+Keep results on this PC and open the last scan at startup.	Mantenha os resultados neste PC e abra a última verificação na inicialização.
+Keep running in the system tray	Mantenha em execução na bandeja do sistema
+Keep scanning	Mantenha a digitalização
+Keep shortest path	Mantenha o caminho mais curto
+Keep spaces	Mantenha os espaços
+Keep tasks running after the window closes and enable disk space alerts. Reopen from the icon by the clock.	Mantenha as tarefas em execução depois que a janela for fechada e ative os alertas de espaço em disco.
+Keep the details already read. No files will be renamed.	Mantenha os detalhes já lidos. Nenhum arquivo será renomeado.
+Keep the folder structure below the files' common parent.	Mantenha a estrutura de pastas abaixo do pai comum dos arquivos.
+Keep the ignore list, saved locations, results, history, searches, chart presets and the File Explorer shortcut.	Mantenha a lista de ignorar, locais salvos, resultados, histórico, pesquisas, predefinições de gráficos e o atalho do Explorador de Arquivos.
+Keep the name and add a date. Choose its position and where the date comes from.	Mantenha o nome e adicione uma data, escolha sua posição e de onde a data vem.
+Keep the name and add the same text to every item. Include any spaces you want.	Mantenha o nome e adicione o mesmo texto a cada item, incluindo os espaços desejados.
+Keep the spaces the replacement leaves, including repeated spaces. Windows file names still cannot end in a space.	Mantenha os espaços deixados pela substituição, incluindo espaços repetidos.Nomes de arquivos do Windows ainda não podem terminar em um espaço.
+Keeps every file name but stores the content only once (NTFS, same drive). Editing one copy changes all of them.	Mantém todos os nomes de arquivos, mas armazena o conteúdo apenas uma vez (NTFS, mesma unidade).Editar uma cópia altera todos eles.
+Kind	Criança
+Kinds	Tipos
+Kinds of files in this folder	Tipos de arquivos nesta pasta
+Labels	Etiquetas
+Language	Idioma
+Large	Grande
+Larger blocks for files you read less often.	Blocos maiores para arquivos que você lê com menos frequência.
+Larger names show items that use more space.	Nomes maiores mostram itens que usam mais espaço.
+Larger than	Maior do que
+Larger tiles show files that use more space.	Blocos maiores mostram arquivos que usam mais espaço.
+Largest	Maior
+Largest files	Maiores arquivos
+Largest files in the Explore scan	Arquivos maiores na verificação de Explorar
+Largest files in this folder	Arquivos maiores nesta pasta
+Last 30 days	Últimos 30 dias
+Last 7 days	7 dias atrás
+Last 90 days	90 dias
+Last change	Última alteração
+Last change anywhere in the project	Última alteração em qualquer lugar do projeto
+Last changed	Última alteração:
+Last day to include. Leave empty to include later dates.	Último dia a incluir. Deixe em branco para incluir datas posteriores.
+Last hour	A última hora
+Last scan here	Última digitalização aqui
+Later rules are skipped for this item. Edit or turn off this rule.	Regras posteriores são ignoradas para este item. Edite ou desative esta regra.
+Latest file	Último arquivo adicionado
+Layout	Layout
+Leave blank to include every name. Turn on .* to match a regular expression.	Deixe em branco para incluir todos os nomes. Ative .* para corresponder a uma expressão regular.
+Leave folders with these names, and everything in them, out of Explore. A full path hides one folder. Separate patterns with semicolons.	Deixe as pastas com esses nomes e tudo o que elas contêm fora do Explore. Um caminho completo oculta uma pasta.Separe os padrões com ponto e vírgula.
+Leave out files and folders that Windows marks as hidden.	Deixe de fora os arquivos e pastas que o Windows marca como ocultos.
+Leave out files and folders that Windows marks as system files.	Deixe de fora arquivos e pastas que o Windows marca como arquivos de sistema.
+Leave out files below or above a size. Leave the size empty to show all sizes.	Deixe o tamanho em branco para mostrar todos os tamanhos, ou selecione um tamanho abaixo ou acima para mostrar todos.
+Leave out files changed before or within a number of days. Leave it empty to show all.	Deixe em branco os arquivos que foram alterados antes ou dentro de um número de dias.
+Leave out files with these names. In wildcard mode, use * for any text and ? for one character.	Omita arquivos com estes nomes. No modo curinga, use * para qualquer texto e ? para um caractere.
+Leave the original where it is.	Deixe o original onde está.
+Level colors	Cores de nível
+Levels	Níveis
+Life used	A vida usada
+Light	Claro
+Light or dark	Luz ou escuridão
+Light palette	Paleta de luz
+Link duplicate copies	Cópias duplicadas de link
+Linux (WSL)	Sistema Operativo Linux (WSL)
+Linux freed this space, but its disk file has not shrunk.	O Linux liberou esse espaço, mas seu arquivo de disco não encolheu.
+Listing files	Listando os arquivos
+Listing files...	A listagem de arquivos...
+Listing names, sizes and Windows dates	Nomes de listagem, tamanhos e datas do Windows
+Listing names, sizes and Windows dates…	Listando nomes, tamanhos e datas do Windows…
+Listing source files	Listando arquivos fonte
+Live scan	Verificação ao vivo
+Loading app icons	Carregando ícones de aplicativos
+Loading file changes…	Carregando alterações no arquivo…
+Loading folder contents…	Carregando conteúdo da pasta…
+Loading history…	Carregando o histórico…
+Loading scan history…	A carregar o histórico de digitalização…
+Loading search locations	A carregar localizações de pesquisa
+Loading the next page…	Carregando a próxima página…
+Location	Localização
+Location progress	Progresso da localização
+Locations	Locais
+Locations to check	Locais para verificar
+Logical	Lógica
+Logical size	Tamanho lógico
+Look for deleted files	Procure por arquivos excluídos
+Look for project build folders here	Procure pastas de compilação de projetos aqui
+Look in	Olhe para dentro
+Look up permission account names	Procurar nomes de contas de permissão
+Looking for local drives…	À procura de unidades locais…
+Looking through the scan...	Olhando através da varredura...
+Looking up account names	Procurar nomes de contas
+Looking up account names…	Procurando nomes de contas…
+Looks complete	Parece completo
+Low space only	Espaço baixo somente
+Low space warning	Aviso de baixo espaço
+Lower	Menor
+Lower gives other apps more processor time. Scans may take longer.	Menor dá a outros aplicativos mais tempo de processamento. As verificações podem demorar mais tempo.
+Made up	Feito para cima
+Mark	Marcar
+Mark every item on this page	Marcar todos os itens nesta página
+Mark extra copies	Marcar cópias extras
+Mark extra copies using this rule. Program files are skipped.	Marque cópias extras usando esta regra. Os arquivos de programa são ignorados.
+Mark files with multiple names and list their paths together. Their space is counted once.	Marque arquivos com vários nomes e liste seus caminhos juntos. Seu espaço é contado uma vez.
+Mark files with several names and list their paths together. Space is counted once.	Marque arquivos com vários nomes e liste seus caminhos juntos. Espaço é contado uma vez.
+Mark this copy for removal or replacement with a hard link	Marcar esta cópia para remoção ou substituição com um link rígido
+Match	Jogo
+Match all words in the name, or use a pattern such as *.jpg or IMG_20??*.	Combine todas as palavras no nome, ou use um padrão como *.jpg ou IMG_20??*.
+Match case	Caso do fósforo
+Match case, include the extension or keep spaces	Combine maiúsculas e minúsculas, inclua a extensão ou mantenha os espaços
+Match the text, use the accent color or give tools distinct colors.	Combine o texto, use a cor de destaque ou dê às ferramentas cores distintas.
+Matches appear as the scan finds them.	As correspondências aparecem à medida que a varredura as encontra.
+Matching files will appear here as they are found.	Os arquivos correspondentes aparecerão aqui à medida que forem encontrados.
+Matching rename variables	Correspondência de renomear variáveis
+Maximize	Maximizar
+Maximum	Máximo
+Maximum size	Tamanho máximo
+Maximum size unit	Unidade de tamanho máximo
+Measure again	Medir novamente
+Measure app sizes	Medir tamanhos de aplicativos
+Measure cleanup items	Medir itens de limpeza
+Measure install locations	Medir locais de instalação
+Measurement queued	Medição em fila
+Measuring cleanup items	Medição de itens de limpeza
+Measuring eligible files…	Medição de arquivos elegíveis…
+Measuring installed apps	Medição de aplicativos instalados
+Measuring remaining files	Medição de arquivos restantes
+Measuring...	A medição de...
+Medium	Médio
+Memory	Memória
+Memory SpaceTide is using	Memória SpaceTide está usando
+Memory SpaceTide used in the last 5 minutes	Memória SpaceTide usada nos últimos 5 minutos
+Memory use	Uso da memória
+Method	Método
+Minimize	Minimizar
+Minimum size	Tamanho mínimo
+Missing album	Álbum em falta
+Missing artist	Artista em falta
+Missing camera model	Modelo de câmera ausente
+Missing date taken	Faltando data tomada
+Missing title	Título em falta
+Missing track number	Número de faixa em falta
+Mixed scan methods	Métodos de digitalização mistos
+Modified	Modificado
+Monthly	Mensal
+More	Mais
+More filters	Ver mais filtros
+More legend entries	Mais entradas de legenda
+More room for the chart	Mais espaço para o gráfico
+More room for the tree	Mais espaço para a árvore
+More space	Mais espaço de armazenamento
+More tools	Mais ferramentas
+Motion and status	Movimento e status
+Move	Mover
+Move and sort files	Mover e classificar arquivos
+Move complete	Mover completo
+Move copies to the Recycle Bin?	Mover cópias para a Lixeira?
+Move down	Mover para baixo
+Move down (Alt+Down). Hold Ctrl to move to the bottom.	Mover para baixo (Alt+Down). Mantenha pressionada a tecla Ctrl para mover para baixo.
+Move files on this page…	Mover arquivos nesta página…
+Move matching files…	Mover arquivos correspondentes…
+Move or sort...	Mover ou ordenar...
+Move rule down	Mover a regra para baixo
+Move rule up	Mover a regra para cima
+Move the selected chart down (Alt+Down)	Mover o gráfico selecionado para baixo (Alt+Para baixo)
+Move the selected chart up (Alt+Up)	Mover o gráfico selecionado para cima (Alt+Up)
+Move to Recycle Bin	Mover para a Lixeira
+Move to Recycle Bin?	Mover para a Lixeira?
+Move up	Mover para cima
+Move up (Alt+Up). Hold Ctrl to move to the top.	Mover para cima (Alt+Up). Mantenha pressionada a tecla Ctrl para mover para o topo.
+Move...	Mova-se...
+Move…	Mover…
+Moving	Movendo
+Moving chomper	Movendo chomper em movimento
+Moving files	Movendo os arquivos
+Moving files there would write them into the free space where the deleted files are. Recover what you need and leave Recover first, then move them.	Mover os arquivos para lá os gravaria no espaço livre onde os arquivos excluídos estão.Recupere o que você precisa e deixe o Recover primeiro, depois mova-os.
+Moving to the Recycle Bin...	Movendo para a Lixeira...
+Multicolor	Multicolor
+Music and document tags	Etiquetas de música e documentos
+My presets	As minhas predefinições
+My rules	As minhas regras
+NTFS file-system metadata (managed by Windows).	Metadados do sistema de arquivos NTFS (gerenciados pelo Windows).
+NTFS permissions	Permissões do NTFS
+Name	Nome
+Name cloud	Nuvem de nome
+Name filter	Filtro de nome
+Name only	Apenas nome
+Name or *.jpg	Nome ou *.jpg
+Names only	Apenas os nomes
+Narrow	Estreito
+Needs administrator rights.	Precisa de direitos de administrador.
+Nested folders by size, with a color for each level	Pastas aninhadas por tamanho, com uma cor para cada nível
+Neutral	Neutro
+Never	Nunca.
+New extension	Nova extensão do site
+New name	Novo nome da empresa
+New name with variables	Novo nome com variáveis
+Newer than	Mais recente do que
+Newest	O mais novo
+Newest first	O mais novo primeiro
+Next	Próximo
+Next page of matching files	Próxima página de arquivos correspondentes
+Next range	Próxima gama de produtos
+Next scan for the selected endpoint (Right arrow)	Próxima verificação para o endpoint selecionado (seta para a direita)
+No	Não.
+No Explore scan yet	No Explore scan yet
+No change	Nenhuma alteração
+No duplicates found	Nenhuma duplicata encontrada
+No earlier scans of this set of drives and folders.	Nenhuma verificação anterior deste conjunto de unidades e pastas.
+No earlier scans yet	Ainda não há digitalizações anteriores
+No eligible files found here.	Nenhum arquivo elegível encontrado aqui.
+No eligible files in this selection	Nenhum arquivo elegível nesta seleção
+No explicit entries.	Sem entradas explícitas.
+No file changes match these filters.	Nenhuma alteração de arquivo corresponde a esses filtros.
+No files changed.	Nenhum arquivo foi alterado.
+No files found	Nenhum arquivo encontrado
+No files match this name filter.	Nenhum arquivo corresponde a este filtro de nome.
+No files to move	Nenhum arquivo para mover
+No files to move or sort.	Nenhum arquivo para mover ou classificar.
+No files were changed.	Nenhum arquivo foi alterado.
+No filters are on.	Nenhum filtro está ligado.
+No folder changed by 1 MB or more.	Nenhuma pasta foi alterada em 1 MB ou mais.
+No folder matches these filters.	Nenhuma pasta corresponde a estes filtros.
+No folders selected	Nenhuma pasta selecionada
+No health issues reported.	Nenhum problema de saúde relatado.
+No ignored paths	Nenhum caminho ignorado
+No inherited entries.	Sem entradas herdadas.
+No installed apps found.	Nenhum aplicativo instalado encontrado.
+No items match these filters.	Nenhum item corresponde a estes filtros.
+No local drives are ready	Nenhuma unidade local está pronta
+No local drives are ready.	Nenhuma unidade local está pronta.
+No locations selected	Nenhuma localização selecionada
+No matches yet	Ainda não há jogos
+No matching files to open.	Não há arquivos correspondentes para abrir.
+No matching items	Nenhum item correspondente
+No matching variable. Try name, number or date.	Nenhuma variável correspondente. Tente nome, número ou data.
+No new paths to ignore. See Settings → Ignore list.	Não há novos caminhos para ignorar. Veja Configurações → Ignorar lista.
+No older scans.	Sem digitalizações mais antigas.
+No physical drive matches the selected locations.	Nenhuma unidade física corresponde aos locais selecionados.
+No renames or moves recorded yet.	Nenhuma renomeação ou movimentação registrada ainda.
+No rules	Não há regras
+No saved results	Nenhum resultado salvo
+No saved scans in this year.	Nenhuma digitalização salva neste ano.
+No scans recorded yet.	Nenhuma varredura registrada ainda.
+No shell commands are available.	Nenhum comando de shell está disponível.
+No size is known for this app.	Nenhum tamanho é conhecido para este aplicativo.
+No snapshots recorded yet.	Nenhum instantâneo gravado ainda.
+No subfolders	Sem subpastas
+No suggestions from the readings available for this drive.	Nenhuma sugestão das leituras disponíveis para esta unidade.
+None	Nenhum
+Normal	Normal
+Not checked yet	Ainda não verificado
+Not enough room	Não há espaço suficiente
+Not everything was removed	Nem tudo foi removido
+Not set	Não definido
+Nothing found	Nada encontrado.
+Nothing in this scan matches.	Nada nesta verificação corresponde.
+Nothing is replaced: a copy whose name is taken gets a number after it.	Nada é substituído: uma cópia cujo nome é tomado recebe um número após ele.
+Nothing recorded yet	Nada gravado ainda
+Nothing scanned yet	Nada digitalizado ainda
+Nothing significant was written in this period.	Nada significativo foi escrito neste período.
+Nothing to add	Nada a dizer
+Nothing to add yet. Check the notes under the items to add.	Ainda não há nada para adicionar. Verifique as notas abaixo dos itens a adicionar.
+Nothing to clean	Nada para limpar
+Nothing to compare with yet	Nada para comparar ainda
+Nothing to show here	Nada para mostrar aqui
+Nothing was restored	Nada foi restaurado
+Now	Agora...
+Numbers follow the list: click a column header to sort it.	Os números seguem a lista: clique no cabeçalho de uma coluna para ordená-la.
+OK	OK
+Of location	Tipo de localização
+Of parent	Do pai
+Off	Desligado
+Offer your last searches again on the Search page. Turn this off to stop keeping new ones.	Oferecer suas últimas pesquisas novamente na página Pesquisar Desative isso para parar de manter novas pesquisas.
+Older runs lose Undo when this limit is reached.	Execuções mais antigas perdem o Undo quando esse limite é atingido.
+Older snapshots	Snapshots mais antigos
+Older than	Mais velho do que
+Older than 1 year	Mais de 1 ano
+Older than 3 years	Mais de 3 anos
+Older than 6 months	Mais de 6 meses
+On	On
+On disk	Em disco
+On disk shows space used on the drive. Logical shows the full file size, including cloud-only content.	Em disco mostra o espaço usado na unidade.Lógico mostra o tamanho total do arquivo, incluindo conteúdo somente na nuvem.
+One level below the chart root	Um nível abaixo da raiz do gráfico
+One ring per folder level. Larger slices use more space.	Um anel por nível de pasta. Fatias maiores usam mais espaço.
+Only files listed in this scan are included. Folder settings stay the same.	Apenas os arquivos listados nesta verificação são incluídos. As configurações da pasta permanecem as mesmas.
+Only files named	Apenas arquivos nomeados
+Only items with a known size can match a size filter. Choose Any size to include unmeasured folders.	Apenas itens com um tamanho conhecido podem corresponder a um filtro de tamanho.Escolha Qualquer tamanho para incluir pastas não medidas.Choose Any size to include unmeasured folders.
+Only matching items are included. Enter words or a pattern, or turn on .* for a regular expression.	Apenas os itens correspondentes são incluídos. Insira palavras ou um padrão ou ative .* para uma expressão regular.
+Open	Abrir
+Open Optimize Drives	Abrir o Optimize Drives
+Open SpaceTide	Abrir SpaceTide
+Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	Abrir SpaceTide
+Open a chart before exporting it.	Abra um gráfico antes de exportá-lo.
+Open calendar	Abrir o calendário
+Open current permissions and the option to copy the security descriptor	Abra as permissões atuais e a opção de copiar o descritor de segurança
+Open folder	Abrir a pasta
+Open folder in Rename	Abrir pasta em Renomear
+Open in Explorer	Abrir no Explorer
+Open in File Explorer	Abrir no File Explorer
+Open in Rename	Abrir em Renomear
+Open inspector	Abrir o inspector
+Open its files in Rename	Abrir seus arquivos em Rename
+Open locations	Locais abertos
+Open results	Abrir os resultados
+Open saved results or scan the group again.	Abra os resultados salvos ou digitalize o grupo novamente.
+Open the list of installed apps in Windows Settings	Abra a lista de aplicativos instalados nas Configurações do Windows
+Open the selected files in Copy / Move to move or sort them.	Abra os arquivos selecionados em Copiar / Mover para movê-los ou classificá-los.
+Opening saved scan results	Abrir resultados de digitalização salvos
+Opening scan results	Abrir resultados de digitalização
+Opening the folder…	Abrindo a pasta…
+Optimize Drives	Otimizar as unidades
+Optional local time, using the 24-hour clock.	Hora local opcional, usando o relógio de 24 horas.
+Optional local time. Includes the entire minute.	Hora local opcional. Inclui o minuto inteiro.
+Options	Opções
+Ordering the remaining files	Ordenando os arquivos restantes
+Ordering the remaining search results	Ordenar os resultados de pesquisa restantes
+Original folder	A pasta original
+Other variables	Outras variáveis
+Overview	Visão geral
+Overwrite and delete	Sobrescrever e excluir
+Overwrite passes	Substituir passes
+Overwrite with random data	Substituir com dados aleatórios
+Overwrite with zeros	Substituir com zeros
+Overwritten	Substituído
+Owner	Proprietário
+Owner name or SID	Nome do proprietário ou SID
+Parallel tasks	Tarefas paralelas
+Parent folder	Pasta principal
+Partial	Parcial
+Partial files	Arquivos parciais
+Partially saved	Parcialmente salvo
+Path	Caminho
+Pause	Pausar
+Pause filters	Pausar os filtros
+Pause the scan	Pausar o escaneamento
+Paused	Em pausa
+Paused. Explore shows everything.	Em pausa. Explorar mostra tudo.
+Per folder	Por pasta
+Percentage	Percentagem
+Percentage of the drive's rated write life used. It can still work past 100%.	Porcentagem da vida útil de gravação nominal da unidade usada. Ela ainda pode funcionar após 100%.
+Percentage of the parent folder, using the last selected size measure	Porcentagem da pasta pai, usando a última medida de tamanho selecionada
+Permanent deletion cannot be undone.	Não é possível desfazer a exclusão permanente.
+Permanently deleted	Página excluída permanentemente
+Permission entries	Entradas de permissão
+Permission report	Relatório de permissão
+Permission report for selected items…	Relatório de permissão para itens selecionados…
+Permission report…	Relatório de permissão…
+Permissions	Permissões
+Photo EXIF original date, then date digitized, or video creation time. A scan can record the scanning date.	Data original EXIF da foto, em seguida, data digitalizada ou hora de criação do vídeo.Uma digitalização pode registrar a data de digitalização.
+Photos	Fotos
+Pick From or To, then click a scan dot or drag a marker.	Escolha De ou Para e, em seguida, clique em um ponto de digitalização ou arraste um marcador.
+Pick a marked day	Escolha um dia marcado
+Pick a value for each item. Insert at the cursor or replace the selected text.	Escolha um valor para cada item. Inserir no cursor ou substituir o texto selecionado.
+Pie	Torta
+Place a shaded treemap below the tree. Each color represents a file extension, ranked by size.	Coloque um treemap sombreado abaixo da árvore.Cada cor representa uma extensão de arquivo, classificada por tamanho.
+Powered on	Alimentado em
+Preparing examples…	Preparando os exemplos…
+Preparing folder review	Preparando a revisão da pasta
+Preparing preview…	Preparando a pré-visualização…
+Preparing rename preview…	Preparando pré-visualização de renomeação…
+Preparing results	Preparando os resultados
+Preparing the full preview…	A preparar a pré-visualização completa…
+Preparing the preview…	A preparar a pré-visualização…
+Preparing to copy	Preparando-se para copiar
+Preparing to move	Preparando-se para mudar
+Preset name	Nome da predefinição
+Preset saved in My presets.	Predefinição salva em Minhas predefinições.
+Preset to delete	Predefinido para excluir
+Presets…	Predefinições…
+Press F5 to refresh your last scan.	Pressione F5 para atualizar sua última varredura.
+Press F5 to scan this location. Changes appear once it has two recorded scans.	Pressione F5 para digitalizar este local. As alterações aparecem quando ele tiver duas digitalizações gravadas.
+Press Find duplicates to try again.	Pressione Encontrar duplicatas para tentar novamente.
+Preview	Pré- visualização
+Preview all names	Visualizar todos os nomes
+Preview and choose an animation for running tasks.	Visualize e escolha uma animação para tarefas em execução.
+Preview and rename multiple files	Pré-visualizar e renomear vários arquivos
+Preview files by size	Pré-visualizar arquivos por tamanho
+Preview new names for the selected files and folders.	Visualize novos nomes para os arquivos e pastas selecionados.
+Preview new names for the selected files.	Visualize novos nomes para os arquivos selecionados.
+Preview paused	Visualização em pausa
+Preview paused. Edit or turn off this rule to continue.	Pré-visualização em pausa. Edite ou desative esta regra para continuar.
+Preview the rules using the current file names	Visualizar as regras usando os nomes de arquivo atuais
+Preview while the amount of work is unknown	Visualizar enquanto a quantidade de trabalho é desconhecida
+Previous	Anterior
+Previous page of matching files	Página anterior de arquivos correspondentes
+Previous range	Gama anterior
+Previous scan for the selected endpoint (Left arrow)	Verificação anterior para o endpoint selecionado (seta para a esquerda)
+Progress bar preview	Visualização da barra de progresso
+Progress bars	Barras de progresso
+Project build folders	Pastas de compilação do projeto
+Properties	Propriedades
+Protected	Protegido
+Protected item	Item protegido
+Pulse	Pulso
+Put every match, on every page, among the items to add.	Coloque cada correspondência, em cada página, entre os itens a serem adicionados.
+Put numbered months inside each year.	Coloque meses numerados dentro de cada ano.
+Put the typed paths among the items to add.	Coloque os caminhos digitados entre os itens a adicionar.
+Putting files back	Colocar arquivos de volta
+Putting items back...	Colocando itens de volta...
+Putting the files back...	Colocando os arquivos de volta...
+Queued	Em fila
+Queued tasks	Tarefas em fila
+Quoted paths	Caminhos citados
+RECENT SEARCHES	Pesquisas recentes
+Read	Leia
+Read drive health	Leia a integridade da unidade
+Read duplicates directly from the drive	Leia duplicatas diretamente da unidade
+Read each copy back from the drive and compare it with the original. A copy that differs is removed and reported.	Leia cada cópia da unidade e compare-a com o original, uma cópia diferente é removida e relatada.
+Read once a second while the window shows. Turn off “Memory use” in Settings, under Appearance, to hide it.	Leia uma vez por segundo enquanto a janela for exibida.Desative “Uso de memória” em Ajustes, em Aparência, para ocultá-la.
+Read or list	Ler ou lista
+Read selected files first to check what can be recovered.	Leia os arquivos selecionados primeiro para verificar o que pode ser recuperado.
+Read the remaining file details and check all names. You can review them before renaming.	Leia os detalhes restantes do arquivo e verifique todos os nomes. Você pode revisá-los antes de renomeá-los.
+Read the whole file back and compare its contents before deleting it.	Leia todo o arquivo e compare seu conteúdo antes de excluí-lo.
+Reading Recycle Bin items	Lendo itens da Lixeira
+Reading available drives	Leitura de unidades disponíveis
+Reading drive health	Leitura da integridade da unidade
+Reading file headers	Leitura de cabeçalhos de arquivo
+Reading file history	Leitura do histórico de arquivos
+Reading file record	Leitura de registro de arquivo
+Reading file tags	Leitura de tags de arquivo
+Reading folder contents	Lendo o conteúdo da pasta
+Reading folder…	Lendo a pasta…
+Reading installed apps and games	Leitura de aplicativos e jogos instalados
+Reading permissions	Permissões de leitura
+Reading permissions and accounts	Permissões e contas de leitura
+Reading permissions…	Permissões de leitura…
+Reading project folders	Leitura de pastas de projeto
+Reading scan history	Leitura do histórico de digitalização
+Reading the drives...	A ler as unidades...
+Reading the full file index can take longer on a hard disk.	A leitura do índice de arquivos completo pode levar mais tempo em um disco rígido.
+Reading the list of apps and games...	A ler a lista de aplicações e jogos...
+Reading the selected locations	Lendo os locais selecionados
+Reading undo history	Lendo o histórico de desfazer
+Reads inside files once. Items missing a value keep their names.	Lê dentro de arquivos uma vez. Itens que não têm um valor mantêm seus nomes.
+Ready	Pronto.
+Ready to browse	Pronto para navegar
+Ready to compare files	Pronto para comparar arquivos
+Ready to restore	Pronto para restaurar
+Ready to scan	Pronto para digitalizar
+Ready, scanned	Pronto, digitalizado
+Recent	Recentes
+Recent scan groups	Grupos de digitalização recentes
+Recent searches	Pesquisas mais recentes
+Recent searches cleared	Pesquisas recentes limpas
+Recent writes	Escrita recente
+Recently written data	Dados escritos recentemente
+Reclaimable space	Espaço recuperável
+Record every scan	Grave cada digitalização
+Recorded drives and folders	Unidades e pastas gravadas
+Records found	Todos os registros encontrados
+Recover	Recuperar
+Recover is searching that drive	Recuperar está pesquisando essa unidade
+Recover is searching that drive. Choose a different drive for the CSV.	Escolha uma unidade diferente para o arquivo CSV.Choose a different drive for the CSV.
+Recover is searching that drive. Finish recovery before moving files there.	Conclua a recuperação antes de mover os arquivos para lá.
+Recovery status	Estado de recuperação
+Recreate the folders below the files’ common parent at the destination.	Recrie as pastas abaixo do pai comum dos arquivos no destino.
+Recycle Bin	Lixeira de lixo
+Recycle Bin emptied	Lixeira esvaziada
+Recycle Bin left as it is	Lixeira deixada como está
+Recycle selected items	Reciclar itens selecionados
+Refresh	Atualizar
+Refresh changed folders	Atualizar pastas alteradas
+Refresh health, temperature and free space for each drive	Atualize a saúde, a temperatura e o espaço livre para cada unidade
+Refresh on startup	Atualizar na inicialização
+Refresh permissions	Atualizar as permissões
+Refresh readings	Atualizar as leituras
+Refresh scan	Atualizar a varredura
+Refresh scan results (F5). During a scan, choose whether to stop or restart. Ctrl+F5 runs a full scan.	Atualizar resultados da verificação (F5). Durante uma verificação, escolha se deseja parar ou reiniciar.Ctrl+F5 executa uma verificação completa.
+Refreshing results	Resultados refrescantes
+Refreshing saved results	Atualizar resultados salvos
+Regular expression	Expressão regular
+Remember recent searches	Lembrar pesquisas recentes
+Remove	Remover
+Remove all rules and keep the items in the preview.	Remova todas as regras e mantenha os itens na visualização.
+Remove compression	Remover a compressão
+Remove duplicate copies	Remover cópias duplicadas
+Remove from list	Remover da lista
+Remove from recent searches	Remover das pesquisas recentes
+Remove from selection	Remover da selecção
+Remove from the items to add	Remover dos itens para adicionar
+Remove marked copies…	Remover cópias marcadas…
+Remove rule	Remover a regra
+Remove selected	Remover selected item
+Remove the selected rule. To pause it, use its switch.	Remova a regra selecionada. Para pausá-la, use o botão correspondente.
+Remove this filter	Remover este filtro
+Remove this group from Overview. Its scan history is kept.	Remova este grupo da Visão geral. Seu histórico de verificação é mantido.
+Removed from queue.	Removido da fila.
+Removed only	Apenas removido
+Removing the saved scan	Removendo a digitalização salva
+Rename	Renomear
+Rename and move history	Renomear e mover o histórico
+Rename applies to matching items across all pages.	Renomear aplica-se a itens correspondentes em todas as páginas.
+Rename files on this page…	Renomear arquivos nesta página…
+Rename is disabled until the check finishes.	Renomear está desabilitado até que a verificação seja concluída.
+Rename matching files…	Renomear arquivos correspondentes…
+Rename matching folders…	Renomear pastas correspondentes…
+Rename or move every file on this page.	Renomeie ou mova todos os arquivos nesta página.
+Rename preview	Mudar o nome da pré-visualização
+Rename rules	Renomear as regras
+Rename rules in order	Renomear regras em ordem
+Rename, move or export all matching files across every page.	Renomeie, mova ou exporte todos os arquivos correspondentes em todas as páginas.
+Rename, move or export all matching results across every page.	Renomeie, mova ou exporte todos os resultados correspondentes em todas as páginas.
+Reopen the latest results for each location without scanning again.	Reabrir os resultados mais recentes para cada local sem digitalizar novamente.
+Replace	Substituir
+Replace copies with hard links?	Substituir cópias com links rígidos?
+Replace extension	Substituir a extensão
+Replace it	Substitua-o
+Replace it if older	Substitua-o se mais velho
+Replace list	Substituir a lista
+Replace preset	Substituir predefinição
+Replace preset?	Substituir a predefinição?
+Replace with hard links	Substituir com links rígidos
+Replacement text	Texto de substituição
+Report stopped.	Relatório interrompido.
+Reselect child	Reselecionar criança
+Reset	Redefinir
+Reset app preferences, including the theme, scan schedule and run mode. The ignore list, saved locations, results, search history, chart presets and the File Explorer shortcut are kept.	A lista de ignorar, os locais salvos, os resultados, o histórico de pesquisas, as predefinições de gráficos e o atalho do Explorador de arquivos são mantidos.
+Reset layout	Redefinir o layout
+Reset level colors	Redefinir cores de nível
+Reset light direction	Reset direção da luz
+Reset order	Redefinir a ordem
+Reset zoom	Redefinir o zoom
+Reset zoom to 100%	Redefinir zoom para 100%
+Resize panes horizontally	Redimensionar painéis horizontalmente
+Resize panes vertically	Redimensionar painéis verticalmente
+Resize sidebar	Redimensionar barra lateral
+Restart SpaceTide as administrator to clean Windows Temp.	Reinicie o SpaceTide como administrador para limpar o Windows Temp.
+Restart SpaceTide to use the new language.	Reinicie o SpaceTide para usar o novo idioma.
+Restart as administrator	Reiniciar como administrador
+Restart as administrator to read the drive’s file index directly.	Reinicie como administrador para ler o índice de arquivos da unidade diretamente.
+Restart as administrator to scan the drive’s file index directly.	Reinicie como administrador para verificar o índice de arquivos da unidade diretamente.
+Restart as administrator to search the drive for permanently deleted files.	Reinicie como administrador para procurar na unidade por arquivos excluídos permanentemente.
+Restart as administrator?	Reiniciar como administrador?
+Restart as administrator…	Reinicie como administrador…
+Restart numbering in each folder	Reiniciar a numeração em cada pasta
+Restore	Restaurar
+Restore default lighting	Restaurar a iluminação padrão
+Restore default settings	Restaurar configurações padrão
+Restore default settings?	Restaurar configurações padrão?
+Restore defaults	Restaurar os padrões
+Restore files from the Recycle Bin until you empty it to free the space.	Restaurar arquivos da Lixeira até esvaziá-la para liberar o espaço.
+Restore into a folder on another drive	Restaurar para uma pasta em outra unidade
+Restore items from the Recycle Bin or look for deleted files	Restaurar itens da Lixeira ou procurar arquivos excluídos
+Restore items to their original locations. Files deleted from removable or network drives may have skipped the Recycle Bin.	Os arquivos eliminados de unidades amovíveis ou de rede poderão ter sido ignorados pela Lixeira.
+Restore the light, brightness, heights, grid and outline.	Restaure a luz, brilho, alturas, grade e contorno.
+Restore the original locations. You can also undo later in Settings.	Restaure os locais originais. Também pode desfazer mais tarde em Definições.
+Restore the original names and locations of verified items.	Restaure os nomes e locais originais dos itens verificados.
+Restore the original names and locations? SpaceTide reports items it skips when they changed, moved again or their original name is taken.	O SpaceTide relata os itens que ele ignora quando eles mudam, se movem novamente ou seu nome original é usado.
+Restore the original names. You can also undo later in Settings.	Restaure os nomes originais. Também pode desfazer mais tarde em Definições.
+Restore this page’s original section order and sizes	Restaurar a ordem e os tamanhos originais da seção desta página
+Restore uncompressed storage. Requires free space.	Restaurar armazenamento não compactado. Requer espaço livre.
+Restore...	Restaurar...
+Restored	Restaurado
+Restoring original names	Restaurando nomes originais
+Resume	Continuar
+Resume the task to continue reading this location.	Retome a tarefa para continuar a ler este local.
+Retention and recorded locations	Retenção e localizações gravadas
+Retry undo	Tente desfazer novamente
+Return to the folder list (Esc)	Voltar à lista de pastas (Esc)
+Reuse scanned locations and read only missing ones. New or resized files can be missed. Matching content is checked now.	Reutilize os locais digitalizados e leia apenas os que estão faltando. Arquivos novos ou redimensionados podem ser ignorados.
+Review and apply the names shown in the preview (Enter or Ctrl+Enter).	Revise e aplique os nomes mostrados na visualização (Enter ou Ctrl+Enter).
+Review deletion options…	Revise as opções de exclusão…
+Review destinations before moving. Protected files stay in place. Undo is available in Settings.	Revise os destinos antes de movê-los. Os arquivos protegidos permanecem no lugar.
+Review files inside the listed folders and their subfolders. The folders themselves stay in place.	Revise os arquivos dentro das pastas listadas e suas subpastas. As próprias pastas permanecem no lugar.
+Review marked copies before recycling or permanently deleting them. At least one copy in each set stays.	Revise as cópias marcadas antes de reciclá-las ou excluí-las permanentemente, pelo menos uma cópia em cada conjunto permanece.
+Review move	Mover de revisão
+Review move…	Revise o movimento…
+Review selection…	Revise a seleção…
+Review stopped. No items added.	Nenhum item foi adicionado.
+Review temporary files and caches for this Windows installation.	Revise os arquivos temporários e caches para esta instalação do Windows.
+Review the build folders again	Revise as pastas de compilação novamente
+Review the paths before confirming (Enter).	Revise os caminhos antes de confirmar (Enter).
+Review the results	Revise os resultados
+Review the selected files before recycling them (Del) or deleting them permanently (Shift+Del).	Revise os arquivos selecionados antes de reciclá-los (Del) ou excluí-los permanentemente (Shift+Del).
+Review the selection again	Revise a seleção novamente
+Review the selection before moving it to the Recycle Bin (Del) or deleting it permanently (Shift+Del).	Revise a seleção antes de movê-la para a Lixeira (Del) ou excluí-la permanentemente (Shift+Del).
+Review what will be removed.	Revise o que será removido.
+Review, recycle or overwrite files in bulk	Revise, recicle ou substitua arquivos em massa
+Reviewing current folder contents	Revisão do conteúdo da pasta atual
+Right	Certo.
+Right-click a file or folder and choose “Add to ignore list”. Ignoring a path never deletes it.	Clique com o botão direito em um arquivo ou pasta e escolha “Adicionar à lista de ignorados”.
+Rules that need details inside files automatically sample up to eight files and the selected file. Select a file to see its example.	Regras que precisam de detalhes dentro de arquivos mostram automaticamente até oito arquivos e o arquivo selecionado.Selecione um arquivo para ver seu exemplo.Select an file to see its example.
+Run SpaceTide as administrator to include items marked ADMIN in the cleanup estimate.	Execute o SpaceTide como administrador para incluir itens marcados como ADMIN na estimativa de limpeza.
+Run independent tasks together or one at a time. File changes always run one at a time.	Execute tarefas independentes juntas ou uma de cada vez.Alterações de arquivos sempre são executadas uma de cada vezes.
+Run on the selected days at this PC's local time.	Executar nos dias selecionados na hora local deste PC.
+Running as administrator	Executar como administrador
+Running with standard permissions	Executar com permissões padrão
+SUGGESTED CLEANUP ESTIMATE	SUGESTÃO DE LIMPA ESTIMAÇÃO
+Same as the other folders	Mesmo que as outras pastas
+Sample	Amostra
+Sampling	Amostragem
+Save	Salvar
+Save PNG…	Salvar em PNG…
+Save a chart image or export the current view or full scan to CSV	Salve uma imagem de gráfico ou exporte a visualização atual ou a digitalização completa para CSV
+Save a snapshot of folder sizes after each scan so you can compare them on the Changes page.	Salve um instantâneo dos tamanhos das pastas após cada digitalização para que você possa compará-los na página Alterações.
+Save and reopen scans	Salvar e reabrir digitalizações
+Save every file and folder in all scanned locations, regardless of the view or filters.	Salve todos os arquivos e pastas em todos os locais digitalizados, independentemente da exibição ou dos filtros.
+Save high-resolution PNG (2×)…	Salvar PNG de alta resolução (2×)…
+Save preset	Salvar predefinição
+Save preset…	Salvar predefinição…
+Save recovered files to a drive outside this selection.	Salve os arquivos recuperados em uma unidade fora desta seleção.
+Save the selected rule or the full sequence for later.	Salve a regra selecionada ou a sequência completa para mais tarde.
+Saved locations	Locais salvos
+Saved scan deleted	Escaneamento salvo excluído
+Saved scan results	Resultados de digitalização salvos
+Saved scans deleted	Escaneamentos salvos excluídos
+Saved scans, undo history and other data on this PC.	Digitalizações salvas, desfazer o histórico e outros dados neste PC.
+Saving chart image	Salvando a imagem do gráfico
+Scan	Analisar
+Scan This PC	Analisar este PC
+Scan a drive or folder to explore its files by size.	Digitalize uma unidade ou pasta para explorar seus arquivos por tamanho.
+Scan a drive or folder, then scan it again to compare folder sizes.	Digitalize uma unidade ou pasta e, em seguida, digitalize-a novamente para comparar os tamanhos das pastas.
+Scan a drive to see which kinds of files take the most space.	Digitalize uma unidade para ver quais tipos de arquivos ocupam mais espaço.
+Scan again	Digitalizar novamente
+Scan all drives together	Analise todas as unidades juntas
+Scan and open	Digitalizar e abrir
+Scan changed	O escaneamento mudou
+Scan history	Histórico de análises
+Scan history deleted	Histórico de digitalização excluído
+Scan history is turned off in Settings.	O histórico de digitalização está desativado em Configurações.
+Scan in progress	Digitalização em andamento
+Scan in progress. Files, sizes, and charts are still updating.	Digitalização em andamento. Arquivos, tamanhos e gráficos ainda estão sendo atualizados.
+Scan locations	Localizações de digitalização
+Scan locations…	Escolher locais…
+Scan method	Método da varredura
+Scan method and performance	Método e desempenho da varredura
+Scan priority	Prioridade de digitalização
+Scan progress	Progresso da digitalização
+Scan refresh	Atualização de digitalização
+Scan schedule	Agenda de digitalização
+Scan speed, refresh and access to files.	Velocidade de digitalização, atualização e acesso a arquivos.
+Scan stopped	Verificação interrompida
+Scan the selected locations to measure installed apps on disk.	Digitalize os locais selecionados para medir aplicativos instalados no disco.
+Scan time	Tempo da varredura
+Scan times	Tempos de digitalização
+Scanning	Digitalização
+Scanning folders	Digitalização de pastas
+Scanning location	Localização de digitalização
+Scans and storage	Digitalizações e armazenamento
+Scans older than the new limit are deleted now. This cannot be undone.	As digitalizações mais antigas do que o novo limite são excluídas agora. Isso não pode ser desfeito.
+Scans read folder by folder, which takes longer. Turn Fast scan on to read supported drives directly.	Ative a verificação rápida para ler as unidades suportadas diretamente.Turn Fast scan on to read supported drives directly.
+Scans show up here from the next one on.	As digitalizações aparecem aqui a partir da próxima.
+Scatter	Dispersão
+Scheduled scans	Escaneamentos agendados
+Scope	Âmbito de aplicação
+Search	Pesquisar
+Search a scan, browse or paste paths.	Pesquisar uma digitalização, navegar ou colar caminhos.
+Search apps by name or publisher	Pesquisar apps por nome ou editor
+Search by name	Pesquisar por nome
+Search by name or publisher…	Pesquisar por nome ou editor…
+Search by name, size, or date	Pesquisar por nome, tamanho ou data
+Search every folder below the open one.	Pesquisar cada pasta abaixo da pasta aberta.
+Search for	Pesquisar por:
+Search for files and folders	Pesquisar arquivos e pastas
+Search free space	Pesquisar espaço livre
+Search interrupted	A pesquisa foi interrompida
+Search paused	Pesquisar em pausa
+Search progress and locations of files found	Progresso da pesquisa e localizações dos arquivos encontrados
+Search scanned files and folders by name (Ctrl+F)	Pesquisar arquivos e pastas digitalizados por nome (Ctrl+F)
+Search settings	Configurações de pesquisa
+Search settings (Ctrl+F)	Configurações de pesquisa (Ctrl+F)
+Search stopped	A pesquisa foi interrompida
+Search stopped.	A pesquisa foi interrompida.
+Search suggests these terms when its search box is empty.	A pesquisa sugere esses termos quando a caixa de pesquisa está vazia.
+Search the Explore scan	Pesquisar o escaneamento Explore
+Search this location	Pesquisar esta localização
+Search...	Carregando o jogo...
+Searching drives	Pesquisando em drives
+Searching file names	Pesquisar nomes de arquivos
+Searching for deleted files	Procurando por arquivos excluídos
+Searching for duplicates	Procurando por duplicatas
+See all extensions and sizes in this folder	Ver todas as extensões e tamanhos nesta pasta
+See what changed	Veja o que mudou
+See what uses space on your drives.	Veja o que usa espaço em suas unidades.
+See which folders contain recently changed files, even on your first scan.	Veja quais pastas contêm arquivos alterados recentemente, mesmo na primeira verificação.
+See which folders use the most space.	Veja quais pastas usam mais espaço.
+Select Find duplicates to compare files in these locations.	Selecione Localizar duplicatas para comparar arquivos nesses locais.
+Select a swatch to edit its color.	Selecione uma amostra para editar sua cor.
+Select a whole drive and use Look for deleted files first. Files found in free space have no original folder.	Selecione uma unidade inteira e use Procurar arquivos excluídos primeiro.Arquivos encontrados no espaço livre não têm pasta original.
+Select date	Selecione a data
+Select folders	Selecionar pastas
+Select items to clean together, or use the button beside an item.	Selecione itens para limpar juntos ou use o botão ao lado de um item.
+Select none	Selecione nenhum
+Select one or more drives or folders above.	Selecione uma ou mais unidades ou pastas acima.
+Select parent	Selecione o pai
+Select suggested	Selecionar sugerido
+Select text to replace it or place the cursor where you want a variable. The extension stays.	Selecione o texto para substituí-lo ou coloque o cursor no local em que deseja inserir uma variável.
+Select this item in File Explorer	Selecione este item no Explorador de Arquivos
+Select this rule to edit it or turn it off.	Selecione esta regra para editá-la ou desativá-la.
+Select to preview	Selecione para visualizar
+Select untouched 3+ months	Selecione intocado 3+ meses
+Select up to 65,535 items at a time.	Selecione até 65.535 itens de cada vez.
+Selected drives	Unidades de disco selecionadas
+Selected folders	Pastas selecionadas
+Selected items	Itens selecionados
+Selecting this row includes the entire Temp location. Use Choose folders to select specific folders.	A seleção desta linha inclui todo o local temporário.Use Escolher pastas para selecionar pastas específicas.
+Sentence case	Caso de sentença
+Separate paths with semicolons or new lines (Shift+Enter). Put quotes around paths containing a semicolon.	Separe os caminhos com ponto-e-vírgulas ou novas linhas (Shift+Enter) Coloque aspas em torno de caminhos que contenham um ponto-e‑vírgula.
+Separator	Separador
+Set aside for it (Commit size)	Reserve para isso (tamanho do commit)
+Set how high each tile rises in the middle. Lower is flatter.	Defina o quão alto cada peça sobe no meio. Mais baixo é mais plano.
+Set how high tiles inside a folder rise compared with the folder. Lower makes the folders stand out.	Defina a altura em que os blocos dentro de uma pasta se elevam em comparação com a pasta.
+Set how many levels of subfolders appear on the map.	Defina quantos níveis de subpastas aparecem no mapa.
+Set the number of digits, separator and numbering per folder	Defina o número de dígitos, separador e numeração por pasta
+Setting up change tracking	Configurando o controle de alterações
+Settings	Configurações
+Settings restored to their defaults	Configurações restauradas para seus padrões
+Share of the eligible space in this folder	Compartilhamento do espaço elegível nesta pasta
+Shared color presets	Predefinições de cores compartilhadas
+Show	Mostrar
+Show Overview, Explore, Search and Rename. Select More tools for the full sidebar and chart controls.	Mostrar Visão geral, Explorar, Pesquisar e Renomear.Selecione Mais ferramentas para ver a barra lateral completa e os controles do gráfico.
+Show activity details	Mostrar detalhes da atividade
+Show all	Mostrar todos os produtos
+Show all locations on this PC	Mostrar todas as localizações neste PC
+Show all tools and Explore chart controls	Mostrar todas as ferramentas e explorar os controles do gráfico
+Show as many levels as fit.	Mostrar como muitos níveis como fit.
+Show chart	Mostrar o gráfico
+Show chart labels (N)	Mostrar rótulos de gráfico (N)
+Show complete files, including copies found in restore points	Mostrar arquivos completos, incluindo cópias encontradas em pontos de restauração
+Show current memory use in the title bar. Point to it for a five-minute graph.	Mostrar o uso atual de memória na barra de título. Aponte para ele para um gráfico de cinco minutos.
+Show drive details	Mostrar detalhes da unidade
+Show drives	Mostrar unidades
+Show empty folders	Mostrar pastas vazias
+Show everything in Explore for now and keep the filters for later.	Mostrar tudo no Explore por enquanto e manter os filtros para mais tarde.
+Show file, folder and size filters.	Mostrar filtros de arquivo, pasta e tamanho.
+Show files that can be partly recovered. Recoverable parts are saved in a separate folder.	Mostrar arquivos que podem ser parcialmente recuperados.As partes recuperáveis são salvas em uma pasta separada.
+Show files that match any checked kind	Mostrar arquivos que correspondem a qualquer tipo marcado
+Show filters	Mostrar os filtros
+Show free and unaccounted space in the on-disk view of a whole drive.	Mostrar espaço livre e não contabilizado na exibição em disco de uma unidade inteira.
+Show free space	Mostrar espaço livre
+Show free space when viewing a whole drive by size on disk.	Mostrar espaço livre ao visualizar uma unidade inteira por tamanho no disco.
+Show hard links	Mostrar hard links
+Show in Explore	Mostrar em Explorar
+Show in File Explorer	Mostrar no Explorador de Arquivos
+Show in chart	Mostrar no gráfico
+Show installed programs. Games and Microsoft Store apps have separate filters.	Mostrar programas instalados. Jogos e aplicativos da Microsoft Store têm filtros separados.
+Show labels	Mostrar rótulos
+Show legend	Mostrar a legenda
+Show more legend entries	Mostrar mais entradas de legenda
+Show names in NTFS permission reports. Turn this off to use security IDs without contacting a domain controller.	Mostrar nomes em relatórios de permissão NTFS: Desactive esta opção para utilizar IDs de segurança sem contactar um controlador de domínio.
+Show only files with these names. Leave empty to show all files.	Mostrar apenas arquivos com esses nomes. Deixe em branco para mostrar todos os arquivos.
+Show only the main tools: Overview, Explore, Search and Rename	Mostrar apenas as principais ferramentas: Visão geral, Explorar, Pesquisar e Renomear
+Show or hide permission filters	Mostrar ou ocultar filtros de permissão
+Show or hide progress for each location	Mostrar ou ocultar o progresso para cada local
+Show progress during startup refresh. Turn this off to browse saved results while they update.	Mostrar progresso durante a atualização de inicialização. Desative isso para navegar pelos resultados salvos enquanto eles são atualizados.
+Show progress or stop the refresh	Mostrar o progresso ou parar a atualização
+Show reminder at startup	Mostrar lembrete na inicialização
+Show rule details	Mostrar detalhes da regra
+Show sidebar (Ctrl+B)	Mostrar barra lateral (Ctrl+B)
+Show sizes	Mostrar tamanhos >
+Show sizes below names (N)	Mostrar tamanhos abaixo dos nomes (N)
+Show space in use outside the files in a completed, unfiltered drive scan. Choose Size on disk.	Mostrar o espaço em uso fora dos arquivos em uma verificação de unidade concluída e não filtrada.
+Show startup scan progress	Mostrar o progresso da verificação de inicialização
+Show the age or local date and time in Explore, Search, Largest files and Rename.	Mostrar a idade ou data e hora local em Explorar, Pesquisar, Arquivos maiores e Renomear.
+Show the calendar day of the current scan	Mostrar o dia do calendário da verificação atual
+Show the chart full screen (F11). Press Esc to return.	Mostrar o gráfico em tela cheia (F11). Pressione Esc para retornar.
+Show the color key under the chart.	Mostrar a chave de cor abaixo do gráfico.
+Show the commands Windows and installed apps provide for this selection.	Mostrar os comandos que o Windows e os aplicativos instalados fornecem para essa seleção.
+Show the drive's free space in the chart	Mostrar o espaço livre da unidade no gráfico
+Show the time spent scanning each drive	Mostrar o tempo gasto digitalizando cada unidade
+Show the usual columns at their usual widths	Mostrar as colunas usuais em suas larguras usuais
+Show this item in Explore. You can also double-click it.	Mostrar este item em Explorar. Você também pode clicar duas vezes nele.
+Show this message when SpaceTide starts without Fast scan.	Mostrar esta mensagem quando o SpaceTide é iniciado sem a verificação rápida.
+Show unaccounted space	Mostrar espaço não contabilizado
+Show used space outside the scanned files, such as restore points. Applies to whole drives by size on disk.	Mostrar espaço usado fora dos arquivos digitalizados, como pontos de restauração Aplica-se a unidades inteiras por tamanho no disco.
+Show used space the scan could not match to files.	Mostrar espaço usado que a digitalização não pôde corresponder a arquivos.
+Shown where this location has installed apps.	Mostrado onde esse local instalou aplicativos.
+Shrank	Encolhido
+Sidebar icon colors	Cores do ícone da barra lateral
+Sidebar width	Largura da barra lateral
+Simple view	Visualização simples
+Size	Tamanho
+Size Proportion	Proporção do tamanho
+Size and layout	Tamanho e layout
+Size in the starting and ending scans	Tamanho nas digitalizações iniciais e finais
+Size in the starting scan and the current scan	Tamanho na verificação inicial e na verificação atual
+Size labels in name cloud	Etiquetas de tamanho na nuvem de nomes
+Size on disk	Tamanho no disco
+Size reported by the installer. Scan the drive to measure it.	Tamanho relatado pelo instalador. Digitalize a unidade para medi-la.
+Size unit	Unidade de tamanho
+Sizes	Tamanhos
+Sizes and lists	Tamanhos e listas
+Sizes so far	Tamanhos até agora
+Skip Windows, Program Files, ProgramData and app data folders. Apps may need those copies.	Ignore as pastas Windows, Program Files, ProgramData e de dados de aplicativos. Os aplicativos podem precisar dessas cópias.
+Skip automatic refresh the next time SpaceTide opens. The current refresh continues.	Ignorar atualização automática na próxima vez que o SpaceTide for aberto. A atualização atual continua.
+Skip empty folders in the list.	Ignorar pastas vazias na lista.
+Skip file	Pular arquivo
+Skip files smaller than this size.	Ignore arquivos menores que esse tamanho.
+Skip it	Pular isso
+Skip system folders	Ignorar pastas do sistema
+Skip the Recycle Bin. Recovery software may still find the file contents.	O software de recuperação ainda pode encontrar o conteúdo do arquivo.
+Skip the Recycle Bin. This cannot be undone.	Ignore a Lixeira. Isso não pode ser desfeito.
+Slower compression for files you rarely open.	Compactação mais lenta para arquivos que você raramente abre.
+Smaller than	Menor do que
+Smallest file	O menor arquivo
+Soft	Suave
+Some copies were skipped	Algumas cópias foram ignoradas
+Some files were not restored	Alguns arquivos não foram restaurados
+Some items could not be removed (they may be in use).	Alguns itens não puderam ser removidos (eles podem estar em uso).
+Some items could not be restored	Alguns itens não puderam ser restaurados
+Some items were not added	Alguns itens não foram adicionados
+Some items were not moved	Alguns itens não foram movidos
+Some older undo records could not be removed yet	Alguns registros desfeitos mais antigos ainda não puderam ser removidos
+Some saved scans could not be deleted	Algumas digitalizações salvas não puderam ser excluídas
+Sort	Classificação
+Sort files into subfolders…	Ordenar arquivos em subpastas…
+Sort in current folders	Ordenar nas pastas atuais
+Sort into	Ordenar por
+Sort the files in here...	Classifique os arquivos aqui...
+Source	Fonte
+Source code	Código fonte
+Space available on this drive at scan time.	Espaço disponível nesta unidade no momento da verificação.
+Space by kind of file	Espaço por tipo de arquivo
+Space by the size of the files it is in	Espaço pelo tamanho dos arquivos em que está
+Space by when its files were last changed	Espaço por quando seus arquivos foram alterados pela última vez
+Space the files actually occupy on disk	Espaço que os arquivos realmente ocupam no disco
+Space used by each file type.	Espaço usado por cada tipo de arquivo.
+Space used by files in each size range.	Espaço usado por arquivos em cada faixa de tamanho.
+Space used by month or year of last change.	Espaço usado pelo mês ou ano da última alteração.
+Space used by the app's folder in this scan.	Espaço usado pela pasta do aplicativo nesta verificação.
+SpaceTide can scan folders your Windows account can open. Fast scan needs administrator access.	O SpaceTide pode verificar pastas que sua conta do Windows pode abrir.
+SpaceTide checks each file to see what remains.	O SpaceTide verifica cada arquivo para ver o que resta.
+SpaceTide could not read the rename and move history.	O SpaceTide não pôde ler o histórico de renomeação e movimentação.
+SpaceTide could not scan this location.	O SpaceTide não pôde verificar este local.
+SpaceTide could not tell whether this drive erases deleted data. It checks each file it finds.	O SpaceTide não conseguiu dizer se esta unidade apaga dados apagados, pois verifica cada arquivo que encontra.
+SpaceTide has permission to read drive indexes directly for Fast scan on supported drives.	O SpaceTide tem permissão para ler os índices de unidade diretamente para a verificação rápida em unidades suportadas.
+SpaceTide is checking this location’s saved scan for changes.	O SpaceTide está verificando se houve alterações no escaneamento salvo deste local.
+SpaceTide is reading this location. The results update as it scans.	O SpaceTide está a ler esta localização. Os resultados são actualizados à medida que a pesquisa avança.
+SpaceTide is running without administrator rights	O SpaceTide está em execução sem direitos de administrador
+SpaceTide reads each file and frees whole 64 KB blocks containing only zeros. The file keeps its full length. This helps with partially filled disk images and other files with large empty regions.	O SpaceTide lê cada arquivo e libera blocos inteiros de 64 KB contendo apenas zeros. O arquivo mantém seu comprimento total, o que ajuda com imagens de disco parcialmente preenchidas e outros arquivos com grandes regiões vazias.
+SpaceTide reads this Linux distribution from its folder on the Windows drive.	O SpaceTide lê esta distribuição Linux de sua pasta na unidade do Windows.
+SpaceTide skips these paths in results and file tools. Ignoring a folder also hides its contents.	O SpaceTide ignora esses caminhos nos resultados e nas ferramentas de arquivo.Ignorar uma pasta também oculta seu conteúdo.
+SpaceTide starts the Linux distribution if needed and reads its file list.	O SpaceTide inicia a distribuição Linux se necessário e lê sua lista de arquivos.
+Sparsify	Esparção
+Sparsify files	Sparsify de arquivos
+Sparsify…	Sparsify…
+Speed test results	Resultados do teste de velocidade
+Speed test stopped.	Teste de velocidade interrompido.
+Speed tests cleared	Testes de velocidade aprovados
+Speed up duplicate searches as administrator. SpaceTide still compares files byte for byte before removal.	O SpaceTide ainda compara os arquivos byte a byte antes da remoção.
+Spinner	Spinner
+Split equally	Dividir igualmente
+Squares	Quadrados
+Standard	Padrão
+Standard NTFS compression. Stays on as you edit.	Compactação NTFS padrão. Permanece ativado enquanto você edita.
+Standard scan	Verificação padrão
+Start	Iniciar
+Start (Enter).	Iniciar (Enter).
+Start a helper at Windows sign-in to remember changed folders. This helps standard scans refresh after a long break.	Inicie um assistente no login do Windows para lembrar as pastas alteradas.Isso ajuda as verificações padrão a atualizar após uma longa pausa.
+Start a new move?	Iniciar um novo movimento?
+Start as administrator	Iniciar como administrador
+Start at	Comece a partir de
+Start in the tray at sign-in	Iniciar na bandeja no logon
+Start independent tasks as soon as they are ready.	Inicie tarefas independentes assim que estiverem prontas.
+Start now	Comece agora mesmo
+Start scan	Iniciar a digitalização
+Start uninstaller	Iniciar o desinstalador
+Start with Presets for a common task, or choose + Add a rule. A rule makes one change to every matching name. Select a file to follow it through the rules from top to bottom.	Comece com Predefinições para uma tarefa comum ou escolha + Adicionar uma regra. Uma regra faz uma alteração em cada nome correspondente.Selecione um arquivo para segui-lo pelas regras de cima para baixo.
+Starting...	A começar por...
+Startup and File Explorer	Inicialização e File Explorer
+Startup refresh is off. Press F5 in scan results to refresh.	A atualização de inicialização está desativada. Pressione F5 nos resultados da verificação para atualizar.
+Startup, background tasks and Windows integration.	Inicialização, tarefas em segundo plano e integração com o Windows.
+State	Estado
+Static	Estático
+Status	Estado
+Step progress	Passo de progresso
+Still	Ainda
+Stop	Parar
+Stop after the current item.	Parar após o item atual.
+Stop and refresh	Parar e atualizar
+Stop and rescan	Parar e reanalisar
+Stop preview	Parar a visualização
+Stop review	Parar a revisão
+Stop scan	Parar a digitalização
+Stop searching all selected drives and pause file checks. Results from finished drives stay available.	Pare de pesquisar todas as unidades selecionadas e pause as verificações de arquivos. Resultados de unidades concluídas permanecem disponíveis.
+Stop the scan	Parar o escaneamento
+Stopped	Parado
+Stopping scan…	Parando a digitalização…
+Stopping search	Parando a pesquisa
+Stopping search…	Parando a pesquisa…
+Stopping the location read…	Parando a localização ler…
+Stopping…	A parar…
+Store	Armazenamento
+Stored on this PC	Armazenado neste PC
+Strong	Forte
+Sunburst	Sunburst
+Swap tree and chart	Trocar árvore e gráfico
+Sweep	Varredura
+Switch to Fast scan	Alternar para verificação rápida
+Switching scan location	Alternando o local de digitalização
+System tray and alerts	Bandeja do sistema e alertas
+TRIM is on. This SSD can erase permanently deleted files before recovery software can read them.	Este SSD pode apagar arquivos excluídos permanentemente antes que o software de recuperação possa lê-los.
+Take every item off the list, including those a filter hides. Nothing on the disk changes.	Remova todos os itens da lista, incluindo aqueles que um filtro oculta. Nada no disco muda.
+Task animation	Animação da tarefa
+Task animation…	Animação da tarefa…
+Task scheduling	Agendamento de tarefas
+Temperature	Temperatura
+Test again	Teste novamente
+Test speed	Velocidade do teste
+Testing drive speed	Teste de velocidade da unidade
+That pattern cannot be used	Esse padrão não pode ser usado
+That scan is no longer in history	Aquela varredura não está mais na história
+The 1995 DoD 5220.22-M pattern writes zeros, then ones, then a repeated random byte. The final pass is read back before deletion.	O padrão DoD 5220.22-M de 1995 escreve zeros, depois uns, depois um byte aleatório repetido, e a passagem final é lida antes da exclusão.
+The DoD-style preset always reads back and verifies the final write.	A predefinição de estilo DoD sempre lê e verifica a gravação final.
+The Windows clipboard is unavailable. Try copying again.	A área de transferência do Windows não está disponível. Tente copiar novamente.
+The check found damage but could not locate it within the file.	A verificação encontrou danos, mas não conseguiu localizá-lo dentro do arquivo.
+The copy gets a number after its name, such as Report (2).docx.	A cópia recebe um número após seu nome, como Relatório (2).docx.
+The copy takes the place of the file that is there only when it was changed more recently.	A cópia toma o lugar do arquivo que está lá somente quando foi alterado mais recentemente.
+The copy takes the place of the file that is there, once it is whole and checked. You confirm how many files that is first.	A cópia toma o lugar do arquivo que está lá, uma vez que ele está inteiro e verificado.Você confirma quantos arquivos que é primeiro.
+The current folder and everything under it that passes the Explore filters.	A pasta atual e tudo o que passa pelos filtros de Explorar.
+The desktop did not open the menu. Try starting SpaceTide without administrator rights.	A área de trabalho não abriu o menu. Tente iniciar o SpaceTide sem direitos de administrador.
+The drive reports no health issues.	A unidade não relata problemas de saúde.
+The drive reused this file's record. SpaceTide can still check restore points for a copy.	A unidade reutilizou o registro desse arquivo. O SpaceTide ainda pode verificar pontos de restauração para uma cópia.
+The file changed since review. Add it again.	O arquivo foi alterado desde a revisão. Adicione-o novamente.
+The file's space is free. A check will show what can be recovered.	O espaço do arquivo está livre. Uma verificação mostrará o que pode ser recuperado.
+The folder the items go into. It is made if it is not there.	A pasta para onde os itens vão. Ela é criada se não estiver lá.
+The free space is shown with sizes on disk. Choose On disk to see it.	O espaço livre é mostrado com tamanhos em disco. Escolha Em disco para vê-lo.
+The interval starts after each location's last scan or check.	O intervalo começa após a última verificação ou verificação de cada local.
+The item changed. Refresh and select it again.	O item foi alterado. Atualize e selecione novamente.
+The item is in the Recycle Bin and can be restored to its original location.	O item está na Lixeira e pode ser restaurado para o local original.
+The larger the name, the more space	Quanto maior o nome, mais espaço
+The largest items in order, with each bar showing its contents.	Os maiores itens em ordem, com cada barra mostrando seu conteúdo.
+The location was scanned again. Search again to add those results.	O local foi verificado novamente. Pesquisar novamente para adicionar esses resultados.
+The memory Windows has set aside for it (Task Manager’s Commit size). This version of Windows does not count a program’s own memory in RAM.	Esta versão do Windows não conta a memória própria de um programa em RAM, mas sim a memória que o programa tem no seu disco rígido.
+The open results changed during the scan. Your current results are still open.	Os resultados abertos foram alterados durante a verificação. Seus resultados atuais ainda estão abertos.
+The originals stay where they are.	Os originais ficam onde estão.
+The pattern takes too long on some names.	O padrão leva muito tempo em alguns nomes.
+The preset will be saved when recovery releases the drive.	A predefinição será salva quando a recuperação liberar a unidade.
+The results changed. Choose the files again.	Os resultados mudaram. Escolha os arquivos novamente.
+The scan changed. Export the updated results again.	A verificação foi alterada. Exporte os resultados atualizados novamente.
+The scan changed. Open the matching files again.	A verificação mudou. Abra os arquivos correspondentes novamente.
+The scan changed. Select the build folders again.	A varredura mudou. Selecione as pastas de compilação novamente.
+The scan changed. Select the files again.	A digitalização foi alterada. Selecione os arquivos novamente.
+The scan changed. Select the item again.	A digitalização foi alterada. Selecione o item novamente.
+The scan changed. Select the items again.	A digitalização foi alterada. Selecione os itens novamente.
+The scan changed. Select those items again.	A digitalização foi alterada. Selecione esses itens novamente.
+The search stopped before it finished checking these locations.	A pesquisa parou antes de terminar de verificar esses locais.
+The selected folder is unavailable.	A pasta selecionada não está disponível.
+The selection changed. Select the files again.	A seleção foi alterada. Selecione os arquivos novamente.
+The test file could overwrite deleted data. Recover any files you need before testing this drive.	O arquivo de teste pode sobrescrever dados excluídos.Recupere todos os arquivos necessários antes de testar esta unidade.
+The treemap is zoomed to this folder	O treemap está ampliado para esta pasta
+Theme	Tema
+Theme colors	Cores do tema
+These drives and folders over time	Essas unidades e pastas ao longo do tempo
+These files have no common parent. Choose files on one drive or turn off Keep folder structure.	Escolha arquivos em uma unidade ou desative a opção Manter a estrutura de pastas.Choose files on one drive or disable Keep folder structure.
+These folders hold nothing to add now.	Essas pastas não contêm nada para adicionar agora.
+This PC	Este PC
+This SSD supports TRIM, but Windows has it turned off. Deleted data may remain until its space is reused.	Este SSD suporta TRIM, mas o Windows o tem desligado.Os dados excluídos podem permanecer até que seu espaço seja reutilizado.
+This cannot be copied	Isso não pode ser copiado
+This cannot be moved	Isso não pode ser movido
+This drive is asleep.	Esta unidade está adormecida.
+This drive's file system	O sistema de arquivos desta unidade
+This file changed since the scan. Refresh and select it again.	Este arquivo foi alterado desde a verificação. Atualize e selecione novamente.
+This file has more than one name (hard links). Its space is counted once, here.	Este arquivo tem mais do que um nome (hard links).O seu espaço é contado uma vez, aqui.
+This folder can’t be renamed	Esta pasta não pode ser renomeada
+This folder has its own choice. Change what it adds	Esta pasta tem sua própria escolha. Alterar o que ela adiciona
+This folder is empty.	Esta pasta está vazia.
+This folder is not in the scan. Choose Refresh scan, or go up one folder.	Essa pasta não está na verificação. Escolha Atualizar verificação ou vá para uma pasta acima.
+This folder over time	Esta pasta ao longo do tempo
+This item changed since the scan. Select it again.	Este item foi alterado desde a verificação. Selecione-o novamente.
+This location has finished scanning. Its results are ready to browse.	Este local terminou a digitalização. Seus resultados estão prontos para navegar.
+This page	Esta página contém:
+This scan is already in the activity list	Este escaneamento já está na lista de atividades
+This year is outside the date range.	Este ano está fora do intervalo de datas.
+Through	Através
+Through date	Até a data
+Through time	Através do tempo
+Time between checks	Tempo entre verificações
+Timeline	Linha do tempo
+Title Case	Caso do título
+To filter by size, try *.zip size:10mb..50mb for ZIP files between 10 and 50 MB.	Para filtrar por tamanho, tente *.zip size:10mb..50mb para arquivos ZIP entre 10 e 50 MB.
+Today	Hoje
+Too little free space for a test file.	Muito pouco espaço livre para um arquivo de teste.
+Toolbar	Barra de ferramentas
+Tools	Ferramentas
+Top-level files	Arquivos de nível superior
+Total written	Total escrito
+Track changes while SpaceTide is closed	Rastreie alterações enquanto o SpaceTide estiver fechado
+Transfer progress	Progresso da transferência
+Tray settings	Configurações da bandeja
+Tree options	Opções da árvore
+Treemap	Treemap
+Treemap brightness	Treemap de brilho
+Treemap free space	Treemap espaço livre
+Treemap gradient	Treemap gradiente
+Treemap gradient strength	Treemap gradiente de força
+Treemap grid	Treemap de grade
+Treemap inner tile height	Treemap inner tile height
+Treemap legend	Legenda do Treemap
+Treemap light direction	Treemap direção da luz
+Treemap lighting defaults	Padrões de iluminação do Treemap
+Treemap options	Opções do Treemap
+Treemap selection outline	Esboço de seleção de treemap
+Treemap tile height	Treemap altura da telha
+Treemap unaccounted space	Treemap espaço não contabilizado
+Trim a fixed number of characters. Removing the first 4 turns IMG_1234 into 1234.	Trim a fixed number of characters. Removing the first 4 turns IMG_1234 into 1234.
+Try a preset for dates, numbering or name cleanup.	Experimente uma predefinição para datas, numeração ou limpeza de nomes.
+Try as a regular expression	Tentar como uma expressão regular
+Try as a wildcard pattern	Tente como um padrão de curinga
+Turn off startup refresh	Desativar a atualização de inicialização
+Turn on Fast scan	Ativar a verificação rápida
+Turn on “Record every scan” in Settings to compare future scans.	Ative “Gravar cada digitalização” em Configurações para comparar futuras digitalizações.
+Turn this rule on or off.	Ativar ou desativar esta regra.
+Type	Tipo
+Type or paste a full path	Digite ou cole um caminho completo
+Type or paste folder paths separated by semicolons	Digite ou cole caminhos de pasta separados por ponto e vírgula
+Type or paste paths	Digite ou cole caminhos
+UPPER CASE	MAIÚSCULA
+Unavailable	Não disponível
+Undo	Desfazer
+Undo completed	Desfazer concluído
+Undo file moves	Desfazer movimentos de arquivos
+Undo here or in Settings to restore the original names.	Desfazer aqui ou em Configurações para restaurar os nomes originais.
+Undo history	Desfazer o histórico
+Undo record unavailable	Desfazer registro indisponível
+Undo restores names and locations when SpaceTide can verify the items. Restore recycled items from the Recycle Bin.	Desfazer restaura nomes e locais quando o SpaceTide puder verificar os itens.Restaurar itens reciclados da Lixeira.Restore items recycled from the Recycle Bin.
+Undo the last run	Desfazer a última execução
+Uninstall	Desinstalar
+Units	Unidades
+Unknown	Desconhecido
+Unknown date	Data de nascimento desconhecida
+Unreadable	Ilegível
+Up one folder	Subir uma pasta
+Up one folder (Alt+Up)	Subir uma pasta (Alt+Subir)
+Up one folder (Backspace)	Uma pasta para cima (Backspace)
+Up one level	Um nível acima
+Upcoming scans in local time	Próximas digitalizações na hora local
+Updating	Atualização
+Updating folder tree	Atualizando a árvore de pastas
+Updating preview…	A atualizar a pré-visualização…
+Updating undo history	Atualizando o histórico de desfazer
+Uppercase	Maiúsculas
+Use Windows display language	Idioma do Windows
+Use classic treemap	Usar treemap clássico
+Use current scan	Usar verificação atual
+Use default	Use o padrão
+Use existing scan	Usar digitalização existente
+Use local time, for example 14:30. Press Enter to save.	Use a hora local, por exemplo, 14:30. Pressione Enter para salvar.
+Use locations	Use os locais
+Use one color or a separate color for each folder level.	Use uma cor ou uma cor separada para cada nível de pasta.
+Use square corners and tighter spacing without changing text size.	Use cantos quadrados e espaçamento mais apertado sem alterar o tamanho do texto.
+Use the drive’s file index for faster full scans.	Use o índice de arquivos da unidade para verificações completas mais rápidas.
+Use the recorded date when available. Otherwise use Windows date modified. Check the source below the editor.	Use a data gravada quando disponível. Caso contrário, use Windows date modified. Verifique a fonte abaixo do editor.
+Use the same style for tools, charts, files and folders.	Use o mesmo estilo para ferramentas, gráficos, arquivos e pastas.
+Use the year each file was last changed.	Use o ano em que cada arquivo foi modificado pela última vez.
+Use this PC's local time.	Use a hora local deste PC.
+Use this completed location in Explore and the other tools	Use este local concluído no Explore e nas outras ferramentas
+Used	Usado
+Used space outside the scanned files, such as restore points, protected files and file system reserves.	Espaço usado fora dos arquivos verificados, como pontos de restauração, arquivos protegidos e reservas do sistema de arquivos.
+Uses the deletion or Recycle Bin date when known, otherwise the last change or a date recorded in the file.	Usa a data de exclusão ou da Lixeira quando conhecida, caso contrário, a última alteração ou uma data registrada no arquivo.
+Verify each copy	Verifique cada cópia
+Verify each copy (required)	Verifique cada cópia (obrigatório)
+Verify each copy before removing the original	Verifique cada cópia antes de remover o original
+Verify final write	Verificar gravação final
+Verify final write (required)	Verificar gravação final (obrigatório)
+Verifying and linking duplicates...	Verificando e vinculando duplicatas...
+Verifying duplicates...	A verificar duplicatas...
+Version	Versão
+View	Ver
+View file types in this folder	Exibir tipos de arquivo nesta pasta
+View or remove individual filters	Ver ou remover filtros individuais
+WSL 1	WSL1
+WSL 1: Linux files kept as ordinary files in a folder of the Windows drive	WSL 1: Arquivos Linux mantidos como arquivos comuns em uma pasta da unidade do Windows
+WSL 2: a Linux file system inside one disk file on the Windows drive	WSL 2: um sistema de arquivos Linux dentro de um arquivo de disco na unidade do Windows
+Wait for Copy / Move to finish before adding more.	Aguarde que Copiar / Mover termine antes de adicionar mais.
+Wait for the copy to finish before adding more.	Aguarde que a cópia termine antes de adicionar mais.
+Wait for the current drive speed test to finish.	Aguarde que o teste de velocidade da unidade atual termine.
+Wait for the current scan or file operation to finish.	Aguarde a conclusão da verificação ou operação de arquivo atual.
+Wait for the deleted file checks to finish.	Aguarde a conclusão das verificações do arquivo excluído.
+Wait for the scan to finish.	Aguarde a conclusão da verificação.
+Waiting for Windows to finish the current operation. Completed changes will remain.	Aguardando que o Windows termine a operação atual. As alterações concluídas permanecerão.
+Waiting for folder totals	À espera de totais de pastas
+Waiting for the current file changes to finish	Esperando que as alterações no arquivo atual terminem
+Waiting for the current scan to finish	Esperando que a verificação atual termine
+Waiting for this location’s scan to start.	Aguardando o início da verificação deste local.
+Waiting in the queue	Esperando na fila
+Waiting in the queue…	Esperando na fila…
+Wake drive	Wake drive
+Wake this drive to read its health. This can take a few seconds.	Ative esta unidade para ler sua integridade, o que pode levar alguns segundos.
+Waking the drive	Despertando a unidade
+Warn about low space only, or also when used space grows by this much between checks.	Alerta sobre pouco espaço somente, ou também quando o espaço usado cresce tanto entre as verificações.
+Warn when a drive drops below this much free space. The warning only repeats after space recovers.	Avisar quando uma unidade fica abaixo dessa quantidade de espaço livre.O aviso só se repete depois que o espaço se recupera.
+Weekly	Semanal
+Weekly average	Média semanal
+What each rule does	O que cada regra faz
+What is using	O que está usando
+What you can do	O que você pode fazer
+When Windows created this copy. Copying can change the date.	Quando o Windows criou esta cópia. A cópia pode alterar a data.
+When to check for changes and which locations to scan.	Quando verificar alterações e quais locais analisar.
+Which date should I use?	Qual data devo usar?
+Which files	Quais arquivos
+Wide	Largura
+Widest	Maior
+Windows Explorer menu by folder	Menu do Windows Explorer por pasta
+Windows Explorer menu…	Menu do Windows Explorer…
+Windows already tracks file changes on this drive. Let SpaceTide use that record when you scan again? This applies to every drive that supports it.	O Windows já rastreia as alterações de arquivos nesta unidade. Deixar o SpaceTide usar esse registro quando você digitalizar novamente?Isso se aplica a todas as unidades que o suportam.
+Windows app settings	Configurações do aplicativo do Windows
+Windows compresses these files in place. Open and edit them as usual. Photos, video and archives often save little space.	O Windows compacta esses arquivos no local, abrindo-os e editando-os como de costume. Fotos, vídeos e arquivos geralmente economizam pouco espaço.
+Windows could not report whether it tracks changes on this drive.	O Windows não pôde informar se controla alterações nesta unidade.
+Windows date modified (no date taken)	Data de modificação do Windows (nenhuma data tomada)
+Windows dates come from the folder listing. Date taken can take longer because SpaceTide opens each relevant file. It checks up to the first 64 KB of a photo or looks for the creation date in a video header.	As datas do Windows vêm da lista de pastas. A data de captura pode demorar mais tempo porque o SpaceTide abre cada arquivo relevante.Ele verifica até os primeiros 64 KB de uma foto ou procura a data de criação em um cabeçalho de vídeo.
+Windows dates from the file or folder	Datas do Windows a partir do arquivo ou pasta
+Windows expands a file when you edit it. Use this for files that rarely change. Choose Everyday files for documents you edit often.	O Windows expande um arquivo quando você o edita. Use isso para arquivos que raramente mudam.Escolha Arquivos diários para documentos que você edita com frequência.
+Windows last change time. Shown in the Last change column.	Hora da última alteração do Windows. Mostrado na coluna Última alteração.
+Windows tracks changes on this drive. Turn on faster rescans in SpaceTide to use them.	O Windows rastreia as alterações nesta unidade.Ative reverificações mais rápidas no SpaceTide para usá-las.
+Windows uses 1,024 MB per GB. Drive manufacturers use 1,000 MB per GB on the label.	Windows uses 1,024 MB per GB. Drive manufacturers use 1,000 MB per GB on the label.
+Windows will expand compressed files in place. Allow enough free space for their full size.	O Windows expandirá os arquivos compactados no local. Permita espaço livre suficiente para o tamanho total.
+With everything inside	Com tudo dentro
+With seconds	Com os segundos
+With the Windows files it shares	Com os arquivos do Windows que ele compartilha
+Within one drive nothing is copied. To another drive, an original is removed only after its copy has been read back.	Para outra unidade, um original é removido somente depois que sua cópia tenha sido lida de volta.
+Within one drive, items change folders and nothing is copied. To another drive, an original is removed only after its copy has been read back.	Dentro de uma unidade, os itens mudam de pasta e nada é copiado; para outra unidade, um original é removido somente depois que sua cópia foi lida.
+Write	Escrever
+Write each file 1 to 35 times before deleting it.	Escreva cada arquivo de 1 a 35 vezes antes de excluí-lo.
+Write new random data on each pass, then delete the file.	Escreva novos dados aleatórios em cada passagem e, em seguida, exclua o arquivo.
+Write zeros across each file before deleting it. One pass covers its current contents on a conventional hard disk.	Escreva zeros em cada arquivo antes de excluí-lo.Uma passagem cobre seu conteúdo atual em um disco rígido convencional.
+Writing permission report…	Escrevendo relatório de permissão…
+Yes	Sim.
+Yesterday	Ontem
+You can restore these items until the bin is emptied.	Você pode restaurar esses itens até que a lixeira seja esvaziada.
+Your drive over time	Sua unidade ao longo do tempo
+Zoom	Zoom
+Zoom in	Zoom em cima
+Zoom out	Reduzir o zoom
+_Passes	_Passes
+_To	_Para
+a number added: the name was taken	um número adicionado: o nome foi tomado
+by name	Procurar por nome
+change-journal refresh is switched off	change-journal refresh está desligado
+done by Windows' own tools	feito pelas próprias ferramentas do Windows
+edition only	Apenas edição limitada
+file	arquivo
+file or folder	arquivo ou pasta
+files	arquivos
+files and folders	arquivos e pastas
+folder	pasta
+folders	pastas
+free	livre
+in	·
+in their current folders	em suas pastas atuais
+in this scan	nesta digitalização
+item	item
+items	itens
+just now	Apenas agora
+keep	manter
+less than a day of history	menos de um dia de história
+names would swap. Rename one item to a temporary name first	renomear um item para um nome temporário primeiro, e depois renomear o item para um novo nome.
+no scan from 30 days ago or earlier	nenhuma digitalização de 30 dias atrás ou antes
+no usable change journal for this scan	nenhum registro de alterações utilizável para esta verificação
+of	/
+since the first scan	desde a primeira varredura
+subfolder	subpasta
+subfolders	subpastas
+the Copy / Move list	a lista Copiar / Mover
+the Delete list	Excluir a lista
+the Rename preview	a pré-visualização Renomear
+the size of its disk file	o tamanho de seu arquivo de disco
+this name is taken	Este nome está ocupado
+used	usado
+used on the drive	usado na movimentação
+whole folder	pasta inteira
+whole folders	pastas inteiras
+yesterday	ontem
+↑ ↓  Select      Tab or Enter  Insert      Esc  Close	↑ ↓ Selecionar Tab ou Enter Inserir Esc Fechar

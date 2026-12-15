@@ -270,7 +270,7 @@ namespace Spacetide.UI.Controls
 
         protected override void DrawOver(DrawingContext dc)
         {
-            DrawHead(dc, ActualWidth, "A circle's area is its size");
+            DrawHead(dc, ActualWidth, Words.Get("A circle's area is its size"));
             if (!ShowNames) return;
             foreach (var l in _labels)
             {

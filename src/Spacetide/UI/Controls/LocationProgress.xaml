@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Visibility="Collapsed">
     <StackPanel>
         <Button x:Name="Toggle" Style="{StaticResource Ghost}" HorizontalAlignment="Left" Padding="5,2" Click="Toggle_Click"
-                ToolTip="Show or hide progress for each location">
+                ToolTip="{ui:Tr 'Show or hide progress for each location'}">
             <StackPanel Orientation="Horizontal">
                 <Path x:Name="Chevron" Data="{StaticResource IcChevronRight}" Fill="{DynamicResource Text2}" Stretch="Uniform"
                       Width="10" Height="10" Margin="0,0,6,0" VerticalAlignment="Center" />
@@ -12,16 +12,16 @@
         </Button>
         <Grid Visibility="{Binding Visibility, ElementName=Rows}" Height="20" Margin="6,0,16,0">
             <Grid.ColumnDefinitions><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="98"/><ColumnDefinition Width="1.5*"/><ColumnDefinition Width="1.15*"/><ColumnDefinition Width="86"/><ColumnDefinition Width="1.7*"/></Grid.ColumnDefinitions>
-            <TextBlock Style="{StaticResource Caption}" Text="Location" VerticalAlignment="Center"/>
-            <TextBlock Grid.Column="1" Style="{StaticResource Caption}" Text="Scan method" VerticalAlignment="Center"/>
-            <TextBlock Grid.Column="2" Style="{StaticResource Caption}" Text="Current step" VerticalAlignment="Center"/>
-            <TextBlock Grid.Column="3" Style="{StaticResource Caption}" Text="Step progress" VerticalAlignment="Center"/>
-            <TextBlock Grid.Column="4" Style="{StaticResource Caption}" Text="Elapsed time" VerticalAlignment="Center"
-                       ToolTip="Elapsed time for this drive, excluding pauses. Drives run at the same time."/>
-            <TextBlock Grid.Column="5" Style="{StaticResource Caption}" Text="Current path" VerticalAlignment="Center"/>
+            <TextBlock Style="{StaticResource Caption}" Text="{ui:Tr 'Location'}" VerticalAlignment="Center"/>
+            <TextBlock Grid.Column="1" Style="{StaticResource Caption}" Text="{ui:Tr 'Scan method'}" VerticalAlignment="Center"/>
+            <TextBlock Grid.Column="2" Style="{StaticResource Caption}" Text="{ui:Tr 'Current step'}" VerticalAlignment="Center"/>
+            <TextBlock Grid.Column="3" Style="{StaticResource Caption}" Text="{ui:Tr 'Step progress'}" VerticalAlignment="Center"/>
+            <TextBlock Grid.Column="4" Style="{StaticResource Caption}" Text="{ui:Tr 'Elapsed time'}" VerticalAlignment="Center"
+                       ToolTip="{ui:Tr 'Elapsed time for this drive, excluding pauses. Drives run at the same time.'}"/>
+            <TextBlock Grid.Column="5" Style="{StaticResource Caption}" Text="{ui:Tr 'Current path'}" VerticalAlignment="Center"/>
         </Grid>
         <ListBox x:Name="Rows" BorderThickness="0" Background="Transparent" HorizontalContentAlignment="Stretch" Visibility="Collapsed" MaxHeight="{Binding ActualHeight, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource ProgressListHeight}}" Margin="0,3,0,0"
-                  AutomationProperties.Name="Location progress" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                  AutomationProperties.Name="{ui:Tr 'Location progress'}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                   ScrollViewer.VerticalScrollBarVisibility="Auto" VirtualizingPanel.ScrollUnit="Item">
             <ListBox.ItemTemplate>
                 <DataTemplate>

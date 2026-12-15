@@ -34,7 +34,7 @@ namespace Spacetide.UI.Views
         {
             long count = tree.Files[folder] + (includeFolders ? tree.Dirs[folder] : 0);
             string items = includeFolders ? "files and folders" : count == 1 ? "file" : "files";
-            return $"Explore scan ({count:N0} {items}" + (tree.LiveSession == null ? ")" : " so far)");
+            return $"{Words.Get("Explore scan")} ({count:N0} {Words.Get(items)}" + (tree.LiveSession == null ? ")" : " so far)");
         }
 
         internal static void ResultMenu(Button button, Action rename, Action move, Action exportMatches = null)
@@ -48,15 +48,15 @@ namespace Spacetide.UI.Views
                 menu.Items.Add(item);
                 return item;
             }
-            Item(page ? "Rename files on this page…" : move == null ? "Rename matching folders…" : "Rename matching files…", rename);
-            if (move != null) Item(page ? "Move files on this page…" : "Move matching files…", move);
+            Item(page ? Words.Get("Rename files on this page…") : move == null ? Words.Get("Rename matching folders…") : Words.Get("Rename matching files…"), rename);
+            if (move != null) Item(page ? Words.Get("Move files on this page…") : Words.Get("Move matching files…"), move);
             if (exportMatches != null)
             {
                 menu.Items.Add(new Separator());
-                var export = Item("Export current view to CSV…", exportMatches);
+                var export = Item(Words.Get("Export current view to CSV…"), exportMatches);
                 export.IsEnabled = AppState.I.Tree?.LiveSession == null;
                 ToolTipService.SetShowOnDisabled(export, true);
-                export.ToolTip = export.IsEnabled ? "All results on every page with the current filters applied." : "Wait for the scan to finish.";
+                export.ToolTip = export.IsEnabled ? Words.Get("All results on every page with the current filters applied.") : Words.Get("Wait for the scan to finish.");
             }
             button.ContextMenu = menu;
             ButtonMenu.Open(menu);
@@ -64,8 +64,8 @@ namespace Spacetide.UI.Views
 
         public static void UpdateButtons(int count, Button copy, Button open, Button explore, Button delete)
         {
-            copy.Content = count > 1 ? $"Copy {count:N0} paths" : "Copy path";
-            delete.Content = count > 1 ? $"Delete {count:N0}..." : "Delete...";
+            copy.Content = count > 1 ? $"Copy {count:N0} paths" : Words.Get("Copy path");
+            delete.Content = count > 1 ? $"Delete {count:N0}..." : Words.Get("Delete...");
             open.Visibility = explore.Visibility = count == 1 ? Visibility.Visible : Visibility.Collapsed;
         }
 
@@ -91,7 +91,7 @@ namespace Spacetide.UI.Views
         {
             // short: in a small window the line is cut at the end (the tooltip has it whole)
             if (selected == 0) return "Ctrl+A selects this page. Ctrl+click adds items. Shift+click selects a range.";
-            string what = selected == 1 ? "1 selected" : $"{selected:N0} selected";
+            string what = selected == 1 ? Words.Get("1 selected") : $"{selected:N0} selected";
             if (folders > 0 && folders < selected) what += $" ({folders:N0} {(folders == 1 ? "folder" : "folders")}, not moved from here)";
             return what + ". Right-click for more. Ctrl+click to add or remove an item.";
         }
@@ -134,7 +134,7 @@ namespace Spacetide.UI.Views
                 list.ContextMenu = Menu(main, t, nodes, () =>
                 {
                     if (displayedTree() == t && t == AppState.I.Tree && t.Version == version && nodes.SequenceEqual(picked())) move();
-                    else main.Toast("The selection changed. Select the files again.");
+                    else main.Toast(Words.Get("The selection changed. Select the files again."));
                 }, afterDelete);
             };
             list.KeyDown += (s, e) =>
@@ -163,41 +163,41 @@ namespace Spacetide.UI.Views
             void Rename()
             {
                 if (t.Source == AppState.I.Tree && nodes.All(n => t.IsAlive(n))) main.RenameFiles(t, nodes);
-                else main.Toast("The scan changed. Select the files again.");
+                else main.Toast(Words.Get("The scan changed. Select the files again."));
             }
             if (nodes.Count == 1)
             {
                 int node = nodes[0];
                 string path = t.GetPath(node);
                 bool dir = t.IsDir(node);
-                Item("Open", dir ? "IcFolderOpen" : "IcFile", () => ShellOps.Open(path));
-                Item("Show in Explore", "IcPie", () => Actions.ShowInExplore(node));
-                Item("Open in File Explorer", "IcOpenExternal", () => ShellOps.ShowInExplorer(path));
+                Item(Words.Get("Open"), dir ? "IcFolderOpen" : "IcFile", () => ShellOps.Open(path));
+                Item(Words.Get("Show in Explore"), "IcPie", () => Actions.ShowInExplore(node));
+                Item(Words.Get("Open in File Explorer"), "IcOpenExternal", () => ShellOps.ShowInExplorer(path));
                 Item(ShellOps.PowerShellLabel, "IcTerminal", () => ShellOps.OpenPowerShell(dir ? path : FileTree.FolderOf(path)));
                 PathCopy.Add(m, main, () => new[] { path });
                 m.Items.Add(new Separator());
-                Item("Add to Copy / Move…", "IcCopy", () => main.AddToCopy(t, nodes));
-                Item("Add to Delete…", "IcTrash", () => main.ReviewDeletion(t, nodes));
+                Item(Words.Get("Add to Copy / Move…"), "IcCopy", () => main.AddToCopy(t, nodes));
+                Item(Words.Get("Add to Delete…"), "IcTrash", () => main.ReviewDeletion(t, nodes));
                 if (dir)
                 {
-                    Item("Open folder in Rename", "IcLabel", Rename);
-                    Item("Open its files in Rename", "IcLabel", () => main.RenameFolder(path));
-                    Item("Sort the files in here...", "IcFolderOpen", () => OrganizeDialog.ShowFolder(main, path));
+                    Item(Words.Get("Open folder in Rename"), "IcLabel", Rename);
+                    Item(Words.Get("Open its files in Rename"), "IcLabel", () => main.RenameFolder(path));
+                    Item(Words.Get("Sort the files in here..."), "IcFolderOpen", () => OrganizeDialog.ShowFolder(main, path));
                 }
                 else
                 {
-                    Item("Open in Rename", "IcLabel", Rename);
-                    Item("Move or sort...", "IcFolderOpen", move);
+                    Item(Words.Get("Open in Rename"), "IcLabel", Rename);
+                    Item(Words.Get("Move or sort..."), "IcFolderOpen", move);
                 }
                 FileStorageMenu.Add(m, main, t, nodes);
                 m.Items.Add(new Separator());
                 Actions.AddDeleteItems(m, 1, () => Actions.Recycle(main, t, nodes, afterDelete), () => Actions.DeletePermanently(main, t, nodes, afterDelete));
                 PermissionsDialog.AddItem(m, main, t, node, path);
-                Item("Properties", "IcInfo", () => ShellOps.ShowProperties(path));
+                Item(Words.Get("Properties"), "IcInfo", () => ShellOps.ShowProperties(path));
                 return m;
             }
-            Item("Add to Copy / Move…", "IcCopy", () => main.AddToCopy(t, nodes));
-            Item("Add to Delete…", "IcTrash", () => main.ReviewDeletion(t, nodes));
+            Item(Words.Get("Add to Copy / Move…"), "IcCopy", () => main.AddToCopy(t, nodes));
+            Item(Words.Get("Add to Delete…"), "IcTrash", () => main.ReviewDeletion(t, nodes));
             Item($"Open {nodes.Count:N0} items in Rename", "IcLabel", Rename);
             if (files > 0)
             {
@@ -207,7 +207,7 @@ namespace Spacetide.UI.Views
             }
             PathCopy.Add(m, main, () => nodes.Select(t.GetPath), $"Copy {nodes.Count:N0} paths");
             FileStorageMenu.Add(m, main, t, nodes);
-            Item("Permission report for selected items…", "IcShield", () => PermissionReportDialog.Show(main, t, nodes.ToArray()));
+            Item(Words.Get("Permission report for selected items…"), "IcShield", () => PermissionReportDialog.Show(main, t, nodes.ToArray()));
             m.Items.Add(new Separator());
             Actions.AddDeleteItems(m, nodes.Count, () => Actions.Recycle(main, t, nodes, afterDelete), () => Actions.DeletePermanently(main, t, nodes, afterDelete));
             return m;

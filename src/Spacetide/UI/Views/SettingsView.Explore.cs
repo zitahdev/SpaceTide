@@ -64,13 +64,13 @@ namespace Spacetide.UI.Views
                 levels.Children.Add(button);
             }
             PaintLevels();
-            var resetLevels = V.Button("Reset", (s, e) =>
+            var resetLevels = V.Button(Words.Get("Reset"), (s, e) =>
             {
                 ShareBars.ResetLevels();
                 PaintLevels();
                 BarsChanged();
             });
-            AutomationProperties.SetName(resetLevels, "Reset level colors");
+            AutomationProperties.SetName(resetLevels, Words.Get("Reset level colors"));
             var levelRow = Pair(levels, resetLevels);
             levelRow.IsEnabled = S.Bars == BarColoring.Levels;
             var bars = Choice("bars", S.Bars, v =>
@@ -78,7 +78,7 @@ namespace Spacetide.UI.Views
                 S.Bars = v;
                 levelRow.IsEnabled = v == BarColoring.Levels;
                 BarsChanged(false);   // the choice saves by itself
-            }, (S.WindowsTheme ? "Theme colors" : "Accent color", BarColoring.Accent), ("By folder level", BarColoring.Levels));
+            }, (S.WindowsTheme ? Words.Get("Theme colors") : Words.Get("Accent color"), BarColoring.Accent), (Words.Get("By folder level"), BarColoring.Levels));
 
             // ---- filters
             var folders = FilterBox("explore-hide-folders", "Folder names or paths", f.HideFolders, v => f.HideFolders = v);
@@ -101,7 +101,7 @@ namespace Spacetide.UI.Views
             });
             var size = new StackPanel { Orientation = Orientation.Horizontal };
             size.Children.Add(V.Segments("settings-explore-size-side", f.SizeLarger, v => { f.SizeLarger = v; FiltersChanged(false); },
-                ("Smaller than", false), ("Larger than", true)));
+                (Words.Get("Smaller than"), false), (Words.Get("Larger than"), true)));
             sizeValue.Margin = V.Space(left: 8, right: 8);
             size.Children.Add(sizeValue);
             size.Children.Add(V.Segments("settings-explore-size-unit", f.SizeUnit, v => { f.SizeUnit = v; FiltersChanged(false); },
@@ -113,7 +113,7 @@ namespace Spacetide.UI.Views
             });
             var age = new StackPanel { Orientation = Orientation.Horizontal };
             age.Children.Add(V.Segments("settings-explore-age-side", f.AgeNewer, v => { f.AgeNewer = v; FiltersChanged(false); },
-                ("Older than", false), ("Newer than", true)));
+                (Words.Get("Older than"), false), (Words.Get("Newer than"), true)));
             ageValue.Margin = V.Space(left: 8, right: 8);
             age.Children.Add(ageValue);
             var days = V.Text("days");
@@ -122,7 +122,7 @@ namespace Spacetide.UI.Views
 
             _filterState = new TextBlock { TextWrapping = TextWrapping.Wrap, MaxWidth = 260, VerticalAlignment = VerticalAlignment.Center,
                 Style = V.StyleOf("Caption") };
-            var clear = _clearFilters = V.Button("Clear filters", (s, e) =>
+            var clear = _clearFilters = V.Button(Words.Get("Clear filters"), (s, e) =>
             {
                 f.Clear();
                 FiltersChanged(false);
@@ -136,14 +136,14 @@ namespace Spacetide.UI.Views
                     {
                         S.CompareBars = v;
                         BarsChanged(false);
-                    }, ("Both", BarComparison.Both), ("Location", BarComparison.Location), ("Parent folder", BarComparison.Parent))),
+                    }, (Words.Get("Both"), BarComparison.Both), (Words.Get("Location"), BarComparison.Location), (Words.Get("Parent folder"), BarComparison.Parent))),
                 Row("Bold large folders", "Emphasize folders at or above this share of the location, using the current size or file count.",
                     Choice("bold-folders", S.BoldFolderPercent, v =>
                     {
                         S.BoldFolderPercent = v;
                         updateSample?.Invoke();
                         _main.GetView<ExploreView>("explore").RefreshFolderNames();
-                    }, ("Off", 0), ("5%", 5), ("10%", 10), ("25%", 25), ("50%", 50))),
+                    }, (Words.Get("Off"), 0), ("5%", 5), ("10%", 10), ("25%", 25), ("50%", 50))),
                 Row("Bar color", "Use one color or a separate color for each folder level.", bars),
                 Row("Level colors", "Choose By folder level to edit the swatches. The first color represents the top folder.", levelRow),
                 Row("Hide empty folders", "Skip empty folders in the list.",
@@ -233,14 +233,14 @@ namespace Spacetide.UI.Views
             var tree = AppState.I.Tree;
             string text;
             if (problem != null) text = problem;
-            else if (f.RuleCount == 0) text = "No filters are on.";
-            else if (f.Paused) text = "Paused. Explore shows everything.";
-            else if (tree == null) text = "Applies to the next scan you open.";
-            else if (tree.LiveSession != null) text = "Applies when the scan finishes.";
+            else if (f.RuleCount == 0) text = Words.Get("No filters are on.");
+            else if (f.Paused) text = Words.Get("Paused. Explore shows everything.");
+            else if (tree == null) text = Words.Get("Applies to the next scan you open.");
+            else if (tree.LiveSession != null) text = Words.Get("Applies when the scan finishes.");
             else
             {
                 var view = ExploreScope.I.Tree;
-                text = view.FilteredFiles == 0 ? "Nothing in this scan matches." :
+                text = view.FilteredFiles == 0 ? Words.Get("Nothing in this scan matches.") :
                     $"{view.FilteredFiles:N0} {(view.FilteredFiles == 1 ? "file" : "files")} hidden ({Format.Bytes(view.FilteredBytes)}).";
             }
             _filterState.Text = text;

@@ -54,7 +54,7 @@ namespace Spacetide.UI.Views
                 int version = tree.Version;
                 var read = AllMatches();
                 using var pending = _pageLoad = new CancellationTokenSource();
-                using var activity = Loading.Begin(this, "Ordering the remaining search results");
+                using var activity = Loading.Begin(this, Words.Get("Ordering the remaining search results"));
                 Pages.IsEnabled = false;
                 try
                 {

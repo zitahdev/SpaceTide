@@ -347,7 +347,7 @@ namespace Spacetide.UI.Controls
                 if (_laidOut) DrawOver(dc);
                 if (!any)
                 {
-                    var ft = Text("Empty folder", 14, Visuals.FileBrush);
+                    var ft = Text(Words.Get("Empty folder"), 14, Visuals.FileBrush);
                     dc.DrawText(ft, new Point((ActualWidth - ft.Width) / 2, (ActualHeight - ft.Height) / 2));
                 }
             }

@@ -45,7 +45,7 @@ namespace Spacetide.UI
             var live = ViewHost.Content as LiveScanView;
             bool folderBack = live?.CanGoBack ?? (folder.Previous >= 0 || folder.Shared && state.CanGoBack);
             BackBtn.IsEnabled = folderBack || _previousPanes.Count > 0;
-            BackBtn.ToolTip = folderBack ? "Back to the previous folder (Alt+Left)" : "Back to the previous pane (Alt+Left)";
+            BackBtn.ToolTip = folderBack ? Words.Get("Back to the previous folder (Alt+Left)") : Words.Get("Back to the previous pane (Alt+Left)");
             UpBtn.IsEnabled = live?.CanGoUp ?? folder.Parent >= 0;
 
             RefreshBtn.IsEnabled = state.Tree != null || state.IsScanning;

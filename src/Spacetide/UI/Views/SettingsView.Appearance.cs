@@ -25,7 +25,7 @@ namespace Spacetide.UI.Views
                         if (wasClassic != S.UseClassicLayout) _main.ApplyLayout(redraw: false);
                         if (Theme.Apply(v)) _main.Recolor();   // every page takes the new colours where it is, this one too
                         Dispatcher.BeginInvoke(new Action(Build));   // the looks to choose from are the dark ones or the light ones
-                    }, ("Dark", ThemeMode.Dark), ("Light", ThemeMode.Light), ("Classic", ThemeMode.Classic), ("Classic dark", ThemeMode.ClassicDark), ("Follow Windows", ThemeMode.System))),
+                    }, (Words.Get("Dark"), ThemeMode.Dark), (Words.Get("Light"), ThemeMode.Light), (Words.Get("Classic"), ThemeMode.Classic), (Words.Get("Classic dark"), ThemeMode.ClassicDark), (Words.Get("Follow Windows"), ThemeMode.System))),
                 // the looks of the side that shows (both when Windows decides): the first is the easiest to read
                 S.Theme == ThemeMode.Light || S.WindowsTheme ? null : Row("Dark palette", $"For high-contrast text in the dark theme, choose {Looks(false)[0].Name}.",
                     LookPicker(false)),
@@ -37,7 +37,7 @@ namespace Spacetide.UI.Views
                     {
                         S.SidebarIcons = v;
                         _main.ApplySidebarColors();
-                    }, ("Neutral", SidebarColors.Neutral), ("Accent", SidebarColors.Accent), ("Multicolor", SidebarColors.Multicolor)))));
+                    }, (Words.Get("Neutral"), SidebarColors.Neutral), (Words.Get("Accent"), SidebarColors.Accent), (Words.Get("Multicolor"), SidebarColors.Multicolor)))));
 
             page.Children.Add(Section("IcExpand", "Size and layout",
                 Row("Simple view", "Show Overview, Explore, Search and Rename. Select More tools for the full sidebar and chart controls.",
@@ -57,20 +57,20 @@ namespace Spacetide.UI.Views
                     {
                         S.UiScale = v;
                         _main.ApplyScale();
-                    }, ("Automatic", UiScaleMode.Auto), ("Compact", UiScaleMode.Compact), ("Normal", UiScaleMode.Normal), ("Large", UiScaleMode.Large))),
+                    }, (Words.Get("Automatic"), UiScaleMode.Auto), (Words.Get("Compact"), UiScaleMode.Compact), (Words.Get("Normal"), UiScaleMode.Normal), (Words.Get("Large"), UiScaleMode.Large))),
                 Row("Zoom", "Adjust the whole window with Ctrl and the mouse wheel or Ctrl +/−. Press Ctrl+0 to reset.",
                     ZoomControl()),
                 Row("Sidebar width", "Drag the sidebar edge for a custom width. Double-click it to return to Standard.",
                     Choice("sidebar", S.SidebarWidth, v => _main.SetSidebarWidth(v),
-                        ("Narrow", MainWindow.SidebarMin), ("Standard", MainWindow.SidebarStandard), ("Wide", 260), ("Widest", MainWindow.SidebarMax))),
+                        (Words.Get("Narrow"), MainWindow.SidebarMin), (Words.Get("Standard"), MainWindow.SidebarStandard), (Words.Get("Wide"), 260), (Words.Get("Widest"), MainWindow.SidebarMax))),
                 Row("Divider size", "Adjust the grab area between columns and panes for all sections or for one section.", DividerButton())));
 
             var example = new ProgressBar
             {
                 Width = 116, VerticalAlignment = VerticalAlignment.Center, IsIndeterminate = true,
-                ToolTip = "Preview while the amount of work is unknown",
+                ToolTip = Words.Get("Preview while the amount of work is unknown"),
             };
-            AutomationProperties.SetName(example, "Progress bar preview");
+            AutomationProperties.SetName(example, Words.Get("Progress bar preview"));
             page.Children.Add(Section("IcPulse", "Motion and status",
                 Row("Animations", "Animate section swaps, page changes and notifications. Turn this off to show changes immediately.",
                     Toggle(S.Animations, v => S.Animations = v)),
@@ -80,14 +80,14 @@ namespace Spacetide.UI.Views
                         {
                             S.Animation = v;
                             _main.ApplyTaskAnimation();
-                        }, ("Spinner", TaskAnimation.Spinner), ("Chomper", TaskAnimation.Chomper), ("Pulse", TaskAnimation.Pulse), ("Still", TaskAnimation.Still)))),
+                        }, (Words.Get("Spinner"), TaskAnimation.Spinner), (Words.Get("Chomper"), TaskAnimation.Chomper), (Words.Get("Pulse"), TaskAnimation.Pulse), (Words.Get("Still"), TaskAnimation.Still)))),
                 Row("Progress bars", "Automatic follows the Still setting for task icons. Other styles work independently.",
                     Pair(example, Choice("progress", S.ProgressStyle, v =>
                     {
                         S.ProgressStyle = v;
                         _main.ApplyTaskAnimation();
-                    }, ("Automatic", BarMotion.Automatic), ("Sweep", BarMotion.Sweep), ("Blocks", BarMotion.Blocks),
-                       ("Moving chomper", BarMotion.Chomper), ("Static", BarMotion.Still)))),
+                    }, (Words.Get("Automatic"), BarMotion.Automatic), (Words.Get("Sweep"), BarMotion.Sweep), (Words.Get("Blocks"), BarMotion.Blocks),
+                       (Words.Get("Moving chomper"), BarMotion.Chomper), (Words.Get("Static"), BarMotion.Still)))),
                 Row("Memory use", "Show current memory use in the title bar. Point to it for a five-minute graph.",
                     Toggle(S.ShowMemory, v =>
                     {
@@ -145,9 +145,9 @@ namespace Spacetide.UI.Views
             }
             _zoomShown = new TextBlock { Width = 54, TextAlignment = TextAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
                                          FontWeight = FontWeights.SemiBold, Margin = V.Space(bottom: 2) };
-            var reset = V.Button("Reset", (s, e) => _main.ChangeZoom(0));
+            var reset = V.Button(Words.Get("Reset"), (s, e) => _main.ChangeZoom(0));
             reset.Margin = V.Space(left: 10);
-            AutomationProperties.SetName(reset, "Reset zoom to 100%");
+            AutomationProperties.SetName(reset, Words.Get("Reset zoom to 100%"));
             var row = new StackPanel { Orientation = Orientation.Horizontal, Children = { Step("−", "Zoom out", -0.1), _zoomShown, Step("+", "Zoom in", +0.1), reset } };
             ZoomChanged();
             return row;
@@ -166,7 +166,7 @@ namespace Spacetide.UI.Views
 
         static Button DividerButton()
         {
-            var button = new Button { Content = "Adjust dividers ▾" };
+            var button = new Button { Content = Words.Get("Adjust dividers ▾") };
             button.Click += (sender, args) =>
             {
                 var menu = new ContextMenu { PlacementTarget = button, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
@@ -189,7 +189,7 @@ namespace Spacetide.UI.Views
                         };
                         item.Items.Add(option);
                     }
-                    if (!all) Option("Use default", 0);
+                    if (!all) Option(Words.Get("Use default"), 0);
                     foreach (var size in DividerSizes.Sizes) Option(size.Label, size.Width);
                     menu.Items.Add(item);
                     if (all) menu.Items.Add(new Separator());

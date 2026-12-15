@@ -140,17 +140,17 @@ namespace Spacetide.UI.Views
             owner = owner ?? Application.Current?.MainWindow;
             var (title, help) = use switch
             {
-                LocationUse.Scan => ("Choose what to scan", "Choose the drives and folders to include in one scan."),
-                LocationUse.Compare => ("Choose locations for Duplicates", "Compare files across the selected drives and folders. Overlapping folders count once."),
-                LocationUse.Browse => ("Choose locations", "Open existing results or scan a new location for this view."),
-                LocationUse.Drives => ("Show drives", "Select a volume to see the physical drive it belongs to."),
-                LocationUse.Filter => ("Choose locations", "Show items from the selected drives and folders."),
-                LocationUse.FindFiles => ("Choose search locations", "Select drives or folders to search. You’ll choose which results to add."),
-                LocationUse.Organize => ("Choose source locations", "Choose the folders or drives whose files you want to move or sort."),
-                LocationUse.Recover => ("Choose locations for Recover", "Choose local folders to match original paths, or a whole drive to include free space."),
-                LocationUse.Delete => ("Add items to Delete", null),
-                LocationUse.Copy => ("Add items to Copy / Move", null),
-                _ => ("Add items to Rename", null),
+                LocationUse.Scan => (Words.Get("Choose what to scan"), "Choose the drives and folders to include in one scan."),
+                LocationUse.Compare => (Words.Get("Choose locations for Duplicates"), "Compare files across the selected drives and folders. Overlapping folders count once."),
+                LocationUse.Browse => (Words.Get("Choose locations"), "Open existing results or scan a new location for this view."),
+                LocationUse.Drives => (Words.Get("Show drives"), "Select a volume to see the physical drive it belongs to."),
+                LocationUse.Filter => (Words.Get("Choose locations"), "Show items from the selected drives and folders."),
+                LocationUse.FindFiles => (Words.Get("Choose search locations"), "Select drives or folders to search. You’ll choose which results to add."),
+                LocationUse.Organize => (Words.Get("Choose source locations"), "Choose the folders or drives whose files you want to move or sort."),
+                LocationUse.Recover => (Words.Get("Choose locations for Recover"), "Choose local folders to match original paths, or a whole drive to include free space."),
+                LocationUse.Delete => (Words.Get("Add items to Delete"), null),
+                LocationUse.Copy => (Words.Get("Add items to Copy / Move"), null),
+                _ => (Words.Get("Add items to Rename"), null),
             };
             _w = Dialogs.NewWindow(owner, title);
 
@@ -222,12 +222,12 @@ namespace Spacetide.UI.Views
             foreach (var mode in new[] { _individual, _pc })
             {
                 mode.Style = V.StyleOf("Segment");
-                mode.Content = mode == _pc ? "This PC" : use == LocationUse.Drives ? "Selected drives" : "Drives and folders";
+                mode.Content = mode == _pc ? Words.Get("This PC") : use == LocationUse.Drives ? Words.Get("Selected drives") : Words.Get("Drives and folders");
                 mode.GroupName = "LocationScope";
                 mode.Checked += (s, e) => { _initialMode = false; ShowSelection(); };
                 modes.Children.Add(mode);
             }
-            _pc.ToolTip = "Include every ready local drive";
+            _pc.ToolTip = Words.Get("Include every ready local drive");
             _pcDrives.Margin = V.Space(top: 14, bottom: 4);
             _pcDrives.TextWrapping = TextWrapping.Wrap;
             body.Children.Add(_pcDrives);
@@ -242,9 +242,9 @@ namespace Spacetide.UI.Views
             _custom.Children.Add(_driveRow);
             if (use != LocationUse.Drives) _custom.Children.Add(Section("Folders"));
             var typedRow = new DockPanel();
-            var browse = V.Button("Browse…", (s, e) => BrowsePaths(), null, "IcFolderOpen");
+            var browse = V.Button(Words.Get("Browse…"), (s, e) => BrowsePaths(), null, "IcFolderOpen");
             browse.Margin = V.Space(left: 8);
-            browse.ToolTip = "Hold Ctrl to select multiple items.";
+            browse.ToolTip = Words.Get("Hold Ctrl to select multiple items.");
             DockPanel.SetDock(browse, Dock.Right);
             typedRow.Children.Add(browse);
             _typed = new TextBox
@@ -252,14 +252,14 @@ namespace Spacetide.UI.Views
                 VerticalContentAlignment = VerticalAlignment.Center, MinHeight = 34, Padding = V.Space(left: 8, right: 8),
                 AcceptsReturn = true, MaxLines = 3, VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
             };
-            _typed.ToolTip = "Separate paths with semicolons or new lines (Shift+Enter). Put quotes around paths containing a semicolon.";
+            _typed.ToolTip = Words.Get("Separate paths with semicolons or new lines (Shift+Enter). Put quotes around paths containing a semicolon.");
             _typed.PreviewKeyDown += async (s, e) =>
             {
                 if (e.Key != Key.Enter || Keyboard.Modifiers != ModifierKeys.None) return;
                 e.Handled = true;
                 await Apply();
             };
-            AutomationProperties.SetName(_typed, "Folder paths");
+            AutomationProperties.SetName(_typed, Words.Get("Folder paths"));
             typedRow.Children.Add(new Grid { Children = { _typed, TypedHint() } });
             if (use != LocationUse.Drives) _custom.Children.Add(typedRow);
             _typedNote = V.Text("", "Caption");
@@ -283,11 +283,11 @@ namespace Spacetide.UI.Views
             _scan.Click += async (s, e) => await Apply();
             DockPanel.SetDock(_scan, Dock.Right);
             footer.Children.Add(_scan);
-            _clear = V.Button("Clear", (s, e) => ClearSelection(), "LinkButton");
+            _clear = V.Button(Words.Get("Clear"), (s, e) => ClearSelection(), "LinkButton");
             _clear.VerticalAlignment = VerticalAlignment.Center;
             _clear.Margin = V.Space(left: 12);
-            _clear.ToolTip = "Clear the current selection";
-            AutomationProperties.SetName(_clear, "Clear selection");
+            _clear.ToolTip = Words.Get("Clear the current selection");
+            AutomationProperties.SetName(_clear, Words.Get("Clear selection"));
             var info = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = V.Space(right: 12) };
             var selection = new DockPanel();
             _summary = V.Text("", size: 13, weight: FontWeights.SemiBold);
@@ -331,7 +331,7 @@ namespace Spacetide.UI.Views
         /// <summary>A grey hint in the empty path field.</summary>
         FrameworkElement TypedHint()
         {
-            var hint = V.Text("Type or paste folder paths separated by semicolons", "Caption");
+            var hint = V.Text(Words.Get("Type or paste folder paths separated by semicolons"), "Caption");
             hint.Margin = V.Space(left: 10);
             hint.VerticalAlignment = VerticalAlignment.Center;
             hint.IsHitTestVisible = false;
@@ -413,7 +413,7 @@ namespace Spacetide.UI.Views
             _checking = true;
             _area.IsEnabled = _clear.IsEnabled = _scan.IsEnabled = false;
             using var validation = _validation = new CancellationTokenSource();
-            using var loading = Loading.Begin(_w, "Checking selected locations", delayBar: _use == LocationUse.Browse);
+            using var loading = Loading.Begin(_w, Words.Get("Checking selected locations"), delayBar: _use == LocationUse.Browse);
             try
             {
                 // Validate the actual selection, including paths restored from a previous scan.
@@ -464,7 +464,7 @@ namespace Spacetide.UI.Views
             }
             _modes.Visibility = _drives.Count > 1 ? Visibility.Visible : Visibility.Collapsed;
             _driveNote.Visibility = _drives.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
-            _driveNote.Text = _readingDrives ? "Looking for local drives…" : _driveError ?? "No local drives are ready.";
+            _driveNote.Text = _readingDrives ? Words.Get("Looking for local drives…") : _driveError ?? "No local drives are ready.";
             _pcDrives.Text = "All local drives (" + string.Join(", ", _drives.Select(d => d.Letter + ":")) + ")";
             _driveRow.Children.Clear();
             _driveRow.Columns = _drives.Count == 1 ? 1 : _drives.Count == 3 || _drives.Count > 4 ? 3 : 2;
@@ -508,18 +508,18 @@ namespace Spacetide.UI.Views
             _scan.IsEnabled = hasSelection && !_checking && (_use is not (LocationUse.Recover or LocationUse.Drives) || _drives.Count > 0);
             _scan.Content = _use switch
             {
-                LocationUse.Scan => pc ? "Scan This PC" : "Start scan",
-                LocationUse.Browse => n > 0 && _canOpen?.Invoke(_target) == false ? "Scan and open" : "Open locations",
-                LocationUse.Drives or LocationUse.Filter => "Apply filter",
-                _ => "Use locations",
+                LocationUse.Scan => pc ? Words.Get("Scan This PC") : Words.Get("Start scan"),
+                LocationUse.Browse => n > 0 && _canOpen?.Invoke(_target) == false ? Words.Get("Scan and open") : Words.Get("Open locations"),
+                LocationUse.Drives or LocationUse.Filter => Words.Get("Apply filter"),
+                _ => Words.Get("Use locations"),
             };
-            _summary.Text = _invalidPath != null ? "Check the path" : n == 0 ? "No locations selected"
+            _summary.Text = _invalidPath != null ? Words.Get("Check the path") : n == 0 ? Words.Get("No locations selected")
                 : pc ? $"This PC ({n} drives)" : SelectionCount(_selection);
             _summary.ToolTip = _invalidPath ?? (n > 0 ? string.Join(", ", _selection) : null);
-            _detail.Text = _included.Count == 1 ? "Another location already includes one folder."
+            _detail.Text = _included.Count == 1 ? Words.Get("Another location already includes one folder.")
                 : _included.Count > 1 ? $"{_included.Count:N0} folders are already included elsewhere."
-                : _use == LocationUse.Scan && n > 1 ? "Changes shows history for the group and each location."
-                : _use == LocationUse.Compare && n > 1 ? "Hard links work within a single volume." : "";
+                : _use == LocationUse.Scan && n > 1 ? Words.Get("Changes shows history for the group and each location.")
+                : _use == LocationUse.Compare && n > 1 ? Words.Get("Hard links work within a single volume.") : "";
             // Keep the same line height when the second drive adds the hard-link note.
             bool blank = _detail.Text.Length == 0;
             if (blank && _use == LocationUse.Compare) _detail.Text = " ";

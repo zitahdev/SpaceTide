@@ -65,7 +65,7 @@ namespace Spacetide.UI.Controls
                 {
                     var icon = (ItemIcon)sender;
                     icon.ToolTip = change.NewValue;
-                    AutomationProperties.SetName(icon, change.NewValue == null ? "" : "Protected");
+                    AutomationProperties.SetName(icon, change.NewValue == null ? "" : Words.Get("Protected"));
                     AutomationProperties.SetHelpText(icon, (string)change.NewValue ?? "");
                 }));
         public string ProtectionReason { get => (string)GetValue(ProtectionReasonProperty); set => SetValue(ProtectionReasonProperty, value); }

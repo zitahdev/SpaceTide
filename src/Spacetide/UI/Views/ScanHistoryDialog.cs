@@ -83,7 +83,7 @@ namespace Spacetide.UI.Views
                 _pageSize = size;
                 reading = null;
             }
-            using var indicator = Loading.Begin(this, "Reading scan history", report: false, delayBar: true);
+            using var indicator = Loading.Begin(this, Words.Get("Reading scan history"), report: false, delayBar: true);
             Footer.IsEnabled = false;
             try
             {
@@ -97,9 +97,9 @@ namespace Spacetide.UI.Views
                 bool paged = offset > 0 || entries.Count > size;
                 Pages.Update(paged && rows.Length > 0 ? $"{offset + 1:N0}–{offset + rows.Length:N0}" : null, offset > 0, entries.Count > size);
                 if (rows.Length == 0) Count.Text = "";
-                else if (paged) Count.Text = "Newest first";
-                else Count.Text = rows.Length == 1 ? "1 entry" : $"{rows.Length:N0} entries, newest first";
-                Message.Text = offset == 0 ? "No scans recorded yet." : "No older scans.";
+                else if (paged) Count.Text = Words.Get("Newest first");
+                else Count.Text = rows.Length == 1 ? Words.Get("1 entry") : $"{rows.Length:N0} entries, newest first";
+                Message.Text = offset == 0 ? Words.Get("No scans recorded yet.") : Words.Get("No older scans.");
                 Message.Visibility = rows.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
                 if (rows.Length > 0) Runs.ScrollIntoView(rows[0]);
             }

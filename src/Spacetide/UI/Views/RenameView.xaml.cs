@@ -84,7 +84,7 @@ namespace Spacetide.UI.Views
             {
                 _clash = v;
                 RulesChanged();
-            }, ("Add a number (2)", ClashMode.AddNumber), ("Skip file", ClashMode.Skip));
+            }, (Words.Get("Add a number (2)"), ClashMode.AddNumber), (Words.Get("Skip file"), ClashMode.Skip));
             _progressTimer.Tick += (s, e) => ShowProgress();
             List.ContextMenu = new ContextMenu();   // without one, the event does not come
             List.ContextMenuOpening += List_ContextMenuOpening;
@@ -264,7 +264,7 @@ namespace Spacetide.UI.Views
                     {
                         RenameBtn.IsEnabled = false;
                         ExampleLabel.Text = "";
-                        ExampleName.Text = Rules.Count == 0 ? "" : "Updating preview…";
+                        ExampleName.Text = Rules.Count == 0 ? "" : Words.Get("Updating preview…");
                         ShowRuleProblem(-1, null, false);
                     }
                     RenamePlan plan;
@@ -276,8 +276,8 @@ namespace Spacetide.UI.Views
                         if (_readingAll)
                         {
                             ShowFooter();
-                            Summary.Text = "Preparing the full preview…";
-                            Detail.Text = "Rename is disabled until the check finishes.";
+                            Summary.Text = Words.Get("Preparing the full preview…");
+                            Detail.Text = Words.Get("Rename is disabled until the check finishes.");
                         }
                         int selected = (List.SelectedItem as Row)?.Index ?? -1;
                         int page = included?[_pageOffset] ?? _pageOffset;
@@ -320,12 +320,12 @@ namespace Spacetide.UI.Views
                             int read = Volatile.Read(ref progress.Read);
                             string eta = loading.Report((double)read / total);
                             bool photos = (progress.Sources & ~(FileTags.Sources.Photo | FileTags.Sources.Video)) == 0;
-                            string what = !_readingAll ? "Sampling" : photos ? "Reading file headers" : "Reading file tags";
+                            string what = !_readingAll ? Words.Get("Sampling") : photos ? Words.Get("Reading file headers") : Words.Get("Reading file tags");
                             Summary.Text = read < total ? $"{what}  ·  {read:N0} of {Files(total)}"
-                                : _readingAll ? "Checking names for conflicts…" : "Preparing examples…";
+                                : _readingAll ? Words.Get("Checking names for conflicts…") : Words.Get("Preparing examples…");
                             int skipped = MatchCount - total;
-                            string detail = !_readingAll ? "Automatically checking examples" : skipped <= 0 ? "Full preview in progress" :
-                                skipped == 1 ? "1 item already checked or skipped" : $"{skipped:N0} items already checked or skipped";
+                            string detail = !_readingAll ? Words.Get("Automatically checking examples") : skipped <= 0 ? Words.Get("Full preview in progress") :
+                                skipped == 1 ? Words.Get("1 item already checked or skipped") : $"{skipped:N0} items already checked or skipped";
                             Detail.Text = eta.Length > 0 ? detail + "  ·  " + eta : detail;
                         };
                         timer.Start();
@@ -411,21 +411,21 @@ namespace Spacetide.UI.Views
             bool current = p != null && ReferenceEquals(p.List, _list);
             ClearBtn.IsEnabled = _list.Count > 0;
             UndoBtn.Visibility = _lastLog != null ? Visibility.Visible : Visibility.Collapsed;
-            UndoBtn.Content = _result ? "Undo" : "Undo the last run";
+            UndoBtn.Content = _result ? Words.Get("Undo") : Words.Get("Undo the last run");
             BackBtn.Visibility = _result ? Visibility.Visible : Visibility.Collapsed;
             RenameBtn.Visibility = _result || _list.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
             // How a taken name is settled is asked when one is taken - and stays on show once it is set to leave
             // such files out.  With no name taken the choice does nothing, and was one more thing beside the button.
             bool clash = _clash != ClashMode.AddNumber || current && p.Numbered + p.Taken > 0;
             ClashChoice.Visibility = _result || !clash ? Visibility.Collapsed : Visibility.Visible;
-            RenameBtn.Content = "Rename";
-            RenameBtn.ToolTip = "Review and apply the names shown in the preview (Enter or Ctrl+Enter).";
+            RenameBtn.Content = Words.Get("Rename");
+            RenameBtn.ToolTip = Words.Get("Review and apply the names shown in the preview (Enter or Ctrl+Enter).");
             RenameBtn.IsEnabled = false;
             Summary.Foreground = V.Res("Text2");
             if (_result) return;       // the run's own lines stay until something changes
             if (_list.Count == 0)
             {
-                Summary.Text = _changing > 0 ? "Listing names, sizes and Windows dates…" : "";
+                Summary.Text = _changing > 0 ? Words.Get("Listing names, sizes and Windows dates…") : "";
                 Detail.Text = "";
                 return;
             }
@@ -438,14 +438,14 @@ namespace Spacetide.UI.Views
             if (_readingAll)
             {
                 if (current) ExplainPreview(p.Rules);
-                RenameBtn.Content = "Stop preview";
-                RenameBtn.ToolTip = "Keep the details already read. No files will be renamed.";
+                RenameBtn.Content = Words.Get("Stop preview");
+                RenameBtn.ToolTip = Words.Get("Keep the details already read. No files will be renamed.");
                 RenameBtn.IsEnabled = true;
                 return;
             }
             if (!current)
             {
-                Summary.Text = _changing > 0 ? "Listing names, sizes and Windows dates…" : "Preparing rename preview…";
+                Summary.Text = _changing > 0 ? Words.Get("Listing names, sizes and Windows dates…") : Words.Get("Preparing rename preview…");
                 Detail.Text = "";
                 return;
             }
@@ -453,7 +453,7 @@ namespace Spacetide.UI.Views
             {
                 Summary.Text = p.Problem;
                 Summary.Foreground = V.Res("DangerText");
-                Detail.Text = p.ProblemRule >= 0 ? $"Fix rule {p.ProblemRule + 1} before applying the changes." : "Check the rules before applying the changes.";
+                Detail.Text = p.ProblemRule >= 0 ? $"Fix rule {p.ProblemRule + 1} before applying the changes." : Words.Get("Check the rules before applying the changes.");
                 return;
             }
             if (p.Pending > 0)
@@ -461,10 +461,10 @@ namespace Spacetide.UI.Views
                 ExplainPreview(p.Rules);
                 Summary.Text = $"{Files(p.Sampled)} sampled  ·  {Files(p.Pending)} still to check";
                 Summary.Foreground = V.Res("Accent2");
-                Detail.Text = "Examples only. Select a file to preview it.";
+                Detail.Text = Words.Get("Examples only. Select a file to preview it.");
                 ReadReason.Text = "Rename is disabled until “Preview all names” finishes. " + ReadReason.Text;
-                RenameBtn.Content = "Preview all names";
-                RenameBtn.ToolTip = "Read the remaining file details and check all names. You can review them before renaming.";
+                RenameBtn.Content = Words.Get("Preview all names");
+                RenameBtn.ToolTip = Words.Get("Read the remaining file details and check all names. You can review them before renaming.");
                 RenameBtn.IsEnabled = _changing == 0 && !_planning;
                 return;
             }
@@ -492,10 +492,10 @@ namespace Spacetide.UI.Views
             Summary.Text = string.Join(", ", parts);
             if (p.Rules.NeedsTags) Summary.Text = "Full preview complete  ·  " + Summary.Text;
             // short: in a small window the line is cut at the end (the tooltip has it whole)
-            Detail.Text = p.Taken + p.Invalid > 0 ? "Click the first column heading to group rows by status."
-                        : p.Numbers ? "Numbers follow the list: click a column header to sort it."
-                        : "Del removes rows from this list only. Ctrl+V adds copied files and folders.";
-            RenameBtn.Content = p.Ready > 0 ? "Rename " + ready : "Rename";
+            Detail.Text = p.Taken + p.Invalid > 0 ? Words.Get("Click the first column heading to group rows by status.")
+                        : p.Numbers ? Words.Get("Numbers follow the list: click a column header to sort it.")
+                        : Words.Get("Del removes rows from this list only. Ctrl+V adds copied files and folders.");
+            RenameBtn.Content = p.Ready > 0 ? "Rename " + ready : Words.Get("Rename");
             RenameBtn.IsEnabled = p.CanApply && _changing == 0 && !_planning;
         }
 
@@ -527,7 +527,7 @@ namespace Spacetide.UI.Views
             var clock = System.Diagnostics.Stopwatch.StartNew();
             Busy("Renaming", total);
             using var turn = _main.ScheduleWork("rename", "Renaming " + targetCount, _run.Token, resource: MainWindow.WorkResource.FileChanges);
-            if (turn.Waiting) Summary.Text = "Queued";
+            if (turn.Waiting) Summary.Text = Words.Get("Queued");
             if (!await turn.Ready || _run.IsCancellationRequested) { Idle(); ShowFooter(); return; }
             var examples = plan.Order.Where(order => order != null).SelectMany(order => order)
                 .Where(i => RenamePlan.WillRename(plan.State[i])).Take(8)
@@ -566,7 +566,7 @@ namespace Spacetide.UI.Views
                            (stopped ? " (stopped early)" : "") +
                            (error != null ? ". Stopped by an error: " + error : "");
             Summary.Foreground = V.Res(failed > 0 || error != null ? "Warning" : done > 0 ? "Success" : "Text2");
-            Detail.Text = log != null ? "Undo here or in Settings to restore the original names." : "";
+            Detail.Text = log != null ? Words.Get("Undo here or in Settings to restore the original names.") : "";
         }
 
         async void Undo_Click(object sender, RoutedEventArgs e)
@@ -574,10 +574,10 @@ namespace Spacetide.UI.Views
             string log = _lastLog;
             if (log == null || _running || _changing > 0) return;
             Busy("Putting the old names back", 0);
-            using var turn = _main.ScheduleWork("rename", "Restoring original names", _run.Token, resource: MainWindow.WorkResource.FileChanges);
-            if (turn.Waiting) Summary.Text = "Queued";
+            using var turn = _main.ScheduleWork("rename", Words.Get("Restoring original names"), _run.Token, resource: MainWindow.WorkResource.FileChanges);
+            if (turn.Waiting) Summary.Text = Words.Get("Queued");
             if (!await turn.Ready || _run.IsCancellationRequested) { Idle(); ShowFooter(); return; }
-            using var loading = Loading.Begin(this, "Restoring original names", report: false);
+            using var loading = Loading.Begin(this, Words.Get("Restoring original names"), report: false);
             _runBar = loading;
             _progressTimer.Start();
             ShowProgress();
@@ -594,7 +594,7 @@ namespace Spacetide.UI.Views
             if (problems != null && problems.Count > 0)
                 Dialogs.Info(Window.GetWindow(this), $"{Files(back)} got the old name back - {problems.Count:N0} could not",
                     string.Join(Environment.NewLine, problems.Take(12)) + (problems.Count > 12 ? Environment.NewLine + "..." : ""));
-            else _main.Toast(back == 1 ? "1 item has its old name back" : $"{back:N0} items have their old names back");
+            else _main.Toast(back == 1 ? Words.Get("1 item has its old name back") : $"{back:N0} items have their old names back");
         }
 
         /// <summary>While files are renamed or put back: the rules and the list wait, the lines show how far it is, the button stops it.</summary>
@@ -611,8 +611,8 @@ namespace Spacetide.UI.Views
             FileTools.IsEnabled = ClearBtn.IsEnabled = Pages.IsEnabled = false;
             UndoBtn.Visibility = BackBtn.Visibility = ClashChoice.Visibility = Visibility.Collapsed;
             RenameBtn.Visibility = Visibility.Visible;
-            RenameBtn.Content = "Stop";
-            RenameBtn.ToolTip = "Stop after the current item.";
+            RenameBtn.Content = Words.Get("Stop");
+            RenameBtn.ToolTip = Words.Get("Stop after the current item.");
             RenameBtn.IsEnabled = true;
             Summary.Foreground = V.Res("Text2");
             Summary.Text = what + "...";

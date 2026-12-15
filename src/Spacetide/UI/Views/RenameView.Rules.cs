@@ -31,14 +31,14 @@ namespace Spacetide.UI.Views
         const double RowHeight = 35;
         static string Purpose(RuleKind kind) => kind switch
         {
-            RuleKind.Replace => "Find part of a name and type its replacement. Leave the second box empty to remove the match.",
-            RuleKind.Add => "Keep the name and add the same text to every item. Include any spaces you want.",
-            RuleKind.Remove => "Trim a fixed number of characters. Removing the first 4 turns IMG_1234 into 1234.",
-            RuleKind.Number => "Add a sequence in list order. For 001, 002, 003, set Digits to 3 in Options.",
-            RuleKind.Date => "Keep the name and add a date. Choose its position and where the date comes from.",
-            RuleKind.Case => "Change capitalization. Title Case turns summer trip into Summer Trip.",
-            RuleKind.Extension => "Change the ending of a file name, such as .jpeg to .jpg. The file contents stay the same.",
-            RuleKind.Tidy => "Clean up names in one step. Copy of Summer_trip (2) becomes Summer trip.",
+            RuleKind.Replace => Words.Get("Find part of a name and type its replacement. Leave the second box empty to remove the match."),
+            RuleKind.Add => Words.Get("Keep the name and add the same text to every item. Include any spaces you want."),
+            RuleKind.Remove => Words.Get("Trim a fixed number of characters. Removing the first 4 turns IMG_1234 into 1234."),
+            RuleKind.Number => Words.Get("Add a sequence in list order. For 001, 002, 003, set Digits to 3 in Options."),
+            RuleKind.Date => Words.Get("Keep the name and add a date. Choose its position and where the date comes from."),
+            RuleKind.Case => Words.Get("Change capitalization. Title Case turns summer trip into Summer Trip."),
+            RuleKind.Extension => Words.Get("Change the ending of a file name, such as .jpeg to .jpg. The file contents stay the same."),
+            RuleKind.Tidy => Words.Get("Clean up names in one step. Copy of Summer_trip (2) becomes Summer trip."),
             _ => "Type { for suggestions. Keep {name} to include the current name. Extensions stay."
         };
         static int _segments;
@@ -162,8 +162,8 @@ namespace Spacetide.UI.Views
         void RefreshRuleCount()
         {
             int on = Rules.Count(r => r.On);
-            RuleCount.Text = Rules.Count == 0 ? "No rules" : on != Rules.Count ? $"{on} of {Rules.Count} on" :
-                on == 1 ? "1 rule on" : $"{on} rules on";
+            RuleCount.Text = Rules.Count == 0 ? Words.Get("No rules") : on != Rules.Count ? $"{on} of {Rules.Count} on" :
+                on == 1 ? Words.Get("1 rule on") : $"{on} rules on";
         }
 
         void FoldRules_Click(object sender, RoutedEventArgs e)
@@ -179,7 +179,7 @@ namespace Spacetide.UI.Views
             Sections.EnableResize(!folded && Rules.Count > 1);
             StartHint.Visibility = Rules.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
             FoldIcon.Data = Visuals.Icon(folded ? "IcChevronDown" : "IcChevronUp");
-            string label = folded ? "Show rule details" : "Hide rule details";
+            string label = folded ? Words.Get("Show rule details") : Words.Get("Hide rule details");
             FoldRules.ToolTip = label;
             AutomationProperties.SetName(FoldRules, label);
         }
@@ -308,7 +308,7 @@ namespace Spacetide.UI.Views
                                   ".NET patterns support lookarounds, backreferences and inline options such as (?-i:...). " +
                                   "You can also type /pattern/ to use a regular expression.",
                     };
-                    AutomationProperties.SetName(find, "Find text or pattern");
+                    AutomationProperties.SetName(find, Words.Get("Find text or pattern"));
                     find.FilterChanged += (s, e) =>
                     {
                         bool textChanged = r.Text != find.Text;
@@ -319,54 +319,54 @@ namespace Spacetide.UI.Views
                     };
                     Put(find);
                     var replacement = Editor(r.With, 180, "Leave blank to remove", t => r.With = t);
-                    AutomationProperties.SetName(replacement, "Replacement text");
+                    AutomationProperties.SetName(replacement, Words.Get("Replacement text"));
                     Field("with", replacement);
                     // Share spare width between the pattern and replacement, leaving room for Options.
                     _fitFields = width => find.Width = replacement.Width = Math.Max(165, Math.Min(380, Math.Floor((width - 200) / 2)));
                     optional = true;
                     inUse = () => (r.MatchCase ? 1 : 0) + (r.WholeName ? 1 : 0) + (r.KeepSpaces ? 1 : 0);
-                    Tick("Match case", r.MatchCase, v => r.MatchCase = v, "Find the text only with the same capitals");
-                    Tick("Include extension", r.WholeName, v => r.WholeName = v, "Include the extension when matching. For photo.jpeg, $ then matches the end of .jpeg.");
-                    Tick("Keep spaces", r.KeepSpaces, v => r.KeepSpaces = v, "Keep the spaces the replacement leaves, including repeated spaces. Windows file names still cannot end in a space.");
+                    Tick(Words.Get("Match case"), r.MatchCase, v => r.MatchCase = v, Words.Get("Find the text only with the same capitals"));
+                    Tick(Words.Get("Include extension"), r.WholeName, v => r.WholeName = v, Words.Get("Include the extension when matching. For photo.jpeg, $ then matches the end of .jpeg."));
+                    Tick(Words.Get("Keep spaces"), r.KeepSpaces, v => r.KeepSpaces = v, Words.Get("Keep the spaces the replacement leaves, including repeated spaces. Windows file names still cannot end in a space."));
                     break;
                 case RuleKind.Add:
                     var addText = Box(r.Text, 240, "Text to add", t => r.Text = t);
                     _fitFields = width => addText.Width = Math.Max(200, Math.Min(460, width - 225));
-                    Choice(r.AtEnd, v => r.AtEnd = v, ("Before name", false), ("After name", true));
+                    Choice(r.AtEnd, v => r.AtEnd = v, ("Before name", false), (Words.Get("After name"), true));
                     break;
                 case RuleKind.Remove:
-                    Choice(r.AtEnd, v => r.AtEnd = v, ("From start", false), ("From end", true));
-                    Number("Characters", r.Count, "", 0, 255, v => r.Count = v);
+                    Choice(r.AtEnd, v => r.AtEnd = v, ("From start", false), (Words.Get("From end"), true));
+                    Number(Words.Get("Characters"), r.Count, "", 0, 255, v => r.Count = v);
                     break;
                 case RuleKind.Number:
-                    Choice(r.AtEnd, v => r.AtEnd = v, ("Before name", false), ("After name", true));
-                    Number("Start at", r.Start, "", 1, 9999999, v => r.Start = v);
+                    Choice(r.AtEnd, v => r.AtEnd = v, ("Before name", false), (Words.Get("After name"), true));
+                    Number(Words.Get("Start at"), r.Start, "", 1, 9999999, v => r.Start = v);
                     optional = true;
                     inUse = () => (r.Digits != 0 ? 1 : 0) + (r.With != " " ? 1 : 0) + (r.PerFolder ? 1 : 0);
-                    Number("Digits", r.Digits, "auto", 0, 9, v => r.Digits = v, "Enter 3 for 001. Leave blank to match the width of the last number.");
-                    Field("Separator", Editor(r.With, 46, "", t => r.With = t, "Text between the number and the name, such as a space or a dash."));
-                    Tick("Per folder", r.PerFolder, v => r.PerFolder = v, "Restart numbering in each folder");
+                    Number(Words.Get("Digits"), r.Digits, "auto", 0, 9, v => r.Digits = v, "Enter 3 for 001. Leave blank to match the width of the last number.");
+                    Field(Words.Get("Separator"), Editor(r.With, 46, "", t => r.With = t, "Text between the number and the name, such as a space or a dash."));
+                    Tick(Words.Get("Per folder"), r.PerFolder, v => r.PerFolder = v, Words.Get("Restart numbering in each folder"));
                     break;
                 case RuleKind.Date:
-                    Choice(r.AtEnd, v => r.AtEnd = v, ("Before name", false), ("After name", true));
-                    Choice(r.Of, v => r.Of = v, ("Modified", DateOf.Changed), ("Created", DateOf.Made), ("Date taken", DateOf.Taken));
+                    Choice(r.AtEnd, v => r.AtEnd = v, ("Before name", false), (Words.Get("After name"), true));
+                    Choice(r.Of, v => r.Of = v, ("Modified", DateOf.Changed), (Words.Get("Created"), DateOf.Made), (Words.Get("Date taken"), DateOf.Taken));
                     optional = true;
                     inUse = () => (r.Text != "yyyy-MM-dd" ? 1 : 0) + (r.With != " " ? 1 : 0);
-                    Field("Format", Editor(r.Text, 130, "yyyy-MM-dd", t => r.Text = t, "yyyy-MM-dd gives 2024-07-15. yyyyMMdd HH.mm.ss gives 20240715 14.32.07. " +
+                    Field(Words.Get("Format"), Editor(r.Text, 130, "yyyy-MM-dd", t => r.Text = t, "yyyy-MM-dd gives 2024-07-15. yyyyMMdd HH.mm.ss gives 20240715 14.32.07. " +
                         "Taken uses the date recorded in a photo or video. Files without that date keep their names."));
-                    Field("Separator", Editor(r.With, 46, "", t => r.With = t, "Text between the date and the name."));
+                    Field(Words.Get("Separator"), Editor(r.With, 46, "", t => r.With = t, "Text between the date and the name."));
                     break;
                 case RuleKind.Case:
-                    Choice(r.Case, v => r.Case = v, ("lower case", CaseMode.Lower), ("UPPER CASE", CaseMode.Upper), ("Title Case", CaseMode.Title), ("Sentence case", CaseMode.Sentence));
+                    Choice(r.Case, v => r.Case = v, ("lower case", CaseMode.Lower), (Words.Get("UPPER CASE"), CaseMode.Upper), (Words.Get("Title Case"), CaseMode.Title), (Words.Get("Sentence case"), CaseMode.Sentence));
                     break;
                 case RuleKind.Extension:
                     var source = Editor(r.FromExtensions, 155, "Any extension", t => r.FromExtensions = t,
                         "Enter extensions such as jpeg; jpe, with or without leading dots. Leave blank to change every file, including files without an extension.");
                     var target = Editor(r.Text, 120, "e.g. jpg", t => r.Text = t,
                         "The new extension. This changes the filename only. It does not convert the file's contents.");
-                    AutomationProperties.SetName(source, "Extensions to replace");
-                    AutomationProperties.SetName(target, "New extension");
-                    var from = V.Text("From", "Sub");
+                    AutomationProperties.SetName(source, Words.Get("Extensions to replace"));
+                    AutomationProperties.SetName(target, Words.Get("New extension"));
+                    var from = V.Text(Words.Get("From"), "Sub");
                     var to = V.Text("to", "Sub");
                     foreach (var label in new[] { from, to })
                     {
@@ -380,7 +380,7 @@ namespace Spacetide.UI.Views
                     {
                         r.Case = v;
                         fields.Visibility = v == CaseMode.Keep ? Visibility.Visible : Visibility.Collapsed;
-                    }, ("Lowercase", CaseMode.Lower), ("Uppercase", CaseMode.Upper), ("Replace extension", CaseMode.Keep));
+                    }, ("Lowercase", CaseMode.Lower), (Words.Get("Uppercase"), CaseMode.Upper), (Words.Get("Replace extension"), CaseMode.Keep));
                     Put(fields);
                     break;
                 case RuleKind.Tidy:
@@ -388,8 +388,8 @@ namespace Spacetide.UI.Views
                     break;
                 case RuleKind.Name:
                     var template = Box(r.Text, 280, "Type text or insert a variable", t => r.Text = t, "Type text and insert variables where you want their values. File extensions stay.");
-                    AutomationProperties.SetName(template, "New name with variables");
-                    AutomationProperties.SetHelpText(template, "Select text to replace it or place the cursor where you want a variable. The extension stays.");
+                    AutomationProperties.SetName(template, Words.Get("New name with variables"));
+                    AutomationProperties.SetHelpText(template, Words.Get("Select text to replace it or place the cursor where you want a variable. The extension stays."));
                     _fitFields = width => template.Width = Math.Max(240, Math.Min(600, width - 155));
                     template.CaretIndex = template.Text.Length;
                     _suggestions = new VariableSuggestions(template);
@@ -414,11 +414,11 @@ namespace Spacetide.UI.Views
                     chevron.Data = Visuals.Icon(on ? "IcChevronDown" : "IcChevronRight");
                     // When options are folded away, keep their active count visible on the button.
                     int used = on ? 0 : inUse();
-                    label.Text = on ? "Fewer options" : used > 0 ? $"Options ({used} in use)" : "Options";
+                    label.Text = on ? Words.Get("Fewer options") : used > 0 ? $"Options ({used} in use)" : Words.Get("Options");
                     AutomationProperties.SetName(optionsButton, label.Text);
-                    optionsButton.ToolTip = on ? "Fold these away again" : r.Kind == RuleKind.Replace ? "Match case, include the extension or keep spaces"
-                                 : r.Kind == RuleKind.Number ? "Set the number of digits, separator and numbering per folder"
-                                 : "Choose the date format and separator";
+                    optionsButton.ToolTip = on ? Words.Get("Fold these away again") : r.Kind == RuleKind.Replace ? Words.Get("Match case, include the extension or keep spaces")
+                                 : r.Kind == RuleKind.Number ? Words.Get("Set the number of digits, separator and numbering per folder")
+                                 : Words.Get("Choose the date format and separator");
                     if (on) OptionsOpen.Add(r);
                     else OptionsOpen.Remove(r);
                 }

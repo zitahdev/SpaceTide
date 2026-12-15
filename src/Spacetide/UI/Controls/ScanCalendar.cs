@@ -112,8 +112,8 @@ namespace Spacetide.UI.Controls
             _dayList.Children.Clear();
             if (_day == null || !_byDay.TryGetValue(_day.Value, out var list))
             {
-                _dayTitle.Text = _scans.Count == 0 ? "No earlier scans yet" : "Pick a marked day";
-                var hint = V.Text(_scans.Count == 0 ? "Scans show up here from the next one on." :
+                _dayTitle.Text = _scans.Count == 0 ? Words.Get("No earlier scans yet") : Words.Get("Pick a marked day");
+                var hint = V.Text(_scans.Count == 0 ? Words.Get("Scans show up here from the next one on.") :
                     $"{_scans.Count:N0} scans from {_scans[0].Time.ToString("MMM d, yyyy", CultureInfo.CurrentCulture)} to {_scans[_scans.Count - 1].Time.ToString("MMM d, yyyy", CultureInfo.CurrentCulture)}.", "Caption");
                 hint.TextWrapping = TextWrapping.Wrap;
                 _dayList.Children.Add(hint);

@@ -78,8 +78,8 @@ namespace Spacetide.UI.Views
             _main = main;
             _dev = new DevFoldersPanel(main, this);
             var page = new StackPanel();
-            page.Children.Add(V.Text("Free up space", "H1"));
-            var sub = V.Text("Review temporary files and caches for this Windows installation.", "Sub");
+            page.Children.Add(V.Text(Words.Get("Free up space"), "H1"));
+            var sub = V.Text(Words.Get("Review temporary files and caches for this Windows installation."), "Sub");
             sub.Margin = V.Space(top: 4, bottom: 16);
             page.Children.Add(sub);
 
@@ -90,16 +90,16 @@ namespace Spacetide.UI.Views
             hg.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             hg.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             var hs = new StackPanel();
-            hs.Children.Add(V.Text("SUGGESTED CLEANUP ESTIMATE", "Label"));
-            _total = V.Text("Measuring...", size: 30, weight: FontWeights.SemiBold);
+            hs.Children.Add(V.Text(Words.Get("SUGGESTED CLEANUP ESTIMATE"), "Label"));
+            _total = V.Text(Words.Get("Measuring..."), size: 30, weight: FontWeights.SemiBold);
             _total.Margin = V.Space(top: 4);
             hs.Children.Add(_total);
             hg.Children.Add(hs);
             var hb = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-            _measureAgain = V.Button("Measure again", (s, e) => Measure(force: true), "Quiet", "IcRefresh");
+            _measureAgain = V.Button(Words.Get("Measure again"), (s, e) => Measure(force: true), "Quiet", "IcRefresh");
             hb.Children.Add(_measureAgain);
-            _cleanAll = V.Button("Clean selected", (s, e) => CleanSelected(), "Primary", "IcBroom");
-            _cleanAll.ToolTip = "Clean the selected items together";
+            _cleanAll = V.Button(Words.Get("Clean selected"), (s, e) => CleanSelected(), "Primary", "IcBroom");
+            _cleanAll.ToolTip = Words.Get("Clean the selected items together");
             _cleanAll.Margin = V.Space(left: 10);
             _cleanAll.Visibility = Visibility.Hidden;
             Grid.SetColumn(hb, 1);
@@ -112,10 +112,10 @@ namespace Spacetide.UI.Views
             _selection.Style = V.StyleOf("Caption");
             _selection.TextTrimming = TextTrimming.CharacterEllipsis;
             _selection.SetBinding(ToolTipProperty, new System.Windows.Data.Binding("Text") { Source = _selection });
-            var allSafe = V.Button("Select suggested", (s, e) => SetPicks(r => IsSafe(r.Item)), "LinkButton");
+            var allSafe = V.Button(Words.Get("Select suggested"), (s, e) => SetPicks(r => IsSafe(r.Item)), "LinkButton");
             allSafe.Margin = V.Space(left: 14);
             allSafe.VerticalAlignment = VerticalAlignment.Center;
-            var none = V.Button("Select none", (s, e) => SetPicks(r => false), "LinkButton");
+            var none = V.Button(Words.Get("Select none"), (s, e) => SetPicks(r => false), "LinkButton");
             none.Margin = V.Space(left: 12);
             none.VerticalAlignment = VerticalAlignment.Center;
             var actions = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
@@ -127,7 +127,7 @@ namespace Spacetide.UI.Views
             _cleanupActions.Children.Add(_selection);
             if (!Elevation.IsAdministrator)
             {
-                var hint = V.Text("Run SpaceTide as administrator to include items marked ADMIN in the cleanup estimate.", "Caption");
+                var hint = V.Text(Words.Get("Run SpaceTide as administrator to include items marked ADMIN in the cleanup estimate."), "Caption");
                 hint.Margin = V.Space(top: 2);
                 _mix.Children.Add(hint);
             }
@@ -187,8 +187,8 @@ namespace Spacetide.UI.Views
             if (windowsTools.Count > 0)
             {
                 var h = new StackPanel { Orientation = Orientation.Horizontal, Margin = V.Space(2, 24, 0, 10) };
-                h.Children.Add(V.Text("Bigger wins", "H2"));
-                var by = V.Text("done by Windows' own tools", "Caption");
+                h.Children.Add(V.Text(Words.Get("Bigger wins"), "H2"));
+                var by = V.Text(Words.Get("done by Windows' own tools"), "Caption");
                 by.Margin = V.Space(left: 10, top: 8);
                 h.Children.Add(by);
                 _groups.Children.Add(h);
@@ -254,7 +254,7 @@ namespace Spacetide.UI.Views
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(124) });
             bool pick = item.Action == CleanupAction.CleanFolders || item.Action == CleanupAction.EmptyRecycleBin;
             if (item.PreviewTempFiles)
-                g.ToolTip = "Selecting this row includes the entire Temp location. Use Choose folders to select specific folders.";
+                g.ToolTip = Words.Get("Selecting this row includes the entire Temp location. Use Choose folders to select specific folders.");
             var ic = new LayoutBorder(9) { Width = 32, Height = 32, Background = V.Res("Elevated"), VerticalAlignment = VerticalAlignment.Center };
             ic.Child = V.Icon(item.Icon, 15, V.Res("AccentHover"));
             g.Children.Add(ic);
@@ -265,13 +265,13 @@ namespace Spacetide.UI.Views
             if (item.Risk == Risk.Review)
             {
                 var review = V.Chip("REVIEW", V.Res("WarningSoft"), V.Res("Warning"));
-                review.ToolTip = "Review what will be removed.";
+                review.ToolTip = Words.Get("Review what will be removed.");
                 titleRow.Children.Add(WithLeft(review, 8));
             }
             if (item.NeedsAdmin && !Elevation.IsAdministrator)
             {
                 var admin = V.Chip("ADMIN", V.Res("AccentSoft"), V.Res("AccentHover"));
-                admin.ToolTip = "Needs administrator rights.";
+                admin.ToolTip = Words.Get("Needs administrator rights.");
                 titleRow.Children.Add(WithLeft(admin, 8));
             }
             var heading = new WrapPanel();
@@ -373,20 +373,20 @@ namespace Spacetide.UI.Views
                 return;
             }
 #endif
-            using var loading = Loading.Begin(this, "Measuring cleanup items", report: false);
+            using var loading = Loading.Begin(this, Words.Get("Measuring cleanup items"), report: false);
             using var stop = new CancellationTokenSource();
             var pause = new WorkPause();
             int measured = 0;
-            using var turn = _main.ScheduleWork("clean", "Measure cleanup items", stop.Token, "clean");
+            using var turn = _main.ScheduleWork("clean", Words.Get("Measure cleanup items"), stop.Token, "clean");
             void Report() => _main.ShowToolActivity(this, "clean", $"Measuring cleanup items ({measured:N0} of {_rows.Count:N0})", stop.Cancel,
                 stop.IsCancellationRequested, pause: pause);
             using var stopping = stop.Token.Register(Report);
-            using var button = new Controls.RunningButton(_measureAgain, stop, "Stop");
+            using var button = new Controls.RunningButton(_measureAgain, stop, Words.Get("Stop"));
             _measuring = true;
-            _total.Text = turn.Waiting ? "Measurement queued" : "Measuring...";
+            _total.Text = turn.Waiting ? Words.Get("Measurement queued") : Words.Get("Measuring...");
             var tree = AppState.I.Tree;
             foreach (var r in _rows) r.Size.Text = "...";
-            using var history = new ScanHistory.BackgroundRun("Measure cleanup items", "This PC");
+            using var history = new ScanHistory.BackgroundRun(Words.Get("Measure cleanup items"), "This PC");
             async Task MeasureItem(RowUi row)
             {
                 await Task.Run(() => WorkPause.Run(pause, () => CleanupCatalog.Measure(row.Item, tree, stop.Token)), stop.Token);
@@ -398,7 +398,7 @@ namespace Spacetide.UI.Views
             {
                 if (!await turn.Ready) throw new OperationCanceledException();
                 Report();
-                _total.Text = "Measuring...";
+                _total.Text = Words.Get("Measuring...");
                 await Task.WhenAll(_rows.Select(MeasureItem));
                 _measuredAt = DateTime.Now;
                 await history.FinishAsync("Completed", $"{measured:N0} cleanup items measured.");
@@ -531,12 +531,12 @@ namespace Spacetide.UI.Views
                     }
                     if (it.NeedsAdmin && !Elevation.IsAdministrator)
                     {
-                        if (Dialogs.Confirm(owner, "Administrator rights needed", "Cleaning \"" + it.Title + "\" needs administrator rights. Restart SpaceTide as administrator?", "Restart as administrator"))
+                        if (Dialogs.Confirm(owner, Words.Get("Administrator rights needed"), "Cleaning \"" + it.Title + "\" needs administrator rights. Restart SpaceTide as administrator?", Words.Get("Restart as administrator")))
                             _main.RequestElevation();
                         return;
                     }
                     if (!Dialogs.Confirm(owner, "Clean " + it.Title + "?",
-                            $"Eligible files will be deleted permanently and bypass the Recycle Bin.\n\n{ConfirmationDetails(it, showDescription: true)}", "Delete permanently", danger: true, review: true))
+                            $"Eligible files will be deleted permanently and bypass the Recycle Bin.\n\n{ConfirmationDetails(it, showDescription: true)}", Words.Get("Delete permanently"), danger: true, review: true))
                         return;
                     await RunClean(new[] { it });
                     break;
@@ -544,19 +544,19 @@ namespace Spacetide.UI.Views
                 {
                     // counted now, not when the page was measured: the question names what is in the bin as it is asked,
                     // and asks again if more went into the bin while it was open
-                    using (Loading.Begin(this, "Checking the Recycle Bin", delayBar: true))
+                    using (Loading.Begin(this, Words.Get("Checking the Recycle Bin"), delayBar: true))
                         await Task.Run(() => CleanupCatalog.Measure(it, null, CancellationToken.None));
                     while (true)
                     {
                         ShowRow(row);
                         long files = it.Files, bytes = it.Bytes;
-                        if (!Dialogs.Confirm(owner, "Empty the Recycle Bin?", $"{files:N0} items ({Format.Bytes(bytes)}) on all drives will be deleted permanently.", "Empty Recycle Bin", danger: true, review: true))
+                        if (!Dialogs.Confirm(owner, Words.Get("Empty the Recycle Bin?"), $"{files:N0} items ({Format.Bytes(bytes)}) on all drives will be deleted permanently.", Words.Get("Empty Recycle Bin"), danger: true, review: true))
                             return;
-                        using (Loading.Begin(this, "Checking the Recycle Bin", delayBar: true))
+                        using (Loading.Begin(this, Words.Get("Checking the Recycle Bin"), delayBar: true))
                             await Task.Run(() => CleanupCatalog.Measure(it, null, CancellationToken.None));
                         if (!BinGrew(it, files, bytes)) break;
                     }
-                    using var busy = _main.ShowBusy("clean", "Emptying the Recycle Bin...");
+                    using var busy = _main.ShowBusy("clean", Words.Get("Emptying the Recycle Bin..."));
                     IntPtr hwnd = new WindowInteropHelper(owner).Handle;
                     bool emptied = await Task.Run(() => ShellOps.EmptyRecycleBin(hwnd));
                     busy.Dispose();
@@ -564,9 +564,9 @@ namespace Spacetide.UI.Views
                     {
                         using var binHistory = Actions.History("Cleanup");
                         binHistory.Record(FileHistory.Emptied, "Recycle Bin");
-                        _main.Toast("Recycle Bin emptied");
+                        _main.Toast(Words.Get("Recycle Bin emptied"));
                     }
-                    else _main.Toast("Could not empty the Recycle Bin");
+                    else _main.Toast(Words.Get("Could not empty the Recycle Bin"));
                     Remeasure(row);
                     break;
                 }
@@ -646,7 +646,7 @@ namespace Spacetide.UI.Views
                     (binLeft ? "\n\n" + BinChanged : "") +
                     "\n\nPress F5 to bring the charts up to date.");
             }
-            else if (binLeft) Dialogs.Info(Window.GetWindow(this), "Recycle Bin left as it is", BinChanged);
+            else if (binLeft) Dialogs.Info(Window.GetWindow(this), Words.Get("Recycle Bin left as it is"), BinChanged);
             else _main.Toast($"Freed {Format.Bytes(freed)}{skipped} - press F5 to update the charts");
             foreach (var it in items)
             {
@@ -696,7 +696,7 @@ namespace Spacetide.UI.Views
 
         async void Remeasure(RowUi row)
         {
-            using var loading = Loading.Begin(this, "Measuring remaining files");
+            using var loading = Loading.Begin(this, Words.Get("Measuring remaining files"));
             row.Size.Text = "...";
             var tree = AppState.I.Tree;
             await Task.Run(() => CleanupCatalog.Measure(row.Item, tree, CancellationToken.None));
@@ -708,26 +708,26 @@ namespace Spacetide.UI.Views
         {
             // asked again now: an app may have been started or closed since the sizes were measured
             var picked = Picked();
-            using var turn = _main.ScheduleWork("clean", "Clean selected items", operation: "clean-files", resource: MainWindow.WorkResource.FileChanges);
+            using var turn = _main.ScheduleWork("clean", Words.Get("Clean selected items"), operation: "clean-files", resource: MainWindow.WorkResource.FileChanges);
             if (!await turn.Ready) return;
             var opened = picked.Where(i => i.Blocked).ToList();
             var items = picked.Except(opened).OrderBy(i => i.Action == CleanupAction.EmptyRecycleBin ? 1 : 0).ToList();
             var blocked = opened.Concat(_rows.Where(r => r.Pick && r.Blocked && r.Item.Bytes > 0 && _picks.Contains(r.Item)).Select(r => r.Item)).Distinct().ToList();
             if (items.Count == 0)
             {
-                Dialogs.Info(Window.GetWindow(this), "Nothing to clean",
+                Dialogs.Info(Window.GetWindow(this), Words.Get("Nothing to clean"),
                     blocked.Count > 0 ? "Close " + string.Join(", ", blocked.Select(b => b.BlockingName).Distinct()) + " first."
-                                      : "Select items to clean together, or use the button beside an item.");
+                                      : Words.Get("Select items to clean together, or use the button beside an item."));
                 return;
             }
             // the bin is counted now, not when the page was measured; it is emptied only if it holds no more than this then
             foreach (var bin in items.Where(i => i.Action == CleanupAction.EmptyRecycleBin))
-                using (Loading.Begin(this, "Checking the Recycle Bin", delayBar: true))
+                using (Loading.Begin(this, Words.Get("Checking the Recycle Bin"), delayBar: true))
                     await Task.Run(() => CleanupCatalog.Measure(bin, null, CancellationToken.None));
             long total = items.Sum(i => i.Bytes);
             string list = string.Join("\n\n", items.Select(i => ConfirmationDetails(i)));
             string skip = blocked.Count > 0 ? "\n\nSkipped because the app is running: " + string.Join(", ", blocked.Select(b => b.BlockingName).Distinct()) : "";
-            if (!Dialogs.Confirm(_main, "Clean about " + Format.Bytes(total) + "?", "Eligible files will be deleted permanently and bypass the Recycle Bin.\n\n" + list + skip, "Delete permanently", danger: true, review: true))
+            if (!Dialogs.Confirm(_main, "Clean about " + Format.Bytes(total) + "?", "Eligible files will be deleted permanently and bypass the Recycle Bin.\n\n" + list + skip, Words.Get("Delete permanently"), danger: true, review: true))
                 return;
             await RunClean(items);
         }

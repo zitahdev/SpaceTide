@@ -48,7 +48,7 @@ namespace Spacetide.UI.Views
                 choice.Checked += (s, e) => ShowOptions();
             }
             Passes.TextChanged += (s, e) => UpdateBar();
-            SizeFilter.ToolTip = "Filter the listed items by size. A folder’s size includes its contents.";
+            SizeFilter.ToolTip = Words.Get("Filter the listed items by size. A folder’s size includes its contents.");
             ShowOptions();
             Refilter();
         }

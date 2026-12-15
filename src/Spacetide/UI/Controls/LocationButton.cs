@@ -35,7 +35,7 @@ namespace Spacetide.UI.Controls
             !string.IsNullOrEmpty(target) && string.Equals(_thisPc, target, System.StringComparison.OrdinalIgnoreCase);
 
         internal static string Label(string target) =>
-            ScanSet.IsSet(target) && CoversThisPc(target) ? "This PC" : ScanSet.Label(target);
+            ScanSet.IsSet(target) && CoversThisPc(target) ? Words.Get("This PC") : ScanSet.Label(target);
 
         readonly TextBlock _where;
         readonly FrameworkElement _icon;
@@ -76,7 +76,7 @@ namespace Spacetide.UI.Controls
             arrow.Margin = V.Space(left: 9);
             DockPanel.SetDock(arrow, Dock.Right);
             row.Children.Add(_arrow = arrow);
-            _where = V.Text("Choose locations", weight: FontWeights.SemiBold);
+            _where = V.Text(Words.Get("Choose locations"), weight: FontWeights.SemiBold);
             row.Children.Add(_where);
             Content = row;
             SetTarget(null);
@@ -85,8 +85,8 @@ namespace Spacetide.UI.Controls
         internal void SetTarget(string target)
         {
             Target = target;
-            SetSummary(string.IsNullOrEmpty(target) ? "Choose locations" : Label(target),
-                string.IsNullOrEmpty(target) ? "Choose folders and drives" : ScanSet.Describe(target) + "\nChoose folders and drives");
+            SetSummary(string.IsNullOrEmpty(target) ? Words.Get("Choose locations") : Label(target),
+                string.IsNullOrEmpty(target) ? Words.Get("Choose folders and drives") : ScanSet.Describe(target) + "\nChoose folders and drives");
         }
 
         internal void SetFolder(FileTree tree, int node, System.Action<int> pick)

@@ -9,7 +9,7 @@ namespace Spacetide.UI.Controls
     public sealed class ActiveFilterBar : DockPanel
     {
         (string Text, Action Remove, string Details)[] _shown = Array.Empty<(string, Action, string)>();
-        readonly OverflowGroup _filters = new OverflowGroup { MenuTip = "View or remove individual filters" };
+        readonly OverflowGroup _filters = new OverflowGroup { MenuTip = Words.Get("View or remove individual filters") };
 
         public ActiveFilterBar()
         {
@@ -50,7 +50,7 @@ namespace Spacetide.UI.Controls
                 if (string.IsNullOrEmpty(filter.Text)) continue;
                 if (count++ == 0)
                 {
-                    var label = V.Text("Filtered by", "Caption");
+                    var label = V.Text(Words.Get("Filtered by"), "Caption");
                     label.VerticalAlignment = VerticalAlignment.Center;
                     label.Margin = V.Space(left: 2, right: 10);
                     _filters.Items.Add(label);
@@ -62,8 +62,8 @@ namespace Spacetide.UI.Controls
                 Visibility = Visibility.Collapsed;
                 return;
             }
-            _filters.Label = count == 1 ? "1 active filter" : $"{count} active filters";
-            var reset = V.Button("Clear filters", (s, e) => clear(), "LinkButton");
+            _filters.Label = count == 1 ? Words.Get("1 active filter") : $"{count} active filters";
+            var reset = V.Button(Words.Get("Clear filters"), (s, e) => clear(), "LinkButton");
             reset.VerticalAlignment = VerticalAlignment.Center;
             reset.Margin = V.Space(left: 4);
             SetDock(reset, Dock.Right);

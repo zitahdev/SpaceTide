@@ -177,7 +177,7 @@ namespace Spacetide.UI.Views
             }
             bool compact = CompactToolbar;
             bool overflow = ChartCard.ActualWidth < 465;
-            ColourPicker.Caption = ChartCard.ActualWidth < 310 || !overflow && ChartCard.ActualWidth < 535 ? "" : "Color";
+            ColourPicker.Caption = ChartCard.ActualWidth < 310 || !overflow && ChartCard.ActualWidth < 535 ? "" : Words.Get("Color");
             NamesToggle.Visibility = FullToggle.Visibility = ChartToolDivider.Visibility =
                 overflow ? Visibility.Collapsed : Visibility.Visible;
             ChartCaption.Visibility = ChartCard.ActualWidth >= 680 ? Visibility.Visible : Visibility.Collapsed;
@@ -187,7 +187,7 @@ namespace Spacetide.UI.Views
             // Reserve Add and Close before fitting the optional controls. The settings menu carries all of them.
             _freeSpaceInMenu = overflow;
             AddChartBtn.Visibility = _room == ChartRoom.Screen ? Visibility.Collapsed : Visibility.Visible;
-            AddChartBtn.Content = "Add chart";
+            AddChartBtn.Content = Words.Get("Add chart");
             UpdateFreeSpaceToggle();
             if (Switches.Visibility != Visibility.Visible || ChartTools.ActualWidth <= 0) return;
             var any = new Size(double.PositiveInfinity, double.PositiveInfinity);
@@ -270,7 +270,7 @@ namespace Spacetide.UI.Views
             System.Windows.Automation.AutomationProperties.SetName(ViewMore, "Choose chart. Current chart: " + chart.Name);
             ViewMoreIcon.Data = Visuals.Icon(chart.Icon);
             ViewMoreIcon.Visibility = showName ? Visibility.Visible : Visibility.Collapsed;
-            ViewMore.ToolTip = "Choose a chart or arrange shortcuts (C shows the next chart)";
+            ViewMore.ToolTip = Words.Get("Choose a chart or arrange shortcuts (C shows the next chart)");
         }
 
         Window Owner => Window.GetWindow(this);
@@ -352,17 +352,17 @@ namespace Spacetide.UI.Views
             Body.Visibility = empty || _firstLayout ? Visibility.Collapsed : Visibility.Visible;
             Empty.Visibility = empty ? Visibility.Visible : Visibility.Collapsed;
             if (empty && Empty.Content == null && Application.Current.MainWindow is MainWindow main)
-                Empty.Content = V.NeedScan(main, "Nothing scanned yet", "Scan a drive or folder to explore its files by size.", "explore");
+                Empty.Content = V.NeedScan(main, Words.Get("Nothing scanned yet"), Words.Get("Scan a drive or folder to explore its files by size."), "explore");
         }
 
         void UpdateColumnHeaders()
         {
             var t = S.Tree;
-            BarColumn.Header = Settings.Current.ExploreMeasure == TreeMeasure.Files ? "File Proportion" : "Size Proportion";
-            SizeColumn.Header = Settings.Current.ExploreMeasure == TreeMeasure.Files ? "File count" :
-                Settings.Current.ExploreMeasure == TreeMeasure.Percentage ? "% of parent" :
-                t != null && t.Metric == SizeMetric.Logical ? "Size" : "On disk";
-            RecentColumn.Header = t == null ? "Recent writes" : "Last " + t.RecentDays + " days";
+            BarColumn.Header = Settings.Current.ExploreMeasure == TreeMeasure.Files ? Words.Get("File Proportion") : Words.Get("Size Proportion");
+            SizeColumn.Header = Settings.Current.ExploreMeasure == TreeMeasure.Files ? Words.Get("File count") :
+                Settings.Current.ExploreMeasure == TreeMeasure.Percentage ? Words.Get("% of parent") :
+                t != null && t.Metric == SizeMetric.Logical ? Words.Get("Size") : Words.Get("On disk");
+            RecentColumn.Header = t == null ? Words.Get("Recent writes") : "Last " + t.RecentDays + " days";
             ApplyColumns();   // the measure may now show what another column did
             _sort?.UpdateHeaders();
         }
@@ -663,14 +663,14 @@ namespace Spacetide.UI.Views
                 TreeTools.Visibility = wide ? Visibility.Collapsed : Visibility.Visible;
                 ApplyPaneLayout();
                 LeaveFullBtn.Visibility = FullInfo.Visibility = wide ? Visibility.Visible : Visibility.Collapsed;
-                LeaveFullBtn.ToolTip = room == ChartRoom.Screen ? "Exit full screen (Esc)" : "Return to the folder list (Esc)";
+                LeaveFullBtn.ToolTip = room == ChartRoom.Screen ? Words.Get("Exit full screen (Esc)") : Words.Get("Return to the folder list (Esc)");
                 if (screenChanged && _panels.Count > 0) ArrangePanels();
                 else FitToolbar();
                 if (screenChanged) UpdateLegendVisibility();
                 var main = Application.Current.MainWindow as MainWindow;
                 main?.SetChartRoom(room);
                 BuildCrumbs();
-                if (room == ChartRoom.Screen) main?.Toast("Esc or F11 leaves full screen");
+                if (room == ChartRoom.Screen) main?.Toast(Words.Get("Esc or F11 leaves full screen"));
                 UpdateFullInfo();
                 if (_ready) VisibleChart.Refresh();
             }
@@ -861,7 +861,7 @@ namespace Spacetide.UI.Views
                 if (menu.Items.Count == Charts.ShortcutCount) menu.Items.Add(new Separator());
             }
             menu.Items.Add(new Separator());
-            var arrange = new MenuItem { Header = "Arrange chart shortcuts…" };
+            var arrange = new MenuItem { Header = Words.Get("Arrange chart shortcuts…") };
             arrange.Click += (s, e) => ArrangeChartShortcuts(Owner);
             menu.Items.Add(arrange);
             return menu;
@@ -935,9 +935,9 @@ namespace Spacetide.UI.Views
             else _charts[(int)kind].Refresh();
             if (updateLegend) BuildLegend();
             bool cloud = kind == ChartKind.Cloud;
-            NamesToggle.Content = cloud ? "Sizes" : "Labels";
-            System.Windows.Automation.AutomationProperties.SetName(NamesToggle, cloud ? "Size labels in name cloud" : "Chart labels");
-            NamesToggle.ToolTip = cloud ? "Show sizes below names (N)" : "Show chart labels (N)";
+            NamesToggle.Content = cloud ? Words.Get("Sizes") : Words.Get("Labels");
+            System.Windows.Automation.AutomationProperties.SetName(NamesToggle, cloud ? Words.Get("Size labels in name cloud") : Words.Get("Chart labels"));
+            NamesToggle.ToolTip = cloud ? Words.Get("Show sizes below names (N)") : Words.Get("Show chart labels (N)");
             FitToolbar();
             if (Settings.Current.Chart != kind)
             {
@@ -1058,7 +1058,7 @@ namespace Spacetide.UI.Views
                 {
                     uint color = palette == null ? FolderMapChart.LevelColor(i) : palette[i];
                     var band = new StackPanel { Background = new SolidColorBrush(Visuals.FromArgb(color)),
-                        Margin = new Thickness(1), ToolTip = i == 0 ? "Folder shown in the chart" : i == 1 ? "One level below the chart root" : $"{i} levels below the chart root" };
+                        Margin = new Thickness(1), ToolTip = i == 0 ? Words.Get("Folder shown in the chart") : i == 1 ? Words.Get("One level below the chart root") : $"{i} levels below the chart root" };
                     var label = new TextBlock { Margin = V.Space(0, 2, 0, 2), TextAlignment = TextAlignment.Center,
                         FontSize = 11.5, Foreground = FolderMapChart.LabelInk(color), TextTrimming = TextTrimming.CharacterEllipsis };
                     System.Windows.Automation.AutomationProperties.SetName(label, "Level " + i);
@@ -1086,7 +1086,7 @@ namespace Spacetide.UI.Views
             else if (_kind == ChartKind.Bars)
             {
                 // the bars name their own rows; one line on how to use them is enough
-                Legend.Children.Add(new TextBlock { Text = "Each bar shows a folder's contents. Click a bar to zoom in or its title to go up.", Style = (Style)FindResource("Caption"), TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center });
+                Legend.Children.Add(new TextBlock { Text = Words.Get("Each bar shows a folder's contents. Click a bar to zoom in or its title to go up."), Style = (Style)FindResource("Caption"), TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center });
             }
             else
             {
@@ -1108,17 +1108,17 @@ namespace Spacetide.UI.Views
                     AddChip(colour, t.GetName(node), Format.Bytes(bytes), node);
                 }
                 if (Legend.Children.Count == 0)
-                    Legend.Children.Add(new TextBlock { Text = "This folder is empty.", Style = (Style)FindResource("Caption") });
+                    Legend.Children.Add(new TextBlock { Text = Words.Get("This folder is empty."), Style = (Style)FindResource("Caption") });
             }
             if (_legendEntries.Count > 0)
             {
                 if (_legendMore == null)
                 {
-                    _legendMore = V.Button("More", (s, e) => ToggleMenu(_legendMore, LegendMenu));
+                    _legendMore = V.Button(Words.Get("More"), (s, e) => ToggleMenu(_legendMore, LegendMenu));
                     _legendMore.Padding = new Thickness(6, 1, 6, 1);
                     _legendMore.Margin = new Thickness(4, 0, 0, 0);
-                    _legendMore.ToolTip = "Show more legend entries";
-                    System.Windows.Automation.AutomationProperties.SetName(_legendMore, "More legend entries");
+                    _legendMore.ToolTip = Words.Get("Show more legend entries");
+                    System.Windows.Automation.AutomationProperties.SetName(_legendMore, Words.Get("More legend entries"));
                 }
                 Legend.Children.Add(_legendMore);
                 _legendMore.Visibility = Visibility.Visible;
@@ -1445,7 +1445,7 @@ namespace Spacetide.UI.Views
                 var sameScan = FileStorageMenu.ScanGuard(t);
                 var batch = ListSelection.Menu(main, t, nodes, () =>
                 {
-                    if (!sameScan()) { main.Toast("The scan changed. Select the files again."); return; }
+                    if (!sameScan()) { main.Toast(Words.Get("The scan changed. Select the files again.")); return; }
                     main.MoveFiles(t, nodes.Where(n => !t.IsDir(n)).ToList());
                 }, null);
                 batch.Style = (Style)FindResource("ExploreCommands");
@@ -1518,33 +1518,33 @@ namespace Spacetide.UI.Views
                 m.Items.Add(mi);
                 return mi;
             }
-            if (!dir) Item("Open", "IcFile", () => ShellOps.Open(path), real);
-            Item("Open in Explorer", "IcOpenExternal", () => ShellOps.ShowInExplorer(path), real);
+            if (!dir) Item(Words.Get("Open"), "IcFile", () => ShellOps.Open(path), real);
+            Item(Words.Get("Open in Explorer"), "IcOpenExternal", () => ShellOps.ShowInExplorer(path), real);
             Item(ShellOps.PowerShellLabel, "IcTerminal", () => ShellOps.OpenPowerShell(dir ? path : FileTree.FolderOf(path)), real);
-            if (dir && menu == null) Item("Show in chart", "IcPie", () => { S.Select(node); S.Navigate(node); }, S.Selected != node || S.Folder != node);
+            if (dir && menu == null) Item(Words.Get("Show in chart"), "IcPie", () => { S.Select(node); S.Navigate(node); }, S.Selected != node || S.Folder != node);
             PathCopy.Add(m, this, () => PathsOf(t, node), CopyPathLabel(t, node), shortcuts: menu == null,
                 canIgnore: real && !(t.IsSet && node == t.Root) && !t.Has(node, NodeFlags.Metadata));
-            if (dir) Item("Largest files in this folder", "IcFile", () => LargestFilesRequested?.Invoke(node), real);
-            if (dir) Item("Kinds of files in this folder", "IcTreemap", () => FileTypesRequested?.Invoke(node), real);
-            if (dir) Item("Find duplicates in this folder", "IcFiles", () => FindDuplicatesRequested?.Invoke(node), real);
+            if (dir) Item(Words.Get("Largest files in this folder"), "IcFile", () => LargestFilesRequested?.Invoke(node), real);
+            if (dir) Item(Words.Get("Kinds of files in this folder"), "IcTreemap", () => FileTypesRequested?.Invoke(node), real);
+            if (dir) Item(Words.Get("Find duplicates in this folder"), "IcFiles", () => FindDuplicatesRequested?.Invoke(node), real);
             // new names, or sorted into sub folders: a folder's files, or this one file
             var main = Application.Current.MainWindow as MainWindow;
             if (main != null && real && !(t.IsSet && node == t.Root))
             {
                 m.Items.Add(new Separator());
-                Item("Add to Copy / Move…", "IcCopy", () => main.AddToCopy(t, new[] { node }));
-                Item("Add to Delete…", "IcTrash", () => main.ReviewDeletion(t, new[] { node }), deleteReason == null, deleteReason);
+                Item(Words.Get("Add to Copy / Move…"), "IcCopy", () => main.AddToCopy(t, new[] { node }));
+                Item(Words.Get("Add to Delete…"), "IcTrash", () => main.ReviewDeletion(t, new[] { node }), deleteReason == null, deleteReason);
                 if (dir)
                 {
                     string renameReason = RenameView.FolderRestriction(t, node, path, RenameView.Protect().Folders);
-                    Item("Open folder in Rename", "IcLabel", () => main.RenameFiles(t, new[] { node }), reason: renameReason);
-                    Item("Open its files in Rename", "IcLabel", () => main.RenameFolder(path));
-                    Item("Sort the files in here...", "IcFolderOpen", () => OrganizeDialog.ShowFolder(main, path));
+                    Item(Words.Get("Open folder in Rename"), "IcLabel", () => main.RenameFiles(t, new[] { node }), reason: renameReason);
+                    Item(Words.Get("Open its files in Rename"), "IcLabel", () => main.RenameFolder(path));
+                    Item(Words.Get("Sort the files in here..."), "IcFolderOpen", () => OrganizeDialog.ShowFolder(main, path));
                 }
                 else
                 {
-                    Item("Open in Rename", "IcLabel", () => main.RenameFiles(t, new[] { node }));
-                    Item("Move...", "IcFolderOpen", () => main.MoveFiles(t, new[] { node }));
+                    Item(Words.Get("Open in Rename"), "IcLabel", () => main.RenameFiles(t, new[] { node }));
+                    Item(Words.Get("Move..."), "IcFolderOpen", () => main.MoveFiles(t, new[] { node }));
                 }
                 FileStorageMenu.Add(m, main, t, new[] { node });
             }
@@ -1563,7 +1563,7 @@ namespace Spacetide.UI.Views
             Actions.AddDeleteItems(m, 1, () => Recycle(t, node), () => DeletePermanently(t, node), real && deleteReason == null);
             m.Items.Add(new Separator());
             PermissionsDialog.AddItem(m, main, t, node, path);
-            Item("Properties", "IcInfo", () => ShellOps.ShowProperties(path), real);
+            Item(Words.Get("Properties"), "IcInfo", () => ShellOps.ShowProperties(path), real);
             return m;
         }
 
@@ -1613,10 +1613,10 @@ namespace Spacetide.UI.Views
                 ? " It currently uses " + Format.Bytes(S.Tree.Alloc[app.Node]) + "." : "";
             if (!app.UninstallInLauncher && !Dialogs.Confirm(Owner, "Uninstall " + app.Name + "?",
                     app.HowUninstalled + size + "\n\nFollow its steps - SpaceTide updates the charts when it is gone.",
-                    "Start uninstaller", danger: true))
+                    Words.Get("Start uninstaller"), danger: true))
                 return;
             string err = InstalledApps.Uninstall(app);
-            if (err != null) Dialogs.Error(Owner, "Could not uninstall", err);
+            if (err != null) Dialogs.Error(Owner, Words.Get("Could not uninstall"), err);
             else
             {
                 if (app.UninstallInLauncher) (Owner as MainWindow)?.Toast(app.HowUninstalled);
@@ -1626,10 +1626,10 @@ namespace Spacetide.UI.Views
 
         void Recycle(FileTree t, int node)
         {
-            if (t != S.Tree) { (Owner as MainWindow)?.Toast("The scan changed. Select the item again."); return; }
+            if (t != S.Tree) { (Owner as MainWindow)?.Toast(Words.Get("The scan changed. Select the item again.")); return; }
             if (!Safety.CanDelete(t, node, out string reason))
             {
-                Dialogs.Info(Owner, "Protected item", reason);
+                Dialogs.Info(Owner, Words.Get("Protected item"), reason);
                 return;
             }
             var app = S.Apps.Containing(node);
@@ -1640,20 +1640,20 @@ namespace Spacetide.UI.Views
             if (t.IsDir(node) && t.Files[node] >= 20000)
             {
                 // Windows' own Recycle Bin handling crawls through very large folders (and may refuse them anyway).
-                int choice = Dialogs.Choose(Owner, "Move to Recycle Bin?",
+                int choice = Dialogs.Choose(Owner, Words.Get("Move to Recycle Bin?"),
                     $"\"{path}\" ({what}). Moving a folder this large to the Recycle Bin can take a while. " +
                     "Windows may offer to delete it permanently if it won't fit.\n\n" +
                     $"Permanent deletion skips the Recycle Bin and cannot be undone.{Actions.ErasedNote(new[] { t.GetPath(node) })}{extra}",
-                    new[] { "Move to Recycle Bin", "Delete permanently", "Cancel" }, dangerIndex: 1, primaryIndex: 2);
+                    new[] { Words.Get("Move to Recycle Bin"), Words.Get("Delete permanently"), Words.Get("Cancel") }, dangerIndex: 1, primaryIndex: 2);
                 // asked just now: done without a second question
                 if (!CurrentTarget()) return;
                 if (choice == 0) Actions.Recycle(Owner, t, new[] { node }, ask: false);
                 else if (choice == 1) Actions.DeletePermanently(Owner, t, new[] { node }, ask: false);
                 return;
             }
-            if (!Dialogs.Confirm(Owner, "Move to Recycle Bin?",
+            if (!Dialogs.Confirm(Owner, Words.Get("Move to Recycle Bin?"),
                     $"\"{path}\" ({what}) will be moved to the Recycle Bin.{extra}\n\nThe space is freed when you empty the Recycle Bin.",
-                    "Move to Recycle Bin", danger: true, review: true) || !CurrentTarget())
+                    Words.Get("Move to Recycle Bin"), danger: true, review: true) || !CurrentTarget())
                 return;
             Actions.Recycle(Owner, t, new[] { node }, ask: false);
         }

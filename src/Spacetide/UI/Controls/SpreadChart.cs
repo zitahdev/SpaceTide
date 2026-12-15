@@ -389,8 +389,8 @@ namespace Spacetide.UI.Controls
 
         protected override void DrawOver(DrawingContext dc)
         {
-            DrawHead(dc, ActualWidth, By == Spread.When ? "Space by when its files were last changed"
-                : By == Spread.Size ? "Space by the size of the files it is in" : "Space by kind of file");
+            DrawHead(dc, ActualWidth, By == Spread.When ? Words.Get("Space by when its files were last changed")
+                : By == Spread.Size ? Words.Get("Space by the size of the files it is in") : Words.Get("Space by kind of file"));
             if (!ShowNames || _drawn.Count == 0) return;
             double plotH = _plotBottom - _plotTop;
             long tallest = 0;

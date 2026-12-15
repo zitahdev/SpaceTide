@@ -10,7 +10,7 @@ namespace Spacetide.UI.Controls
     public sealed class LocationFilter : WrapPanel
     {
         readonly LocationButton _picker = new LocationButton();
-        readonly Button _clear = new Button { Content = "Show all", ToolTip = "Show all locations on this PC", Margin = V.Space(left: 8) };
+        readonly Button _clear = new Button { Content = Words.Get("Show all"), ToolTip = Words.Get("Show all locations on this PC"), Margin = V.Space(left: 8) };
         internal string[] Paths { get; private set; } = Array.Empty<string>();
         internal string Target { get; private set; }
         readonly bool _drivesOnly;
@@ -43,7 +43,7 @@ namespace Spacetide.UI.Controls
             if (!_drivesOnly && ScanSet.IsSet(target) && LocationButton.CoversThisPc(target)) target = null;
             Target = target;
             Paths = ScanSet.Parts(target);
-            if (Paths.Length == 0) _picker.SetSummary(_drivesOnly ? "All drives" : "All locations", _drivesOnly ? "Filter physical drives by volume" : "Filter by installation location");
+            if (Paths.Length == 0) _picker.SetSummary(_drivesOnly ? Words.Get("All drives") : Words.Get("All locations"), _drivesOnly ? Words.Get("Filter physical drives by volume") : Words.Get("Filter by installation location"));
             else _picker.SetTarget(target);
             _clear.Visibility = Paths.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
             Changed?.Invoke(this, EventArgs.Empty);

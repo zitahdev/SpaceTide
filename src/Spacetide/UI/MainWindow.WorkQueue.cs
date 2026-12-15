@@ -99,7 +99,7 @@ namespace Spacetide.UI
                         slot.Admit();
                         DispatchQueue();
                     }, slot.Remove, available ? null : slot.Resource == WorkResource.FileChanges
-                        ? "Waiting for the current file changes to finish" : "Waiting for the current scan to finish");
+                        ? Words.Get("Waiting for the current file changes to finish") : Words.Get("Waiting for the current scan to finish"));
                 }
             }
             RefreshActivityCounts();

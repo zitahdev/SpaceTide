@@ -166,15 +166,15 @@ namespace Spacetide.UI
                 m.Items.Add(new MenuItem { Header = line, IsHitTestVisible = false, Focusable = false });
                 m.Items.Add(new Separator());
             }
-            Item("Open SpaceTide", "IcLogo", () => ShowMain(), bold: true);
-            Item("Search...", "IcSearch", () => ShowMain("search"), keys: "Ctrl+F");
-            Item(_checking ? "Checking..." : "Check now", "IcRefresh", () => CheckNow(), enabled: !_checking);
+            Item(Words.Get("Open SpaceTide"), "IcLogo", () => ShowMain(), bold: true);
+            Item(Words.Get("Search..."), "IcSearch", () => ShowMain("search"), keys: "Ctrl+F");
+            Item(_checking ? Words.Get("Checking...") : Words.Get("Check now"), "IcRefresh", () => CheckNow(), enabled: !_checking);
             m.Items.Add(new Separator());
-            Item("Changes", "IcHistory", () => ShowMain("changes"));
-            Item("Free up space", "IcBroom", () => ShowMain("clean"));
+            Item(Words.Get("Changes"), "IcHistory", () => ShowMain("changes"));
+            Item(Words.Get("Free up space"), "IcBroom", () => ShowMain("clean"));
             m.Items.Add(new Separator());
-            Item("Settings", "IcCog", () => ShowMain("settings"));
-            Item("Exit", "IcClose", Exit);
+            Item(Words.Get("Settings"), "IcCog", () => ShowMain("settings"));
+            Item(Words.Get("Exit"), "IcClose", Exit);
             return m;
         }
 

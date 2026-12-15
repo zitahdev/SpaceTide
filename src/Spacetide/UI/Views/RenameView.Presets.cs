@@ -82,8 +82,8 @@ namespace Spacetide.UI.Views
 
         void AddSavedRules(ContextMenu menu, bool singleOnly)
         {
-            var saved = new MenuItem { Header = singleOnly ? "My rules" : "My presets" };
-            var remove = new MenuItem { Header = "Delete preset…" };
+            var saved = new MenuItem { Header = singleOnly ? Words.Get("My rules") : Words.Get("My presets") };
+            var remove = new MenuItem { Header = Words.Get("Delete preset…") };
             foreach (var preset in Settings.Current.RenamePresets.Values)
             {
                 if (singleOnly && preset.Count != 1) continue;
@@ -95,9 +95,9 @@ namespace Spacetide.UI.Views
                 var delete = new MenuItem { Header = label };
                 delete.Click += (s, e) =>
                 {
-                    if (!Dialogs.Confirm(_main, "Delete preset?", $"Delete “{preset.Name}”? The current rules and files will stay as they are.",
-                        "Delete preset", danger: true, review: true)) return;
-                    if (!ChangePreset(preset.Name, null)) Dialogs.Info(_main, "Could not delete preset", SaveError);
+                    if (!Dialogs.Confirm(_main, Words.Get("Delete preset?"), $"Delete “{preset.Name}”? The current rules and files will stay as they are.",
+                        Words.Get("Delete preset"), danger: true, review: true)) return;
+                    if (!ChangePreset(preset.Name, null)) Dialogs.Info(_main, Words.Get("Could not delete preset"), SaveError);
                 };
                 remove.Items.Add(delete);
             }
@@ -132,15 +132,15 @@ namespace Spacetide.UI.Views
             const string title = "Save rename preset";
             var window = Dialogs.NewWindow(_main, title);
             var name = new TextBox { MaxLength = RenamePreset.NameLimit, MinHeight = 35, VerticalContentAlignment = VerticalAlignment.Center };
-            var label = V.Text("Preset name");
+            var label = V.Text(Words.Get("Preset name"));
             label.Margin = V.Space(bottom: 5);
             AutomationProperties.SetLabeledBy(name, label);
             var all = new RadioButton { Content = $"All {Rules.Count} rules in order", IsChecked = true, Margin = V.Space(top: 12) };
             var selected = new RadioButton { Content = $"Only rule {RuleList.SelectedIndex + 1} ({((RuleItem)RuleList.SelectedItem).Kind})", Margin = V.Space(top: 8) };
             if (Rules.Count == 1) all.Visibility = selected.Visibility = Visibility.Collapsed;
-            var cancel = V.Button("Cancel", (s, args) => window.DialogResult = false);
+            var cancel = V.Button(Words.Get("Cancel"), (s, args) => window.DialogResult = false);
             cancel.IsCancel = true;
-            var save = V.Button("Save preset", (s, args) =>
+            var save = V.Button(Words.Get("Save preset"), (s, args) =>
             {
                 string key = name.Text.Trim();
                 var rules = selected.IsChecked == true ? new[] { _editing.Copy() } : Rules.Select(rule => rule.Copy()).ToArray();
@@ -149,12 +149,12 @@ namespace Spacetide.UI.Views
                 var set = RuleSet.Compile(active);
                 if (set.Problem != null || set.IsEmpty)
                 {
-                    Dialogs.Info(window, "Check the rules", set.Problem ?? "Fill in a rule before saving it.");
+                    Dialogs.Info(window, Words.Get("Check the rules"), set.Problem ?? "Fill in a rule before saving it.");
                     return;
                 }
                 if (Settings.Current.RenamePresets.TryGetValue(key, out var old) &&
-                    !Dialogs.Confirm(window, "Replace preset?", $"Replace the saved rules in “{old.Name}”?", "Replace preset", review: true)) return;
-                if (!ChangePreset(key, new RenamePreset(key, rules))) { Dialogs.Info(window, "Could not save preset", SaveError); return; }
+                    !Dialogs.Confirm(window, Words.Get("Replace preset?"), $"Replace the saved rules in “{old.Name}”?", Words.Get("Replace preset"), review: true)) return;
+                if (!ChangePreset(key, new RenamePreset(key, rules))) { Dialogs.Info(window, Words.Get("Could not save preset"), SaveError); return; }
                 window.DialogResult = true;
             }, "Primary");
             save.IsDefault = true;
@@ -169,7 +169,7 @@ namespace Spacetide.UI.Views
             window.Content = Dialogs.Shadowed(card);
             window.Loaded += (s, args) => name.Focus();
             if (Dialogs.ShowModal(window) == true)
-                _main.Toast(AppData.WritesHeld ? "The preset will be saved when recovery releases the drive." : "Preset saved in My presets.");
+                _main.Toast(AppData.WritesHeld ? Words.Get("The preset will be saved when recovery releases the drive.") : Words.Get("Preset saved in My presets."));
         }
 
         static Rule[] NameRule(string template) => new[] { new Rule(RuleKind.Name) { Text = template } };

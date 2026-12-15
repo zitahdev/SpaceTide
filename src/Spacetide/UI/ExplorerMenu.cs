@@ -34,7 +34,7 @@ namespace Spacetide.UI
                 if (Elevation.IsAdministrator) StartFromDesktop(exe, args);
                 else Process.Start(new ProcessStartInfo(exe, args) { UseShellExecute = false })?.Dispose();
                 if (await Task.WhenAny(connected, Task.Delay(8000)) != connected)
-                    throw new IOException("The desktop did not open the menu. Try starting SpaceTide without administrator rights.");
+                    throw new IOException(Words.Get("The desktop did not open the menu. Try starting SpaceTide without administrator rights."));
                 await connected;
                 await Task.Run(() =>
                 {
@@ -79,7 +79,7 @@ namespace Spacetide.UI
                     using var reader = new BinaryReader(pipe, System.Text.Encoding.Unicode);
                     at = new Point { X = reader.ReadInt32(), Y = reader.ReadInt32() };
                     int count = reader.ReadInt32();
-                    if (count < 1 || count > 65535) throw new IOException("Select up to 65,535 items at a time.");
+                    if (count < 1 || count > 65535) throw new IOException(Words.Get("Select up to 65,535 items at a time."));
                     paths = new string[count];
                     for (int i = 0; i < paths.Length; i++) paths[i] = reader.ReadString();
                 }
@@ -112,7 +112,7 @@ namespace Spacetide.UI
                 if (menu == IntPtr.Zero) throw new Win32Exception();
                 int count = commands.QueryContextMenu(menu, 0, 1, 0x7fff, 0);
                 Marshal.ThrowExceptionForHR(count);
-                if (count == 0) throw new IOException("No shell commands are available.");
+                if (count == 0) throw new IOException(Words.Get("No shell commands are available."));
                 using var window = new HwndSource(new HwndSourceParameters("SpaceTide", 1, 1)
                 {
                     WindowStyle = unchecked((int)0x80000000), ExtendedWindowStyle = 0x80, PositionX = at.X, PositionY = at.Y

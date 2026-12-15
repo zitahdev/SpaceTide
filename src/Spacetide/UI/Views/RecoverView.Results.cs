@@ -180,7 +180,7 @@ namespace Spacetide.UI.Views
 
                     var gone = RowOf(j.NameOf(k), seen != null && seen.Proof == Proof.RestorePoint ? seen.Bytes : -1, j.Time[k], null, null, null);
                     gone.Deletion = k;
-                    gone.Set(was, seen != null ? TipOf(seen) : "The drive reused this file's record. SpaceTide can still check restore points for a copy.", -1, seen != null ? AsOf(seen) : null);
+                    gone.Set(was, seen != null ? TipOf(seen) : Words.Get("The drive reused this file's record. SpaceTide can still check restore points for a copy."), -1, seen != null ? AsOf(seen) : null);
                     gone.Source = source;
                     if (IgnoredPaths.Current.Active && IgnoredPaths.Current.Hides(gone.OriginalPath())) continue;
                     return gone;
@@ -196,8 +196,8 @@ namespace Spacetide.UI.Views
                 var row = RowOf(name, d.Size[i], whenA, null, null, null);
                 row.File = i;
                 row.Set(state, state != RecoverState.NotChecked ? (o != null ? TipOf(o) : null)
-                             : Recovery.WhyNot(d, i) == null ? "The file's space is free. A check will show what can be recovered."
-                             : Recovery.WhyNot(d, i, true) == null ? "Another file uses part of its space. Reading the rest will show how much is left."
+                             : Recovery.WhyNot(d, i) == null ? Words.Get("The file's space is free. A check will show what can be recovered.")
+                             : Recovery.WhyNot(d, i, true) == null ? Words.Get("Another file uses part of its space. Reading the rest will show how much is left.")
                              : "The drive itself no longer holds it (" + Recovery.WhyNot(d, i, true) + "). A check looks for a copy in restore points.", o != null ? o.Share : -1, o != null ? AsOf(o) : null);
                 row.Source = source;
                 if (IgnoredPaths.Current.Active && IgnoredPaths.Current.Hides(row.OriginalPath())) continue;

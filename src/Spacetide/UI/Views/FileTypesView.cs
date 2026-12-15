@@ -81,7 +81,7 @@ namespace Spacetide.UI.Views
             // laid out as Largest files is, which shows the same folder: the title, under it the folder - one button
             // per folder of its path (a click widens it) - and beside both the way to pick another
             var head = new StackPanel();
-            head.Children.Add(V.Text("File types", "H1"));
+            head.Children.Add(V.Text(Words.Get("File types"), "H1"));
             var where = new DockPanel { Margin = V.Space(top: 4, bottom: 10) };
             _locations.Click += (s, e) => _main.ChooseLocations("types", _location.Target);
             where.Children.Add(_locations);
@@ -117,8 +117,8 @@ namespace Spacetide.UI.Views
                 .Column(cols[5], "avg", descendingFirst: true);
             _sort.Set("size", true);
             var menu = _table.ContextMenu = new ContextMenu();
-            var copy = new MenuItem { Header = "Copy extension", InputGestureText = "Ctrl+C" };
-            var details = new MenuItem { Header = "Copy row", InputGestureText = "Ctrl+Shift+C" };
+            var copy = new MenuItem { Header = Words.Get("Copy extension"), InputGestureText = "Ctrl+C" };
+            var details = new MenuItem { Header = Words.Get("Copy row"), InputGestureText = "Ctrl+Shift+C" };
             menu.Items.Add(copy);
             menu.Items.Add(details);
             _table.ContextMenuOpening += (s, e) => e.Handled = !ToolList.PickRowAt(_table, e);
@@ -185,7 +185,7 @@ namespace Spacetide.UI.Views
             {
                 _page.Visibility = Visibility.Collapsed;
                 _empty.Visibility = Visibility.Visible;
-                _empty.Content = V.NeedScan(_main, "Nothing scanned yet", "Scan a drive to see which kinds of files take the most space.", "types");
+                _empty.Content = V.NeedScan(_main, Words.Get("Nothing scanned yet"), Words.Get("Scan a drive to see which kinds of files take the most space."), "types");
                 _tree = null;
                 _request++;
                 _locations.SetTarget(null);
@@ -200,10 +200,10 @@ namespace Spacetide.UI.Views
             _sizeFormat = Format.SizeFormatKey;
             _scope = scope;
             _locations.SetFolder(t, scope, SetFolder);
-            _subtitle.Text = "Choose a category or extension to open its files in Largest files.";
+            _subtitle.Text = Words.Get("Choose a category or extension to open its files in Largest files.");
             var cats = new long[16];
             Dictionary<ulong, Agg> exts = null;
-            using var loading = Loading.Begin(this, "Counting files by type");
+            using var loading = Loading.Begin(this, Words.Get("Counting files by type"));
             int request = ++_request;
             await Task.Run(() => exts = Aggregate(t, scope, cats));
             // a later count started meanwhile (another folder, a newer scan): its answer is the one to show, however

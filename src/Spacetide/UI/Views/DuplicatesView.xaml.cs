@@ -165,7 +165,7 @@ namespace Spacetide.UI.Views
                     roots.Any(root => ScanSet.Contains(root, p) || ScanSet.Contains(p, root)))) return;
                 _cts.Cancel();
                 ClearResults();
-                ShowState(false, "Ignore list changed", "Choose Find duplicates to search again with the new exclusions.");
+                ShowState(false, Words.Get("Ignore list changed"), Words.Get("Choose Find duplicates to search again with the new exclusions."));
                 return;
             }
             if (_groups.Count == 0) return;
@@ -183,8 +183,8 @@ namespace Spacetide.UI.Views
             _searchTree = null;
             Results.ItemsSource = null;
             ResultSummary.Text = "";
-            ShowState(false, _target == null ? "Choose where to look for duplicates" : "Ready to compare files",
-                _target == null ? "Select one or more drives or folders above." : "Select Find duplicates to compare files in these locations.");
+            ShowState(false, _target == null ? Words.Get("Choose where to look for duplicates") : Words.Get("Ready to compare files"),
+                _target == null ? Words.Get("Select one or more drives or folders above.") : Words.Get("Select Find duplicates to compare files in these locations."));
             UpdateSelection();
         }
 
@@ -244,10 +244,10 @@ namespace Spacetide.UI.Views
             if (_cts != null || string.IsNullOrEmpty(_target)) return;
             if (!_size.TryRange(out long min, out _))
             {
-                Dialogs.Info(Window.GetWindow(this), "Check the custom size", "Enter a number of zero or more, such as 1.5. The size must be below 8 EB.");
+                Dialogs.Info(Window.GetWindow(this), Words.Get("Check the custom size"), Words.Get("Enter a number of zero or more, such as 1.5. The size must be below 8 EB."));
                 return;
             }
-            using var history = new ScanHistory.BackgroundRun("Duplicate search", _target);
+            using var history = new ScanHistory.BackgroundRun(Words.Get("Duplicate search"), _target);
             var result = await SearchLocations(_target, min);
             await history.FinishAsync(result.Status, result.Detail);
         }
@@ -274,7 +274,7 @@ namespace Spacetide.UI.Views
             var progress = _progress;
             ScopeButton.IsEnabled = false;
             UseExistingScan.IsEnabled = false;
-            using var button = new Controls.RunningButton(FindBtn, _cts, "Stop", StopSearchNow);
+            using var button = new Controls.RunningButton(FindBtn, _cts, Words.Get("Stop"), StopSearchNow);
             var live = _live = new LiveResults();
             _groups = new List<DuplicateGroup>();
             _rows = live.Rows;
@@ -282,17 +282,17 @@ namespace Spacetide.UI.Views
             _scanSourceNote = null;
             Results.ItemsSource = _rows;
             ResultSummary.Text = "";
-            ShowState(false, "Searching for duplicates", "Matching files will appear here as they are found.");
+            ShowState(false, Words.Get("Searching for duplicates"), Words.Get("Matching files will appear here as they are found."));
             UpdateSelection();
             _searchLocations = ScanSet.Describe(target);
             _scanProgress = new ScanProgress { Pause = pause };   // the locations read first pause with the search
             var scanProgress = _scanProgress;
-            progress.Stage = "Checking installed app folders";
+            progress.Stage = Words.Get("Checking installed app folders");
             using var turn = _main.ScheduleWork("dupes", "Find duplicates in " + _searchLocations, token);
             ProgressPanel.Visibility = Visibility.Visible;
             if (turn.Waiting)
             {
-                StageText.Text = "Queued";
+                StageText.Text = Words.Get("Queued");
                 SearchPath.Text = _searchLocations;
                 _searchEstimate.Reset();
                 Loading.SetHeld(Progress, false);
@@ -325,13 +325,13 @@ namespace Spacetide.UI.Views
                 var programFolders = AppState.I.Apps.All.SelectMany(a => new[] { a.DiskFolder, a.Folder }).Where(p => !string.IsNullOrEmpty(p))
                     .ToArray();
                 // A saved tree is a dated list. The regular search checks the drive for current files.
-                progress.Stage = "Checking existing scans";
+                progress.Stage = Words.Get("Checking existing scans");
                 var index = useExisting ? await ToolFileSource.OpenIndex(scan, null, useSaved, token)
                     : new ToolFileSource.Index { Missing = target };
                 token.ThrowIfCancellationRequested();
                 if (index.Tree == null)
                 {
-                    progress.Stage = "Reading the selected locations";
+                    progress.Stage = Words.Get("Reading the selected locations");
                     scan.Path = index.Missing;
                     newIndex = await Task.Run(() =>
                     {
@@ -397,8 +397,8 @@ namespace Spacetide.UI.Views
                 {
                     live.Drain(this, finishing: true);
                     if (_groups.Count > 0) ShowResults(pause.Without(sw.Elapsed), stopped: true);
-                    else ShowState(false, "Search interrupted", "Press Find duplicates to try again.");
-                    Dialogs.Error(Window.GetWindow(this), "Duplicate search failed", ex.Message);
+                    else ShowState(false, Words.Get("Search interrupted"), Words.Get("Press Find duplicates to try again."));
+                    Dialogs.Error(Window.GetWindow(this), Words.Get("Duplicate search failed"), ex.Message);
                 }
                 return ("Failed", ex.Message);
             }
@@ -427,7 +427,7 @@ namespace Spacetide.UI.Views
                 if (_live == live)
                 {
                     ClearResults();
-                    ShowState(false, "Scan changed", message);
+                    ShowState(false, Words.Get("Scan changed"), message);
                 }
                 return ("Interrupted", message);
             }
@@ -437,7 +437,7 @@ namespace Spacetide.UI.Views
         {
             _cts?.Cancel();
             if (_timer.IsEnabled) UpdateProgress();
-            else StageText.Text = "Stopping search…";
+            else StageText.Text = Words.Get("Stopping search…");
         }
 
         void Results_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
@@ -462,7 +462,7 @@ namespace Spacetide.UI.Views
             if (scanning && _scanProgress.Live == null && _scanProgress.Phase != "Starting")
                 doing += " · " + _scanProgress.Phase;
             if (!scanning && _scanSourceNote != null) doing += " · " + _scanSourceNote;
-            StageText.Text = _cts?.IsCancellationRequested == true ? "Stopping search…" : _pause?.Paused == true ? "Paused. " + doing : doing;
+            StageText.Text = _cts?.IsCancellationRequested == true ? Words.Get("Stopping search…") : _pause?.Paused == true ? "Paused. " + doing : doing;
             long candidates = Interlocked.Read(ref p.Candidates);
             double fraction = scanning ? _scanProgress.Fraction : p.Fraction;
             Progress.IsIndeterminate = scanning ? fraction < 0 : candidates == 0;
@@ -495,8 +495,8 @@ namespace Spacetide.UI.Views
             string scanNote = _scanSourceNote == null ? "" : " · " + _scanSourceNote;
             ResultSummary.Text = _groups.Count == 0 ? ""
                 : $"{_groups.Count:N0} {(_groups.Count == 1 ? "set" : "sets")} containing {copies:N0} files, {Format.Bytes(wasted)} in extra copies" + (stopped ? " (stopped early)" : "") + scanNote;
-            if (_groups.Count == 0) ShowState(false, stopped ? "Search stopped" : "No duplicates found",
-                stopped ? "The search stopped before it finished checking these locations." :
+            if (_groups.Count == 0) ShowState(false, stopped ? Words.Get("Search stopped") : Words.Get("No duplicates found"),
+                stopped ? Words.Get("The search stopped before it finished checking these locations.") :
                     $"No copies matched these settings in the selected locations ({Format.Duration(elapsed)})." + scanNote);
             else ShowState(true);
             if (_cts == null) UpdateSelection();   // a search updates selection after it re-enables the controls
@@ -584,7 +584,7 @@ namespace Spacetide.UI.Views
                 bytes += removable * g.Size;
                 if (sel == g.Files.Count && sel > 0) allInGroup = true;
             }
-            SelectionText.Text = n == 0 ? "Check the copies you want to change. One copy in each set stays."
+            SelectionText.Text = n == 0 ? Words.Get("Check the copies you want to change. One copy in each set stays.")
                 : $"{n:N0} {(n == 1 ? "copy" : "copies")} to change ({Format.Bytes(bytes)})" + (allInGroup ? ". One copy will be kept in each fully marked set." : "");
             ClearMarks.IsEnabled = hasMarks;
             ClearList.IsEnabled = _cts == null && _groups.Count > 0;
@@ -633,18 +633,18 @@ namespace Spacetide.UI.Views
             }
             if (plan.Count == 0)
             {
-                if (otherVolume > 0) Dialogs.Info(Window.GetWindow(this), "Hard links need a copy on the same drive",
-                    "Deselect a copy on each volume where you want to create hard links.");
+                if (otherVolume > 0) Dialogs.Info(Window.GetWindow(this), Words.Get("Hard links need a copy on the same drive"),
+                    Words.Get("Deselect a copy on each volume where you want to create hard links."));
                 return;
             }
             long bytes = plan.Sum(p => setOf[p.Value].Size);
             var owner = Window.GetWindow(this);
-            using var turn = _main.ScheduleWork("dupes", hardLink ? "Link duplicate copies" : "Remove duplicate copies", operation: "remove-copies", resource: MainWindow.WorkResource.FileChanges);
+            using var turn = _main.ScheduleWork("dupes", hardLink ? Words.Get("Link duplicate copies") : Words.Get("Remove duplicate copies"), operation: "remove-copies", resource: MainWindow.WorkResource.FileChanges);
             if (!await turn.Ready || _searchTree != t || _cts != null) return;
             foreach (var p in plan)
             {
                 if (Safety.CanDelete(t, p.Value.Node, out string reason)) continue;
-                Dialogs.Info(owner, "Protected item", p.Value.Path + "\n\n" + reason);
+                Dialogs.Info(owner, Words.Get("Protected item"), p.Value.Path + "\n\n" + reason);
                 return;
             }
             var risky = plan.FirstOrDefault(p => p.Value.ProgramFile || (hardLink && p.Key.ProgramFile));
@@ -653,22 +653,22 @@ namespace Spacetide.UI.Views
                 : "A game or app may stop working if it expects a file at the removed path.") + "\n" + risky.Value.Path;
             if (hardLink)
             {
-                if (!Dialogs.Confirm(owner, "Replace copies with hard links?",
+                if (!Dialogs.Confirm(owner, Words.Get("Replace copies with hard links?"),
                         $"{plan.Count:N0} copies ({Format.Bytes(bytes)}) will be replaced by hard links to the kept copy. The file names stay in place on the same volume.\n\n" +
                         "Editing any linked copy changes all of them. SpaceTide compares the contents byte for byte before linking." + warning +
                         (otherVolume > 0 ? $"\n\n{otherVolume:N0} selected copies will be skipped because the kept copy is on another volume." : ""),
-                        "Replace with hard links", danger: true, review: true, paths: plan.Select(p => p.Value.Path).ToArray()))
+                        Words.Get("Replace with hard links"), danger: true, review: true, paths: plan.Select(p => p.Value.Path).ToArray()))
                     return;
             }
-            else if (!Dialogs.Confirm(owner, permanent ? "Delete copies permanently?" : "Move copies to the Recycle Bin?",
+            else if (!Dialogs.Confirm(owner, permanent ? Words.Get("Delete copies permanently?") : Words.Get("Move copies to the Recycle Bin?"),
                          $"{plan.Count:N0} copies ({Format.Bytes(bytes)}) will be " + (permanent ? "deleted permanently. This cannot be undone." : "moved to the Recycle Bin.") +
                          " The copy marked 'keep' in each set stays where it is." + (permanent ? Actions.ErasedNote(plan.Select(p => p.Value.Path)) : "") +
                          "\n\nEach copy is compared byte-for-byte with the kept file first." + warning,
-                         permanent ? "Delete permanently" : "Move to Recycle Bin", danger: true, review: true, paths: plan.Select(p => p.Value.Path).ToArray()))
+                         permanent ? Words.Get("Delete permanently") : Words.Get("Move to Recycle Bin"), danger: true, review: true, paths: plan.Select(p => p.Value.Path).ToArray()))
                 return;
 
             using var stop = new CancellationTokenSource();
-            using var busy = _main.ShowBusy("dupes", hardLink ? "Verifying and linking duplicates..." : "Verifying duplicates...", stop.Cancel);
+            using var busy = _main.ShowBusy("dupes", hardLink ? Words.Get("Verifying and linking duplicates...") : Words.Get("Verifying duplicates..."), stop.Cancel);
             IntPtr hwnd = owner != null ? new WindowInteropHelper(owner).Handle : IntPtr.Zero;
             var done = new List<DupFile>();
             var failed = new List<string>();
@@ -746,7 +746,7 @@ namespace Spacetide.UI.Views
             if (deletedByShell > 0) _main.Toast($"Recycled {done.Count - deletedByShell:N0} copies and permanently deleted {deletedByShell:N0}");
             else if (done.Count > 0) _main.Toast((hardLink ? "Linked " : permanent ? "Deleted " : "Recycled ") + done.Count.ToString("N0") + " duplicate(s), " + Format.Bytes(freed) + (hardLink || permanent ? " freed" : " moved to the Recycle Bin"));
             if (failed.Count > 0)
-                Dialogs.Info(owner, "Some copies were skipped", string.Join("\n", failed.Take(12)) + (failed.Count > 12 ? $"\n... and {failed.Count - 12} more" : ""));
+                Dialogs.Info(owner, Words.Get("Some copies were skipped"), string.Join("\n", failed.Take(12)) + (failed.Count > 12 ? $"\n... and {failed.Count - 12} more" : ""));
         }
     }
 }

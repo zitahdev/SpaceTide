@@ -41,12 +41,12 @@ namespace Spacetide.UI.Views
 
         static readonly string[] Explained =
         {
-            "A file that is already there stays as it is, and is not copied.",
-            "A file that is already there is replaced, once its copy is whole and checked.",
-            "A file that is already there is replaced if the one copied was changed more recently.",
-            "Nothing is replaced: a copy whose name is taken gets a number after it.",
+            Words.Get("A file that is already there stays as it is, and is not copied."),
+            Words.Get("A file that is already there is replaced, once its copy is whole and checked."),
+            Words.Get("A file that is already there is replaced if the one copied was changed more recently."),
+            Words.Get("Nothing is replaced: a copy whose name is taken gets a number after it."),
         };
-        const string MoveExplained = " Within one drive nothing is copied. To another drive, an original is removed only after its copy has been read back.";
+        static readonly string MoveExplained = " " + Words.Get("Within one drive nothing is copied. To another drive, an original is removed only after its copy has been read back.");
 
         readonly MainWindow _main;
         readonly Dictionary<string, Item> _queue = new Dictionary<string, Item>(StringComparer.OrdinalIgnoreCase);
@@ -63,7 +63,7 @@ namespace Spacetide.UI.Views
             // the list is the one Delete has: what is picked is kept here, what is seen and done in it is there
             Picked.Init(this, "copy", _queue, item => item.Path, item => item.Name, item => item.Bytes, item => item.IsFolder,
                 () => !_adding && _stop == null);
-            Picked.Filters.Sizes.ToolTip = "Only items with a known size can match a size filter. Choose Any size to include unmeasured folders.";
+            Picked.Filters.Sizes.ToolTip = Words.Get("Only items with a known size can match a size filter. Choose Any size to include unmeasured folders.");
             Picked.AddRequested += () => Add_Click(null, null);
             Picked.PathsGiven += paths => { _ = AddPaths(paths); };
             Picked.Changed += UpdateBar;
@@ -157,11 +157,11 @@ namespace Spacetide.UI.Views
             Descriptions.Visibility = ClashPicker.Visibility = review ? Visibility.Collapsed : Visibility.Visible;
             MoveHint.Visibility = MoveClash.Visibility = review ? Visibility.Visible : Visibility.Collapsed;
             MoveHint.Text = Picked.BatchFolders > 0
-                ? "Review files inside the listed folders and their subfolders. The folders themselves stay in place."
-                : "Review destinations before moving. Protected files stay in place. Undo is available in Settings.";
-            string missing = !Here && string.IsNullOrWhiteSpace(To.Text) ? "Choose where they go." :
-                move && SortBy == "custom" && string.IsNullOrWhiteSpace(Pattern.Text) ? "Enter a subfolder pattern." : null;
-            Go.Content = review ? "Review move…" : (move ? "Move " : "Copy ") + Picked.BatchLabel;
+                ? Words.Get("Review files inside the listed folders and their subfolders. The folders themselves stay in place.")
+                : Words.Get("Review destinations before moving. Protected files stay in place. Undo is available in Settings.");
+            string missing = !Here && string.IsNullOrWhiteSpace(To.Text) ? Words.Get("Choose where they go.") :
+                move && SortBy == "custom" && string.IsNullOrWhiteSpace(Pattern.Text) ? Words.Get("Enter a subfolder pattern.") : null;
+            Go.Content = review ? Words.Get("Review move…") : (move ? "Move " : "Copy ") + Picked.BatchLabel;
             Go.IsEnabled = count > 0 && missing == null;
             ListSelection.ShowActions(Go, count > 0);
             Picked.Note = count > 0 ? missing : null;
@@ -169,7 +169,7 @@ namespace Spacetide.UI.Views
 
         void Browse_Click(object sender, RoutedEventArgs e)
         {
-            string folder = FolderPicker.Pick(_main, "Choose where the items go");
+            string folder = FolderPicker.Pick(_main, Words.Get("Choose where the items go"));
             if (folder != null) To.Text = folder;
         }
 
@@ -202,7 +202,7 @@ namespace Spacetide.UI.Views
         /// <summary>What Explore or Search has selected.</summary>
         internal void AddSelection(FileTree tree, IEnumerable<int> nodes)
         {
-            if (_adding || _stop != null) { _main.Toast("Wait for the copy to finish before adding more."); return; }
+            if (_adding || _stop != null) { _main.Toast(Words.Get("Wait for the copy to finish before adding more.")); return; }
             foreach (int n in nodes)
                 if ((uint)n < (uint)tree.Count) Add(Scanned(tree, n, tree.GetPath(n)));
             Picked.Refresh();
@@ -224,11 +224,11 @@ namespace Spacetide.UI.Views
         /// from there; no folder is read here.</summary>
         internal async Task AddPaths(string[] paths)
         {
-            if (_adding || _stop != null) { _main.Toast("Wait for the copy to finish before adding more."); return; }
+            if (_adding || _stop != null) { _main.Toast(Words.Get("Wait for the copy to finish before adding more.")); return; }
             _adding = true;
             try
             {
-                using var loading = Loading.Begin(this, "Checking items to add", delayBar: true);
+                using var loading = Loading.Begin(this, Words.Get("Checking items to add"), delayBar: true);
                 var found = await Task.Run(() =>
                 {
                     var items = new List<(string Path, bool Folder, long Bytes)>();
@@ -267,7 +267,7 @@ namespace Spacetide.UI.Views
                     }
                     Add(new Item(path, folder, bytes));
                 }
-                if (found.missing.Count > 0) Dialogs.Info(_main, "Some items were not added", string.Join("\n\n", found.missing));
+                if (found.missing.Count > 0) Dialogs.Info(_main, Words.Get("Some items were not added"), string.Join("\n\n", found.missing));
             }
             finally
             {

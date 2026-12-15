@@ -17,13 +17,13 @@ namespace Spacetide.UI.Views
             string volumes = string.Join(", ", affected.Select(v => v.DisplayName));
             if (_main.ScanningDrives(affected))
             {
-                Dialogs.Info(_main, "Scan in progress", "Finish or stop the scan on " + volumes + " before ejecting.");
+                Dialogs.Info(_main, Words.Get("Scan in progress"), "Finish or stop the scan on " + volumes + " before ejecting.");
                 return;
             }
             bool media = drive.Eject.DeviceId == null;
             string effect = media ? "Windows will eject the media from its reader." : "Windows will disconnect the device and its volumes.";
             if (!Dialogs.Confirm(_main, "Eject " + drive.DisplayName + "?",
-                "Finish any transfers and close open files. " + effect + "\n\n" + volumes, "Eject")) return;
+                "Finish any transfers and close open files. " + effect + "\n\n" + volumes, Words.Get("Eject"))) return;
 
             _ejecting = true;
             RefreshDriveCards();
@@ -41,7 +41,7 @@ namespace Spacetide.UI.Views
                 if (error == null && media)
                     error = ShellOps.RequestMediaEject(drive, new WindowInteropHelper(_main).Handle);
                 if (error != null) Dialogs.Error(_main, "Could not eject " + drive.DisplayName, error);
-                else _main.Toast(media ? "Eject requested. Wait for Windows to confirm you can remove the media."
+                else _main.Toast(media ? Words.Get("Eject requested. Wait for Windows to confirm you can remove the media.")
                     : "Safe to remove " + drive.DisplayName);
             }
             catch (Exception ex) when (!(ex is OutOfMemoryException))

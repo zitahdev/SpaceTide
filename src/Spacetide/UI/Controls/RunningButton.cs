@@ -40,7 +40,7 @@ namespace Spacetide.UI.Controls
         {
             if (_disposed) return;
             _button.IsEnabled = false;
-            _button.Content = "Stopping…";
+            _button.Content = Words.Get("Stopping…");
         }
 
         public void Dispose()

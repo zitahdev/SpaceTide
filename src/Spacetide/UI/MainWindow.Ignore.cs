@@ -14,7 +14,7 @@ namespace Spacetide.UI
             int added = next.Paths.Length - before.Paths.Length;
             if (added == 0)
             {
-                Toast("No new paths to ignore. See Settings → Ignore list.");
+                Toast(Words.Get("No new paths to ignore. See Settings → Ignore list."));
                 return false;
             }
             if (!SetExclusions(next)) return false;
@@ -31,7 +31,7 @@ namespace Spacetide.UI
             {
                 settings.Exclusions = previous;
                 settings.Apply();
-                Toast("Could not save the ignore list. Your previous list is still in use.");
+                Toast(Words.Get("Could not save the ignore list. Your previous list is still in use."));
                 return false;
             }
             AppState.I.ApplyExclusions();

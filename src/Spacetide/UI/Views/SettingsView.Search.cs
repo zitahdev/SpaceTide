@@ -27,6 +27,7 @@ namespace Spacetide.UI.Views
         /// </summary>
         static readonly Dictionary<string, string> SearchWords = new Dictionary<string, string>(StringComparer.Ordinal)
         {
+            ["Display language"] = "language windows automatic locale idioma langue sprache lingua язык 语言 言語 언어 اللغة भाषा bahasa",
             ["Save and reopen scans"] = "cache restore remember last scan results startup open",
             ["Refresh on startup"] = "update rescan check open start launch",
             ["Show startup scan progress"] = "progress card update",
@@ -104,7 +105,7 @@ namespace Spacetide.UI.Views
             });
             _nothingTitle = new TextBlock { Style = V.StyleOf("H3"), TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, Margin = V.Space(top: 16) };
             _nothing.Children.Add(_nothingTitle);
-            var hint = new TextBlock { Text = "Check the spelling, or try one of these:", Style = V.StyleOf("Sub"), TextAlignment = TextAlignment.Center, Margin = V.Space(top: 6) };
+            var hint = new TextBlock { Text = Words.Get("Check the spelling, or try one of these:"), Style = V.StyleOf("Sub"), TextAlignment = TextAlignment.Center, Margin = V.Space(top: 6) };
             _nothing.Children.Add(hint);
             var tries = new WrapPanel { HorizontalAlignment = HorizontalAlignment.Center, Margin = V.Space(top: 14) };
             foreach (string word in new[] { "Theme", "Zoom", "Tray", "Schedule", "Units", "Filters", "Treemap", "History" })
@@ -206,7 +207,7 @@ namespace Spacetide.UI.Views
             }
             _summary.Text = total == 0 ? "" : near
                 ? $"Nothing matches “{query}” exactly. " + (total == 1 ? "This setting is the closest." : $"These {total} settings are the closest.")
-                : total == 1 ? "1 setting matches your search."
+                : total == 1 ? Words.Get("1 setting matches your search.")
                 : $"{total} settings" + (sections > 1 ? $" in {sections} sections" : "") + " match your search.";
             _summary.Visibility = total == 0 ? Visibility.Collapsed : Visibility.Visible;
             if (total == 0)

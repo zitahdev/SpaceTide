@@ -36,16 +36,16 @@ namespace Spacetide.UI.Views
         public bool Measured { get; set; }
         public string SizeText => Measured && App.SharesFolder ? "Shared" : Measured || Bytes > 0 ? Format.Bytes(Bytes) : "-";
         // Measured sizes are the normal case and need no label; only the exceptions say what they are.
-        public string SizeNote => Measured && App.EditionFolder.Length > 0 ? "edition only" :
-            Bytes <= 0 || (Measured && App.MatchedBy != "folder name") ? "" : Measured ? "by name" : "estimate";
+        public string SizeNote => Measured && App.EditionFolder.Length > 0 ? Words.Get("edition only") :
+            Bytes <= 0 || (Measured && App.MatchedBy != "folder name") ? "" : Measured ? Words.Get("by name") : "estimate";
         public Visibility NoteVisibility => SizeNote.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
         public string SizeTip => Measured && App.SharesFolder ? Format.Bytes(_combinedBytes) + " in a folder used by multiple apps. Counted once in the total."
             : Measured && App.EditionFolder.Length > 0 ? "Files in this edition's folder. Other game data is stored outside it." +
                 (_combinedBytes >= 0 ? " The whole installation uses " + Format.Bytes(_combinedBytes) + "." : "")
-            : !Measured && Bytes <= 0 ? "No size is known for this app."
-            : !Measured ? "Size reported by the installer. Scan the drive to measure it."
-            : App.MatchedBy == "folder name" ? "Estimated from a folder with a matching name."
-            : "Space used by the app's folder in this scan.";
+            : !Measured && Bytes <= 0 ? Words.Get("No size is known for this app.")
+            : !Measured ? Words.Get("Size reported by the installer. Scan the drive to measure it.")
+            : App.MatchedBy == "folder name" ? Words.Get("Estimated from a folder with a matching name.")
+            : Words.Get("Space used by the app's folder in this scan.");
         public Brush SizeBrush => Measured ? Theme.Live("Text") : Theme.Live("Text2");
         public double Proportion { get; set; }
         public Brush BarBrush => Measured ? ShareBars.Fill(0) : Theme.Live("Muted");
@@ -208,12 +208,12 @@ namespace Spacetide.UI.Views
                 var reading = AppState.I.AppsLoading;
                 if (reading != null && !reading.IsCompleted)
                 {
-                    using var loading = Loading.Begin(this, "Reading installed apps and games");
-                    Subtitle.Text = "Reading the list of apps and games...";
+                    using var loading = Loading.Begin(this, Words.Get("Reading installed apps and games"));
+                    Subtitle.Text = Words.Get("Reading the list of apps and games...");
                     await reading;
                     if (_apps.All.Count > 0 || reading != AppState.I.AppsLoading) return;
                 }
-                Subtitle.Text = "No installed apps found.";
+                Subtitle.Text = Words.Get("No installed apps found.");
                 return;
             }
             var inventory = t == AppState.I.Tree ? _apps : _apps.ForMeasurement(t);
@@ -264,9 +264,9 @@ namespace Spacetide.UI.Views
             string source = Locations.Target;
             if (source == null || _measure != null) return;
             using var stop = _measure = new CancellationTokenSource();
-            using var button = new Controls.RunningButton(MeasureLocations, stop, "Stop");
-            using var loading = Loading.Begin(this, "Measuring installed apps");
-            using var turn = _main.ScheduleWork("apps", "Measure install locations", stop.Token);
+            using var button = new Controls.RunningButton(MeasureLocations, stop, Words.Get("Stop"));
+            using var loading = Loading.Begin(this, Words.Get("Measuring installed apps"));
+            using var turn = _main.ScheduleWork("apps", Words.Get("Measure install locations"), stop.Token);
             Locations.IsEnabled = false;
             try
             {
@@ -350,7 +350,7 @@ namespace Spacetide.UI.Views
 
         async void LoadIcons(List<AppRow> rows)
         {
-            using var loading = Loading.Begin(this, "Loading app icons");
+            using var loading = Loading.Begin(this, Words.Get("Loading app icons"));
             var work = rows.Where(r => r.Icon == null && !string.IsNullOrEmpty(r.App.DisplayIcon)).ToList();
             foreach (var r in work)
             {
@@ -424,10 +424,10 @@ namespace Spacetide.UI.Views
             string size = r.Bytes > 0 && app.EditionFolder.Length == 0 && !app.SharesFolder ? $" It uses about {Format.Bytes(r.Bytes)}." : "";
             if (!app.UninstallInLauncher && !Dialogs.Confirm(Window.GetWindow(this), "Uninstall " + app.Name + "?",
                     app.HowUninstalled + size + "\n\nSpaceTide updates the charts after the uninstall finishes.",
-                    "Uninstall", danger: true, review: app.IsStore))
+                    Words.Get("Uninstall"), danger: true, review: app.IsStore))
                 return;
             string err = InstalledApps.Uninstall(app);
-            if (err != null) Dialogs.Error(Window.GetWindow(this), "Could not uninstall", err);
+            if (err != null) Dialogs.Error(Window.GetWindow(this), Words.Get("Could not uninstall"), err);
             else
             {
                 _main.Toast(app.UninstallInLauncher ? app.HowUninstalled

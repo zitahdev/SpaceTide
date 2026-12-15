@@ -22,11 +22,11 @@ namespace Spacetide.UI.Views
         StackPanel CreateUndoHistory()
         {
             var panel = new StackPanel();
-            var warning = V.Text("Permanent deletion cannot be undone.", "Sub", brush: V.Res("Warning"), weight: FontWeights.SemiBold);
+            var warning = V.Text(Words.Get("Permanent deletion cannot be undone."), "Sub", brush: V.Res("Warning"), weight: FontWeights.SemiBold);
             warning.TextWrapping = TextWrapping.Wrap;
             warning.Margin = V.Space(bottom: 4);
             panel.Children.Add(warning);
-            var help = V.Text("Undo restores names and locations when SpaceTide can verify the items. Restore recycled items from the Recycle Bin.", "Caption");
+            var help = V.Text(Words.Get("Undo restores names and locations when SpaceTide can verify the items. Restore recycled items from the Recycle Bin."), "Caption");
             help.TextWrapping = TextWrapping.Wrap;
             help.Margin = V.Space(bottom: 4);
             panel.Children.Add(help);
@@ -56,8 +56,8 @@ namespace Spacetide.UI.Views
             // Keep the page from scrolling up while the old rows are replaced by a loading message.
             _runs.MinHeight = refresh ? 0 : _runs.ActualHeight;
             _runs.Children.Clear();
-            _runs.Children.Add(V.Text("Loading history…", "Caption"));
-            using var indicator = Loading.Begin(this, "Reading undo history", delayBar: true);
+            _runs.Children.Add(V.Text(Words.Get("Loading history…"), "Caption"));
+            using var indicator = Loading.Begin(this, Words.Get("Reading undo history"), delayBar: true);
             var cached = refresh ? null : _runFiles;
             int page = _runPage, size = S.PageSize(PagedList.UndoHistory);
             try
@@ -83,7 +83,7 @@ namespace Spacetide.UI.Views
                     : files.Count > 0 ? CountItems(files.Count, "run") : null;
                 _runPager.Update(range, start > 0, start + runs.Count < files.Count);
                 _runs.Children.Clear();
-                if (runs.Count == 0) _runs.Children.Add(V.Text("No renames or moves recorded yet.", "Caption"));
+                if (runs.Count == 0) _runs.Children.Add(V.Text(Words.Get("No renames or moves recorded yet."), "Caption"));
                 foreach (var run in runs) _runs.Children.Add(UndoHistoryRow(run));
             }
             catch (OperationCanceledException) { }
@@ -92,7 +92,7 @@ namespace Spacetide.UI.Views
                 if (_loadingRuns != pending) return;
                 _runPager.Visibility = Visibility.Collapsed;
                 _runs.Children.Clear();
-                _runs.Children.Add(V.Text("SpaceTide could not read the rename and move history.", "Caption"));
+                _runs.Children.Add(V.Text(Words.Get("SpaceTide could not read the rename and move history."), "Caption"));
             }
             finally
             {
@@ -117,8 +117,8 @@ namespace Spacetide.UI.Views
             text.Children.Add(title);
             var details = run.Files > 0 ? CountItems(run.Files, "file") : "";
             if (run.Folders > 0) details += (details.Length > 0 ? ", " : "") + CountItems(run.Folders, "folder");
-            if (run.Unavailable) details = "Undo record unavailable";
-            else if (details.Length == 0) details = "Folder cleanup";
+            if (run.Unavailable) details = Words.Get("Undo record unavailable");
+            else if (details.Length == 0) details = Words.Get("Folder cleanup");
             if (run.Undone) details += " (undone)";
             else if (run.Restored > 0) details += $" ({run.Restored:N0} restored)";
             var cap = V.Text(run.When == default ? details : $"{run.When:MMM d, yyyy HH:mm}, {details}", "Caption");
@@ -127,7 +127,7 @@ namespace Spacetide.UI.Views
             row.Children.Add(text);
             if (!run.Undone && !run.Unavailable)
             {
-                var undo = V.Button(run.Restored > 0 ? "Retry undo" : "Undo", async (o, e) =>
+                var undo = V.Button(run.Restored > 0 ? Words.Get("Retry undo") : Words.Get("Undo"), async (o, e) =>
                 {
                     if (o is Button button)
                     {
@@ -138,7 +138,7 @@ namespace Spacetide.UI.Views
                 }, "Quiet");
                 undo.VerticalAlignment = VerticalAlignment.Center;
                 undo.Margin = V.Space(left: 12);
-                undo.ToolTip = "Restore the original names and locations of verified items.";
+                undo.ToolTip = Words.Get("Restore the original names and locations of verified items.");
                 Grid.SetColumn(undo, 1);
                 row.Children.Add(undo);
             }
@@ -149,17 +149,17 @@ namespace Spacetide.UI.Views
         {
             int before = S.UndoHistoryLimit;
             if (limit != 0 && (before == 0 || limit < before) &&
-                !Dialogs.Confirm(Window.GetWindow(this), "Keep fewer rename and move runs?",
-                    $"Keep the newest {limit:N0} runs. SpaceTide will remove older records, and you will lose Undo for those runs. Files and folders stay where they are.", "Keep fewer runs", danger: true))
+                !Dialogs.Confirm(Window.GetWindow(this), Words.Get("Keep fewer rename and move runs?"),
+                    $"Keep the newest {limit:N0} runs. SpaceTide will remove older records, and you will lose Undo for those runs. Files and folders stay where they are.", Words.Get("Keep fewer runs"), danger: true))
             {
                 _ = Dispatcher.BeginInvoke(new Action(Build));
                 return;
             }
             S.UndoHistoryLimit = limit;
             S.Apply();
-            using var indicator = Loading.Begin(this, "Updating undo history", delayBar: true);
+            using var indicator = Loading.Begin(this, Words.Get("Updating undo history"), delayBar: true);
             if (!await Task.Run(() => OrganizeRun.TrimHistory()))
-                _main.Toast("Some older undo records could not be removed yet");
+                _main.Toast(Words.Get("Some older undo records could not be removed yet"));
             ShowRuns();
         }
 
@@ -169,8 +169,8 @@ namespace Spacetide.UI.Views
             using var turn = _main.ScheduleWork("settings", "Undo " + run.Title, resource: MainWindow.WorkResource.FileChanges);
             if (!await turn.Ready) return;
             if (!Dialogs.Confirm(owner, "Undo " + run.Title + "?",
-                    "Restore the original names and locations? SpaceTide reports items it skips when they changed, moved again or their original name is taken.", "Undo")) return;
-            using var busy = _main.ShowBusy("settings", "Putting items back...");
+                    Words.Get("Restore the original names and locations? SpaceTide reports items it skips when they changed, moved again or their original name is taken."), Words.Get("Undo"))) return;
+            using var busy = _main.ShowBusy("settings", Words.Get("Putting items back..."));
             var progress = new OrganizeRun.Progress();
             List<string> problems = null;
             int back = 0;
@@ -190,7 +190,7 @@ namespace Spacetide.UI.Views
             if (problems != null && problems.Count > 0)
                 Dialogs.Info(owner, $"Put {CountItems(back, "item")} back. Some entries need attention.",
                     string.Join(Environment.NewLine, problems.Take(12)) + (problems.Count > 12 ? Environment.NewLine + "..." : ""));
-            else _main.Toast(back > 0 ? $"Put {CountItems(back, "item")} back" : "Undo completed");
+            else _main.Toast(back > 0 ? $"Put {CountItems(back, "item")} back" : Words.Get("Undo completed"));
             if (back > 0) _main.RefreshAfterFileChanges();
         }
     }

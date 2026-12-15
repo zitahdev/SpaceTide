@@ -11,12 +11,12 @@ namespace Spacetide.UI.Views
     {
         internal static readonly (Mode Mode, string Title, string Method, string Use)[] Choices =
         {
-            (Mode.Ntfs, "Everyday files", "LZNT1", "Standard NTFS compression. Stays on as you edit."),
-            (Mode.Xpress4K, "Fast access", "XPRESS4K", "For frequently opened files that rarely change."),
-            (Mode.Xpress8K, "Balanced", "XPRESS8K", "A balance between read speed and space saved."),
-            (Mode.Xpress16K, "More space", "XPRESS16K", "Larger blocks for files you read less often."),
-            (Mode.Lzx, "Maximum", "LZX", "Slower compression for files you rarely open."),
-            (Mode.Remove, "Remove compression", "None", "Restore uncompressed storage. Requires free space.")
+            (Mode.Ntfs, Words.Get("Everyday files"), "LZNT1", Words.Get("Standard NTFS compression. Stays on as you edit.")),
+            (Mode.Xpress4K, Words.Get("Fast access"), "XPRESS4K", Words.Get("For frequently opened files that rarely change.")),
+            (Mode.Xpress8K, Words.Get("Balanced"), "XPRESS8K", Words.Get("A balance between read speed and space saved.")),
+            (Mode.Xpress16K, Words.Get("More space"), "XPRESS16K", Words.Get("Larger blocks for files you read less often.")),
+            (Mode.Lzx, Words.Get("Maximum"), "LZX", Words.Get("Slower compression for files you rarely open.")),
+            (Mode.Remove, Words.Get("Remove compression"), Words.Get("None"), Words.Get("Restore uncompressed storage. Requires free space."))
         };
 
         internal static Func<bool> ScanGuard(FileTree tree)
@@ -34,13 +34,13 @@ namespace Spacetide.UI.Views
             bool Current()
             {
                 if (sameScan() && nodes.All(tree.IsAlive)) return true;
-                main.Toast("The scan changed. Select the items again.");
+                main.Toast(Words.Get("The scan changed. Select the items again."));
                 return false;
             }
             void Review(Mode mode)
             {
                 if (!Current()) return;
-                if (main.IsBusy) { main.Toast("Wait for the current scan or file operation to finish."); return; }
+                if (main.IsBusy) { main.Toast(Words.Get("Wait for the current scan or file operation to finish.")); return; }
                 CompressionDialog.Show(main, tree, nodes, mode);
             }
             string reason = nodes.Count == 1 ? FileCompression.Restriction(tree, nodes[0]) : null;
@@ -52,7 +52,7 @@ namespace Spacetide.UI.Views
                 menu.Items.Add(item);
                 return item;
             }
-            var compress = Command("Compress", "IcCompress", "Review how Windows stores the selected files on disk.");
+            var compress = Command(Words.Get("Compress"), "IcCompress", "Review how Windows stores the selected files on disk.");
             foreach (var choice in Choices)
             {
                 if (choice.Mode == Mode.Remove) compress.Items.Add(new Separator());
@@ -60,11 +60,11 @@ namespace Spacetide.UI.Views
                 item.Click += (s, e) => Review(choice.Mode);
                 compress.Items.Add(item);
             }
-            var sparse = Command("Sparsify…", "IcDrive", "Free disk space in large blocks of zeros. Keeps the file length and contents.");
+            var sparse = Command(Words.Get("Sparsify…"), "IcDrive", "Free disk space in large blocks of zeros. Keeps the file length and contents.");
             sparse.Click += (s, e) => Review(Mode.Sparse);
 
-            var shell = new MenuItem { Header = "Windows Explorer menu…", Icon = V.Icon("IcFolderOpen", 14, V.Res("Text2")),
-                ToolTip = "Show the commands Windows and installed apps provide for this selection." };
+            var shell = new MenuItem { Header = Words.Get("Windows Explorer menu…"), Icon = V.Icon("IcFolderOpen", 14, V.Res("Text2")),
+                ToolTip = Words.Get("Show the commands Windows and installed apps provide for this selection.") };
             menu.Items.Add(shell);
             int parent = tree.Parent[nodes[0]];
             if (nodes.All(n => tree.Parent[n] == parent))
@@ -73,8 +73,8 @@ namespace Spacetide.UI.Views
                 return;
             }
             // Shell folders can supply different verbs. Never silently use just the first file.
-            shell.Header = "Windows Explorer menu by folder";
-            shell.Items.Add(new MenuItem { Header = "Choose a folder", IsEnabled = false });
+            shell.Header = Words.Get("Windows Explorer menu by folder");
+            shell.Items.Add(new MenuItem { Header = Words.Get("Choose a folder"), IsEnabled = false });
             shell.SubmenuOpened += (s, e) =>
             {
                 if (e.OriginalSource != shell || !Current()) return;

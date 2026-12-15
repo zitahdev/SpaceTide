@@ -111,22 +111,22 @@ namespace Spacetide.UI.Views
             StateTip = tip;
             switch (state)
             {
-                case RecoverState.Restored: StateText = "Restored"; StateBrush = Theme.Live("Success"); break;
-                case RecoverState.InBin: StateText = "Ready to restore"; StateBrush = Theme.Live("Success"); break;
-                case RecoverState.Whole: StateText = "Complete"; StateBrush = Theme.Live("Success"); break;
-                case RecoverState.WholeByStructure: StateText = "Looks complete"; StateBrush = Theme.Live("Success"); break;
-                case RecoverState.InPoint: StateText = "In a restore point"; StateBrush = Theme.Live("Success"); break;
+                case RecoverState.Restored: StateText = Words.Get("Restored"); StateBrush = Theme.Live("Success"); break;
+                case RecoverState.InBin: StateText = Words.Get("Ready to restore"); StateBrush = Theme.Live("Success"); break;
+                case RecoverState.Whole: StateText = Words.Get("Complete"); StateBrush = Theme.Live("Success"); break;
+                case RecoverState.WholeByStructure: StateText = Words.Get("Looks complete"); StateBrush = Theme.Live("Success"); break;
+                case RecoverState.InPoint: StateText = Words.Get("In a restore point"); StateBrush = Theme.Live("Success"); break;
                 case RecoverState.AsOfPoint: StateText = "Version from " + (asOf ?? "a restore point"); StateBrush = Theme.Live("Success"); break;
-                case RecoverState.NameOnly: StateText = "Name only"; StateBrush = Theme.Live("Muted"); break;
-                case RecoverState.CannotCheck: StateText = "Could not verify"; StateBrush = Theme.Live("Warning"); break;
-                case RecoverState.Partly: StateText = share >= 0 ? $"Partial ({share}%)" : "Partial"; StateBrush = Theme.Live("Warning"); break;
-                case RecoverState.SavedInPart: StateText = share >= 0 ? $"Partially saved ({share}%)" : "Partially saved"; StateBrush = Theme.Live("Warning"); break;
-                case RecoverState.FoundRecord: StateText = "Reading file record"; StateBrush = Theme.Live("Text2"); break;
-                case RecoverState.Checking: StateText = "Checking..."; StateBrush = Theme.Live("Text2"); break;
-                case RecoverState.NotChecked: StateText = "Not checked yet"; StateBrush = Theme.Live("Text2"); break;
-                case RecoverState.Erased: StateText = "Erased"; StateBrush = Theme.Live("Muted"); break;
-                case RecoverState.Broken: StateText = "Overwritten"; StateBrush = Theme.Live("Muted"); break;
-                default: StateText = "Could not read"; StateBrush = Theme.Live("Muted"); break;
+                case RecoverState.NameOnly: StateText = Words.Get("Name only"); StateBrush = Theme.Live("Muted"); break;
+                case RecoverState.CannotCheck: StateText = Words.Get("Could not verify"); StateBrush = Theme.Live("Warning"); break;
+                case RecoverState.Partly: StateText = share >= 0 ? $"Partial ({share}%)" : Words.Get("Partial"); StateBrush = Theme.Live("Warning"); break;
+                case RecoverState.SavedInPart: StateText = share >= 0 ? $"Partially saved ({share}%)" : Words.Get("Partially saved"); StateBrush = Theme.Live("Warning"); break;
+                case RecoverState.FoundRecord: StateText = Words.Get("Reading file record"); StateBrush = Theme.Live("Text2"); break;
+                case RecoverState.Checking: StateText = Words.Get("Checking..."); StateBrush = Theme.Live("Text2"); break;
+                case RecoverState.NotChecked: StateText = Words.Get("Not checked yet"); StateBrush = Theme.Live("Text2"); break;
+                case RecoverState.Erased: StateText = Words.Get("Erased"); StateBrush = Theme.Live("Muted"); break;
+                case RecoverState.Broken: StateText = Words.Get("Overwritten"); StateBrush = Theme.Live("Muted"); break;
+                default: StateText = Words.Get("Could not read"); StateBrush = Theme.Live("Muted"); break;
             }
             if (state != RecoverState.Restored && state != RecoverState.SavedInPart && state != RecoverState.Checking) StateTextWhenChecked = StateText;
             var changed = PropertyChanged;
@@ -195,8 +195,8 @@ namespace Spacetide.UI.Views
             });
             InitializeComponent();
             Pages.Turn += TurnPage;
-            Pages.Previous.ToolTip = "Previous page of matching files";
-            Pages.Next.ToolTip = "Next page of matching files";
+            Pages.Previous.ToolTip = Words.Get("Previous page of matching files");
+            Pages.Next.ToolTip = Words.Get("Next page of matching files");
             BrowseArea.SetListMinimum(96); // Keep the list header and several files visible alongside the damage map.
             BrowseArea.ExtraContentHeight = () => Math.Max(0, DriveProgress.DesiredSize.Height - DriveScroll.DesiredSize.Height);
             ScanTable.IsVisibleChanged += (s, e) => FitDriveDetails();
@@ -286,23 +286,23 @@ namespace Spacetide.UI.Views
             bool needsAdmin = deleted && !_madeUp && !Elevation.IsAdministrator;
             string text;
             if (!deleted)
-                text = "Restore items to their original locations. Files deleted from removable or network drives may have skipped the Recycle Bin.";
+                text = Words.Get("Restore items to their original locations. Files deleted from removable or network drives may have skipped the Recycle Bin.");
             else if (needsAdmin)
-                text = "Restart as administrator to search the drive for permanently deleted files.";
+                text = Words.Get("Restart as administrator to search the drive for permanently deleted files.");
             else if (multiple)
             {
-                text = "Save recovered files to a drive outside this selection.";
+                text = Words.Get("Save recovered files to a drive outside this selection.");
                 if (erases == true)
                     text += " Deleted data may already be erased on " + string.Join(", ", sources.Where(source => source.ErasesDeleted == true).Select(source => source.Volume.Root)) + ".";
             }
             else if (erases == true)
                 text = "This drive can erase deleted files within seconds. " +
-                       "SpaceTide checks each file to see what remains.";
+                       Words.Get("SpaceTide checks each file to see what remains.");
             else if (erases == false)
                 text = "Deleted files may still be recoverable until their space is reused. " +
                        "Avoid saving anything to this drive until recovery is finished.";
             else
-                text = "SpaceTide could not tell whether this drive erases deleted data. It checks each file it finds.";
+                text = Words.Get("SpaceTide could not tell whether this drive erases deleted data. It checks each file it finds.");
             if (deleted && !needsAdmin && multiple)
             {
                 var searched = sources.Where(s => s.Search != null && s.Volume.IsNtfs).ToArray();
@@ -364,7 +364,7 @@ namespace Spacetide.UI.Views
             _searchPause = new WorkPause();
             using var turn = _main.ScheduleWork("recover", "Find deleted files in " + ScanSet.Label(_target), stop.Token);
             using var button = new Controls.RunningButton(FindBtn, stop, StopSearchLabel, StopSearchAndChecks);
-            FindBtn.ToolTip = "Stop searching all selected drives and pause file checks. Results from finished drives stay available.";
+            FindBtn.ToolTip = Words.Get("Stop searching all selected drives and pause file checks. Results from finished drives stay available.");
             Locations.IsEnabled = false;
             LostBtn.IsEnabled = false;
             UpdateRecoveryActivity();
@@ -429,7 +429,7 @@ namespace Spacetide.UI.Views
             if (_demo || _freeStop != null || !HasSearch || _switching || !_checkTask.IsCompleted || !_work.IsCompleted) return;
             FindBtn.IsEnabled = Locations.IsEnabled = false;
             using var stop = CancellationTokenSource.CreateLinkedTokenSource(_lifetime.Token);
-            var button = new Controls.RunningButton(LostBtn, stop, "Stop");
+            var button = new Controls.RunningButton(LostBtn, stop, Words.Get("Stop"));
             try
             {
                 _freeStop = stop;
@@ -479,7 +479,7 @@ namespace Spacetide.UI.Views
             // the drive from its first cluster to its last: filled as far as the search has come, with a mark where each file was found
             var bar = activity.AddDriveMap(out var latest);
             long firstCluster = found.FirstCluster, clusters = Math.Max(1, found.EndCluster - found.FirstCluster);
-            using var history = new ScanHistory.BackgroundRun("Free-space search", volume.Root);
+            using var history = new ScanHistory.BackgroundRun(Words.Get("Free-space search"), volume.Root);
             FreeSpace free = null;
             try
             {
@@ -573,7 +573,7 @@ namespace Spacetide.UI.Views
                        : o.Proof == Proof.Structure ? "Read in full. The file structure passed its checks. Internal damage can still go undetected."
                        : o.Proof == Proof.NoCheck ? "Data remains, but the check could not confirm it belongs to this file."
                        : "";
-            string older = o.Copy == null ? "" : " An earlier state of it, as it was on " + DeletedFiles.Day(o.Copy.From.Made) + ", is in a restore point.";
+            string older = o.Copy == null ? "" : " An earlier state of it, as it was on " + DeletedFiles.Day(o.Copy.From.Made) + Words.Get(", is in a restore point.");
             return (how + " " + (o.What.Length > 0 ? char.ToUpper(o.What[0]) + o.What.Substring(1) + "." : "")).Trim() + older;
         }
 
@@ -678,7 +678,7 @@ namespace Spacetide.UI.Views
                                     System.IO.Path.GetDirectoryName(item.Original.TrimEnd('\\')), item.IsFolder);
                     row.Source = source;
                     row.BinItem = item;
-                    row.Set(RecoverState.InBin, "The item is in the Recycle Bin and can be restored to its original location.");
+                    row.Set(RecoverState.InBin, Words.Get("The item is in the Recycle Bin and can be restored to its original location."));
                     rows.Add(row);
                 }
                 rows.Sort((a, b) => b.When.CompareTo(a.When));
@@ -795,7 +795,7 @@ namespace Spacetide.UI.Views
             bool located = _ranges.Length > 0;
             DamageMap.Visibility = RangeLine.Visibility = located ? Visibility.Visible : Visibility.Collapsed;
             DamageLegend.Text = located ? "Full-height marks show unavailable bytes. Lower marks show zeros that may be original. Unmarked bytes have no located damage."
-                                        : "The check found damage but could not locate it within the file.";
+                                        : Words.Get("The check found damage but could not locate it within the file.");
             if (result.Blanks.UnmappedFrom < result.Written)
                 DamageLegend.Text += $" Further zero ranges from byte {result.Blanks.UnmappedFrom:N0} were counted without recording their positions.";
             _range = 0;
@@ -832,9 +832,9 @@ namespace Spacetide.UI.Views
             bool deleted = ShowDeleted.IsChecked == true;
             bool checking = !_checkTask.IsCompleted;
             LostBtn.IsEnabled = searched && deleted && !checking && _work.IsCompleted && _scanStop == null;
-            LostBtn.ToolTip = !searched ? "Select a whole drive and use Look for deleted files first. Files found in free space have no original folder."
-                : !deleted ? "Choose Permanently deleted to search free space."
-                : checking ? "Wait for the deleted file checks to finish."
+            LostBtn.ToolTip = !searched ? Words.Get("Select a whole drive and use Look for deleted files first. Files found in free space have no original folder.")
+                : !deleted ? Words.Get("Choose Permanently deleted to search free space.")
+                : checking ? Words.Get("Wait for the deleted file checks to finish.")
                 : "Reads free space on " + (_demo ? "the drive" : string.Join(", ", FreeSources.Select(source => source.Volume.Root))) +
                   " for complete files whose records are gone. " +
                   "Original names and folders are unavailable. You can stop the search at any time. " +
@@ -848,7 +848,7 @@ namespace Spacetide.UI.Views
             UpdateFreeSpaceButton();
             int picked = List.SelectedItems.Count;
             ShowDamage();
-            Picked.Text = _shown.Count == 0 ? "" : picked == 0 ? "Ctrl+click to select items, Shift+click for a range, or Ctrl+A for this page." : picked == 1 ? "1 selected" : $"{picked:N0} selected";
+            Picked.Text = _shown.Count == 0 ? "" : picked == 0 ? "Ctrl+click to select items, Shift+click for a range, or Ctrl+A for this page." : picked == 1 ? Words.Get("1 selected") : $"{picked:N0} selected";
             int checkedFiles = _sources.Sum(source => source.CheckedCount);
             int total = _sources.Sum(source => source.Candidates.Count + source.Gone.Count);
             bool more = checkedFiles < total;
@@ -964,11 +964,11 @@ namespace Spacetide.UI.Views
             rows = rows.Where(r => (r.File >= 0 || r.Deletion >= 0 || r.Found >= 0) && r.State != RecoverState.Restored && r.State != RecoverState.SavedInPart).ToList();
             if (rows.Count == 0) return;
             var owner = Window.GetWindow(this);
-            string folder = FolderPicker.Pick(owner, "Restore into a folder on another drive");
+            string folder = FolderPicker.Pick(owner, Words.Get("Restore into a folder on another drive"));
             if (string.IsNullOrEmpty(folder)) return;
             if (IsSourceDrive(folder))
             {
-                Dialogs.Info(owner, "Choose a folder on another drive",
+                Dialogs.Info(owner, Words.Get("Choose a folder on another drive"),
                     $"Writing to this drive could overwrite files you want to recover. Choose a folder on a different drive, such as a USB drive.");
                 return;
             }
@@ -980,7 +980,7 @@ namespace Spacetide.UI.Views
                 _main.Toast((done.Restored > 0 ? $"Restored {done.Restored:N0} {(done.Restored == 1 ? "file" : "files")} ({Format.Bytes(done.Bytes)}) to {folder}" : $"Saved to {folder}") +
                             (done.InPart > 0 ? $"{(done.Restored > 0 ? "; " : ": ")}saved {done.InPart:N0} partial {(done.InPart == 1 ? "file" : "files")} in \"{Recovery.NotCompleteFolder}\"" : ""));
             if (done.Erased + done.Broken + done.NotWhole + done.Failed > 0)
-                Dialogs.Info(owner, done.Restored + done.InPart > 0 ? "Some files were not restored" : "Nothing was restored",
+                Dialogs.Info(owner, done.Restored + done.InPart > 0 ? Words.Get("Some files were not restored") : Words.Get("Nothing was restored"),
                     (done.Erased > 0 ? $"{done.Erased:N0} contained only zeros.\n" : "") +
                     (done.Broken > 0 ? $"{done.Broken:N0} were overwritten.\n" : "") +
                     (done.NotWhole > 0 ? $"{done.NotWhole:N0} can be partly recovered. Select them or choose \"In part\" to save what remains.\n" : "") +
@@ -1138,7 +1138,7 @@ namespace Spacetide.UI.Views
                 resource: MainWindow.WorkResource.FileChanges);
             if (!await turn.Ready || stop.IsCancellationRequested) return;
             if (rows.Count > 1 && !Dialogs.Confirm(owner, $"Restore {rows.Count:N0} items from the Recycle Bin?",
-                    "Items return to their original locations. If a name is already in use, that item stays in the Recycle Bin.", "Restore"))
+                    Words.Get("Items return to their original locations. If a name is already in use, that item stays in the Recycle Bin."), Words.Get("Restore")))
                 return;
             using var history = Actions.History("Recover");
             int back = 0;
@@ -1162,7 +1162,7 @@ namespace Spacetide.UI.Views
             _ = LoadBins(BinSources);
             if (back > 0) _main.Toast($"Restored {back:N0} {(back == 1 ? "item" : "items")}" + (AppState.I.Tree != null ? ". Press F5 to refresh the scan." : ""));
             if (notBack.Count > 0)
-                Dialogs.Info(owner, "Some items could not be restored", string.Join("\n", notBack.Take(12)) + (notBack.Count > 12 ? $"\n... and {notBack.Count - 12:N0} more" : ""));
+                Dialogs.Info(owner, Words.Get("Some items could not be restored"), string.Join("\n", notBack.Take(12)) + (notBack.Count > 12 ? $"\n... and {notBack.Count - 12:N0} more" : ""));
         }
 
         // ------------------------------------------------------------------ screenshots
@@ -1188,7 +1188,7 @@ namespace Spacetide.UI.Views
             var report = new List<string>();
             try
             {
-                var volume = new VolumeInfo { Root = "X:\\", Letter = 'X', FileSystem = "NTFS", Label = "Made up", SeekPenalty = true, Trim = false, IsReady = true };
+                var volume = new VolumeInfo { Root = "X:\\", Letter = 'X', FileSystem = "NTFS", Label = Words.Get("Made up"), SeekPenalty = true, Trim = false, IsReady = true };
                 var source = new RecoverySource(volume, new[] { volume.Root });
                 _sources = new[] { source };
                 _target = volume.Root;
@@ -1492,8 +1492,8 @@ namespace Spacetide.UI.Views
                 var bar = activity.AddDriveMap(out var latest);
                 bar.Fill(0.46);
                 foreach (double at in new[] { 0.03, 0.05, 0.11, 0.12, 0.19, 0.24, 0.26, 0.31, 0.37, 0.38, 0.43, 0.45 }) bar.Mark(at);
-                latest.Text = "Just found: a .jpg of 4.59 MB, put together from 2 pieces";
-                LostBtn.Content = "Stop";
+                latest.Text = Words.Get("Just found: a .jpg of 4.59 MB, put together from 2 pieces");
+                LostBtn.Content = Words.Get("Stop");
                 LostBtn.IsEnabled = true;
                 FindBtn.IsEnabled = Locations.IsEnabled = RestoreBtn.IsEnabled = false;
             }

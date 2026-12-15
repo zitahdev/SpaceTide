@@ -163,7 +163,7 @@ namespace Spacetide.UI.Controls
 
         protected override void DrawOver(DrawingContext dc)
         {
-            DrawHead(dc, ActualWidth, "A band is as wide as what it leads to is large");
+            DrawHead(dc, ActualWidth, Words.Get("A band is as wide as what it leads to is large"));
             if (!ShowNames) return;
             int budget = 400;
             foreach (var s in _stops)

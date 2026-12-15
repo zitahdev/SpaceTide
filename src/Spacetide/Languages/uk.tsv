@@ -1,0 +1,1981 @@
+% of folder	% теки
+% of location	% розташування
+% of parent	% батьківського
++ Add a rule	+ Додати правило
+, is in a restore point.	, знаходиться у точці відновлення.
+1 active filter	1 активний фільтр
+1 entry	1 запис
+1 hour	1 година
+1 item	1 елемент
+1 item already checked or skipped	1 елемент вже позначено або пропущено
+1 item has its old name back	1 елемент повернув свою стару назву
+1 level	1 рівень
+1 month	1 місяць
+1 recovery task	1 завдання відновлення
+1 rule on	1 правило на
+1 search	1 пошук
+1 selected	1 вибраний
+1 setting matches your search.	1 параметр відповідає вашому пошуку.
+1 test	1 тест
+1 year	1 рік
+12 hours	12 годин
+24 hours	24 години
+3 months	3 місяці
+6 hours	6 годин
+A balance between read speed and space saved.	Баланс між швидкістю читання і збереженням місця.
+A band is as wide as what it leads to is large	Смуга настільки широка, наскільки велике те, до чого вона веде
+A circle's area is its size	Площа кола дорівнює його розміру
+A drive can’t be renamed	Неможливо перейменувати диск
+A drive letter is required for the speed test.	Для перевірки швидкості потрібна літера диска.
+A file that is already there is replaced if the one copied was changed more recently.	Файл, який вже існує, буде замінено, якщо скопійований файл було змінено нещодавно.
+A file that is already there is replaced, once its copy is whole and checked.	Файл, який вже існує, буде замінено після того, як його копія буде цілою і перевіреною.
+A file that is already there stays as it is, and is not copied.	Файл, який вже існує, залишається таким, яким він є, і його не буде скопійовано.
+A file that is already there stays as it is, and is not copied. Run the same copy again to add only what is missing.	Файл, який вже існує, залишається таким, яким він є, і не копіюється. Запустіть ту ж саму копію знову, щоб додати лише те, чого відсутнє.
+A folder is added with everything inside it.	Буде додано теку з усім, що у ній міститься.
+A move always reads each copy back before its original is removed.	Пересування завжди читає кожну копію назад перед вилученням її оригіналу.
+A name, or a pattern such as *.jpg	Назва або шаблон, наприклад, *. jpg
+A rename is in progress. Add these items when it finishes.	Зараз триває перейменування. Додайте ці елементи, коли цей процес буде завершено.
+A scan changed. Check the items to add, then choose Add again.	Сканування було змінено. Позначте елементи, які слід додати, а потім знову натисніть кнопку Додати.
+A scan changed. Choose the locations again.	Сканування було змінено. Будь ласка, виберіть адреси знову.
+A selected folder is unavailable. Choose the locations again.	Вибрана тека недоступна. Будь ласка, виберіть адреси знову.
+A shorter limit takes effect immediately. Future scans clear snapshots past that age.	Коротше обмеження діє негайно. Майбутнє сканування очищає знімки, які перевищують цей вік.
+About	Про програму
+Accent	Наголос
+Accent color	Колір акценту
+Access	Доступ
+Access rules for the selected item	Правила доступу для вибраного елемента
+Action log	Журнал дій
+Actions	Дії
+Activity	Діяльність
+Add	Додати
+Add 1 item	Додати 1 елемент
+Add Copy with SpaceTide and Move with SpaceTide for one file or folder. On Windows 11, choose Show more options.	Додати пункти Копіювати за допомогою SpaceTide і Пересунути за допомогою Space Tide для одного файла або теки. У Windows 11 оберіть пункт Показати більше параметрів.
+Add a number (2)	Додати число (2)
+Add a number to the name of the incoming file.	Додати число до назви вхідного файла.
+Add a rule at the end.	Додати правило наприкінці.
+Add a scan command to the right-click menu for folders and drives in your Windows account.	Додати команду сканування до меню, яке відкриється після клацання правою кнопкою миші на теках і дисках у вашому обліковому записі Windows.
+Add a sequence in list order. For 001, 002, 003, set Digits to 3 in Options.	Add a sequence in list order. For 001, 002, 003, set Digits to 3 in Options.
+Add all matching	Додати всі збіги
+Add another chart of this folder	Додати інший діаграму з цієї теки
+Add chart	Додати діаграму
+Add destination to ignore list	Додати призначення до списку ігнорування
+Add files or folders	Додати файли або теки
+Add files or folders, choose how to change their names, then review the results before confirming.	Додайте файли або теки, оберіть спосіб зміни їх назв, а потім перегляньте результати перед підтвердженням.
+Add files or folders, choose where they go, then copy or move them. Each copy is read back from the drive and compared.	Додати файли або теки, обрати місце їх зберігання, а потім скопіювати або пересунути їх. Кожну копію буде прочитано з диска і порівняно з іншою.
+Add files or folders, then review the list and deletion method before confirming.	Додайте файли або теки, а потім перегляньте список і метод вилучення перед підтвердженням.
+Add files or folders…	Додати файли або теки…
+Add files…	Додати файли…
+Add folders	Додати теки
+Add folders…	Додати теки…
+Add items	Додати елементи
+Add items to Copy / Move	Додати елементи для копіювання/ пересування
+Add items to Delete	Додати елементи для вилучення
+Add items to Rename	Додати елементи для перейменування
+Add items to copy or move	Додати елементи для копіювання або пересування
+Add items to preview new names	Додати елементи для перегляду нових назв
+Add items to review for deletion	Додати елементи для перегляду на вилучення
+Add kept file to ignore list	Додати збережений файл до списку ігнорування
+Add original path to ignore list	Додати початковий шлях до списку ігнорування
+Add path	Додати контур
+Add preset rules after the current rules. Check the preview before renaming.	Додати заздалегідь вказані правила після поточних правил. Перевірити попередній перегляд перед перейменуванням.
+Add this folder	Додати цю теку
+Add to Copy / Move…	Додати до копіювання/ пересування…
+Add to Delete…	Додати до вилучення…
+Add to ignore list	Додати до списку ігнорування
+Add typed paths	Додати введені шляхи
+Adjust dividers ▾	Налаштувати роздільники ▾
+Adjust the grab area between columns and panes for all sections or for one section.	Налаштувати область захоплення між стовпчиками і панелями для всіх розділів або для одного розділу.
+Adjust the highlights and shadows across the tiles.	Налаштування світлих і темних ділянок на плитках.
+Adjust the whole window with Ctrl and the mouse wheel or Ctrl +/−. Press Ctrl+0 to reset.	Змінити розміри всього вікна за допомогою клавіш Ctrl і коліщатка миші або Ctrl +/ -. Натисніть Ctrl+0, щоб скасувати зміни.
+Administrator rights needed	Потрібні права адміністратора
+Advanced scan options	Додаткові параметри сканування
+After a full scan, SpaceTide can check the Windows change journal when you refresh the results.	Після повного сканування SpaceTide може перевірити журнал змін Windows під час оновлення результатів.
+After name	Після імені
+After one full scan, SpaceTide can use the NTFS change journal to check only what changed.	Після одного повного сканування, SpaceTide може використовувати журнал змін NTFS для перевірки лише того, що було змінено.
+After the first day, only one snapshot per day will remain. After the first month, only one per week will remain. This permanently deletes the others.	Після першого дня буде збережено лише один знімок на день. Після другого місяця буде збережене лише один снимок на тиждень. За допомогою цієї дії всі інші знімки буде назавжди вилучено.
+Age	Вік
+All	Всі
+All changes	Всі зміни
+All charts	Всі діаграми
+All drives	Всі пристрої
+All files and folders	Всі файли і теки
+All folders	Всі теки
+All items	Всі елементи
+All levels	Всі рівні
+All listed paths will be included again.	Всі шляхи зі списку буде включено знову.
+All locations	Всі адреси
+All matches	Всі збіги
+All readings	Всі покази
+All results on every page with the current filters applied.	Всі результати на кожній сторінці з застосованими поточним фільтрами.
+All rules	Всі правила
+All runs	Всі запуски
+All scanned locations, files and folders, including entries hidden by view filters.	Всі скановані адреси, файли і теки, включаючи записи, сховані за допомогою фільтрів перегляду.
+All sections	Всі розділи
+All sources	Всі джерела
+Allow	Дозволити
+Already in list	Вже в списку
+Already on this side	Вже на цій стороні
+Alternate zeros and ones for six passes, then write random data on the seventh.	По черзі нулі і одиниці на шість проходів, а потім записати випадкові дані на сьомий.
+Alternating (7 passes)	Поперемінно (7 проходів)
+Always shown. Choose what the tree measures with the button above it.	Завжди показувати. Виберіть розміри дерева за допомогою кнопки, розташованої над ним.
+Animate section swaps, page changes and notifications. Turn this off to show changes immediately.	Анімувати зміни розділів, зміни сторінок і сповіщення. Вимкніть цей параметр, щоб негайно показувати зміни.
+Animations	Анімація
+Another file uses part of its space. Reading the rest will show how much is left.	Інший файл використовує частину свого місця. Читання решти покаже, скільки місця залишилося.
+Another folder	Інша тека
+Another location already includes one folder.	Інша адреса вже містить одну теку.
+Any right	Будь- яка права
+Any time	Будь-коли
+App	Програма
+Appearance	Вигляд
+Application	Програма
+Applies to the next scan you open.	Застосувати до наступного сканування, яке ви відкриєте.
+Applies when the scan finishes.	Застосувати після завершення сканування.
+Apply	Застосувати
+Apply filter	Застосувати фільтр
+Apply size	Застосувати розмір
+Apps	Програми
+Apps & games	Програми та ігри
+Apps from the Microsoft Store	Програми з магазину Microsoft
+Arrange chart shortcuts	Впорядкувати скорочення діаграм
+Arrange chart shortcuts…	Впорядкувати скорочення діаграми…
+Arrange charts	Впорядкувати діаграми
+Arrange folder tree	Впорядкувати дерево тек
+Arrange layout	Впорядкувати компонування
+Arrange the folder tree and the chart	Впорядкувати дерево тек і діаграму
+Ask Windows for permission at every launch, so Fast scan is ready without a restart.	Запитувати Windows про дозвіл під час кожного запуску, щоб швидке сканування було готове без перезапуску.
+At least	Принаймні
+Automatic	Автоматично
+Automatic fits your screen. Compact fits more content. Large makes text and controls bigger.	Автоматично вміщує ваш екран. Компактно вміщає більше вмісту. Великий збільшує розмір тексту і елементів керування.
+Automatic follows the Still setting for task icons. Other styles work independently.	Автоматично відповідає параметру Still для піктограм завдань. Інші стилі працюють незалежно.
+Automatic picks a unit for each size. Choose a fixed unit to compare values across rows.	Автоматично вибирати одиниці для кожного розміру. Виберіть фіксовану одиницю для порівняння значень у рядках.
+Automatic shows more digits for small numbers. Bytes are always whole.	Автоматично показувати більше цифр для малих чисел. Байти завжди цілі.
+Automatic uses Fast scan on supported NTFS, FAT and exFAT drives as administrator. Otherwise it reads folder by folder.	Автоматично використовувати Швидке сканування на підтримуваних дисках NTFS, FAT і exFAT як адміністратор. Інакше програма читатиме теки поодинці.
+Automatically checking examples	Автоматична перевірка прикладів
+Average	Середнє
+Back	Назад
+Back to preview	Назад до перегляду
+Back to the previous folder (Alt+Left)	Повернутися до попередньої теки (Alt+Shift+Left)
+Back to the previous pane (Alt+Left)	Назад до попередньої панелі (Alt+Ліворуч)
+Background drive check	Перевірка диска у тлі
+Background work	Фонова робота
+Backup settings	Параметри резервування
+Balanced	Збалансоване
+Bands connect folders to their contents. Wider bands use more space.	Смуги з’ єднують теки з їх вмістом. Ширші смуги займають більше місця.
+Bar color	Колір смужки
+Bars	Смужки
+Best match	Найкращий збіг
+Bigger wins	Більші перемоги
+Blocks	Блоки
+Bold large folders	Жирним великими теками
+Both	Обидва
+Browse scan	Перегляд сканування
+Browse scans	Перегляд сканування
+Browse…	Навігація…
+Bubbles	Бульбашки
+Build a new name	Створити нову назву
+Build folder search queued	Побудувати чергу пошуку тек
+Build folder search stopped.	Пошук теки збирання зупинено.
+By folder level	За рівнем теки
+By kind	За видом
+By year	За роком
+By year and month	За роком і місяцем
+CSV export stopped.	Експорт CSV зупинено.
+Caches, temp files and build folders.	Кеши, тимчасові файли і теки збирання.
+Cancel	Скасувати
+Cancel tree expansion	Скасувати розгортання дерева
+Change capitalization. Title Case turns summer trip into Summer Trip.	Змінити регістр. Титул Регістр змінює літню подорож на літню.
+Change location…	Змінити адресу…
+Change permissions	Змінити права доступу
+Change the ending of a file name, such as .jpeg to .jpg. The file contents stay the same.	Змінити суфікс назви файла, наприклад, з . jpeg на . jpg. Вміст файла залишиться незмінним.
+Change tracking takes room in the drive's free space, where the deleted files are. Turn it on after you leave Recover.	Відстеження змін займає місце на вільному місці на диску, де знаходяться вилучені файли. Увімкніть цю функцію після завершення виконання команди Відновлення.
+Change tracking unavailable	Відстеження змін недоступне
+Change-journal check stopped	Перевірку журналу змін зупиненоName
+Changes	Зміни
+Changes over time	Зміни з часом
+Changes save automatically.	Зміни зберігаються автоматично.
+Changes shows history for the group and each location.	За допомогою пункту меню Зміни можна переглянути історію змін для групи і кожного з розташувань.
+Changes will appear when this location finishes scanning.	Зміни з’ являться після завершення сканування адреси.
+Characters	Символи
+Chart	Диаграма
+Chart image copied	Зображення діаграми скопійовано
+Chart labels	Мітки діаграми
+Chart order	Порядок діаграми
+Chart settings	Параметри діаграми
+Chart shortcuts	Скорочення діаграми
+Chart shortcuts, palettes and detail in Explore.	Скорочення до діаграм, палітри і подробиці у Дослідженні.
+Chart to customize	Диаграма для налаштування
+Charts	Діаграми
+Check	Перевірити
+Check drive health and test read and write speeds	Перевірка стану диска і тестування швидкості читання і запису
+Check drive health, temperature and speed.	Перевірка стану, температури і швидкості диска.
+Check for changes while SpaceTide is open or in the tray. A missed check runs once when the app reopens.	Перевіряє на зміни, коли SpaceTide відкрито або знаходиться у системному лотку. Перевірка, яку було пропусчено, виконується один раз, коли програма знову відкривається.
+Check now	Перевірити зараз
+Check saved scan	Перевірити збережений скан
+Check the Recycle Bin or look for permanently deleted files.	Перевірте смітник або пошукайте файли, які було вилучено назавжди.
+Check the copies you want to change. One copy in each set stays.	Позначте копії, які ви бажаєте змінити. Залишається одна копія з кожного набору.
+Check the custom size	Перевірити нетиповий розмір
+Check the last scan and saved groups from Overview. “Include all drives” also checks each drive separately.	Перевірка останніх сканувань і збережених груп з вікна Огляду. За допомогою пункту « Включити всі диски » також можна перевіряти кожен диск окремо.
+Check the last scan for changes when SpaceTide opens. Press F5 to refresh at any time.	Перевірити останнє сканування на зміни під час запуску SpaceTide. Натисніть F5, щоб оновити в будь- який час.
+Check the path	Перевірити шлях
+Check the rules	Перевірити правила
+Check the rules before applying the changes.	Перевірте правила перед застосуванням змін.
+Check the spelling, or try one of these:	Перевірте правопис або спробуйте одне з наступних:
+Check this rule	Перевірити це правило
+Checking existing scans	Перевірка існуючих сканувань
+Checking files	Перевірка файлів
+Checking files and available space…	Перевірка файлів і вільного місця…
+Checking for blocks of zeros…	Перевірка на наявність блоків нулів…
+Checking for existing scan results…	Перевірка на наявність результатів сканування…
+Checking installed app folders	Перевірка тек встановлених програм
+Checking items to add	Перевірка елементів для додавання
+Checking items to rename	Перевірка елементів для перейменування
+Checking names for conflicts…	Перевірка назв на наявність конфліктів…
+Checking paths	Перевірка шляхів
+Checking proposed moves	Перевірка запропонованих ходів
+Checking saved results. Files, sizes, and charts may change as drives finish.	Перевірка збережених результатів. Файли, розміри і діаграми можуть змінюватися під час завершення роботи пристроїв.
+Checking selected items...	Перевірка вибраних елементів...
+Checking selected locations	Перевірка вибраних адрес
+Checking the Recycle Bin	Перевірка смітника
+Checking the Windows change journal. You can keep using the current results.	Перевірка журналу змін Windows. Ви можете продовжувати використовувати поточні результати.
+Checking where files will go	Перевірка місця розташування файлів
+Checking...	Перевірка...
+Checking…	Перевірка…
+Chomper	Чомпер
+Choose Add next to the typed paths to put them among the items to add.	Виберіть пункт Додати поряд з введеними шляхами, щоб додати їх до списку елементів, які слід додати.
+Choose Both to show the share of the location in front and the share of the parent folder behind it.	Позначте пункт Обидва, щоб показати спільний ресурс адреси на передньому плані і спільний доступ до батьківської теки, розташованої за нею.
+Choose By folder level to edit the swatches. The first color represents the top folder.	Виберіть пункт За рівнем теки, щоб змінити зразок кольорів. Перший колір позначає верхню теку.
+Choose Find duplicates to search again with the new exclusions.	Виберіть пункт Знайти дублікати, щоб виконати пошук з використанням нових виключень.
+Choose Permanently deleted to search free space.	Виберіть Назавжди вилучено для пошуку вільного місця.
+Choose Preview all names to check the remaining files and name conflicts. Rename stays disabled until the check finishes. Items missing a required value keep their names.	Позначте пункт Переглянути всі назви, щоб перевірити залишки файлів і конфлікти назв. Перейменування залишиться вимкненим до завершення перевірки. Елементи, у яких відсутнє потрібне значення, збережуть свої назви.
+Choose a category or extension to open its files in Largest files.	Виберіть категорію або суфікс для відкриття файлів у списку Найбільші файли.
+Choose a chart or arrange shortcuts	Виберіть діаграму або впорядкуйте скорочення
+Choose a chart or arrange shortcuts (C shows the next chart)	Виберіть діаграму або впорядкуйте скорочення (C показує наступну діаграма)
+Choose a chart to preview and edit.	Виберіть діаграму для перегляду і редагування.
+Choose a destination folder	Виберіть теку призначення
+Choose a drive in Windows to optimize it or change its schedule.	Виберіть диск у Windows, щоб оптимізувати його або змінити його розклад.
+Choose a drive or folder for project build folders	Виберіть диск або теку для тек збирання проекту
+Choose a drive or folder to find project build folders.	Виберіть диск або теку для пошуку тек збирання проекту.
+Choose a drive to scan	Виберіть пристрій для сканування
+Choose a folder	Виберіть теку
+Choose a folder and preview how its files will be grouped by type or date.	Виберіть теку і перегляньте, як буде згруповано її файли за типом або датою.
+Choose a folder on another drive	Виберіть теку на іншому диску
+Choose a folder pattern using file names, kinds or dates.	Виберіть шаблон тек за допомогою назв файлів, типів або дат.
+Choose a palette. Custom starts with the current colors.	Виберіть палітру. Нетипова палітра починається з поточних кольорів.
+Choose a project folder…	Виберіть теку проекту…
+Choose a ready local drive or folder	Виберіть готовий локальний диск або теку
+Choose a ready location above to see its changes. The combined comparison will appear when the scan finishes.	Виберіть вказане вище місце розташування, щоб побачити зміни. Після завершення сканування буде показано об’ єднане порівняння.
+Choose a scan after From.	Виберіть сканування після пункту Від.
+Choose a start scan, then select To to complete the range.	Виберіть початковий пункт сканування, а потім виберіть пункт До, щоб завершити діапазон.
+Choose a start scan. Select To when you want to edit the end.	Виберіть початок сканування. Виберіть До, якщо ви бажаєте змінити кінець.
+Choose at least one day to schedule a scan.	Виберіть принаймні один день для запланованого сканування.
+Choose columns, free space, unaccounted space, hard links, empty folders, filters and units	Виберіть стовпчики, вільний простір, необлікований простір, жорсткі посилання, порожні теки, фільтри і одиниці
+Choose comparison dates and manage saved scans	Виберіть дати порівняння і керуйте збереженими скануваннями
+Choose drives or folders to scan, or open a drive below.	Виберіть диски або теки для сканування, або відкрийте диск нижче.
+Choose drives or folders to scan, then search their files and folders here.	Виберіть диски або теки для сканування, а потім пошукайте їх файли і теки тут.
+Choose drives or folders to scan, then see their largest files here.	Виберіть диски або теки для сканування, а потім перегляньте їх найбільші файли.
+Choose files to ignore	Виберіть файли для ігнорування
+Choose folders	Вибрати теки
+Choose folders and drives	Вибір тек і дисків
+Choose folders and drives to scan together. Select Enable Fast scan on a drive below to scan large drives faster.	Виберіть теки і диски, які слід сканувати одночасно. Позначте пункт Увімкнути швидке сканування на диску нижче, щоб пришвидшити сканування великих дисків.
+Choose folders to ignore	Виберіть теки для ігнорування
+Choose how light falls across file tiles.	Виберіть спосіб падіння світла на плитки файлів.
+Choose how tasks are scheduled	Виберіть спосіб планування завдань
+Choose locations	Виберіть адреси
+Choose locations for Duplicates	Виберіть адреси для дублікатів
+Choose locations for Recover	Виберіть адреси для відновлення
+Choose locations to search for permanently deleted files.	Виберіть адреси для пошуку назавжди вилучених файлів.
+Choose locations…	Виберіть адреси…
+Choose month	Виберіть місяць
+Choose search locations	Виберіть адреси пошуку
+Choose size units and decimal places	Виберіть одиниці розміру і десяткові знаки
+Choose source folders or drives.	Виберіть теки або диски джерела.
+Choose source locations	Виберіть адреси джерел
+Choose source locations to preview each file and its destination.	Виберіть адреси джерел для перегляду кожного файла і його призначення.
+Choose the color of the outline around the selected tile.	Виберіть колір контури навколо вибраної плитки.
+Choose the columns of the folder tree (or right-click a column header)	Виберіть стовпчики дерева тек (або клацніть правою кнопкою миші на заголовку стовпчика)
+Choose the date format and separator	Виберіть формат дати і роздільник
+Choose the default color mode. A chart’s Explore menu can override it for that pane.	Виберіть типовий режим кольорів. Меню Дослідження діаграми може перезаписати його для цієї панелі.
+Choose the folder the items go into.	Виберіть теку, до якої буде перенесено елементи.
+Choose the four charts on the Explore toolbar and the order of the chart menu.	Виберіть чотири діаграми на панелі інструментів Дослідження і порядок їх показу у меню діаграм.
+Choose the small icon beside a running task or drive.	Виберіть невелику піктограму, розташовану поруч з запущеним завданням або диском.
+Choose what the chart colors represent	Виберіть кольори діаграми
+Choose what the folder tree measures	Виберіть розміри дерева тек
+Choose what to add from this folder	Виберіть, що додати з цієї теки
+Choose what to scan	Виберіть, що сканувати
+Choose where the items go	Виберіть, куди слід пересувати елементи
+Choose where they go.	Вибирайте, куди вони йдуть.
+Choose where to look for duplicates	Виберіть, де шукати дублікати
+Choose which copy to keep and mark the others. Program files are skipped.	Виберіть копію, яку слід зберегти, і позначте інші копії. Файли програми буде пропущено.
+Choose year	Виберіть рік
+Choose...	Виберіть...
+Classic	Класичний
+Classic dark	Класичний темний
+Classic layout	Класичний розклад
+Classic treemap	Класична деревоподібна карта
+Clean selected	Очистити вибране
+Clean selected items	Очистити вибрані елементи
+Clean the selected folders?	Очистити вибрані теки?
+Clean the selected items together	Очистити вибрані елементи разом
+Clean up names in one step. Copy of Summer_trip (2) becomes Summer trip.	Очистити назви за один крок. Копія Summer_ trip (2) стає Summer trip.
+Cleanup	Очищення
+Cleanup preview	Перегляд очищення
+Clear	Спорожнити
+Clear (Esc)	Спорожнити (Esc)
+Clear date	Очистити дату
+Clear filters	Спорожнити фільтри
+Clear list	Очистити список
+Clear marks	Очистити позначки
+Clear recent searches on this PC	Очистити останні пошуки на цьому комп' ютері
+Clear recent searches?	Спорожнити останні пошуки?
+Clear results	Очистити результати
+Clear rules	Очистити правила
+Clear searches	Спорожнити пошуки
+Clear selection	Спорожнити вибране
+Clear speed test results?	Спорожнити результати тесту швидкості?
+Clear the current selection	Спорожнити поточний вибір
+Clear the ignore list?	Очистити список ігнорування?
+Clear the search results and selection.	Очистити результати пошуку і вибране.
+Click the first column heading to group rows by status.	Клацніть заголовок першого стовпчика, щоб згрупувати рядки за станом.
+Close	Закрити
+Close (Esc)	Закрити (Esc)
+Close chart	Закрити діаграму
+Close message	Закрити повідомлення
+Close scan history	Закрити історію сканування
+Close this chart	Закрити цю діаграму
+Close to refresh the scan.	Закрити, щоб оновити сканування.
+Closing the window stops scheduled checks. Turn on the system tray to keep checking and get low space warnings.	Закриття вікна зупиняє заплановані перевірки. Увімкніть системний лоток, щоб продовжувати перевірку і отримувати попередження про нестачу місця.
+Cloud file - not stored on this PC.	Файл хмари — не зберігається на цьому комп’ ютері.
+Cloud-only or compressed files here use much less space on disk than their size.	Файли, які зберігаються лише у хмарі або стиснуті, займають набагато менше місця на диску, ніж їх розмір.
+Collapse all	Згорнути всі
+Color	Колір
+Color by file type	Колір за типом файла
+Color by when items last changed	Колір за часом останньої зміни елементів
+Colors, icons, layout, zoom and motion.	Кольори, піктограми, розташування, масштабування і рух.
+Columns	Стовпчики
+Combining scan results	Об’ єднання результатів сканування
+Compact	Компактний
+Compare bars with	Порівняти стовпчики з
+Compare file size with the date last changed.	Порівняти розмір файла з датою останньої зміни.
+Compare files across folders and drives. Games and apps may need a copy at every path.	Порівнює файли у теках і на дисках. Ігри і програми можуть потребувати копії у кожному шляху.
+Compare files and folders at one level by their share of space.	Порівняти файли і теки на одному рівні за їхньою спільною площею.
+Compare folder sizes between scans or see which files changed recently.	Порівняти розміри тек між скануваннями або переглянути файли, які було змінено нещодавно.
+Compare folder sizes in columns, one per level.	Порівняти розміри тек у стовпчиках, по одному на кожен рівень.
+Compare installed apps by size.	Порівняти встановлені програми за розміром.
+Compare with earlier scans.	Порівняйте з попередніми скануваннями.
+Comparing completed locations	Порівняння завершених розташувань
+Comparing saved scans	Порівняння збережених сканувань
+Comparing...	Порівняння...
+Complete	Завершено
+Completed	Завершено
+Completed transfers are kept. Check the destination before retrying.	Завершені перенесення зберігаються. Перевірте призначення перед повторенням спроби.
+Compress	Стиснути
+Compressing…	Стиснення…
+Connection	З' єднання
+Containing folders	У яких містяться теки
+Contains	Містить
+Contents	Зміст
+Continue in background	Продовжити у фоновому режимі
+Copies	Копії
+Copy	Копіювати
+Copy / Move	Копія / Перенесення
+Copy SDDL	Копіювати SDDL
+Copy and move in File Explorer	Копіювати і пересувати у Провіднику файлів
+Copy as	Скопіювати як
+Copy chart image	Скопіювати зображення діаграми
+Copy complete	Копіювання завершено
+Copy destination path	Копіювати шлях призначення
+Copy extension	Копіювати суфікс
+Copy kept file path	Копіювати шлях до збереженого файла
+Copy or move files fast, each copy read back and compared	Швидке копіювання або пересування файлів, кожна копія зчитується і порівнюється
+Copy original path	Скопіювати початковий шлях
+Copy path	Копіювати контур
+Copy paths	Копіювати контури
+Copy row	Копіювати рядок
+Copy the full Windows security descriptor (SDDL), including restrictions and conditional rules	Скопіювати повний дескриптор безпеки Windows (SDDL), включаючи обмеження і умовні правила
+Copying	Копіювання
+Could not add this selection	Не вдалося додати цей вибір
+Could not be read without administrator rights - size may be incomplete.	Не вдалося прочитати без прав адміністратора — можливо, розмір не повний.
+Could not copy the security descriptor	Не вдалося скопіювати дескриптор безпеки
+Could not delete preset	Не вдалося вилучити набір
+Could not empty the Recycle Bin	Не вдалося спорожнити смітник
+Could not export chart	Не вдалося експортувати діаграму
+Could not export permissions	Не вдалося експортувати права доступу
+Could not export to CSV	Не вдалося експортувати до CSV
+Could not read	Не вдалося прочитати
+Could not read the whole folder	Не вдалося прочитати всю теку
+Could not read this folder	Не вдалося прочитати цю теку
+Could not save preset	Не вдалося зберегти набір параметрів
+Could not save the ignore list. Your previous list is still in use.	Не вдалося зберегти список ігнорування. Ваш попередній список все ще використовується.
+Could not uninstall	Не вдалося вилучити
+Could not verify	Не вдалося перевірити
+Couldn’t open Optimize Drives	Не вдалося відкрити Optimize Drives
+Couldn’t open this folder. Choose a different location.	Не вдалося відкрити цю теку. Будь ласка, виберіть іншу адресу.
+Count files in this folder and its subfolders	Підрахувати файли у цій теці та її підтеках
+Count the bytes in each file	Підрахувати байт у кожному файлі
+Counting files by type	Підрахунок файлів за типом
+Counting files in the scan…	Підрахування файлів у скануванні…
+Counting folder contents	Підрахування вмісту теки
+Counting the items to add…	Підрахування елементів для додавання…
+Counting…	Нарахування…
+Create folders such as Images, Video and Documents.	Створення таких тек, як Зображення, Відео і Документи.
+Create subfolders beside each file, without choosing another destination.	Створити підтеки поряд з кожним файлом, не обираючи іншого місця призначення.
+Created	Створено
+Creates folders such as Images, Video and Documents.	Створює такі теки, як « Зображення », « Відео » і « Документи ».
+Credits	Заслуги
+Current folders	Поточні теки
+Current path	Поточний шлях
+Current step	Поточний крок
+Cushion	Подушка
+Custom	Нетиповий
+Custom minimum size	Нетиповий мінімальний розмір
+Custom range	Нетиповий діапазон
+Custom size	Нетиповий розмір
+Custom subfolders	Нетипові підтеки
+Customize a chart	Налаштувати діаграму
+Custom…	Нетиповий…
+Daily	Щодня
+Daily average	Середнє за день
+Damaged sectors	Пошкоджені сектори
+Dark	Темний
+Dark palette	Темна палітра
+Darken or lighten every tile. 100% shows the colors as chosen.	Затемнює або освітлює кожну плитку. 100% показує вибрані кольори.
+Data folder	Тека даних
+Date	Дата
+Date and time	Дата і час
+Date taken	Дата створення
+Date, time and number formats	Формати дати, часу та чисел
+Day and time	Дата і час
+Day of the month	День місяця
+Days and time	Дні і час
+Decimal places	Десяткові знаки
+Decompress	Розпакувати
+Decompressing…	Розпакування…
+Default	Типовий
+Del removes rows from this list only. Ctrl+V adds copied files and folders.	Del вилучає рядки лише з цього списку. Ctrl+V додає скопійовані файли і теки.
+Delete	Видалити
+Delete a preset from all chart types. Any chart using it will return to its original colors.	Вилучає набір з усіх типів діаграм. Будь- яка діаграма, що використовує цей набір, поверне початкові кольори.
+Delete all saved scans?	Вилучити всі збережені сканування?
+Delete copies permanently?	Вилучити копії назавжди?
+Delete history	Вилучити історію
+Delete older scans?	Вилучити старі сканування?
+Delete permanently	Видалити назавжди
+Delete permanently...	Вилучити назавжди...
+Delete permanently?	Вилучити назавжди?
+Delete preset	Вилучити набір
+Delete preset?	Вилучити набір?
+Delete preset…	Вилучити набір…
+Delete saved scans	Вилучити збережені сканування
+Delete scan	Вилучити сканування
+Delete selected	Вилучити вибране
+Delete selected build folders	Вилучити вибрані теки збирання
+Delete selected items	Вилучити вибрані елементи
+Delete snapshots older than	Вилучати знімки, старіші за
+Delete the whole scan history?	Вилучити всю історію сканування?
+Delete them	Вилучити їх
+Delete this saved scan?	Вилучити збережене сканування?
+Delete...	Вилучити...
+Deleting build folders...	Вилучення тек збирання...
+Deletion interrupted	Вилучення перервано
+Deletion stopped.	Вилучення зупинено.
+Deny	Відмовити
+Deselect a copy on each volume where you want to create hard links.	Скасуйте вибір копії на кожному томі, на якому ви бажаєте створити жорсткі посилання.
+Destination	Призначення
+Destination folder	Тека призначення
+Device Manager	Керування пристроями
+Digits	Цифри
+Disabled	Вимкнено
+Disk sectors that were replaced or are hard to read.	Сектори диска, які було замінено або важко прочитати.
+Disk space alerts	Попередження про вільне місце на диску
+Disk space, over time	Простір на диску, з часом
+Dismiss	Відкинути
+Dismiss dialog	Відкинути діалогове вікно
+Display language	Мова інтерфейсу
+Divider size	Розмір роздільника
+DoD-style (3 passes)	Стиль DoD (3 проходження)
+Done	Виконано
+Double-click a file to show it in File Explorer	Двічі клацніть файл, щоб показати його у Провіднику файлів
+Drag charts into order. The first four appear on the toolbar.	Перетягніть діаграми у потрібний порядок. Перші чотири з’ являться на панелі інструментів.
+Drag onto another section to swap places, or use the arrow keys.	Перетягніть на іншу секцію, щоб поміняти місцями, або скористайтеся клавішами зі стрілками.
+Drag or use the arrow keys to resize. Double-click to restore sizes.	Перетягніть або скористайтеся клавішами зі стрілками, щоб змінити розмір. Подвійне клацання відновлює розміри.
+Drag the dot to where the light comes from. Glow and Cushion each keep their own.	Перетягніть крапку туди, звідки надходить світло. Світло і підсвічування зберігають свої властивості.
+Drag the sidebar edge for a custom width. Double-click it to return to Standard.	Перетягніть край бічної панелі, щоб змінити її ширину. Двічі клацніть лівою кнопкою миші, щоб повернутися до типової ширини.
+Drag to a side of Explore or press an arrow key to dock here.	Перетягніть у бік вікна Дослідження або натисніть клавішу зі стрілкою, щоб пришвартуватися тут.
+Drag to resize the sidebar. Double-click for the standard width.	Перетягніть, щоб змінити розмір бічної панелі. Двічі клацніть, якщо ви бажаєте отримати стандартну ширину.
+Drag to resize the tree and charts. Double-click to restore the split.	Перетягніть, щоб змінити розмір дерева і діаграм. Двічі клацніть лівою кнопкою миші, щоб відновити розділення.
+Draw a line between all tiles, in the color of your choice.	Намалювати лінію між всіма плитками кольору за вашим вибором.
+Draw folder slices. Files count toward their folder's size, and loose files share a Files here slice.	Малювати фрагменти тек. Файли враховуються у розмірі теки, до якої вони належать, а окремі файли діляться фрагментом Файли тут.
+Drive	Пристрій
+Drive details	Подробиці диска
+Drive free space in the chart	Вимикати вільне місце на діаграмі
+Drive health	Стан диска
+Drive health check queued	Перевірка стану диска в черзі
+Drive health read stopped.	Зчитування стану диска зупинено.
+Drive health uses past results to compare a drive's speed over time.	Здоров’ я диска використовує минулі результати для порівняння швидкості диска з часом.
+Drive label	Мітка диска
+Drive scans can take longer. Restart to make Fast scan available on supported drives.	Сканування дисків може тривати довше. Перезапустіть, щоб зробити швидке сканування доступним на дисках, що підтримуються.
+Drive speed test	Перевірка швидкості диска
+Drives	Пристрої
+Drives and folders	Диски і теки
+Drop files and folders here.	Перетягніть сюди файли і теки.
+Drop files or folders here, or paste with Ctrl+V.	Перетягніть сюди файли або теки або вставте їх за допомогою Ctrl+V.
+Duplicate files	Дублювати файли
+Duplicate names get a number.	Дублікати імен отримують номер.
+Duplicate rule	Дублювати правило
+Duplicate search	Пошук дублікатів
+Duplicate search failed	Спроба пошуку дублікатів зазнала невдачі
+Duplicates	Дублікати
+Each bar shows a folder's contents. Click a bar to zoom in or its title to go up.	На кожній панелі буде показано вміст теки. Клацніть на панелі, щоб збільшити її розмір, або клацніть на її заголовку, щоб підняти її.
+Each folder is a circle containing its files and subfolders.	Кожна тека є колом, у якому містяться її файли і підтеки.
+Each square represents the same amount of space.	Кожен квадрат представляє однакову кількість місця.
+Each swatch colors one folder level. Select it to change its color.	Кожен з варіантів кольорів позначає один рівень теки. Позначте його, щоб змінити його колір.
+Edit	Змінити
+Edit filters…	Редагувати фільтри…
+Edit this group. The new group starts its own scan history.	Редагувати цю групу. Нова група розпочне свій власний журнал сканування.
+Editing From	Редагування з
+Editing To	Редагувати до
+Eject	Висунути
+Eject requested. Wait for Windows to confirm you can remove the media.	Запит на виштовхування. Зачекайте, поки Windows підтвердить, що ви можете вилучити носій.
+Eject…	Виштовхнути…
+Elapsed time	Минув час
+Elapsed time for this drive, excluding pauses. Drives run at the same time.	Час, який пройшов для цього пристрою, за винятком пауз. Пристрої працюють одночасно.
+Eligible size	Допустимий розмір
+Emphasize folders at or above this share of the location, using the current size or file count.	Підсвічувати теки, що знаходяться у цьому спільному ресурсі або вище нього, за допомогою поточного розміру або кількості файлів.
+Empty Recycle Bin	Спорожнити смітник
+Empty folder	Порожня тека
+Empty name	Порожня назва
+Empty the Recycle Bin?	Спорожнити смітник?
+Emptying the Recycle Bin...	Спорожнення смітника...
+Enable Fast scan	Увімкнути швидке сканування
+Enable Fast scan…	Увімкнути швидке сканування…
+Enable faster rescans in SpaceTide?	Увімкнути швидше пересканування у SpaceTide?
+Enable faster rescans…	Увімкнути швидше пересканування…
+Enabled	Ввімкнено
+Enter 1 to 35 passes.	Введіть від 1 до 35 пропусків.
+Enter a day from 1 to 31. Press Enter to save.	Введіть день від 1 до 31. Натисніть Enter, щоб зберегти.
+Enter a file or folder path.	Введіть шлях до файла або теки.
+Enter a number of zero or more, such as 1.5. The size must be below 8 EB.	Введіть число, що дорівнює нулю або більше, наприклад, 1, 5. Розмір має бути меншим за 8 ЕБ.
+Enter a subfolder pattern.	Введіть шаблон підтеки.
+Enter a valid size.	Введіть коректний розмір.
+Enter a year from 1 to 9999.	Введіть рік від 1 до 9999.
+Enter part of a file or folder name. Use *.mp4 to find MP4 files.	Введіть частину назви файла або теки. Використовуйте *. mp4 для пошуку файлів MP4.
+Enter valid sizes with the minimum first.	Введіть коректні розміри, починаючи з мінімального.
+Entries per page	Елементи на сторінку
+Erased	Вилучено
+Esc or F11 leaves full screen	Esc або F11 залишає повноекранний режим
+Estimated from a folder with a matching name.	Оцінено з теки з відповідною назвою.
+Every scan	Кожне сканування
+Everyday files	Щоденні файли
+Everything else	Все інше
+Example	Приклад
+Example file	Файл прикладу
+Example folders	Приклади тек
+Examples only. Select a file to preview it.	Тільки приклади. Виберіть файл для перегляду.
+Examples: *.mp4, size:10mb..50mb, or date:2024-01..2024-06. Turn on .* for a regular expression.	Examples: *.mp4, size:10mb..50mb, or date:2024-01..2024-06. Turn on .* for a regular expression.
+Exclude files and folders throughout SpaceTide.	Виключити файли і теки у всьому SpaceTide.
+Execute or traverse	Виконати або перейти
+Existing files are skipped.	Існуючі файли пропущено.
+Existing names are skipped.	Існуючі назви пропущено.
+Exit	Вийти
+Exit SpaceTide	Закрити SpaceTide
+Exit full screen (Esc)	Вийти з повноекранного режиму (Esc)
+Expand	Розгорнути
+Expand or collapse folder	Розгорнути або згорнути теку
+Expand the folder tree to a depth, or collapse all folders	Розгорнути дерево тек до певної глибини або згорнути всі теки
+Explicit	Явно
+Explore	Перегляд
+Explore charts	Досліджувати діаграми
+Explore leaves out what the filters hide. Other pages show every file.	За допомогою пункту меню Дослідити можна показати те, що приховано за допомогою фільтрів. На інших сторінках буде показано всі файли.
+Explore results	Переглянути результати
+Explore scan	Дослідити сканування
+Export	Експорт
+Export chart, current view or full scan	Експортувати діаграму, поточний перегляд або повне сканування
+Export current view to CSV…	Експортувати поточний перегляд до CSV…
+Export full scan to CSV…	Експортувати повне сканування до CSV…
+Export matching permission entries	Експортувати відповідні записи прав
+Export report…	Експортувати звіт…
+Export stopped.	Експорт зупинено.
+Exporting permissions	Експортування прав
+Extension	Суфікс
+Extensions	Розширення
+Extensions to replace	Суфікси для заміни
+Extra wide	Дуже широкий
+F5 uses the Windows change journal when available. Press Ctrl+F5 for a full scan.	F5 використовує журнал змін Windows, якщо він доступний. Натисніть Ctrl+F5 для повного сканування.
+Failed	Спроба завершилась невдало
+Fast access	Швидкий доступ
+Fast scan	Швидке сканування
+Fast scan is off	Швидке сканування вимкнено
+Fast scan is on	Ввімкнено швидке сканування
+Fast scan reads the drive's file index.	Швидке сканування читає індекс файлів диска.
+Fast scan reminder	Нагадування про швидке сканування
+Faster rescans enabled	Ввімкнено швидше пересканування
+Fewer older scans	Менше старих сканувань
+Fewer options	Менше параметрів
+Fewer readings	Менше прочитань
+Fewer tools	Менше інструментів
+File	Файл
+File Explorer shortcut	Скорочення до Провідника файлів
+File Proportion	Співвідношення файлів
+File action log	Журнал дій з файлами
+File and folder paths	Шляхи до файлів і тек
+File change tracking is off on this drive. See how it speeds up your next scan.	На цьому пристрої вимкнено відстеження змін файлів. Подивіться, як це прискорить наступне сканування.
+File changes made by SpaceTide on this PC	Зміни файлів, внесені SpaceTide на цьому комп' ютері
+File changes made by SpaceTide on this PC, newest first.	Зміни файлів, внесені SpaceTide на цьому комп’ ютері, найновіші першими.
+File changes missing from log	Зміни файлів відсутні у журналі
+File compression	Стиснення файлів
+File count	Кількість файлів
+File dates	Дата файла
+File or folder	Файл або тека
+File size unavailable	Недоступний розмір файла
+File sizes	Розміри файлів
+File sizes, dates and the number of results per page.	Розміри файлів, дати і кількість результатів на сторінку.
+File types	Типи файлів
+Files	Файли
+Files SpaceTide could not read or recover, including files with only a name left	Файли SpaceTide не вдалося прочитати або відновити, включаючи файли з залишеною лише назвою
+Files and folders	Файли і теки
+Files and folders in permission report	Файли і теки у звіті про права доступу
+Files checked	Перевірені файли
+Files checked on searched drives	Файли, перевірені на дисках пошуку
+Files inside	Файли всередині
+Files only	Тільки файли
+Files stay in place and keep their names and contents.	Файли залишаються на місці, зберігаючи свої назви і вміст.
+Filter by access, right or item status	Фільтрувати за доступом, правами або станом елемента
+Filter by account name or security ID (SID)	Фільтрувати за назвою облікового запису або ІД безпеки (SID)
+Filter by date, drive or recovery status	Фільтрувати за датою, диском або станом відновлення
+Filter by installation location	Фільтрувати за адресою встановлення
+Filter by name or path	Фільтрувати за назвою або шляхом
+Filter by name, size, or date	Фільтрувати за назвою, розміром або датою
+Filter by owner	Фільтрувати за власником
+Filter by size. For folders, this is the total size of their contents.	Фільтрувати за розміром. Для тек це буде загальний розмір їх вмісту.
+Filter folders...	Фільтр тек...
+Filter largest files	Фільтрувати найбільші файли
+Filter listed names	Фільтрувати назви списку
+Filter physical drives by volume	Фільтрувати фізичні диски за томами
+Filter results	Результати фільтра
+Filter results by name	Фільтрувати результати за назвою
+Filter the listed items by size. A folder’s size includes its contents.	Фільтрує елементи списку за розміром. Розмір теки включає її вміст.
+Filter the results by drive	Фільтрувати результати за пристроєм
+Filtered by	Фільтровано за
+Filtering permissions	Фільтрування дозволів
+Filtering renamed items	Фільтрування елементів з перейменованими іменами
+Filters	Фільтр
+Filters apply when the scan finishes	Застосувати фільтри після завершення сканування
+Filters change only what Explore shows. Other pages and the scan keep every file.	Фільтри змінюють лише те, що показує Дослідження. Інші сторінки і сканування зберігають всі файли.
+Filters hide nothing here	Фільтри тут нічого не приховують
+Filters need fixing	Потрібно виправити фільтри
+Filters paused	Фільтр призупинено
+Find account or SID	Знайти обліковий запис або SID
+Find duplicates	Знайти дублікати
+Find duplicates in the selected locations (Enter).	Знайти дублікати у вибраних місцях (Enter).
+Find duplicates in this folder	Знайти дублікати в цій теці
+Find files and folders by name (Ctrl+F).	Знайти файли і теки за назвою (Ctrl+F).
+Find part of a name and type its replacement. Leave the second box empty to remove the match.	Знайдіть частину назви і введіть її заміну. Залиште друге поле порожнім, щоб вилучити збіг.
+Find project build folders	Знайти теки збирання проекту
+Find text or pattern	Знайти текст або взірець
+Find the text only with the same capitals	Знайти текст тільки з однаковими регістрами
+Finding build folders	Пошук тек збирання
+Finding the largest files	Пошук найбільших файлів
+Finish active tasks, then start waiting tasks one at a time.	Завершити активні завдання, а потім розпочати завдання у черзі одне за одним.
+Finish arranging (Esc). SpaceTide saves changes automatically.	Завершити впорядкування (Esc). SpaceTide збереже зміни автоматично.
+Finish the current file operation before adding more files.	Завершити поточну дію з файлом перед додаванням інших файлів.
+Finished	Завершено
+Finished with errors	Завершено з помилками
+Finishing	Завершення
+First day to include. Leave empty to include earlier dates.	Перший день для включення. Залиште порожнім, щоб включити попередні дати.
+Flat	Плоский
+Flow	Потік
+Fold these away again	Знову складіть їх.
+Folder	Тека
+Folder cleanup	Очищення тек
+Folder contents reviewed	Вміст теки переглянуто
+Folder highlights, proportion bars and filters.	Підсвічування тек, смужки пропорцій і фільтри.
+Folder list	Список тек
+Folder map	Картка тек
+Folder map drive capacity	Вміст диска для карти тек
+Folder map levels	Рівні карти тек
+Folder map options	Параметри карти тек
+Folder paths	Шляхи тек
+Folder shown in the chart	Тека, показана на діаграмі
+Folder totals from scan	Загальна кількість тек після сканування
+Folder tree	Дерево тек
+Folder unavailable	Тека недоступна
+Folders	Теки
+Folders inside	Теки всередині
+Folders only	Тільки теки
+Folders read at once	Теки читаються одночасно
+Folders with the largest changes appear first. Select one to open it in Explore.	Спочатку буде показано теки з найбільшими змінами. Виберіть одну з них, щоб відкрити її у Дослідженні.
+Follow Windows	Наслідувати вікна
+Follow Windows to use the same theme as your other apps.	Слідуйте за Windows, щоб використовувати ту саму тему, що й інші програми.
+Follow the choice below the items to add.	Виберіть пункти, які слід додати.
+For a custom date range, type date:2024-01..2024-06 in the search field.	For a custom date range, type date:2024-01..2024-06 in the search field.
+For example, replace IMG with Trip, then add a number. Switch a rule off to compare, or use the arrows to change the order.	Наприклад, замініть IMG на Trip, а потім додайте число. Вимкніть правило для порівняння або скористайтеся стрілками, щоб змінити порядок.
+For frequently opened files that rarely change.	Для часто відкриваних файлів, які рідко змінюються.
+For moves to another drive, SpaceTide verifies each copy before deleting the original.	Під час пересування на інший диск, SpaceTide перевіряє кожну копію перед вилученням оригіналу.
+For older magnetic disks. Uses eight random passes and 27 shuffled recording patterns.	Для старих магнітних дисків. Використовує вісім випадкових проходжень і 27 шаблонів запису.
+For standard scans, Automatic chooses how many folders to read in parallel on each drive.	Під час стандартного сканування за допомогою пункту меню Автоматично вибирається кількість тек, які слід прочитати паралельно з кожного диска.
+Format	Формат
+Found in the drive's records. Its folder and recovery information are being checked.	Знайдено у журналах пристрою. Перевіряються його тека та інформація щодо відновлення.
+Free space	Вільне місце
+Free up space	Звільнити місце
+Free-space search	Пошук вільного місця
+Free-space search stopped.	Пошук вільного місця зупинено.
+Frequency	Частота
+From	Від
+From and To are outside the chart range.	Від і До знаходяться поза діапазоном діаграми.
+From date	З дати
+From each folder, add	З кожної теки додавати
+From end	З кінця
+From is outside the chart range.	Від знаходиться поза діапазоном діаграми.
+From the other folders, add	З інших тек, додати
+From time	Від часу
+Full control	Повне керування
+Full file or folder path	Повний шлях до файла або теки
+Full preview in progress	Повний перегляд у процесі
+Full previews can skip unchanged photos without usable tags on local NTFS drives. SpaceTide saves only fingerprints of those files, without names, paths or photo contents.	Під час повного перегляду можна пропустити незмінені фотографії без міток, які можна використовувати на локальних дисках NTFS. SpaceTide зберігає лише відбитки цих файлів, без назв, шляхів або вмісту фотографій.
+Full screen	На весь екран
+Games	Гра
+Games from Steam, Battle.net, Epic, GOG, EA, Ubisoft Connect, Riot and the Xbox app	Ігри з Steam, Battle.net, Epic, GOG, EA, Ubisoft Connect, Riot і додаток Xbox
+Gathering files to move	Збирання файлів для пересування
+Gathering items to rename	Збір елементів для перейменування
+General	Загальні
+Give each file extension a consistent color across folders	Надати кожному суфіксу файла послідовний колір у всіх теках
+Give each file or folder at this level a color. Items inside a folder inherit its hue.	Надати кожному файлу або теці на цьому рівні колір. Елементи у теці успадковують його відтінок.
+Give individual files colors and use a muted color for folders.	Надати кольори окремим файлам і використовувати приглушений колір для тек.
+Glow	Світло
+Go	Перейти
+Go to year	Перейти до року
+Goes to	Перейти до
+Grew	Зростав
+Guide to rules and variables	Посібник з правил і змінних
+Gutmann (35 passes)	Гутман (35 проходів)
+Hard link - this file's space is counted at its other location.	Суворе посилання — місце цього файла підраховується у іншому місці.
+Hard links need a copy on the same drive	Тверді посилання потребують копії на тому ж диску
+Hard links work within a single volume.	Жорсткі посилання працюють у межах одного тома.
+Health readings are unavailable. This is common for USB drives, memory cards and drives connected through RAID.	Відображення стану недоступні. Це типове явище для USB- пристроїв, карток пам’ яті і пристроїv, з’ єднаних за допомогою RAID.
+Held in .NET objects	Утримується в об’ єктах . NET
+Hidden	Приховані
+Hidden files	Приховані файли
+Hidden folders	Приховані теки
+Hide activity details	Сховати подробиці дії
+Hide drive details	Сховати подробиці про пристрій
+Hide empty folders	Сховати порожні теки
+Hide files by age	Сховати файли за віком
+Hide files by size	Сховати файли за розміром
+Hide folder list and navigation	Сховати список тек і навігацію
+Hide hidden items	Сховати приховані елементи
+Hide rule details	Сховати подробиці правила
+Hide sidebar (Ctrl+B)	Сховати бічну панель (Ctrl+B)
+Hide system items	Сховати системні елементи
+Higher: larger.  Further left: longer untouched	Вищий: більший. Далі ліворуч: довше не зачіпається
+Highest in the last 5 minutes	Найвища за останні 5 хвилин
+History and data	Журнал і дані
+History on this PC	Журнал на цьому комп' ютері
+Hold Ctrl to select multiple items.	Утримуйте клавішу Ctrl, щоб вибрати декілька елементів.
+How drives are scanned	Як скануються диски
+How scanning works	Як працює пошук
+If Fast scan is unavailable at startup, offer to restart as administrator or enable it.	Якщо під час запуску програма не надає змогу скористатися функцією Швидке сканування, запропонувати перезапустити програму від імені адміністратора або увімкнути цю функцію.
+If a file is already there	Якщо файл вже існує
+If a name is taken	Якщо назва зайнята
+Ignore list	Винятки
+Ignore list changed	Ігнорувати зміни в списку
+Ignored paths	Ігноровані шляхи
+In a restore point	У точці відновлення
+In shorter months, use the last day of the month.	У коротких місяцях використовувати останній день місяця.
+In the Recycle Bin	У смітник
+Include all drives	Включити всі пристрої
+Include available space in the size and percentages of each whole drive when showing size on disk.	Включати вільний простір у розмір і відсотки кожного цілого диска під час показу розміру на диску.
+Include available space in the size and percentages of each whole drive. Choose Size on disk.	Включити вільне місце у розмір і відсотки кожного цілого диска. Виберіть Розмір на диску.
+Include every ready local drive	Включати всі готові локальні диски
+Include extension	Включити суфікс
+Include one level	Включити один рівень
+Include subfolders	Включати підтеки
+Include the extension when matching. For photo.jpeg, $ then matches the end of .jpeg.	Включати суфікс під час пошуку відповідності. Для photo. jpeg, $ відповідає кінцевій частині . jpeg.
+Included with a folder above	Включено до теки вище
+Index locations for duplicates	Адреси індексів для дублікатів
+Inheritance	Спадкування
+Inheritance disabled	Спадкування вимкнено
+Inherited	Успадковано
+Insert a copy below this rule.	Вставити копію під це правило.
+Insert at the cursor or replace selected text	Вставити у точку курсора або замінити вибраний текст
+Insert variable…	Вставити змінну…
+Inspect NTFS permissions	Перевірити права доступу NTFS
+Install location	Адреса встановлення
+Installed	Встановлено
+Installed app	Встановлена програма
+Interface size	Розмір інтерфейсу
+Interval	Інтервал
+Item no longer available	Елемент більше не доступний
+Items	Елементи
+Items return to their original locations. If a name is already in use, that item stays in the Recycle Bin.	Елементи буде повернуто до їх початкових розташувань. Якщо назва вже використовується, цей елемент залишиться у смітнику.
+Items to add	Елементи для додавання
+Its disk file is not there	Його файла на диску немає
+Its own memory in RAM, counted the way Task Manager’s Memory column counts it.	Його власна пам’ ять у оперативній пам’ яті, підрахована за допомогою стовпчика Пам’ ять менеджера завдань.
+Jump to year	Перейти до року
+Junction / symbolic link - its target is counted where it really lives.	З’ єднання / символічне посилання — його ціль підраховується там, де він насправді знаходиться.
+Just found: a .jpg of 4.59 MB, put together from 2 pieces	Just found: a .jpg of 4.59 MB, put together from 2 pieces
+Keep SpaceTide running in the system tray?	Залишити SpaceTide запущеним у системному лотку?
+Keep both	Залишити обидва
+Keep every scan, or keep all scans for 24 hours, then one per day for a month and one per week after that.	Зберігати кожне сканування або зберігати всі сканування протягом 24 годин, потім один раз на день протягом місяця і один раз на тиждень після цього.
+Keep fewer of the older scans?	Зберегти менше старих сканів?
+Keep fewer rename and move runs?	Зберегти менше запусків перейменування і пересування?
+Keep fewer runs	Зберігати менше запусків
+Keep fewer snapshots	Зберігати менше знімків
+Keep folder structure	Зберегти структуру тек
+Keep in tray	Тримати в лотку
+Keep newest	Зберігати новіші
+Keep oldest	Зберігати найстаріші
+Keep rename and move history	Зберігати історію перейменування і пересування
+Keep results on this PC and open the last scan at startup.	Зберігати результати на цьому комп’ ютері і відкривати останнє сканування під час запуску.
+Keep running in the system tray	Продовжити виконання у системному лотку
+Keep scanning	Продовжити сканування
+Keep shortest path	Зберігати найкоротший шлях
+Keep spaces	Зберігати пробіли
+Keep tasks running after the window closes and enable disk space alerts. Reopen from the icon by the clock.	Залишати завдання запущеними після закриття вікна і увімкнути попередження про нестачу місця на диску. Знову відкрити за допомогою піктограми за годинниковою стрілкою.
+Keep the details already read. No files will be renamed.	Зберегти подробиці, які вже прочитано. Не буде перейменовано жодного файла.
+Keep the folder structure below the files' common parent.	Зберігати структуру тек нижче за спільний батьківський файл.
+Keep the ignore list, saved locations, results, history, searches, chart presets and the File Explorer shortcut.	Зберегти список ігнорування, збережені адреси, результати, історію, пошуки, попередні параметри діаграм і скорочення до Провідника файлів.
+Keep the name and add a date. Choose its position and where the date comes from.	Зберегти назву і додати дату. Виберіть її розташування і місце, з якого буде взято дату.
+Keep the name and add the same text to every item. Include any spaces you want.	Зберегти назву і додати один і той же текст до кожного елемента. Включіть будь- які бажані пробіли.
+Keep the spaces the replacement leaves, including repeated spaces. Windows file names still cannot end in a space.	Зберігати пробіли, які залишає заміна, включаючи повторювані пробіли. Назва файла Windows не може закінчуватися пробілом.
+Keeps every file name but stores the content only once (NTFS, same drive). Editing one copy changes all of them.	Зберігає назви всіх файлів, але зберігає вміст лише один раз (NTFS, той самий диск). Редагування однієї копії змінює всі файли.
+Kind	Діти
+Kinds	Типи
+Kinds of files in this folder	Типи файлів у цій теці
+Labels	Мітки
+Language	Мова
+Large	Великий
+Larger blocks for files you read less often.	Більші блоки для файлів, які ви читаєте рідше.
+Larger names show items that use more space.	Довші назви показують елементи, які займають більше місця.
+Larger than	більше ніж
+Larger tiles show files that use more space.	Великі плитки показують файли, які займають більше місця.
+Largest	Найбільший
+Largest files	Найбільші файли
+Largest files in the Explore scan	Найбільші файли у скануванні « Дослідження »
+Largest files in this folder	Найбільші файли в цій теці
+Last 30 days	Останні 30 днів
+Last 7 days	Останні 7 днів
+Last 90 days	Останні 90 днів
+Last change	Остання зміна
+Last change anywhere in the project	Остання зміна в будь- якій точці проекту
+Last changed	Остання зміна
+Last day to include. Leave empty to include later dates.	Останній день для включення. Залиште порожнім, щоб включити пізніші дати.
+Last hour	Попередня година
+Last scan here	Останнє сканування тут
+Later rules are skipped for this item. Edit or turn off this rule.	Пізніше правила для цього елемента буде пропущено. Змініть або вимкніть це правило.
+Latest file	Останній файл
+Layout	Розкладка
+Leave blank to include every name. Turn on .* to match a regular expression.	Залиште порожнім, щоб включити всі назви. Увімкніть .*, щоб знайти відповідність формальному виразу.
+Leave folders with these names, and everything in them, out of Explore. A full path hides one folder. Separate patterns with semicolons.	Не включати теки з цими назвами і всі елементи, що містяться у них, у Дослідження. Повний шлях приховує одну теку. Розділяйте шаблони крапками з комою.
+Leave out files and folders that Windows marks as hidden.	Виключити файли і теки, які Windows позначає як приховані.
+Leave out files and folders that Windows marks as system files.	Виключити файли і теки, які Windows позначає як системні файли.
+Leave out files below or above a size. Leave the size empty to show all sizes.	Не показувати файли з розміром меншим або більшим за заданий. Не вказувати розмір, щоб показувати всі розміри.
+Leave out files changed before or within a number of days. Leave it empty to show all.	Виключити файли, які було змінено за останні декілька днів. Не заповнювати, щоб показувати всі.
+Leave out files with these names. In wildcard mode, use * for any text and ? for one character.	Виключити файли з такими назвами. У режимі шаблонів використовуйте * для будь- якого тексту і? для одного символу.
+Leave the original where it is.	Залиште оригінал там, де він є.
+Level colors	Кольори рівнів
+Levels	Рівні
+Life used	Використано життя
+Light	Світло
+Light or dark	Світле або темне
+Light palette	Палітра світла
+Link duplicate copies	Посилання на дублікати
+Linux (WSL)	Linux (WSL)
+Linux freed this space, but its disk file has not shrunk.	Linux звільнив це місце, але його файл на диску не зменшився.
+Listing files	Список файлів
+Listing files...	Список файлів...
+Listing names, sizes and Windows dates	Список назв, розмірів і дат Windows
+Listing names, sizes and Windows dates…	Список назв, розмірів і дат вікна…
+Listing source files	Список файлів джерел
+Live scan	Пряме сканування
+Loading app icons	Завантаження піктограм програм
+Loading file changes…	Завантаження змін до файла…
+Loading folder contents…	Завантаження вмісту теки…
+Loading history…	Завантаження історії…
+Loading scan history…	Завантаження історії сканування…
+Loading search locations	Завантаження адрес пошуку
+Loading the next page…	Завантаження наступної сторінки…
+Location	Адреса
+Location progress	Поступ розташування
+Locations	Адреси
+Locations to check	Адреси для перевірки
+Logical	Логічний
+Logical size	Логічний розмір
+Look for deleted files	Шукати вилучені файли
+Look for project build folders here	Шукати теки збирання проектів тут
+Look in	Погляньте всередину.
+Look up permission account names	Пошук назв облікових записів з правами доступу
+Looking for local drives…	Пошук локальних дисків…
+Looking through the scan...	Перегляд сканування...
+Looking up account names	Пошук назв облікових записів
+Looking up account names…	Пошук назв облікових записів…
+Looks complete	Здається, завершено
+Low space only	Тільки низький проміжок
+Low space warning	Попередження про нестачу місця
+Lower	Нижче
+Lower gives other apps more processor time. Scans may take longer.	Зменшення значення дає іншим програмам більше часу на обробку. Сканування може тривати довше.
+Made up	Вигадка
+Mark	Позначити
+Mark every item on this page	Позначити всі елементи на цій сторінці
+Mark extra copies	Позначити додаткові копії
+Mark extra copies using this rule. Program files are skipped.	Позначати додаткові копії за допомогою цього правила. Файли програми пропущено.
+Mark files with multiple names and list their paths together. Their space is counted once.	Позначте файли з декількома назвами і наведіть список їх шляхів разом. Місце між ними підраховується один раз.
+Mark files with several names and list their paths together. Space is counted once.	Позначає файли з декількома назвами і показує їх шляхи разом. Простір підраховується один раз.
+Mark this copy for removal or replacement with a hard link	Позначити цю копію для вилучення або заміни жорстким посиланням
+Match	Збіг
+Match all words in the name, or use a pattern such as *.jpg or IMG_20??*.	Знайти всі слова у назві або використовувати шаблон, наприклад, *. jpg або IMG_ 20?? *.
+Match case	Змінити регістр
+Match case, include the extension or keep spaces	Регістр, включати суфікс або зберігати пробіли
+Match the text, use the accent color or give tools distinct colors.	Знайти відповідність тексту, використовувати колір підсвічування або надати інструментам окремі кольори.
+Matches appear as the scan finds them.	Відповідності з’ являтимуться, коли їх знайде сканування.
+Matching files will appear here as they are found.	Тут буде показано відповідні файли, як тільки їх буде знайдено.
+Matching rename variables	Відповідні змінні перейменування
+Maximize	Максимізувати
+Maximum	Максимум
+Maximum size	Максимальний розмір
+Maximum size unit	Максимальна одиниця розміру
+Measure again	Знову виміряти
+Measure app sizes	Вимірювання розмірів програм
+Measure cleanup items	Виміряти елементи очищення
+Measure install locations	Виміряти розташування встановлення
+Measurement queued	Вимірювання в черзі
+Measuring cleanup items	Вимірювання елементів очищення
+Measuring eligible files…	Вимірювання відповідних файлів…
+Measuring installed apps	Вимірювання встановлених програм
+Measuring remaining files	Вимірювання кількості файлів, що залишилися
+Measuring...	Вимірювання...
+Medium	Середній
+Memory	Пам’ять
+Memory SpaceTide is using	Пам' ять використовується SpaceTide
+Memory SpaceTide used in the last 5 minutes	Пам' ять, використана SpaceTide за останні 5 хвилин
+Memory use	Використання пам' яті
+Method	Метод
+Minimize	Мінімізувати
+Minimum size	Мінімальний розмір
+Missing album	Відсутній альбом
+Missing artist	Відсутній виконавець
+Missing camera model	Відсутня модель фотоапарата
+Missing date taken	Відсутня дата виконання
+Missing title	Відсутній заголовок
+Missing track number	Відсутній номер доріжки
+Mixed scan methods	Змішані методи сканування
+Modified	Змінено
+Monthly	Щомісяця
+More	Більше
+More filters	Більше фільтрів
+More legend entries	Більше записів легенд
+More room for the chart	Більше місця для діаграми
+More room for the tree	Більше місця для дерева
+More space	Більше місця
+More tools	Ще інструменти
+Motion and status	Рух і стан
+Move	Перемістити
+Move and sort files	Пересування і впорядкування файлів
+Move complete	Пересування завершено
+Move copies to the Recycle Bin?	Пересунути копії до смітника?
+Move down	Пересунути вниз
+Move down (Alt+Down). Hold Ctrl to move to the bottom.	Пересунути вниз (Alt+Вниз). Утримуйте натиснутою клавішу Ctrl, щоб пересунутися вниз.
+Move files on this page…	Пересунути файли на цій сторінці…
+Move matching files…	Пересунути відповідні файли…
+Move or sort...	Пересунути або впорядкувати...
+Move rule down	Пересунути правило вниз
+Move rule up	Пересунути правило вгору
+Move the selected chart down (Alt+Down)	Пересунути вибрану діаграму вниз (Alt+Вниз)
+Move the selected chart up (Alt+Up)	Пересунути вибрану діаграму вгору (Alt+Up)
+Move to Recycle Bin	Пересунути до смітника
+Move to Recycle Bin?	Пересунути до смітника?
+Move up	Пересунути вверх
+Move up (Alt+Up). Hold Ctrl to move to the top.	Пересунути вгору (Alt+Up). Утримуйте натиснутою клавішу Ctrl, щоб пересунутися вгору.
+Move...	Пересунути...
+Move…	Пересунути…
+Moving	Пересування
+Moving chomper	Переміщення
+Moving files	Пересування файлів
+Moving files there would write them into the free space where the deleted files are. Recover what you need and leave Recover first, then move them.	Пересування файлів у цей розділ призведе до запису їх у вільний простір, де знаходяться вилучені файли. Відновлюйте необхідні файли і залишайте пункт Відновлення, а потім пересувайте їх.
+Moving to the Recycle Bin...	Пересування до смітника...
+Multicolor	Багатокольоровий
+Music and document tags	Мітки музики і документів
+My presets	Мої параметри
+My rules	Мої правила
+NTFS file-system metadata (managed by Windows).	Метадані файлової системи NTFS (керуються Windows).
+NTFS permissions	Права доступу NTFS
+Name	Ім' я
+Name cloud	Хмара імен
+Name filter	Фільтр назв
+Name only	Тільки назва
+Name or *.jpg	Назва або *. jpg
+Names only	Тільки назви
+Narrow	Вузький
+Needs administrator rights.	Потрібні права адміністратора.
+Nested folders by size, with a color for each level	Вкладені теки за розміром, з кольором для кожного рівня
+Neutral	Нейтральне
+Never	Ніколи
+New extension	Новий суфікс
+New name	Нове ім' я
+New name with variables	Нова назва зі змінними
+Newer than	Новіша за
+Newest	Найновіші
+Newest first	Спочатку найновіші
+Next	Наступний
+Next page of matching files	Наступна сторінка збігів файлів
+Next range	Наступний діапазон
+Next scan for the selected endpoint (Right arrow)	Наступне сканування для вибраної кінцевої точки (стрілка праворуч)
+No	Нет
+No Explore scan yet	Поки що немає сканування дослідження
+No change	Без змін
+No duplicates found	Не знайдено дублікатів
+No earlier scans of this set of drives and folders.	Немає попередніх сканувань цього набору дисків і тек.
+No earlier scans yet	Ще немає попередніх сканувань
+No eligible files found here.	Тут не знайдено відповідних файлів.
+No eligible files in this selection	У вибраному списку немає відповідних файлів
+No explicit entries.	Немає чітких записів.
+No file changes match these filters.	Зміни файлів не відповідають цим фільтрам.
+No files changed.	Файлів не змінено.
+No files found	Не знайдено файлів
+No files match this name filter.	Немає файлів, які б відповідали цьому фільтру назв.
+No files to move	Немає файлів для пересування
+No files to move or sort.	Немає файлів для пересування або впорядкування.
+No files were changed.	Файлів не змінено.
+No filters are on.	Не ввімкнено жодного фільтра.
+No folder changed by 1 MB or more.	Жодну теку не змінено на 1 МБ або більше.
+No folder matches these filters.	Жодна тека не відповідає цим фільтрам.
+No folders selected	Не вибрано тек
+No health issues reported.	Проблем зі здоров'ям немає.
+No ignored paths	Без ігнорування шляхів
+No inherited entries.	Немає успадкованих записів.
+No installed apps found.	Не знайдено встановлених програм.
+No items match these filters.	Не знайдено елементів, які б відповідали цим фільтрам.
+No local drives are ready	Немає готових локальних дисків
+No local drives are ready.	Жодних локальних дисків не готово.
+No locations selected	Не вибрано жодної адреси
+No matches yet	Ще немає збігів
+No matching files to open.	Не знайдено відповідних файлів для відкриття.
+No matching items	Не знайдено відповідних елементів
+No matching variable. Try name, number or date.	Не знайдено відповідної змінної. Спробуйте назву, номер або дату.
+No new paths to ignore. See Settings → Ignore list.	Немає нових шляхів, які слід ігнорувати. Див. Параметри → Список ігнорування.
+No older scans.	Старших сканів немає.
+No physical drive matches the selected locations.	Не знайдено фізичного диска, який відповідав би вибраним розташуванням.
+No renames or moves recorded yet.	Ще не було зафіксовано перейменувань або ходів.
+No rules	Без правил
+No saved results	Не збережено результатів
+No saved scans in this year.	За цей рік не збережено жодного сканування.
+No scans recorded yet.	Поки що сканування не записано.
+No shell commands are available.	Немає доступних команд оболонки.
+No size is known for this app.	Для цієї програми невідомий розмір.
+No snapshots recorded yet.	Ще не записано знімок.
+No subfolders	Без підтек
+No suggestions from the readings available for this drive.	Не знайдено жодних рекомендацій з показів для цього пристрою.
+None	Немає
+Normal	Звичайний
+Not checked yet	Ще не перевірено
+Not enough room	Недостатньо місця
+Not everything was removed	Не все було вилучено
+Not set	Не вказано
+Nothing found	Нічого не знайдено
+Nothing in this scan matches.	В этом сканировании нет совпадений.
+Nothing is replaced: a copy whose name is taken gets a number after it.	Нічого не буде замінено: копія, ім’ я якої було взято, отримає номер після себе.
+Nothing recorded yet	Ще нічого не записано
+Nothing scanned yet	Ще нічого не скановано
+Nothing significant was written in this period.	Нічого значного не було написано в цей період.
+Nothing to add	Немає чого додавати
+Nothing to add yet. Check the notes under the items to add.	Поки що немає нічого, що можна було б додати. Перевірте нотатки під елементами, які слід додати.
+Nothing to clean	Немає чого очищати
+Nothing to compare with yet	Поки що немає з чим порівнювати
+Nothing to show here	Тут нічого не показувати
+Nothing was restored	Нічого не було відновлено
+Now	Зараз
+Numbers follow the list: click a column header to sort it.	Номери слідують за списком: клацніть заголовок стовпчика, щоб упорядкувати його.
+OK	Гаразд
+Of location	Розташування
+Of parent	Батьківської
+Off	Вимкнено
+Offer your last searches again on the Search page. Turn this off to stop keeping new ones.	Знову пропонувати ваші останні пошуки на сторінці Пошук. Вимкніть цей параметр, щоб припинити зберігання нових.
+Older runs lose Undo when this limit is reached.	Старіші запуски втрачають функцію Скасувати після досягнення цього обмеження.
+Older snapshots	Старіші знімки
+Older than	Старше ніж
+Older than 1 year	Старше 1 року
+Older than 3 years	Старше 3 років
+Older than 6 months	Старше 6 місяців
+On	Ввімкнено
+On disk	На диску
+On disk shows space used on the drive. Logical shows the full file size, including cloud-only content.	У полі На диску буде показано місце, яке використовується на диску. У полі Логічний буде показано повний розмір файла, з урахуванням вмісту лише у хмарі.
+One level below the chart root	Один рівень нижче кореня діаграми
+One ring per folder level. Larger slices use more space.	Одне кільце на рівень теки. Більші шматки займають більше місця.
+Only files listed in this scan are included. Folder settings stay the same.	Будуть включені лише файли, перераховані у цьому скануванні. Параметри тек залишаться незмінними.
+Only files named	Тільки файли з назвою
+Only items with a known size can match a size filter. Choose Any size to include unmeasured folders.	Тільки елементи з відомим розміром відповідатимуть фільтру розміру. Виберіть Будь- який розмір, щоб включити теки без відомого розміру.
+Only matching items are included. Enter words or a pattern, or turn on .* for a regular expression.	Буде включено лише відповідні елементи. Введіть слова або шаблон, або увімкніть .* для формального виразу.
+Open	Відкрити
+Open Optimize Drives	Відкрити Оптимізувати диски
+Open SpaceTide	Відкрити SpaceTide
+Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	Відкрити SpaceTide
+Open a chart before exporting it.	Відкрити діаграму перед її експортуванням.
+Open calendar	Відкрити календар
+Open current permissions and the option to copy the security descriptor	Відкрити поточні права доступу і параметр копіювання дескриптора безпеки
+Open folder	Відкрити теку
+Open folder in Rename	Відкрити теку в Перейменувати
+Open in Explorer	Відкрити в Провіднику
+Open in File Explorer	Відкрити у переглядачі файлів
+Open in Rename	Відкрити у програмі « Перейменувати »
+Open inspector	Відкрити інспектора
+Open its files in Rename	Відкрити файли у Перейменувати
+Open locations	Відкрити адреси
+Open results	Відкрити результати
+Open saved results or scan the group again.	Відкрити збережені результати або пересканувати групу.
+Open the list of installed apps in Windows Settings	Відкрити список встановлених програм у Параметри Windows
+Open the selected files in Copy / Move to move or sort them.	Відкриває вибрані файли за допомогою пункту меню Копіювати / Пересунути, щоб пересунути або впорядкувати їх.
+Opening saved scan results	Відкриття збережених результатів сканування
+Opening scan results	Відкриття результатів сканування
+Opening the folder…	Відкриття теки…
+Optimize Drives	Оптимізувати пристрої
+Optional local time, using the 24-hour clock.	Необов’ язковий місцевий час, використовується 24- годинний годинник.
+Optional local time. Includes the entire minute.	Необов’ язковий місцевий час. Включає всю хвилину.
+Options	Параметри
+Ordering the remaining files	Впорядкування залишених файлів
+Ordering the remaining search results	Впорядкування решти результатів пошуку
+Original folder	Початкова тека
+Other variables	Інші змінні
+Overview	Огляд
+Overwrite and delete	Перезаписати й видалити
+Overwrite passes	Перезаписати проходження
+Overwrite with random data	Перезаписати випадковими даними
+Overwrite with zeros	Перезаписати нулями
+Overwritten	Перезаписано
+Owner	Власник
+Owner name or SID	Назва власника або SID
+Parallel tasks	Паралельні завдання
+Parent folder	Батьківська тека
+Partial	Часткова
+Partial files	Часткові файли
+Partially saved	Частково збережено
+Path	Шлях
+Pause	Пауза
+Pause filters	Призупинити фільтри
+Pause the scan	Призупинити сканування
+Paused	Призупинено
+Paused. Explore shows everything.	Призупинено. Досліджувати показує все.
+Per folder	На теку
+Percentage	Відсоток
+Percentage of the drive's rated write life used. It can still work past 100%.	Відсоток використаного часу запису пристрою. Він все ще може працювати після 100%.
+Percentage of the parent folder, using the last selected size measure	Відсоток батьківської теки, використовуючи останню вибрану мірку розміру
+Permanent deletion cannot be undone.	Остаточне видалення неможливо скасувати.
+Permanently deleted	Назавжди вилучено
+Permission entries	Записи прав доступу
+Permission report	Звіт про права
+Permission report for selected items…	Звіт про права доступу для вибраних елементів…
+Permission report…	Звіт про права доступу…
+Permissions	Права доступу
+Photo EXIF original date, then date digitized, or video creation time. A scan can record the scanning date.	Дата початкового зображення EXIF, а потім дата оцифрування або час створення відео. Сканування може записувати дату сканування.
+Photos	Фотографії
+Pick From or To, then click a scan dot or drag a marker.	Виберіть пункт Від або До, а потім клацніть лівою кнопкою миші на точці сканування або перетягніть маркер.
+Pick a marked day	Виберіть позначений день
+Pick a value for each item. Insert at the cursor or replace the selected text.	Виберіть значення для кожного елемента. Вставити у точку курсора або замінити вибраний текст.
+Pie	Пиріг
+Place a shaded treemap below the tree. Each color represents a file extension, ranked by size.	Розташувати затінений деревоподібний малюнок під деревом. Кожен колір відповідає суфіксу файла, впорядкованого за розміром.
+Powered on	Ввімкнено
+Preparing examples…	Підготовка прикладів…
+Preparing folder review	Підготовка перегляду тек
+Preparing preview…	Підготовка попереднього перегляду…
+Preparing rename preview…	Підготовка перегляду перейменування…
+Preparing results	Підготовка результатів
+Preparing the full preview…	Підготовка повного перегляду…
+Preparing the preview…	Підготовка попереднього перегляду…
+Preparing to copy	Підготовка до копіювання
+Preparing to move	Підготовка до пересування
+Preset name	Назва параметра
+Preset saved in My presets.	Налаштування збережено у Моїх налаштуваннях.
+Preset to delete	Налаштування для вилучення
+Presets…	Налаштування…
+Press F5 to refresh your last scan.	Натисніть F5, щоб оновити останнє сканування.
+Press F5 to scan this location. Changes appear once it has two recorded scans.	Натисніть F5, щоб перевірити цю адресу. Зміни з’ являться після двох записаних перевірок.
+Press Find duplicates to try again.	Натисніть кнопку Знайти дублікати, щоб спробувати знову.
+Preview	Перегляд
+Preview all names	Перегляд всіх назв
+Preview and choose an animation for running tasks.	Перегляд і вибір анімації для запущених завдань.
+Preview and rename multiple files	Перегляд і перейменування декількох файлів
+Preview files by size	Перегляд файлів за розміром
+Preview new names for the selected files and folders.	Перегляд нових назв для вибраних файлів і тек.
+Preview new names for the selected files.	Перегляд нових назв для вибраних файлів.
+Preview paused	Перегляд призупинено
+Preview paused. Edit or turn off this rule to continue.	Перегляд призупинено. Змініть або вимкніть це правило, щоб продовжити.
+Preview the rules using the current file names	Перегляд правил за допомогою поточних назв файлів
+Preview while the amount of work is unknown	Попередній перегляд, коли кількість виконаної роботи невідома
+Previous	Попередній
+Previous page of matching files	Попередня сторінка файлів, що збігаються
+Previous range	Попередній діапазон
+Previous scan for the selected endpoint (Left arrow)	Попереднє сканування для вибраної кінцевої точки (стрілка ліворуч)
+Progress bar preview	Перегляд смужки поступу
+Progress bars	Смужки поступу
+Project build folders	Теки збирання проекту
+Properties	Властивості
+Protected	Захищений
+Protected item	Захищений елемент
+Pulse	Імпульс
+Put every match, on every page, among the items to add.	Покласти всі збіги, на всіх сторінках, серед елементів, які слід додати.
+Put numbered months inside each year.	Пронумерувати місяці у кожному році.
+Put the typed paths among the items to add.	Покласти введені шляхи до елементів, які слід додати.
+Putting files back	Перенесення файлів назад
+Putting items back...	Повернення елементів...
+Putting the files back...	Повернення файлів...
+Queued	У черзі
+Queued tasks	Задачі у черзі
+Quoted paths	Шляхи в дужках
+RECENT SEARCHES	ОСТАННІ ПОШУКИ
+Read	Червоний
+Read drive health	Читання стану пристрою
+Read duplicates directly from the drive	Читання дублікатів безпосередньо з пристрою
+Read each copy back from the drive and compare it with the original. A copy that differs is removed and reported.	Зчитати кожну копію з пристрою і порівняти її з оригіналом. Копію, яка відрізняється від оригіналу, буде вилучено і повідомлено про це.
+Read once a second while the window shows. Turn off “Memory use” in Settings, under Appearance, to hide it.	Читати один раз на секунду, поки вікно буде показано. Щоб приховати цей параметр, вимкніть пункт « Використання пам’ яті » у розділі Параметри — Вигляд.
+Read or list	Читання або список
+Read selected files first to check what can be recovered.	Спочатку прочитати вибрані файли, щоб перевірити, що можна відновити.
+Read the remaining file details and check all names. You can review them before renaming.	Прочитати інші подробиці щодо файлів і перевірити всі назви. Ви можете переглянути їх перед перейменуванням.
+Read the whole file back and compare its contents before deleting it.	Перечитати весь файл і порівняти його вміст перед вилученням.
+Reading Recycle Bin items	Читання елементів смітника
+Reading available drives	Читання наявних пристроїв
+Reading drive health	Читання стану пристрою
+Reading file headers	Читання заголовків файлів
+Reading file history	Читання історії файлів
+Reading file record	Читання запису файла
+Reading file tags	Читання міток файлів
+Reading folder contents	Читання вмісту теки
+Reading folder…	Читання теки…
+Reading installed apps and games	Читання встановлених програм і ігор
+Reading permissions	Права на читання
+Reading permissions and accounts	Читання прав доступу і облікових записів
+Reading permissions…	Права на читання…
+Reading project folders	Читання тек проектів
+Reading scan history	Читання історії сканування
+Reading the drives...	Зчитування дисків...
+Reading the full file index can take longer on a hard disk.	Читання повного індексу файлів може зайняти більше часу на жорсткому диску.
+Reading the list of apps and games...	Читання списку програм і ігор...
+Reading the selected locations	Читання вибраних адрес
+Reading undo history	Читання історії скасування
+Reads inside files once. Items missing a value keep their names.	Читає файли один раз. Елементи, у яких відсутнє значення, зберігають свої назви.
+Ready	Готові
+Ready to browse	Готовність до навігації
+Ready to compare files	Готовність до порівняння файлів
+Ready to restore	Готовність до відновлення
+Ready to scan	Готовність до сканування
+Ready, scanned	Готово, сканування завершено
+Recent	Недавні
+Recent scan groups	Недавні групи сканування
+Recent searches	Останні пошуки
+Recent searches cleared	Очистити останні пошуки
+Recent writes	Недавні записи
+Recently written data	Нещодавно записані дані
+Reclaimable space	Відновлюваний простір
+Record every scan	Записувати кожне сканування
+Recorded drives and folders	Записані диски і теки
+Records found	Знайдено записів
+Recover	Відновити
+Recover is searching that drive	Відновлюється пошук цього пристрою
+Recover is searching that drive. Choose a different drive for the CSV.	Програма « Відновлення » виконує пошук у цьому пристрої. Виберіть інший пристрій для CSV.
+Recover is searching that drive. Finish recovery before moving files there.	Програма « Відновлення » виконує пошук на цьому диску. Завершіть відновлення, перш ніж пересувати файли на цей диск.
+Recovery status	Стан відновлення
+Recreate the folders below the files’ common parent at the destination.	Відтворити теки під спільним батьківським файлом у місці призначення.
+Recycle Bin	Смітник
+Recycle Bin emptied	Смітник спорожненоName
+Recycle Bin left as it is	Смітник залишено без змін
+Recycle selected items	Переробити вибрані елементи
+Refresh	Оновити
+Refresh changed folders	Оновити змінені теки
+Refresh health, temperature and free space for each drive	Оновити стан, температуру і вільне місце для кожного диска
+Refresh on startup	Оновлювати при запуску
+Refresh permissions	Оновити права доступу
+Refresh readings	Оновити покази
+Refresh scan	Оновити сканування
+Refresh scan results (F5). During a scan, choose whether to stop or restart. Ctrl+F5 runs a full scan.	Оновити результати сканування (F5). Під час сканування виберіть, чи зупинятися або перезапускати. Ctrl+F5 запускає повне сканування.
+Refreshing results	Оновлення результатів
+Refreshing saved results	Оновлення збережених результатів
+Regular expression	Формальний вираз
+Remember recent searches	Запам' ятати останні пошуки
+Remove	Вилучити
+Remove all rules and keep the items in the preview.	Вилучити всі правила і зберегти елементи у перегляді.
+Remove compression	Вилучити стиснення
+Remove duplicate copies	Вилучити дублікати
+Remove from list	Вилучити зі списку
+Remove from recent searches	Вилучити з останніх пошуків
+Remove from selection	Вилучити з вибраного
+Remove from the items to add	Вилучити з елементів для додавання
+Remove marked copies…	Вилучити позначені копії…
+Remove rule	Вилучити правило
+Remove selected	Вилучити вибране
+Remove the selected rule. To pause it, use its switch.	Вилучити вибране правило. Щоб призупинити його дію, скористайтеся відповідним перемикачем.
+Remove this filter	Вилучити цей фільтр
+Remove this group from Overview. Its scan history is kept.	Вилучити цю групу з огляду. Його історію сканування буде збережено.
+Removed from queue.	Вилучено з черги.
+Removed only	Тільки вилучено
+Removing the saved scan	Вилучення збереженого сканування
+Rename	Перейменувати
+Rename and move history	Перейменувати і пересунути історію
+Rename applies to matching items across all pages.	Перейменування застосовується до відповідних елементів на всіх сторінках.
+Rename files on this page…	Перейменувати файли на цій сторінці…
+Rename is disabled until the check finishes.	Перейменування буде вимкнено до завершення перевірки.
+Rename matching files…	Перейменувати відповідні файли…
+Rename matching folders…	Перейменувати відповідні теки…
+Rename or move every file on this page.	Перейменувати або пересунути всі файли на цій сторінці.
+Rename preview	Перейменувати перегляд
+Rename rules	Перейменувати правила
+Rename rules in order	Перейменувати правила в порядку
+Rename, move or export all matching files across every page.	Перейменувати, пересунути або експортувати всі відповідні файли на кожній сторінці.
+Rename, move or export all matching results across every page.	Перейменувати, пересунути або експортувати всі відповідні результати на всіх сторінках.
+Reopen the latest results for each location without scanning again.	Знову відкрити останні результати для кожного розташування без повторного сканування.
+Replace	Замінити
+Replace copies with hard links?	Замінити копії жорсткими посиланнями?
+Replace extension	Замінити суфікс
+Replace it	Замінити
+Replace it if older	Замінити, якщо воно старіше
+Replace list	Замінити список
+Replace preset	Замінити набір
+Replace preset?	Замінити набір?
+Replace with hard links	Замінити жорсткими посиланнями
+Replacement text	Текст заміни
+Report stopped.	Звіт зупинено.
+Reselect child	Перевибрати дочірній
+Reset	Скинути
+Reset app preferences, including the theme, scan schedule and run mode. The ignore list, saved locations, results, search history, chart presets and the File Explorer shortcut are kept.	Скинути параметри програми, зокрема тему, розклад сканування і режим запуску. Буде збережено список ігнорування, збережені адреси, результати, історію пошуку, попередні параметри діаграми і скорочення до Провідника файлів.
+Reset layout	Скинути розкладку
+Reset level colors	Скинути кольори рівнів
+Reset light direction	Скинути напрямок світла
+Reset order	Скинути порядок
+Reset zoom	Скинути масштаб
+Reset zoom to 100%	Скинути масштаб до 100%
+Resize panes horizontally	Змінити розмір панелей горизонтально
+Resize panes vertically	Змінити розмір панелей вертикально
+Resize sidebar	Змінити розмір бічної панелі
+Restart SpaceTide as administrator to clean Windows Temp.	Перезапустити SpaceTide від імені адміністратора, щоб очистити Windows Temp.
+Restart SpaceTide to use the new language.	Перезапустіть SpaceTide, щоб застосувати нову мову.
+Restart as administrator	Перезапустити як адміністратор
+Restart as administrator to read the drive’s file index directly.	Перезапустіть програму від імені адміністратора, щоб безпосередньо прочитати індекс файлів диска.
+Restart as administrator to scan the drive’s file index directly.	Перезапустіть як адміністратор, щоб безпосередньо сканувати індекс файлів диска.
+Restart as administrator to search the drive for permanently deleted files.	Перезапустити з правами адміністратора, щоб шукати на диску файли, які було назавжди вилучено.
+Restart as administrator?	Перезапустити з правами адміністратора?
+Restart as administrator…	Перезапустити як адміністратор…
+Restart numbering in each folder	Перезапустити нумерацію в кожній теці
+Restore	Відновити
+Restore default lighting	Відновити типове освітлення
+Restore default settings	Відновити типові параметри
+Restore default settings?	Відновити типові параметри?
+Restore defaults	Відновити типові
+Restore files from the Recycle Bin until you empty it to free the space.	Відновлювати файли зі смітника до тих пір, поки ви не спорожните його, щоб звільнити місце.
+Restore into a folder on another drive	Відновити до теки на іншому диску
+Restore items from the Recycle Bin or look for deleted files	Відновлювати елементи зі смітника або шукати вилучені файли
+Restore items to their original locations. Files deleted from removable or network drives may have skipped the Recycle Bin.	Відновити елементи до їх початкових розташувань. Файли, вилучені з портативних або мережевих пристроїв, можливо, не потрапили до смітника.
+Restore the light, brightness, heights, grid and outline.	Відновити світло, яскравість, висоту, ґратку і контур.
+Restore the original locations. You can also undo later in Settings.	Відновити початкові адреси. Ви також можете скасувати дію пізніше за допомогою пункту меню Параметри.
+Restore the original names and locations of verified items.	Відновити початкові назви і розташування перевірених елементів.
+Restore the original names and locations? SpaceTide reports items it skips when they changed, moved again or their original name is taken.	Відновити початкові назви і розташування? SpaceTide повідомляє про пропуск елементів, якщо вони змінилися, знову пересунулися або їх початкова назва була змінена.
+Restore the original names. You can also undo later in Settings.	Відновити початкові назви. Ви також можете скасувати цю дію пізніше у Параметри.
+Restore this page’s original section order and sizes	Відновити початковий порядок і розміри розділів цієї сторінки
+Restore uncompressed storage. Requires free space.	Відновити нестиснене зберігання. Потрібно вільне місце.
+Restore...	Відновити...
+Restored	Відновлено
+Restoring original names	Відновлення початкових назв
+Resume	Продовжити
+Resume the task to continue reading this location.	Продовжити виконання завдання, щоб продовжити читання з цього місця.
+Retention and recorded locations	Збереження і записані місця
+Retry undo	Повторити спробу скасування
+Return to the folder list (Esc)	Повернутися до списку тек (Esc)
+Reuse scanned locations and read only missing ones. New or resized files can be missed. Matching content is checked now.	Повторно використовувати скановані адреси і читати лише відсутні. Нові файли або файли зі зміненим розміром можна пропустити. Тепер буде перевірено відповідність вмісту.
+Review and apply the names shown in the preview (Enter or Ctrl+Enter).	Переглянути і застосувати назви, які показано у перегляді (Enter або Ctrl+Enter).
+Review deletion options…	Переглянути параметри вилучення…
+Review destinations before moving. Protected files stay in place. Undo is available in Settings.	Переглянути призначення перед пересуванням. Захищені файли залишаться на місці. Скасувати можна за допомогою пункту Параметри.
+Review files inside the listed folders and their subfolders. The folders themselves stay in place.	Переглянути файли у списку тек і їх підтеках. Теки залишаться на своїх місцях.
+Review marked copies before recycling or permanently deleting them. At least one copy in each set stays.	Переглянути позначені копії перед їх пересиланням до смітника або вилученням назавжди. Принаймні одна копія з кожного набору залишається.
+Review move	Переглянути хід
+Review move…	Переглянути хід…
+Review selection…	Переглянути вибране…
+Review stopped. No items added.	Перегляд зупинено. Елементів не додано.
+Review temporary files and caches for this Windows installation.	Переглянути тимчасові файли і кеш для цього встановлення Windows.
+Review the build folders again	Переглянути теки збирання ще раз
+Review the paths before confirming (Enter).	Перегляньте шляхи перед підтвердженням (Enter).
+Review the results	Переглянути результати
+Review the selected files before recycling them (Del) or deleting them permanently (Shift+Del).	Переглянути вибрані файли перед їх пересиланням (Del) або вилученням назавжди (Shift+Del).
+Review the selection again	Переглянути вибране знову
+Review the selection before moving it to the Recycle Bin (Del) or deleting it permanently (Shift+Del).	Перегляньте вибране, перш ніж пересунути його до смітника (Del) або вилучити його назавжди (Shift+Del).
+Review what will be removed.	Переглянути те, що буде вилучено.
+Review, recycle or overwrite files in bulk	Перегляд, переробка або масове перезаписування файлів
+Reviewing current folder contents	Перегляд вмісту поточної теки
+Right	Праворуч
+Right-click a file or folder and choose “Add to ignore list”. Ignoring a path never deletes it.	Клацніть правою кнопкою миші на файлі або теці і оберіть пункт « Додати до списку ігнорування ». Ігнорування шляху не призведе до його вилучення.
+Rules that need details inside files automatically sample up to eight files and the selected file. Select a file to see its example.	Правила, які вимагають вказати подробиці у файлах, автоматично вибирають до восьми файлів і вибраний файл. Виберіть файл, щоб побачити його приклад.
+Run SpaceTide as administrator to include items marked ADMIN in the cleanup estimate.	Запустіть SpaceTide від імені адміністратора, щоб включити елементи, позначені ADMIN, до оцінки очищення.
+Run independent tasks together or one at a time. File changes always run one at a time.	Виконувати незалежні завдання разом або по одному за раз. Зміни файлів завжди виконуватимуться по одному.
+Run on the selected days at this PC's local time.	Запустити у вибрані дні за місцевим часом цього комп’ ютера.
+Running as administrator	Запуск від імені адміністратора
+Running with standard permissions	Запуск з типовими правами доступу
+SUGGESTED CLEANUP ESTIMATE	ПРОПОНУВАНА ОЦІНКА ОЧИСТУВАННЯ
+Same as the other folders	Так само, як і інші теки
+Sample	Зразок
+Sampling	Вибірка
+Save	Зберегти
+Save PNG…	Зберегти PNG…
+Save a chart image or export the current view or full scan to CSV	Зберегти зображення діаграми або експортувати поточний перегляд або повне сканування до CSV
+Save a snapshot of folder sizes after each scan so you can compare them on the Changes page.	Зберегти знімок розмірів тек після кожного сканування, щоб ви могли порівняти їх на сторінці Зміни.
+Save and reopen scans	Зберегти і знову відкрити сканування
+Save every file and folder in all scanned locations, regardless of the view or filters.	Зберігати всі файли і теки у всіх розташуваннях, де було проведено сканування, незалежно від перегляду або фільтрів.
+Save high-resolution PNG (2×)…	Зберегти PNG з високою роздільною здатністю (2x)…
+Save preset	Зберегти набір
+Save preset…	Зберегти набір…
+Save recovered files to a drive outside this selection.	Зберегти відновлені файли на пристрій, що не належить до цього вибору.
+Save the selected rule or the full sequence for later.	Зберегти вибране правило або всю послідовність на пізніше.
+Saved locations	Збережені адреси
+Saved scan deleted	Збережений скан вилучено
+Saved scan results	Збережені результати сканування
+Saved scans deleted	Збережені сканування вилучено
+Saved scans, undo history and other data on this PC.	Збережені сканування, історія скасування та інші дані на цьому комп’ ютері.
+Saving chart image	Збереження зображення діаграми
+Scan	Сканувати
+Scan This PC	Сканувати цей ПК
+Scan a drive or folder to explore its files by size.	Сканування диска або теки для перегляду файлів за розміром.
+Scan a drive or folder, then scan it again to compare folder sizes.	Сканувати диск або теку, а потім сканувати її знову, щоб порівняти розміри тек.
+Scan a drive to see which kinds of files take the most space.	Сканує диск, щоб побачити, які типи файлів займають найбільше місця.
+Scan again	Пересканувати
+Scan all drives together	Сканувати всі пристрої одночасно
+Scan and open	Сканувати і відкрити
+Scan changed	Змінено сканування
+Scan history	Журнал сканування
+Scan history deleted	Журнал сканування вилучено
+Scan history is turned off in Settings.	Журнал сканування вимкнено у пункті Параметри.
+Scan in progress	Триває сканування
+Scan in progress. Files, sizes, and charts are still updating.	Триває сканування. Файли, розміри і діаграми все ще оновлюється.
+Scan locations	Адреси сканування
+Scan locations…	Сканувати адреси…
+Scan method	Метод сканування
+Scan method and performance	Спосіб сканування і швидкодія
+Scan priority	Пріоритет сканування
+Scan progress	Поступ сканування
+Scan refresh	Оновлення сканування
+Scan schedule	Розклад сканування
+Scan speed, refresh and access to files.	Швидкість сканування, оновлення і доступ до файлів.
+Scan stopped	Сканування зупинено
+Scan the selected locations to measure installed apps on disk.	Сканує вибрані адреси для вимірювання встановлених програм на диску.
+Scan time	Час сканування
+Scan times	Часи сканування
+Scanning	Сканування
+Scanning folders	Сканування тек
+Scanning location	Адреса сканування
+Scans and storage	Сканування і зберігання
+Scans older than the new limit are deleted now. This cannot be undone.	Зараз буде вилучено сканування, які були зроблені раніше, ніж за новим обмеженням. Цю дію неможливо скасувати.
+Scans read folder by folder, which takes longer. Turn Fast scan on to read supported drives directly.	Сканує теку за текою, що займає більше часу. Позначте пункт Швидке сканування, щоб безпосередньо прочитати підтримувані пристрої.
+Scans show up here from the next one on.	Сканування з'являться тут з наступного разу.
+Scatter	Розсіяння
+Scheduled scans	Заплановане сканування
+Scope	Область
+Search	Пошук
+Search a scan, browse or paste paths.	Пошук шляхів сканування, навігації або вставлення.
+Search apps by name or publisher	Пошук програм за назвою або видавцем
+Search by name	Пошук за назвою
+Search by name or publisher…	Пошук за назвою або видавцем…
+Search by name, size, or date	Пошук за назвою, розміром або датою
+Search every folder below the open one.	Пошук у всіх теках, що знаходяться нижче відкритої теки.
+Search for	Пошук
+Search for files and folders	Пошук файлів і тек
+Search free space	Пошук вільного місця
+Search interrupted	Пошук перервано
+Search paused	Пошук призупинено
+Search progress and locations of files found	Поступ пошуку і адреси знайдених файлів
+Search scanned files and folders by name (Ctrl+F)	Пошук сканованих файлів і тек за назвою (Ctrl+F)
+Search settings	Параметри пошуку
+Search settings (Ctrl+F)	Параметри пошуку (Ctrl+F)
+Search stopped	Зупинити пошук
+Search stopped.	Пошук зупинено.
+Search suggests these terms when its search box is empty.	Пошук пропонує ці терміни, якщо поле пошуку порожнє.
+Search the Explore scan	Пошук у скануванні « Дослідження »
+Search this location	Пошук у цій адресі
+Search...	Пошук...
+Searching drives	Пошук дисків
+Searching file names	Пошук назв файлів
+Searching for deleted files	Пошук вилучених файлів
+Searching for duplicates	Пошук дублікатів
+See all extensions and sizes in this folder	Переглянути всі суфікси і розміри у цій теці
+See what changed	Переглянути зміни
+See what uses space on your drives.	Подивіться, що займає місце на ваших дисках.
+See which folders contain recently changed files, even on your first scan.	Перевірити, які теки містять недавно змінені файли, навіть під час першого сканування.
+See which folders use the most space.	Перевірити, які теки займають найбільше місця.
+Select Find duplicates to compare files in these locations.	Позначте пункт Знайти дублікати, щоб порівняти файли у цих адресах.
+Select a swatch to edit its color.	Виберіть зразок, щоб змінити його колір.
+Select a whole drive and use Look for deleted files first. Files found in free space have no original folder.	Виберіть цілий диск і спочатку скористайтеся пунктом Шукати вилучені файли. Файли, знайдені на вільному місці, не мають початкової теки.
+Select date	Виберіть дату
+Select folders	Вибрати теки
+Select items to clean together, or use the button beside an item.	Виберіть елементи, які слід очистити разом, або скористайтеся кнопкою, розташованою поруч з елементом.
+Select none	Не вибирати
+Select one or more drives or folders above.	Виберіть один або декілька дисків або тек вище.
+Select parent	Вибрати батьківський
+Select suggested	Вибрати запропоновані
+Select text to replace it or place the cursor where you want a variable. The extension stays.	Виберіть текст, який слід замінити, або розташуйте курсор на місці, де слід ввести змінну. Суфікс залишиться.
+Select this item in File Explorer	Вибрати цей елемент у Провіднику файлів
+Select this rule to edit it or turn it off.	Позначте це правило, щоб змінити його або вимкнути.
+Select to preview	Вибрати для перегляду
+Select untouched 3+ months	Виберіть невикористані 3+ місяці
+Select up to 65,535 items at a time.	Select up to 65,535 items at a time.
+Selected drives	Вибрані пристрої
+Selected folders	Вибрані теки
+Selected items	Вибрані елементи
+Selecting this row includes the entire Temp location. Use Choose folders to select specific folders.	Вибір цього рядка включатиме всю адресу тимчасових файлів. Скористайтеся пунктом меню Вибрати теки, щоб обрати певні теки.
+Sentence case	Регістр речення
+Separate paths with semicolons or new lines (Shift+Enter). Put quotes around paths containing a semicolon.	Розділяйте шляхи крапкою з комою або новими рядками (Shift+Enter). Обмежте шляхи, що містять крапку з комою, дужками.
+Separator	Розділювач
+Set aside for it (Commit size)	Залишити для нього (розмір передачі)
+Set how high each tile rises in the middle. Lower is flatter.	Вкажіть висоту кожної плитки посередині. Чим нижче, тим рівніше.
+Set how high tiles inside a folder rise compared with the folder. Lower makes the folders stand out.	Вкажіть висоту плиток у теці по відношенню до теки. Якщо виберіть нижчу висоту, теки будуть виділятися.
+Set how many levels of subfolders appear on the map.	Вкажіть кількість рівнів підтек, які буде показано на карті.
+Set the number of digits, separator and numbering per folder	Встановити кількість цифр, роздільник і нумерацію для кожної теки
+Setting up change tracking	Налаштування відстеження змін
+Settings	Налаштування
+Settings restored to their defaults	Типові параметри відновленоName
+Share of the eligible space in this folder	Частка дозволеного місця в цій теці
+Shared color presets	Спільні набори кольорів
+Show	Показати
+Show Overview, Explore, Search and Rename. Select More tools for the full sidebar and chart controls.	Показати огляд, дослідження, пошук і перейменування. Виберіть пункт Додаткові інструменти, щоб отримати повний бічний панелі і керування діаграмою.
+Show activity details	Показати подробиці дії
+Show all	Показати всі
+Show all locations on this PC	Показати всі адреси на цьому комп' ютері
+Show all tools and Explore chart controls	Показати всі інструменти і елементи керування діаграми
+Show as many levels as fit.	Показувати стільки рівнів, скільки вміщується.
+Show chart	Показати діаграму
+Show chart labels (N)	Показувати мітки діаграми (N)
+Show complete files, including copies found in restore points	Показувати всі файли, включаючи копії, знайдені у точках відновлення
+Show current memory use in the title bar. Point to it for a five-minute graph.	Показує поточне використання пам’ яті у смужці заголовка. Вказівник миші буде вказувати на графік п’ ятихвилинного використання.
+Show drive details	Показати подробиці про пристрій
+Show drives	Показати пристрої
+Show empty folders	Показувати порожні теки
+Show everything in Explore for now and keep the filters for later.	Показувати все у Дослідженні на даний момент і зберігати фільтри на пізніше.
+Show file, folder and size filters.	Показати фільтри файлів, тек і розмірів.
+Show files that can be partly recovered. Recoverable parts are saved in a separate folder.	Показувати файли, які можна частково відновити. Частини, які можна відновити, зберігаються у окремій теці.
+Show files that match any checked kind	Показувати файли, які відповідають будь- якому позначеному типу
+Show filters	Показати фільтри
+Show free and unaccounted space in the on-disk view of a whole drive.	Показувати вільне і нерозраховане місце у перегляді на диску для всього пристрою.
+Show free space	Показувати вільний простір
+Show free space when viewing a whole drive by size on disk.	Показувати вільне місце під час перегляду всього диска за розміром.
+Show hard links	Показувати жорсткі посилання
+Show in Explore	Показати в Дослідженні
+Show in File Explorer	Показати у переглядачі файлів
+Show in chart	Показати на діаграмі
+Show installed programs. Games and Microsoft Store apps have separate filters.	Показувати встановлені програми. Ігри і програми з Microsoft Store мають окремі фільтри.
+Show labels	Показати мітки
+Show legend	Показати легенду
+Show more legend entries	Показати більше записів легенд
+Show names in NTFS permission reports. Turn this off to use security IDs without contacting a domain controller.	Показувати назви у звітах про права доступу NTFS. Вимкніть цей параметр, щоб використовувати ідентифікатори безпеки без зв’ язку з контролером домену.
+Show only files with these names. Leave empty to show all files.	Показувати лише файли з цими назвами. Залиште порожнім, щоб показувати всі файли.
+Show only the main tools: Overview, Explore, Search and Rename	Показувати лише основні інструменти: Огляд, Дослідження, Пошук і Перейменування
+Show or hide permission filters	Показати або сховати фільтри дозволів
+Show or hide progress for each location	Показати або сховати поступ для кожного розташування
+Show progress during startup refresh. Turn this off to browse saved results while they update.	Показувати поступ під час оновлення запуску. Вимкніть цей параметр, щоб переглядати збережені результати під час їх оновлення.
+Show progress or stop the refresh	Показати поступ або зупинити оновлення
+Show reminder at startup	Показувати нагадування під час запуску
+Show rule details	Показати подробиці правила
+Show sidebar (Ctrl+B)	Показати бічну панель (Ctrl+B)
+Show sizes	Показати розміри
+Show sizes below names (N)	Показувати розміри під назвами (N)
+Show space in use outside the files in a completed, unfiltered drive scan. Choose Size on disk.	Показувати місце, яке використовується за межами файлів під час завершеного, нефільтрованого сканування диска. Виберіть Розмір на диску.
+Show startup scan progress	Показати поступ сканування при запуску
+Show the age or local date and time in Explore, Search, Largest files and Rename.	Показувати вік або місцеву дату і час у діалогових вікнах Дослідження, Пошук, Найбільші файли і Перейменування.
+Show the calendar day of the current scan	Показувати день календаря поточного сканування
+Show the chart full screen (F11). Press Esc to return.	Показати діаграму на всьому екрані (F11). Щоб повернутися, натисніть клавішу Esc.
+Show the color key under the chart.	Показувати ключ кольору під діаграмою.
+Show the commands Windows and installed apps provide for this selection.	Показати команди, які Windows і встановлені програми надають для цього вибору.
+Show the drive's free space in the chart	Показувати вільне місце на диску на діаграмі
+Show the time spent scanning each drive	Показувати час, витрачений на сканування кожного диска
+Show the usual columns at their usual widths	Показувати звичайні стовпчики з їх звичайною шириною
+Show this item in Explore. You can also double-click it.	Показати цей елемент у Дослідженні. Крім того, ви можете двічі клацнути на ньому.
+Show this message when SpaceTide starts without Fast scan.	Показувати це повідомлення, коли SpaceTide запускається без швидкого сканування.
+Show unaccounted space	Показувати не підраховане місце
+Show used space outside the scanned files, such as restore points. Applies to whole drives by size on disk.	Показувати використане місце за межами сканованих файлів, наприклад, точки відновлення. Застосовується до цілих дисків за розміром на диску.
+Show used space the scan could not match to files.	Показати використане місце, яке не можна було знайти у файлах.
+Shown where this location has installed apps.	Показано, де у цій адресі встановлено програми.
+Shrank	Зменшити
+Sidebar icon colors	Кольори піктограм бічної панелі
+Sidebar width	Ширина бічної панелі
+Simple view	Простий перегляд
+Size	Розмір
+Size Proportion	Співвідношення розмірів
+Size and layout	Розмір і розкладка
+Size in the starting and ending scans	Розмір початкового і кінцевого сканування
+Size in the starting scan and the current scan	Розмір початкового сканування і поточного сканування
+Size labels in name cloud	Розмір міток у хмарі імен
+Size on disk	Розмір на диску
+Size reported by the installer. Scan the drive to measure it.	Розмір, повідомлений встановлювачем. Скануйте диск, щоб виміряти його.
+Size unit	Size unit
+Sizes	Розміри
+Sizes and lists	Розміри і списки
+Sizes so far	Заразішні розміри
+Skip Windows, Program Files, ProgramData and app data folders. Apps may need those copies.	Пропустити теки Windows, Program Files, ProgramData і даних програм. Програмам можуть знадобитися ці копії.
+Skip automatic refresh the next time SpaceTide opens. The current refresh continues.	Пропустити автоматичне оновлення під час наступного запуску SpaceTide. Поточне оновлення продовжиться.
+Skip empty folders in the list.	Пропускати порожні теки у списку.
+Skip file	Пропустити файл
+Skip files smaller than this size.	Пропустити файли менше цього розміру.
+Skip it	Пропустити
+Skip system folders	Пропустити системні теки
+Skip the Recycle Bin. Recovery software may still find the file contents.	Пропустити смітник. Програма відновлення все одно зможе знайти вміст файла.
+Skip the Recycle Bin. This cannot be undone.	Пропустити смітник. Цю дію неможливо скасувати.
+Slower compression for files you rarely open.	Повільніше стискання файлів, які ви рідко відкриваєте.
+Smaller than	Менше ніж
+Smallest file	Найменший файл
+Soft	М' який
+Some copies were skipped	Деякі копії було пропущено
+Some files were not restored	Деякі файли не було відновлено
+Some items could not be removed (they may be in use).	Деякі елементи не вдалося вилучити (можливо, вони використовуються).
+Some items could not be restored	Деякі елементи не вдалося відновити
+Some items were not added	Деякі елементи не було додано
+Some items were not moved	Деякі елементи не пересунуто
+Some older undo records could not be removed yet	Деякі старі записи скасування ще не вдалося вилучити
+Some saved scans could not be deleted	Деякі збережені сканування не вдалося вилучити
+Sort	Впорядкувати
+Sort files into subfolders…	Впорядкувати файли у підтеки…
+Sort in current folders	Впорядкувати у поточних теках
+Sort into	Впорядкувати за
+Sort the files in here...	Впорядкувати файли тут...
+Source	Джерело
+Source code	Джерело коду
+Space available on this drive at scan time.	Вільне місце на цьому диску під час сканування.
+Space by kind of file	Простір за типом файла
+Space by the size of the files it is in	Простір за розміром файлів, в яких він знаходиться
+Space by when its files were last changed	Проміжок часу після останньої зміни файлів
+Space the files actually occupy on disk	Простір, який фактично займають файли на диску
+Space used by each file type.	Простір, що використовується для кожного типу файлів.
+Space used by files in each size range.	Простір, що використовується файлами у кожному діапазоні розмірів.
+Space used by month or year of last change.	Простір, використаний місяцем або роком останньої зміни.
+Space used by the app's folder in this scan.	Простір, який буде використано текою програми під час цього сканування.
+SpaceTide can scan folders your Windows account can open. Fast scan needs administrator access.	SpaceTide може сканувати теки, які ваш обліковий запис Windows може відкривати. Для швидкого сканування потрібні права адміністратора.
+SpaceTide checks each file to see what remains.	SpaceTide перевіряє кожен файл, щоб побачити, що залишилося.
+SpaceTide could not read the rename and move history.	SpaceTide не вдалося прочитати історію перейменування та пересування.
+SpaceTide could not scan this location.	SpaceTide не вдалося сканувати це місце.
+SpaceTide could not tell whether this drive erases deleted data. It checks each file it finds.	SpaceTide не може визначити, чи цей пристрій вилучає вилучені дані. Він перевіряє кожен знайдений файл.
+SpaceTide has permission to read drive indexes directly for Fast scan on supported drives.	SpaceTide має дозвіл на читання індексів дисків безпосередньо для швидкого сканування на дисках, що підтримуються.
+SpaceTide is checking this location’s saved scan for changes.	SpaceTide перевіряє збережене сканування цього розташування на зміни.
+SpaceTide is reading this location. The results update as it scans.	SpaceTide читає цю адресу. Результати оновлюються під час сканування.
+SpaceTide is running without administrator rights	SpaceTide запущено без прав адміністратора
+SpaceTide reads each file and frees whole 64 KB blocks containing only zeros. The file keeps its full length. This helps with partially filled disk images and other files with large empty regions.	SpaceTide читає кожен файл і звільняє цілі блоки розміром 64 КБ, які містять лише нулі. Файл зберігає свою повну довжину. Цей метод допомагає з частково заповненим штампом диска і іншими файлами з великими порожніми ділянками.
+SpaceTide reads this Linux distribution from its folder on the Windows drive.	SpaceTide читає цей дистрибутив Linux з його теки на диску Windows.
+SpaceTide skips these paths in results and file tools. Ignoring a folder also hides its contents.	SpaceTide пропускає ці шляхи у результатах пошуку і інструментах для роботи з файлами. Ігнорування теки також приховує її вміст.
+SpaceTide starts the Linux distribution if needed and reads its file list.	SpaceTide запускає дистрибутив Linux за потреби і читає його список файлів.
+Sparsify	Розсіювання
+Sparsify files	Розділення файлів
+Sparsify…	Розсіювання…
+Speed test results	Результати тесту швидкості
+Speed test stopped.	Тест швидкості зупинено.
+Speed tests cleared	Перевірки швидкості завершено
+Speed up duplicate searches as administrator. SpaceTide still compares files byte for byte before removal.	Пришвидшує пошук дублікатів за допомогою адміністратора. SpaceTide все ще порівнює файли байт за байтом перед вилученням.
+Spinner	Спінер
+Split equally	Розділити рівномірно
+Squares	Квадрат
+Standard	Типовий
+Standard NTFS compression. Stays on as you edit.	Стандартне стиснення NTFS. Залишається ввімкненим під час редагування.
+Standard scan	Стандартне сканування
+Start	Початок
+Start (Enter).	Початок (Enter).
+Start a helper at Windows sign-in to remember changed folders. This helps standard scans refresh after a long break.	Запустити помічника під час реєстрації у Windows, щоб запам’ ятати змінені теки. Це допоможе оновити стандартне сканування після довгої перерви.
+Start a new move?	Почати новий хід?
+Start as administrator	Запустити як адміністратор
+Start at	Почати з
+Start in the tray at sign-in	Запускати у лотку під час входу
+Start independent tasks as soon as they are ready.	Запускати незалежні завдання, як тільки вони будуть готові.
+Start now	Почати зараз
+Start scan	Почати сканування
+Start uninstaller	Запустити програму вилучення
+Start with Presets for a common task, or choose + Add a rule. A rule makes one change to every matching name. Select a file to follow it through the rules from top to bottom.	Почніть з пункту меню Налаштування для звичайного завдання або скористайтеся пунктом меню + Додати правило. За допомогою правила буде внесено одну зміну до кожної відповідної назви. Виберіть файл, за яким слідуватиметься правилами згори вниз.
+Starting...	Запуск...
+Startup and File Explorer	Запуск і переглядач файлів
+Startup refresh is off. Press F5 in scan results to refresh.	Оновлення під час запуску вимкнено. Щоб оновити результати сканування, натисніть F5.
+Startup, background tasks and Windows integration.	Запуск, фонові завдання та інтеграція з Windows.
+State	Стан
+Static	Статичне
+Status	Стан
+Step progress	Прогрес кроку
+Still	Нерухомий
+Stop	Зупинити
+Stop after the current item.	Зупинити після поточного елемента.
+Stop and refresh	Зупинити і оновити
+Stop and rescan	Зупинити і пересканувати
+Stop preview	Зупинити попередній перегляд
+Stop review	Зупинити перегляд
+Stop scan	Зупинити сканування
+Stop searching all selected drives and pause file checks. Results from finished drives stay available.	Зупинити пошук у всіх вибраних пристроях і призупинити перевірку файлів. Результати з завершених пристроїв залишаться доступними.
+Stop the scan	Зупинити сканування
+Stopped	Зупинити
+Stopping scan…	Зупинка сканування…
+Stopping search	Зупинка пошуку
+Stopping search…	Зупинка пошуку…
+Stopping the location read…	Зупинка читання адреси…
+Stopping…	Зупинка…
+Store	Зберігати
+Stored on this PC	Зберігається на цьому комп' ютері
+Strong	Сильна
+Sunburst	Сонячний промінь
+Swap tree and chart	Поміняти дерево і діаграму
+Sweep	Розмітка
+Switch to Fast scan	Перемкнути на швидке сканування
+Switching scan location	Перемикання розташування сканування
+System tray and alerts	Системний лоток і сповіщення
+TRIM is on. This SSD can erase permanently deleted files before recovery software can read them.	TRIM увімкнено. Цей SSD може вилучити назавжди вилучені файли, перш ніж програма відновлення зможе їх прочитати.
+Take every item off the list, including those a filter hides. Nothing on the disk changes.	Вилучити всі елементи зі списку, включно з тими, які приховано за допомогою фільтра. На диску нічого не зміниться.
+Task animation	Анімація завдання
+Task animation…	Анімація завдання…
+Task scheduling	Розкладання завдань
+Temperature	Температура
+Test again	Перевірити ще раз
+Test speed	Швидкість перевірки
+Testing drive speed	Перевірка швидкості диска
+That pattern cannot be used	Цей шаблон не можна використовувати
+That scan is no longer in history	Це сканування більше немає в історії
+The 1995 DoD 5220.22-M pattern writes zeros, then ones, then a repeated random byte. The final pass is read back before deletion.	Шаблон 1995 DoD 5220. 22- M записує нулі, потім одиниці, а потім повторюється випадковий байт. Остаточний прохід перед вилученням буде прочитано назад.
+The DoD-style preset always reads back and verifies the final write.	Налаштування у стилі DoD завжди зчитує і перевіряє останній запис.
+The Windows clipboard is unavailable. Try copying again.	Буфер обміну Windows недоступний. Спробуйте скопіювати знову.
+The check found damage but could not locate it within the file.	Під час перевірки було виявлено пошкодження, але його не вдалося знайти у файлі.
+The copy gets a number after its name, such as Report (2).docx.	За назвою копії буде вказано номер, наприклад, Звіт (2). docx.
+The copy takes the place of the file that is there only when it was changed more recently.	Копія займе місце файла, який існував лише у момент його останньої зміни.
+The copy takes the place of the file that is there, once it is whole and checked. You confirm how many files that is first.	Копія займе місце файла, який вже є у цьому місці, після того, як його буде повністю перевірено. Ви можете підтвердити, скільки файлів буде вказано першими.
+The current folder and everything under it that passes the Explore filters.	Поточну теку і всі елементи, що знаходяться під нею, які відповідають фільтрам Дослідження.
+The desktop did not open the menu. Try starting SpaceTide without administrator rights.	Стільниця не відкрила меню. Спробуйте запустити SpaceTide без прав адміністратора.
+The drive reports no health issues.	Диск не показує проблем зі здоров'ям.
+The drive reused this file's record. SpaceTide can still check restore points for a copy.	Пристрій повторно використав запис цього файла. SpaceTide все ще може перевірити точки відновлення для копії.
+The file changed since review. Add it again.	Файл змінено після перегляду. Додати його знову.
+The file's space is free. A check will show what can be recovered.	У файлі є вільне місце. Перевірка покаже, що можна відновити.
+The folder the items go into. It is made if it is not there.	Тека, до якої буде перенесено елементи. Буде створено, якщо її не буде.
+The free space is shown with sizes on disk. Choose On disk to see it.	На екрані буде показано вільне місце на диску. Щоб побачити його розміри, скористайтеся пунктом меню На диску.
+The interval starts after each location's last scan or check.	Інтервал починається після останнього сканування або перевірки кожного розташування.
+The item changed. Refresh and select it again.	Елемент змінено. Оновіть і виберіть його знову.
+The item is in the Recycle Bin and can be restored to its original location.	Елемент знаходиться у смітнику і його можна відновити у початковому розташуванні.
+The larger the name, the more space	Чим довша назва, тим більше місця
+The largest items in order, with each bar showing its contents.	Найбільші елементи у порядку, з кожним стовпчиком, що показує його вміст.
+The location was scanned again. Search again to add those results.	Адресу було перескановано. Повторіть пошук, щоб додати ці результати.
+The memory Windows has set aside for it (Task Manager’s Commit size). This version of Windows does not count a program’s own memory in RAM.	Пам’ ять, яку Windows виділила для цієї програми (розмір перенесення у менеджері завдань). Ця версія Windows не враховує власну пам’ ять програми у оперативній пам’ яті.
+The open results changed during the scan. Your current results are still open.	Відкриті результати змінилися під час сканування. Ваші поточні результати все ще відкриті.
+The originals stay where they are.	Оригінали залишаються там, де вони є.
+The pattern takes too long on some names.	Взірець забирає забагато часу для деяких імен.
+The preset will be saved when recovery releases the drive.	Налаштування буде збережено, коли програма відновлення звільнить пристрій.
+The results changed. Choose the files again.	Результати змінилися. Будь ласка, виберіть файли знову.
+The scan changed. Export the updated results again.	Сканування було змінено. Експортувати оновлені результати знову.
+The scan changed. Open the matching files again.	Сканування було змінено. Відкрийте відповідні файли знову.
+The scan changed. Select the build folders again.	Сканування було змінено. Знову оберіть теки збирання.
+The scan changed. Select the files again.	Сканування було змінено. Виберіть файли знову.
+The scan changed. Select the item again.	Сканування було змінено. Виберіть елемент знову.
+The scan changed. Select the items again.	Сканування було змінено. Виберіть елементи знову.
+The scan changed. Select those items again.	Сканування було змінено. Виберіть ці елементи знову.
+The search stopped before it finished checking these locations.	Пошук було припинено перед тим, як було завершено перевірку цих місць.
+The selected folder is unavailable.	Вибрана тека недоступна.
+The selection changed. Select the files again.	Вибір змінено. Виберіть файли знову.
+The test file could overwrite deleted data. Recover any files you need before testing this drive.	Перевірковий файл може перезаписати вилучені дані. Відновіть всі файли, які вам потрібні перед перевіркою цього пристрою.
+The treemap is zoomed to this folder	Мапу дерева збільшено до цієї теки
+Theme	Тема
+Theme colors	Кольори теми
+These drives and folders over time	Ці диски і теки з часом
+These files have no common parent. Choose files on one drive or turn off Keep folder structure.	Ці файли не мають спільного батька. Виберіть файли на одному диску або вимкніть пункт Зберігати структуру тек.
+These folders hold nothing to add now.	У цих теках немає нічого, що можна було б додати.
+This PC	Цей ПК
+This SSD supports TRIM, but Windows has it turned off. Deleted data may remain until its space is reused.	Цей SSD підтримує TRIM, але Windows його вимкнуло. Вилучені дані можуть залишатися на диску, поки його місце не буде використано знову.
+This cannot be copied	Це не можна скопіювати
+This cannot be moved	Це не можна пересунути
+This drive is asleep.	Цей пристрій спить.
+This drive's file system	Файлова система цього пристрою
+This file changed since the scan. Refresh and select it again.	Цей файл змінився після сканування. Оновіть і виберіть його знову.
+This file has more than one name (hard links). Its space is counted once, here.	Цей файл має більше ніж одну назву (тверді посилання). Його простір підраховується один раз, тут.
+This folder can’t be renamed	Цю теку не можна перейменувати
+This folder has its own choice. Change what it adds	Ця тека має власний вибір. Змінити те, що вона додає
+This folder is empty.	Ця тека порожня.
+This folder is not in the scan. Choose Refresh scan, or go up one folder.	Цю теку не включено до сканування. Виберіть Освіжити сканування або перейдіть на одну теку вгору.
+This folder over time	Ця тека за часом
+This item changed since the scan. Select it again.	Цей елемент змінився після сканування. Виберіть його знову.
+This location has finished scanning. Its results are ready to browse.	Сканування цього адресного рядка завершено. Його результати готові для перегляду.
+This page	Ця сторінка
+This scan is already in the activity list	Це сканування вже в списку дій
+This year is outside the date range.	Цей рік знаходиться поза діапазоном дат.
+Through	Через
+Through date	Дата завершення
+Through time	Протягом часу
+Time between checks	Час між перевірками
+Timeline	Часова шкала
+Title Case	Регістр заголовка
+To filter by size, try *.zip size:10mb..50mb for ZIP files between 10 and 50 MB.	Щоб відфільтрувати за розміром, спробуйте *. zip size:10мб.. 50мб для ZIP- файлів розміром від 10 до 50 МБ.
+Today	Сьогодні
+Too little free space for a test file.	Замало вільного місця для тестового файла.
+Toolbar	Панель інструментів
+Tools	Інструменти
+Top-level files	Файли верхнього рівня
+Total written	Всього записано
+Track changes while SpaceTide is closed	Відстеження змін під час закриття SpaceTide
+Transfer progress	Поступ перенесення
+Tray settings	Параметри лотка
+Tree options	Параметри дерева
+Treemap	Карта дерева
+Treemap brightness	Яскравість дерева
+Treemap free space	Вільне місце на дереві
+Treemap gradient	Градієнт дерева
+Treemap gradient strength	Сила градієнта дерева
+Treemap grid	Древовидна ґратка
+Treemap inner tile height	Висота внутрішньої плитки дерева
+Treemap legend	Легенда дерева
+Treemap light direction	Напрямок світла дерева
+Treemap lighting defaults	Типове підсвічування дерева
+Treemap options	Параметри дерева
+Treemap selection outline	Контур вибору дерева
+Treemap tile height	Висота плитки дерева
+Treemap unaccounted space	Незрахований простір дерева
+Trim a fixed number of characters. Removing the first 4 turns IMG_1234 into 1234.	Trim a fixed number of characters. Removing the first 4 turns IMG_1234 into 1234.
+Try a preset for dates, numbering or name cleanup.	Спробуйте використовувати набір параметрів для дат, нумерації або очищення назв.
+Try as a regular expression	Спробувати як формальний вираз
+Try as a wildcard pattern	Спробувати як шаблон шаблону шаблону
+Turn off startup refresh	Вимкнути оновлення при запуску
+Turn on Fast scan	Увімкнути швидке сканування
+Turn on “Record every scan” in Settings to compare future scans.	Увімкніть « Записувати кожне сканування » у Параметри, щоб порівняти майбутні сканування.
+Turn this rule on or off.	Увімкнути або вимкнути це правило.
+Type	Тип
+Type or paste a full path	Введіть або вставте повний шлях
+Type or paste folder paths separated by semicolons	Введіть або вставте шляхи тек, розділені крапками з комою
+Type or paste paths	Введіть або вставте контури
+UPPER CASE	Верхній регістр
+Unavailable	Недоступний
+Undo	Скасувати дію
+Undo completed	Скасування завершено
+Undo file moves	Скасувати пересування файлів
+Undo here or in Settings to restore the original names.	Скасувати тут або за допомогою пункту меню Параметри, щоб відновити початкові назви.
+Undo history	Скасувати історію
+Undo record unavailable	Скасувати запис недоступно
+Undo restores names and locations when SpaceTide can verify the items. Restore recycled items from the Recycle Bin.	Скасувати відновлює назви і розташування елементів, коли SpaceTide зможе перевірити їх. Відновлює перероблені елементи зі смітника.
+Undo the last run	Скасувати останній запуск
+Uninstall	Вилучити
+Units	Одиниці
+Unknown	Невідомий
+Unknown date	Невідома дата
+Unreadable	Нечитаний
+Up one folder	Один каталог вгору
+Up one folder (Alt+Up)	На одну теку вгору (Alt+Up)
+Up one folder (Backspace)	На одну теку вгору (Backspace)
+Up one level	Вгору на один рівень
+Upcoming scans in local time	Майбутні сканування за місцевим часом
+Updating	Оновлення
+Updating folder tree	Оновлення дерева тек
+Updating preview…	Оновлення попереднього перегляду…
+Updating undo history	Оновлення історії скасування
+Uppercase	Верхній регістр
+Use Windows display language	Мова Windows
+Use classic treemap	Використовувати класичну деревоподібну мапу
+Use current scan	Використовувати поточне сканування
+Use default	Використовувати типове
+Use existing scan	Використовувати існуюче сканування
+Use local time, for example 14:30. Press Enter to save.	Використовувати місцевий час, наприклад, 14: 30. Натисніть Enter, щоб зберегти.
+Use locations	Використовувати адреси
+Use one color or a separate color for each folder level.	Використовувати один або окремий колір для кожного рівня теки.
+Use square corners and tighter spacing without changing text size.	Використовувати квадратні кути і тісніші інтервали без зміни розміру тексту.
+Use the drive’s file index for faster full scans.	Використовувати індекс файлів диска для швидшого повного сканування.
+Use the recorded date when available. Otherwise use Windows date modified. Check the source below the editor.	Використовувати дату запису, якщо вона доступна. Інакше використовуйте дату зміни Windows. Перевірте джерело даних під редактором.
+Use the same style for tools, charts, files and folders.	Використовувати однаковий стиль для інструментів, діаграм, файлів і тек.
+Use the year each file was last changed.	Використовувати рік останньої зміни кожного файла.
+Use this PC's local time.	Використовувати місцевий час цього ПК.
+Use this completed location in Explore and the other tools	Використовувати цю завершену адресу у Дослідженні та інших інструментах
+Used	Використано
+Used space outside the scanned files, such as restore points, protected files and file system reserves.	Використане місце за межами сканованих файлів, наприклад, точки відновлення, захищені файли і резерви файлової системи.
+Uses the deletion or Recycle Bin date when known, otherwise the last change or a date recorded in the file.	Використовувати дату вилучення або смітника, якщо вона відома, інакше — дату останньої зміни або дату запису у файлі.
+Verify each copy	Перевірити кожну копію
+Verify each copy (required)	Перевіряти кожну копію (обов' язкове)
+Verify each copy before removing the original	Перевіряти кожну копію перед вилученням оригіналу
+Verify final write	Перевірити останній запис
+Verify final write (required)	Перевірити останній запис (обов' язковий)
+Verifying and linking duplicates...	Перевірка і посилання на дублікати...
+Verifying duplicates...	Перевірка дублікатів...
+Version	Версія
+View	Перегляд
+View file types in this folder	Переглянути типи файлів у цій теці
+View or remove individual filters	Переглянути або вилучити окремі фільтри
+WSL 1	WSL 1
+WSL 1: Linux files kept as ordinary files in a folder of the Windows drive	WSL 1: файли Linux зберігаються як звичайні файли у теці диска Windows
+WSL 2: a Linux file system inside one disk file on the Windows drive	WSL 2: файлова система Linux всередині одного дискового файла на диску Windows
+Wait for Copy / Move to finish before adding more.	Зачекайте, поки завершиться копіювання / пересування, перш ніж додавати більше.
+Wait for the copy to finish before adding more.	Зачекайте, поки завершиться копіювання, перш ніж додавати більше.
+Wait for the current drive speed test to finish.	Зачекайте завершення поточної перевірки швидкості диска.
+Wait for the current scan or file operation to finish.	Зачекайте завершення поточного сканування або операції з файлом.
+Wait for the deleted file checks to finish.	Зачекайте завершення перевірки вилучених файлів.
+Wait for the scan to finish.	Зачекайте завершення сканування.
+Waiting for Windows to finish the current operation. Completed changes will remain.	Очікування, поки Windows завершить поточну дію. Завершені зміни залишаться.
+Waiting for folder totals	Очікування на підсумки тек
+Waiting for the current file changes to finish	Очікування завершення зміни поточного файла
+Waiting for the current scan to finish	Очікування завершення поточного сканування
+Waiting for this location’s scan to start.	Очікування на початок сканування цього розташування.
+Waiting in the queue	Очікування в черзі
+Waiting in the queue…	Очікування в черзі…
+Wake drive	Пробудження пристрою
+Wake this drive to read its health. This can take a few seconds.	Пробудити цей пристрій для читання його стану. Це може зайняти декілька секунд.
+Waking the drive	Пробудження пристрою
+Warn about low space only, or also when used space grows by this much between checks.	Попереджати лише про нестачу місця, а також про те, що використаний простір зростає на цю кількість між перевірками.
+Warn when a drive drops below this much free space. The warning only repeats after space recovers.	Попереджати, якщо кількість вільного місця на диску буде менше цієї кількості. Попередження повторюватиметься лише після відновлення вільного місця.
+Weekly	Щотижня
+Weekly average	Середнє за тиждень
+What each rule does	Функції кожного правила
+What is using	Що використовується
+What you can do	Що ви можете зробити
+When Windows created this copy. Copying can change the date.	Коли Windows створив цю копію. Копіювання може змінити дату.
+When to check for changes and which locations to scan.	Коли перевіряти на зміни і які розташування сканувати.
+Which date should I use?	Яку дату мені використовувати?
+Which files	Які файли
+Wide	Широкий
+Widest	Найширший
+Windows Explorer menu by folder	Меню Провідника Windows за теками
+Windows Explorer menu…	Меню Провідника Windows…
+Windows already tracks file changes on this drive. Let SpaceTide use that record when you scan again? This applies to every drive that supports it.	Windows вже стежить за змінами файлів на цьому пристрої. Чи слід дозволити SpaceTide використовувати цей запис під час наступного сканування? Це стосується всіх пристроїв, які підтримують цю функцію.
+Windows app settings	Параметри програми Windows
+Windows compresses these files in place. Open and edit them as usual. Photos, video and archives often save little space.	Windows стискає ці файли на місці. Відкривати і редагувати їх можна як зазвичай. Фотографії, відео та архіви часто не займають багато місця.
+Windows could not report whether it tracks changes on this drive.	Windows не вдалося повідомити про те, чи буде стежити за змінами на цьому диску.
+Windows date modified (no date taken)	Дата зміни Windows (дата не вказана)
+Windows dates come from the folder listing. Date taken can take longer because SpaceTide opens each relevant file. It checks up to the first 64 KB of a photo or looks for the creation date in a video header.	Дата створення Windows буде взято зі списку тек. Дата створення може тривати довше, оскільки SpaceTide відкриває кожен відповідний файл. Програма перевіряє до перших 64 КБ фотографії або шукає дату створення у заголовку відео.
+Windows dates from the file or folder	Дата Windows з файла або теки
+Windows expands a file when you edit it. Use this for files that rarely change. Choose Everyday files for documents you edit often.	Windows розгортає файл під час його редагування. Скористайтеся цим пунктом для файлів, які рідко змінюються. Виберіть пункт Щоденні файли для документів, які ви часто редагуєте.
+Windows last change time. Shown in the Last change column.	Час останньої зміни Windows. Показано у стовпчику Остання зміна.
+Windows tracks changes on this drive. Turn on faster rescans in SpaceTide to use them.	Windows стежить за змінами на цьому диску. Увімкніть швидке пересканування у SpaceTide, щоб використовувати їх.
+Windows uses 1,024 MB per GB. Drive manufacturers use 1,000 MB per GB on the label.	Windows uses 1,024 MB per GB. Drive manufacturers use 1,000 MB per GB on the label.
+Windows will expand compressed files in place. Allow enough free space for their full size.	Windows розпакує стиснуті файли на місці. Залиште достатньо вільного місця для їх повного розміру.
+With everything inside	З усім всередині
+With seconds	З секундами
+With the Windows files it shares	З файлами Windows, які він спільно використовує
+Within one drive nothing is copied. To another drive, an original is removed only after its copy has been read back.	У межах одного пристрою нічого не копіюється. На інший пристрій оригінал буде вилучено лише після того, як його копію буде прочитано назад.
+Within one drive, items change folders and nothing is copied. To another drive, an original is removed only after its copy has been read back.	У межах одного диска елементи змінюють теки і нічого не копіюється. На інший диск оригінал буде вилучено лише після того, як його копію буде прочитано.
+Write	Запис
+Write each file 1 to 35 times before deleting it.	Перед вилученням записувати кожен файл від 1 до 35 разів.
+Write new random data on each pass, then delete the file.	Записувати нові випадкові дані при кожному проходженні, а потім вилучити файл.
+Write zeros across each file before deleting it. One pass covers its current contents on a conventional hard disk.	Перед вилученням кожного файла записувати нулі. Один прохід охоплює поточний вміст файла на звичайному жорсткому диску.
+Writing permission report…	Запис звіту про права доступу…
+Yes	Так
+Yesterday	Вчора
+You can restore these items until the bin is emptied.	Ви можете відновлювати ці елементи, поки смітник не буде спорожнено.
+Your drive over time	Зміна вашого диска з часом
+Zoom	Збільшити
+Zoom in	Збільшити
+Zoom out	Зменшити масштаб
+_Passes	_Переходи
+_To	_До
+a number added: the name was taken	додано число: назва була зайнята
+by name	за назвою
+change-journal refresh is switched off	оновлення change- journal вимкнено
+done by Windows' own tools	виконано власними інструментами Windows
+edition only	тільки редагування
+file	файл
+file or folder	файл або тека
+files	файли
+files and folders	файли і теки
+folder	тека
+folders	теки
+free	вільний
+in	·
+in their current folders	у їх поточних теках
+in this scan	у цьому скануванні
+item	елемент
+items	елементи
+just now	щойно
+keep	зберігати
+less than a day of history	менше, ніж за день історії
+names would swap. Rename one item to a temporary name first	назви будуть обмінюватися. Спочатку перейменуйте один елемент на тимчасову назву
+no scan from 30 days ago or earlier	немає сканування за останні 30 днів або раніше
+no usable change journal for this scan	неможливо використовувати журнал змін для цього сканування
+of	/
+since the first scan	з моменту першого сканування
+subfolder	підтека
+subfolders	підтеки
+the Copy / Move list	Список копіювання/ пересування
+the Delete list	список Вилучити
+the Rename preview	Перегляд перейменування
+the size of its disk file	розмір його файла на диску
+this name is taken	це ім' я вже зайнято
+used	використано
+used on the drive	використано на пристрої
+whole folder	вся тека
+whole folders	цілі теки
+yesterday	вчора
+↑ ↓  Select      Tab or Enter  Insert      Esc  Close	↑ ↓ Вибрати Tab або Enter Вставити Esc Закрити

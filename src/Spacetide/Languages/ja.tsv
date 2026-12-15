@@ -1,0 +1,1981 @@
+% of folder	フォルダの %
+% of location	位置の %
+% of parent	親の %
++ Add a rule	ルールを追加
+, is in a restore point.	復元ポイントにある
+1 active filter	1 active filter
+1 entry	1エントリ
+1 hour	1時間
+1 item	1 item
+1 item already checked or skipped	既にチェックまたはスキップされた 1 件
+1 item has its old name back	1つのアイテムが元の名前に戻った
+1 level	1レベル
+1 month	1ヶ月
+1 recovery task	1回復タスク
+1 rule on	1つのルール
+1 search	1 search
+1 selected	1 選択
+1 setting matches your search.	1 つの設定が検索結果に一致しました。
+1 test	テスト1
+1 year	1年
+12 hours	12時間
+24 hours	24時間
+3 months	3ヶ月
+6 hours	6時間
+A balance between read speed and space saved.	読み込み速度と空間のバランスを取った。
+A band is as wide as what it leads to is large	バンドの幅は、それが導くものの大きさに等しい。
+A circle's area is its size	円の面積はその大きさである
+A drive can’t be renamed	ドライブの名前を変更できません
+A drive letter is required for the speed test.	スピードテストにはドライブレターが必要である。
+A file that is already there is replaced if the one copied was changed more recently.	既に存在するファイルは、コピーされたファイルが最近変更された場合に置き換えられます。
+A file that is already there is replaced, once its copy is whole and checked.	既に存在するファイルは、コピーが完全でチェックされたら置き換えられる。
+A file that is already there stays as it is, and is not copied.	既に存在するファイルはそのまま残され、コピーされません。
+A file that is already there stays as it is, and is not copied. Run the same copy again to add only what is missing.	既に存在するファイルはそのままにしておき、コピーしません。同じコピーを再度実行して、欠けている部分のみを追加します。
+A folder is added with everything inside it.	フォルダはその中のすべてを含めて追加されます。
+A move always reads each copy back before its original is removed.	移動は、元のコピーを削除する前に、常にそれぞれのコピーを読み戻します。
+A name, or a pattern such as *.jpg	ファイル名または *.jpg のようなパターン
+A rename is in progress. Add these items when it finishes.	名前変更が進行中です。完了したらこれらのアイテムを追加してください。
+A scan changed. Check the items to add, then choose Add again.	スキャンが変更されました。追加する項目をチェックし、もう一度 追加を選択してください。
+A scan changed. Choose the locations again.	スキャンが変更されました。場所をもう一度選択してください。
+A selected folder is unavailable. Choose the locations again.	選択したフォルダは利用できません。場所をもう一度選択してください。
+A shorter limit takes effect immediately. Future scans clear snapshots past that age.	短い制限はすぐに効果を発揮します。その年齢を超えたスナップショットは未来のスキャンでクリアされます。
+About	アプリ情報
+Accent	アクセント
+Accent color	アクセント色
+Access	アクセス
+Access rules for the selected item	選択したアイテムのアクセスルール
+Action log	操作ログ
+Actions	アクション
+Activity	アクティビティ
+Add	追加
+Add 1 item	1 項目を追加
+Add Copy with SpaceTide and Move with SpaceTide for one file or folder. On Windows 11, choose Show more options.	ファイルまたはフォルダに対して、SpaceTide でコピーと SpaceTide を移動を追加します。Windows 11 では、さらなるオプションを表示を選択します。
+Add a number (2)	数字を追加 (2)
+Add a number to the name of the incoming file.	入力ファイルの名前に数字を追加します。
+Add a rule at the end.	最後にルールを追加
+Add a scan command to the right-click menu for folders and drives in your Windows account.	Windows アカウントのフォルダとドライブの右クリックメニューにスキャンコマンドを追加します。
+Add a sequence in list order. For 001, 002, 003, set Digits to 3 in Options.	Add a sequence in list order. For 001, 002, 003, set Digits to 3 in Options.
+Add all matching	すべてのマッチを追加
+Add another chart of this folder	このフォルダの別のチャートを追加
+Add chart	チャートを追加
+Add destination to ignore list	無視リストに追加
+Add files or folders	ファイルやフォルダを追加
+Add files or folders, choose how to change their names, then review the results before confirming.	ファイルまたはフォルダを追加し、名前を変更する方法を選択し、確認する前に結果を確認してください。
+Add files or folders, choose where they go, then copy or move them. Each copy is read back from the drive and compared.	ファイルまたはフォルダを追加し、保存先を選択し、コピーまたは移動します。それぞれのコピーはドライブから読み取り比較されます。
+Add files or folders, then review the list and deletion method before confirming.	ファイルやフォルダを追加し、確認する前にリストと削除方法を確認してください。
+Add files or folders…	ファイルまたはフォルダーを追加…
+Add files…	ファイルを追加…
+Add folders	フォルダを追加
+Add folders…	フォルダを追加…
+Add items	アイテムを追加
+Add items to Copy / Move	アイテムをコピー/移動に追加
+Add items to Delete	削除アイテムにアイテムを追加
+Add items to Rename	名前を変更するアイテムを追加
+Add items to copy or move	移動またはコピーするアイテムを追加
+Add items to preview new names	新しい名前のプレビューアイテムを追加
+Add items to review for deletion	削除のためにチェックするアイテムを追加
+Add kept file to ignore list	無視リストに保存ファイルを追加
+Add original path to ignore list	無視リストに元のパスを追加
+Add path	パスを追加
+Add preset rules after the current rules. Check the preview before renaming.	現在のルールの後にプリセットルールを追加します。名前を変更する前にプレビューを確認してください。
+Add this folder	このフォルダを追加
+Add to Copy / Move…	追加/コピー/移動…
+Add to Delete…	削除…
+Add to ignore list	無視リストに追加
+Add typed paths	タイプされたパスを追加
+Adjust dividers ▾	分割器を調整 ▾
+Adjust the grab area between columns and panes for all sections or for one section.	すべてのセクションまたは一つのセクションに対して、カラムとパネルの間のグラブエリアを調整します。
+Adjust the highlights and shadows across the tiles.	タイルの高光と暗影を調整します。
+Adjust the whole window with Ctrl and the mouse wheel or Ctrl +/−. Press Ctrl+0 to reset.	ウィンドウ全体を Ctrl+マウスホイールまたは Ctrl+/- で調整します。リセットするには Ctrl+0 を押してください。
+Administrator rights needed	管理者権限が必要です
+Advanced scan options	高度なスキャンオプション
+After a full scan, SpaceTide can check the Windows change journal when you refresh the results.	フルスキャンの後、結果を更新するとき、SpaceTide は Windows の変更日誌をチェックできます。
+After name	アフターネーム
+After one full scan, SpaceTide can use the NTFS change journal to check only what changed.	１回のフルスキャン後、SpaceTideはNTFS変更日誌を使って変更されたもののみをチェックできる。
+After the first day, only one snapshot per day will remain. After the first month, only one per week will remain. This permanently deletes the others.	After the first day, only one snapshot per day will remain. After the first month, only one per week will remain. This permanently deletes the others.
+Age	年齢
+All	全て
+All changes	すべての変更
+All charts	全てのチャート
+All drives	すべてのドライブ
+All files and folders	すべてのファイルとフォルダ
+All folders	すべてのフォルダ
+All items	すべてのアイテム
+All levels	全レベル
+All listed paths will be included again.	すべてのパスが再び含まれます。
+All locations	すべての場所
+All matches	すべてのマッチ
+All readings	すべての読み取り
+All results on every page with the current filters applied.	現在のフィルタを適用したページのすべての結果を表示
+All rules	全ルール
+All runs	すべての走行
+All scanned locations, files and folders, including entries hidden by view filters.	すべてのスキャンされた場所、ファイル、フォルダ、ビューフィルタで隠されたエントリを含む。
+All sections	全セクション
+All sources	すべてのソース
+Allow	許可
+Already in list	既にリストにあります
+Already on this side	もうこっちだ
+Alternate zeros and ones for six passes, then write random data on the seventh.	６回にわたって０と１を交互に入力し，７回目にランダムなデータを書き込む。
+Alternating (7 passes)	交替（7回）
+Always shown. Choose what the tree measures with the button above it.	常に表示されます。ツリーの上のボタンで、ツリーの測定値を選択します。
+Animate section swaps, page changes and notifications. Turn this off to show changes immediately.	セクションスワップ、ページ変更、通知をアニメーションします。変更をすぐに表示するには、このオプションを無効にしてください。
+Animations	アニメーション
+Another file uses part of its space. Reading the rest will show how much is left.	他のファイルがそのスペースの一部を使っています。残りを読むと、どれだけ余裕があるかがわかります。
+Another folder	他のフォルダ
+Another location already includes one folder.	他の場所には既にフォルダが含まれています。
+Any right	あらゆる権利
+Any time	いつでも
+App	アプリ
+Appearance	外見
+Application	アプリケーション
+Applies to the next scan you open.	次に開くスキャンに適用
+Applies when the scan finishes.	スキャンが終了したら適用します。
+Apply	適用
+Apply filter	フィルタを適用
+Apply size	サイズを適用
+Apps	アプリケーション
+Apps & games	アプリとゲーム
+Apps from the Microsoft Store	Microsoft Storeからのアプリケーション
+Arrange chart shortcuts	チャートのショートカットを並べ替え
+Arrange chart shortcuts…	チャートのショートカットを並べ替え…
+Arrange charts	チャートを並べ替え
+Arrange folder tree	フォルダのツリーを整理
+Arrange layout	配置を変更
+Arrange the folder tree and the chart	フォルダのツリーとチャートを整理
+Ask Windows for permission at every launch, so Fast scan is ready without a restart.	Windows を起動するたびに許可を求めるように設定します。これにより、ファストスキャンは再起動せずに準備ができてしまいます。
+At least	最低でも
+Automatic	自動
+Automatic fits your screen. Compact fits more content. Large makes text and controls bigger.	自動はスクリーンサイズに合わせます。コンパクトはコンテンツを大きくします。大はテキストとコントロールを大きくなります。
+Automatic follows the Still setting for task icons. Other styles work independently.	自動はタスクアイコンの Still 設定に従います。他のスタイルは独立して動作します。
+Automatic picks a unit for each size. Choose a fixed unit to compare values across rows.	自動は各サイズに対して単位を選択します。行間で値を比較するには固定単位を指定してください。
+Automatic shows more digits for small numbers. Bytes are always whole.	自動的に小さな数の場合は数字を多く表示します。バイトは常に整数です。
+Automatic uses Fast scan on supported NTFS, FAT and exFAT drives as administrator. Otherwise it reads folder by folder.	自動的にサポートされている NTFS、FAT、exFAT ドライブで管理者としてファストスキャンを使用します。そうでなければフォルダごとに読み込みます。
+Automatically checking examples	例を自動的にチェック
+Average	平均
+Back	バック
+Back to preview	プレビューに戻る
+Back to the previous folder (Alt+Left)	前のフォルダに戻る (Alt+左)
+Back to the previous pane (Alt+Left)	前のパネルに戻る (Alt+左)
+Background drive check	バックグラウンドドライブチェック
+Background work	バックグラウンドワーク
+Backup settings	バックアップの設定
+Balanced	バランス
+Bands connect folders to their contents. Wider bands use more space.	バンドはフォルダとその内容を結びつけます。より幅の広いバンドはより多くのスペースを使用します。
+Bar color	バーの色
+Bars	バー
+Best match	ベストマッチ
+Bigger wins	ビッグウィンズ
+Blocks	ブロック
+Bold large folders	大型フォルダをボールドに
+Both	どちらも
+Browse scan	ブラウズスキャン
+Browse scans	スキャン結果
+Browse…	ブラウズ…
+Bubbles	バブル
+Build a new name	新しい名前を作成
+Build folder search queued	フォルダ検索キューを作成
+Build folder search stopped.	ビルドフォルダの検索を停止しました。
+By folder level	フォルダレベルで
+By kind	種別
+By year	年別
+By year and month	年月別
+CSV export stopped.	CSV エクスポートが停止しました。
+Caches, temp files and build folders.	キャッシュ、一時ファイル、ビルドフォルダ。
+Cancel	キャンセル
+Cancel tree expansion	ツリー展開をキャンセル
+Change capitalization. Title Case turns summer trip into Summer Trip.	大文字を変えて タイトルの場合は サマー・トリップから サマー・トラップに
+Change location…	場所を変更…
+Change permissions	権限を変更
+Change the ending of a file name, such as .jpeg to .jpg. The file contents stay the same.	ファイル名の拡張子を .jpeg から .jpg に変更します。ファイルの内容は変わりません。
+Change tracking takes room in the drive's free space, where the deleted files are. Turn it on after you leave Recover.	変更追跡は、削除されたファイルがあるドライブの空きスペースを占有します。 復元を終了した後に有効にします。
+Change tracking unavailable	変更追跡は利用できません
+Change-journal check stopped	チェンジ・ジャーナルのチェックを停止
+Changes	変更履歴
+Changes over time	時代の変遷
+Changes save automatically.	自動的に変更を保存します。
+Changes shows history for the group and each location.	変更はグループと各位置の履歴を表示します。
+Changes will appear when this location finishes scanning.	この場所のスキャンが完了すると変更が表示されます。
+Characters	文字
+Chart	チャート
+Chart image copied	チャート画像をコピー
+Chart labels	チャートのラベル
+Chart order	チャート順序
+Chart settings	チャートの設定
+Chart shortcuts	チャートのショートカット
+Chart shortcuts, palettes and detail in Explore.	チャートショートカット、パレット、Exploreの詳細
+Chart to customize	カスタマイズするチャート
+Charts	チャート
+Check	チェック
+Check drive health and test read and write speeds	ドライブの健康状態をチェックし、読み書き速度をテストします
+Check drive health, temperature and speed.	ドライブの健康状態、温度、速度を確認します。
+Check for changes while SpaceTide is open or in the tray. A missed check runs once when the app reopens.	SpaceTide が開いている間またはトレイにある間に変更をチェックします。ミスしたチェックはアプリケーションが再開されたときに一度実行されます。
+Check now	今すぐチェック
+Check saved scan	保存したスキャンをチェック
+Check the Recycle Bin or look for permanently deleted files.	ごみ箱をチェックしたり、永久に削除されたファイルを探しました。
+Check the copies you want to change. One copy in each set stays.	変更するコピーをチェックします。各セットのコピーは残ります。
+Check the custom size	カスタムサイズをチェック
+Check the last scan and saved groups from Overview. “Include all drives” also checks each drive separately.	「すべてのドライブを含める」は各ドライブを個別にチェックします。
+Check the last scan for changes when SpaceTide opens. Press F5 to refresh at any time.	SpaceTide が起動するときに最後のスキャンの変更をチェックします。いつでも F5 を押して更新します。
+Check the path	パスをチェック
+Check the rules	ルールをチェック
+Check the rules before applying the changes.	変更を適用する前にルールを確認してください。
+Check the spelling, or try one of these:	スペルチェックを行い、または次のいずれかを試してください:
+Check this rule	このルールをチェック
+Checking existing scans	既存のスキャンをチェック
+Checking files	ファイルをチェック中
+Checking files and available space…	ファイルと空き領域をチェック中…
+Checking for blocks of zeros…	ゼロのブロックをチェック中…
+Checking for existing scan results…	既存のスキャン結果をチェック中…
+Checking installed app folders	インストールされたアプリケーションのフォルダをチェック
+Checking items to add	追加するアイテムをチェック中
+Checking items to rename	名前を変更するアイテムをチェック中
+Checking names for conflicts…	名前の衝突をチェック中…
+Checking paths	パスをチェック
+Checking proposed moves	提案された手をチェック
+Checking saved results. Files, sizes, and charts may change as drives finish.	保存した結果をチェックしています。ドライブが終了すると、ファイル、サイズ、チャートが変更される可能性があります。
+Checking selected items...	選択したアイテムをチェック中...
+Checking selected locations	選択した場所をチェック
+Checking the Recycle Bin	ごみ箱をチェック
+Checking the Windows change journal. You can keep using the current results.	Windows 変更日誌をチェックしています。現在の結果を使い続けることができます。
+Checking where files will go	ファイルの移動先をチェック
+Checking...	チェック中...
+Checking…	チェック中…
+Chomper	チョンパー
+Choose Add next to the typed paths to put them among the items to add.	タイプしたパスの隣の 追加を選択して、追加するアイテムに追加します。
+Choose Both to show the share of the location in front and the share of the parent folder behind it.	両方を選択すると、先頭の場所の共有とその後ろの親フォルダの共有を表示します。
+Choose By folder level to edit the swatches. The first color represents the top folder.	スワッチを編集するには、フォルダレベルでを選択してください。最初の色はトップフォルダを表します。
+Choose Find duplicates to search again with the new exclusions.	重複を検索を選択すると、新しい除外項目で検索を再開します。
+Choose Permanently deleted to search free space.	永久に削除されたを選択して空き領域を検索します。
+Choose Preview all names to check the remaining files and name conflicts. Rename stays disabled until the check finishes. Items missing a required value keep their names.	すべての名前をプレビューを選択して、残りのファイルと名前の衝突をチェックします。チェックが完了するまで、名前変更は無効になります。必要な値がないアイテムは名前を保持します。
+Choose a category or extension to open its files in Largest files.	最も大きいファイルで開くファイルのカテゴリまたは拡張子を選択します。
+Choose a chart or arrange shortcuts	チャートを選択またはショートカットを並べ替えます
+Choose a chart or arrange shortcuts (C shows the next chart)	チャートを選択またはショートカットを整理します (C は次のチャートを表示します)
+Choose a chart to preview and edit.	プレビューして編集するチャートを選択します。
+Choose a destination folder	送信先フォルダを選択
+Choose a drive in Windows to optimize it or change its schedule.	Windows でドライブを選択して最適化またはスケジュールを変更します。
+Choose a drive or folder for project build folders	プロジェクトのビルドフォルダのドライブまたはフォルダを選択
+Choose a drive or folder to find project build folders.	プロジェクトのビルドフォルダを見つけるドライブまたはフォルダの名前を選択します。
+Choose a drive to scan	スキャンするドライブを選択
+Choose a folder	フォルダを選択
+Choose a folder and preview how its files will be grouped by type or date.	フォルダを選択し、そのファイルが種類や日付でグループ化されるかどうかをプレビューします。
+Choose a folder on another drive	他のドライブのフォルダを選択
+Choose a folder pattern using file names, kinds or dates.	ファイル名、種類または日付でフォルダパターンを選択します。
+Choose a palette. Custom starts with the current colors.	パレットを選択します。カスタムは現在の色から始まります。
+Choose a project folder…	プロジェクトフォルダを選択…
+Choose a ready local drive or folder	準備済みのローカルドライブまたはフォルダを選択
+Choose a ready location above to see its changes. The combined comparison will appear when the scan finishes.	変更を見るには、上の準備済みの場所を選択してください。スキャンが終了すると、組み合わせた比較が表示されます。
+Choose a scan after From.	送信元の後にスキャンを選択します。
+Choose a start scan, then select To to complete the range.	スキャンを開始する場所を選択し、範囲を完了するには To を選択してください。
+Choose a start scan. Select To when you want to edit the end.	スキャンの開始点を選択します。終了点を編集する場合は までを選択してください。
+Choose at least one day to schedule a scan.	スケジュールする日を少なくとも一日選択してください。
+Choose columns, free space, unaccounted space, hard links, empty folders, filters and units	列、空き領域、計算されていない領域、ハードリンク、空のフォルダ、フィルタ、単位を選択
+Choose comparison dates and manage saved scans	比較の日付を選択し、保存されたスキャンを管理します
+Choose drives or folders to scan, or open a drive below.	スキャンするドライブまたはフォルダを選択し、または下のドライブを開きます。
+Choose drives or folders to scan, then search their files and folders here.	スキャンするドライブまたはフォルダを選択し、そのファイルとフォルダの検索を行います。
+Choose drives or folders to scan, then see their largest files here.	スキャンするドライブまたはフォルダを選択し、その最大のファイルをここで表示します。
+Choose files to ignore	無視するファイルを選択
+Choose folders	フォルダを選択
+Choose folders and drives	フォルダとドライブを選択
+Choose folders and drives to scan together. Select Enable Fast scan on a drive below to scan large drives faster.	一緒にスキャンするフォルダとドライブを選択します。大きなドライブをより速くスキャンするには、下のドライブで 速いスキャンを有効にするを選択してください。
+Choose folders to ignore	無視するフォルダを選択
+Choose how light falls across file tiles.	光がファイルタイルにどのように当たるかを選択します。
+Choose how tasks are scheduled	タスクのスケジューリング方法を選択
+Choose locations	場所を選択
+Choose locations for Duplicates	複製の場所を選択
+Choose locations for Recover	復元する場所を選択
+Choose locations to search for permanently deleted files.	永久に削除されたファイルを検索する場所を選択します。
+Choose locations…	場所を選択…
+Choose month	月を選択
+Choose search locations	検索場所を選択
+Choose size units and decimal places	サイズの単位と小数点を選択
+Choose source folders or drives.	ソースフォルダまたはドライブを選択します。
+Choose source locations	ソースの場所を選択
+Choose source locations to preview each file and its destination.	各ファイルとその目的地をプレビューするソースの場所を選択します。
+Choose the color of the outline around the selected tile.	選択したタイルの周りの輪郭の色を選択します。
+Choose the columns of the folder tree (or right-click a column header)	フォルダツリーのカラムを選択 (またはカラムヘッダを右クリック)
+Choose the date format and separator	日付フォーマットとセパレータを選択
+Choose the default color mode. A chart’s Explore menu can override it for that pane.	デフォルトの色モードを選択します。チャートの探索メニューは、そのパネルに対してこれを上書きできます。
+Choose the folder the items go into.	アイテムを保存するフォルダを選択します。
+Choose the four charts on the Explore toolbar and the order of the chart menu.	Choose the four charts on the Explore toolbar and the order of the chart menu.
+Choose the small icon beside a running task or drive.	実行中のタスクまたはドライブの隣の小さなアイコンを選択します。
+Choose what the chart colors represent	チャートの色が表すものを選択
+Choose what the folder tree measures	フォルダツリーのサイズを選択
+Choose what to add from this folder	このフォルダから追加するものを選択
+Choose what to scan	スキャンするものを選択
+Choose where the items go	アイテムの移動先を選択
+Choose where they go.	どこに行くか選べ
+Choose where to look for duplicates	重複を検索する場所を選択
+Choose which copy to keep and mark the others. Program files are skipped.	保持するコピーを選択し、他のコピーをマークします。プログラムファイルはスキップされます。
+Choose year	年を選択
+Choose...	選択...
+Classic	クラシック
+Classic dark	クラシック・ダーク
+Classic layout	古典的レイアウト
+Classic treemap	古典的なツリーマップ
+Clean selected	選択したものをクリア
+Clean selected items	選択したアイテムをクリア
+Clean the selected folders?	選択したフォルダをクリアしますか？
+Clean the selected items together	選択したアイテムを一緒に削除
+Clean up names in one step. Copy of Summer_trip (2) becomes Summer trip.	一つのステップで名前を整理します。Summer_trip (2) のコピーは Summer_trip になります。
+Cleanup	クリーンアップ
+Cleanup preview	クリーンアッププレビュー
+Clear	クリア
+Clear (Esc)	クリア (Esc)
+Clear date	日付をクリア
+Clear filters	フィルタをクリア
+Clear list	一覧をクリア
+Clear marks	クリアマーク
+Clear recent searches on this PC	この PC の最近の検索をクリア
+Clear recent searches?	最近の検索をクリアしますか？
+Clear results	クリア結果
+Clear rules	明確なルール
+Clear searches	検索をクリア
+Clear selection	選択をクリア
+Clear speed test results?	スピードテストの結果は？
+Clear the current selection	現在の選択をクリア
+Clear the ignore list?	無視リストをクリアしますか？
+Clear the search results and selection.	検索結果と選択をクリアします。
+Click the first column heading to group rows by status.	最初の列のヘッダをクリックして行を状態でグループ化します。
+Close	閉じる
+Close (Esc)	閉じる (Esc)
+Close chart	チャートを閉じる
+Close message	メッセージを閉じる
+Close scan history	スキャン履歴を閉じる
+Close this chart	このチャートを閉じる
+Close to refresh the scan.	スキャンを更新するには閉じてください。
+Closing the window stops scheduled checks. Turn on the system tray to keep checking and get low space warnings.	ウィンドウを閉じると、予定されているチェックを停止します。チェックを続けるにはシステムトレイを有効にして、空き容量不足の警告を受け取ってください。
+Cloud file - not stored on this PC.	クラウドファイル - この PC に保存されていません。
+Cloud-only or compressed files here use much less space on disk than their size.	クラウドのみまたは圧縮されたファイルは、そのサイズよりもディスク上の空間をはるかに少なく使う。
+Collapse all	すべて縮小
+Color	色
+Color by file type	ファイルタイプ別の色
+Color by when items last changed	最後に変更された日付による色
+Colors, icons, layout, zoom and motion.	色、アイコン、レイアウト、ズーム、動き。
+Columns	列
+Combining scan results	スキャン結果の組み合わせ
+Compact	コンパクト
+Compare bars with	バーを以下と比較
+Compare file size with the date last changed.	ファイルサイズを最後に変更された日付と比較します。
+Compare files across folders and drives. Games and apps may need a copy at every path.	フォルダとドライブ間でファイルを比較します。ゲームやアプリケーションは各パスにコピーが必要になる場合があります。
+Compare files and folders at one level by their share of space.	ファイルとフォルダを同じレベルで空間の割合で比較します。
+Compare folder sizes between scans or see which files changed recently.	スキャン間のフォルダサイズを比較し、最近変更されたファイルを見ることができます。
+Compare folder sizes in columns, one per level.	フォルダのサイズをレベルごとに列ごとに比較します。
+Compare installed apps by size.	インストールされたアプリケーションをサイズで比較します。
+Compare with earlier scans.	前回のスキャンと比較してください。
+Comparing completed locations	完成した場所の比較
+Comparing saved scans	保存されたスキャンを比較
+Comparing...	比較中...
+Complete	完了
+Completed	完了
+Completed transfers are kept. Check the destination before retrying.	完了した転送は保持されます。再度試みる前に転送先を確認してください。
+Compress	圧縮
+Compressing…	圧縮中…
+Connection	コネクション
+Containing folders	フォルダを含む
+Contains	含む
+Contents	目次
+Continue in background	バックグラウンドで続ける
+Copies	コピー
+Copy	コピー
+Copy / Move	コピー / 移動
+Copy SDDL	SDDL をコピー
+Copy and move in File Explorer	ファイルエクスプローラでコピーと移動
+Copy as	名前を付けてコピー
+Copy chart image	チャート画像をコピー
+Copy complete	コピー完了
+Copy destination path	目的地パスをコピー
+Copy extension	コピー拡張子
+Copy kept file path	保存されたファイルのパスをコピー
+Copy or move files fast, each copy read back and compared	ファイルを高速にコピーまたは移動します。コピーごとに読み戻しを行い比較します。
+Copy original path	元のパスをコピー
+Copy path	パスをコピー
+Copy paths	パスをコピー
+Copy row	行をコピー
+Copy the full Windows security descriptor (SDDL), including restrictions and conditional rules	制限と条件付きルールを含む Windows セキュリティディスクリプタ (SDDL) を完全にコピーします
+Copying	コピー
+Could not add this selection	この選択範囲を追加できませんでした
+Could not be read without administrator rights - size may be incomplete.	管理者権限なしで読み込めませんでした。サイズが不完全かもしれません。
+Could not copy the security descriptor	セキュリティディスクリプタをコピーできませんでした
+Could not delete preset	プリセットを削除できませんでした
+Could not empty the Recycle Bin	ごみ箱を空にできませんでした
+Could not export chart	チャートをエクスポートできませんでした
+Could not export permissions	権限をエクスポートできませんでした
+Could not export to CSV	CSV にエクスポートできません
+Could not read	読み込めませんでした
+Could not read the whole folder	フォルダ全体を読み込めませんでした
+Could not read this folder	このフォルダを読み込めませんでした
+Could not save preset	プリセットを保存できませんでした
+Could not save the ignore list. Your previous list is still in use.	無視リストを保存できませんでした。以前のリストはまだ使われています。
+Could not uninstall	アンインストールできませんでした
+Could not verify	検証できませんでした
+Couldn’t open Optimize Drives	Optimize Drives を開けませんでした
+Couldn’t open this folder. Choose a different location.	このフォルダを開けませんでした。別の場所を選択してください。
+Count files in this folder and its subfolders	このフォルダとそのサブフォルダのファイルを数えます
+Count the bytes in each file	各ファイルのバイト数を数えます
+Counting files by type	ファイルの種類を数えています
+Counting files in the scan…	スキャン中のファイルを数えています…
+Counting folder contents	フォルダの内容を数えています
+Counting the items to add…	追加するアイテムを数えています…
+Counting…	カウント中…
+Create folders such as Images, Video and Documents.	画像、ビデオ、文書などのフォルダを作成します。
+Create subfolders beside each file, without choosing another destination.	他の場所を選択せずに、各ファイルの隣にサブフォルダを作成します。
+Created	作成日
+Creates folders such as Images, Video and Documents.	画像、ビデオ、文書などのフォルダを作成します。
+Credits	クレジット
+Current folders	現在のフォルダ
+Current path	現在のパス
+Current step	現在のステップ
+Cushion	クッション
+Custom	カスタム
+Custom minimum size	カスタム最小サイズ
+Custom range	カスタム範囲
+Custom size	カスタムサイズ
+Custom subfolders	カスタムサブフォルダ
+Customize a chart	チャートをカスタマイズ
+Custom…	カスタム…
+Daily	デイリー
+Daily average	日平均
+Damaged sectors	損傷セクタ
+Dark	ダーク
+Dark palette	ダークパレット
+Darken or lighten every tile. 100% shows the colors as chosen.	すべてのタイルを暗くまたは明るくします。100% は選択した色を表示します。
+Data folder	データフォルダ
+Date	日付
+Date and time	日付と時間
+Date taken	撮影日
+Date, time and number formats	日付、時刻、数字のフォーマット
+Day and time	日付と時間
+Day of the month	日付
+Days and time	日付と時間
+Decimal places	小数点数
+Decompress	圧縮解除
+Decompressing…	圧縮解除中…
+Default	デフォルト
+Del removes rows from this list only. Ctrl+V adds copied files and folders.	Delete はこのリストから行のみを削除します。Ctrl+V はコピーしたファイルとフォルダを追加します。
+Delete	削除
+Delete a preset from all chart types. Any chart using it will return to its original colors.	すべてのチャートタイプからプリセットを削除します。これを使用するすべての子チャートは元の色に戻ります。
+Delete all saved scans?	保存されたすべてのスキャンを削除しますか？
+Delete copies permanently?	コピーを永久に削除しますか？
+Delete history	履歴を削除
+Delete older scans?	古いスキャンを削除しますか？
+Delete permanently	完全に削除
+Delete permanently...	永久に削除...
+Delete permanently?	永久に削除しますか？
+Delete preset	プリセットを削除
+Delete preset?	プリセットを削除しますか？
+Delete preset…	プリセットを削除…
+Delete saved scans	保存されたスキャンを削除
+Delete scan	スキャンを削除
+Delete selected	選択したものを削除
+Delete selected build folders	選択したビルドフォルダを削除
+Delete selected items	選択したアイテムを削除
+Delete snapshots older than	以下より古いスナップショットを削除
+Delete the whole scan history?	スキャン履歴をすべて削除しますか？
+Delete them	削除する
+Delete this saved scan?	保存したスキャンを削除しますか？
+Delete...	削除...
+Deleting build folders...	ビルドフォルダを削除中...
+Deletion interrupted	削除中断
+Deletion stopped.	削除中止
+Deny	否定
+Deselect a copy on each volume where you want to create hard links.	ハードリンクを作成するボリュームのコピーを選択解除します。
+Destination	目的地
+Destination folder	目的地フォルダ
+Device Manager	デバイスマネージャ
+Digits	数字
+Disabled	無効
+Disk sectors that were replaced or are hard to read.	ディスクのセクタが置き換えられたり、読みにくい状態になりました。
+Disk space alerts	ディスク空間警告
+Disk space, over time	ディスク空間, 時間経過
+Dismiss	削除
+Dismiss dialog	ダイアログを閉じる
+Display language	表示言語
+Divider size	分割器サイズ
+DoD-style (3 passes)	DoD-style (3通り)
+Done	完了
+Double-click a file to show it in File Explorer	ファイルをダブルクリックしてエクスプローラに表示します
+Drag charts into order. The first four appear on the toolbar.	Drag charts into order. The first four appear on the toolbar.
+Drag onto another section to swap places, or use the arrow keys.	他のセクションにドラッグして置き換えまたは矢印キーを使ってください。
+Drag or use the arrow keys to resize. Double-click to restore sizes.	ドラッグまたは矢印キーを使ってサイズを変更します。ダブルクリックしてサイズを復元します。
+Drag the dot to where the light comes from. Glow and Cushion each keep their own.	点を光が来る場所にドラッグします。グローとクッションはそれぞれ自分のものを保持します。
+Drag the sidebar edge for a custom width. Double-click it to return to Standard.	サイドバーの縁をドラッグして幅をカスタマイズします。ダブルクリックすると標準に戻ります。
+Drag to a side of Explore or press an arrow key to dock here.	探索の横にドラッグするか、矢印キーを押してここにドッキングします。
+Drag to resize the sidebar. Double-click for the standard width.	サイドバーのサイズを変更するにはドラッグしてください。標準の幅にするにはダブルクリックしてください。
+Drag to resize the tree and charts. Double-click to restore the split.	ドラッグしてツリーとチャートのサイズを変更します。ダブルクリックして分割を復元します。
+Draw a line between all tiles, in the color of your choice.	すべてのタイルの間に線を描きます。選択した色で描きます。
+Draw folder slices. Files count toward their folder's size, and loose files share a Files here slice.	フォルダのスライスを描画します。ファイルはそのフォルダサイズに含まれますが、単独のファイルは Files Here スライスを共有します。
+Drive	ドライブ
+Drive details	ドライブの詳細
+Drive free space in the chart	グラフの空き領域をドライブします
+Drive health	ドライブの状態
+Drive health check queued	ドライブの状態チェックキュー
+Drive health read stopped.	ドライブの健康状態の読み込みが停止しました。
+Drive health uses past results to compare a drive's speed over time.	ドライブの健康状態は，過去の結果を用いて，ドライブの速度を時間経過で比較する。
+Drive label	ドライブラベル
+Drive scans can take longer. Restart to make Fast scan available on supported drives.	ドライブのスキャンには時間がかかる場合があります。サポートされているドライブでファストスキャンを利用するには、再起動してください。
+Drive speed test	ドライブスピードテスト
+Drives	ドライブ
+Drives and folders	ドライブとフォルダ
+Drop files and folders here.	ファイルとフォルダをここにドラッグします。
+Drop files or folders here, or paste with Ctrl+V.	ファイルやフォルダをここにドラッグまたは Ctrl+V で貼り付けてください。
+Duplicate files	重複ファイル
+Duplicate names get a number.	重複した名前には番号が付けられます。
+Duplicate rule	重複ルール
+Duplicate search	重複検索
+Duplicate search failed	重複検索に失敗しました
+Duplicates	重複ファイル
+Each bar shows a folder's contents. Click a bar to zoom in or its title to go up.	それぞれのバーはフォルダの内容を表示します。バーをクリックすると拡大します。タイトルをクリックすれば上へ移動します。
+Each folder is a circle containing its files and subfolders.	それぞれのフォルダは、そのファイルとサブフォルダを含む円である。
+Each square represents the same amount of space.	各正方形は同じ空間を表す。
+Each swatch colors one folder level. Select it to change its color.	それぞれのスワッチは一つのフォルダレベルを色付けします。スワッチを選択して色を変更します。
+Edit	編集
+Edit filters…	フィルタを編集…
+Edit this group. The new group starts its own scan history.	このグループを編集します。新しいグループは独自のスキャン履歴を開始します。
+Editing From	編集先
+Editing To	編集先
+Eject	イジェクト
+Eject requested. Wait for Windows to confirm you can remove the media.	メディアをイジェクトするよう要求されました。 Windows がメディアを取り出せるかどうかを確認するまで待ってください。
+Eject…	イジェクト…
+Elapsed time	経過時間
+Elapsed time for this drive, excluding pauses. Drives run at the same time.	一時停止を除くこのドライブの経過時間。ドライブは同時に実行されます。
+Eligible size	許容サイズ
+Emphasize folders at or above this share of the location, using the current size or file count.	現在のサイズまたはファイル数を使って、場所のこの共有領域以下のフォルダを強調表示します。
+Empty Recycle Bin	ごみ箱を空にする
+Empty folder	空のフォルダ
+Empty name	空の名前
+Empty the Recycle Bin?	ごみ箱を空にしますか？
+Emptying the Recycle Bin...	ごみ箱を空にしています...
+Enable Fast scan	ファストスキャンを有効にする
+Enable Fast scan…	ファストスキャンを有効にする…
+Enable faster rescans in SpaceTide?	SpaceTide で速い再スキャンを有効にしますか？
+Enable faster rescans…	速い再スキャンを有効にする…
+Enabled	有効
+Enter 1 to 35 passes.	1から35まで入力してください。
+Enter a day from 1 to 31. Press Enter to save.	1 から 31 までの日を入力してください。Enter を押して保存します。
+Enter a file or folder path.	ファイルまたはフォルダのパスを入力してください。
+Enter a number of zero or more, such as 1.5. The size must be below 8 EB.	Enter a number of zero or more, such as 1.5. The size must be below 8 EB.
+Enter a subfolder pattern.	サブフォルダのパターンを入力してください。
+Enter a valid size.	有効なサイズを入力してください。
+Enter a year from 1 to 9999.	1 から 9999 までの年を入力してください。
+Enter part of a file or folder name. Use *.mp4 to find MP4 files.	ファイルまたはフォルダ名の一部を入力してください。MP4 ファイルを検索するには *.mp4 を使用してください。
+Enter valid sizes with the minimum first.	有効なサイズを入力します。最小値を先に入力してください。
+Entries per page	ページあたりのエントリ数
+Erased	削除
+Esc or F11 leaves full screen	Esc または F11 でフルスクリーンを離れる
+Estimated from a folder with a matching name.	一致する名前のフォルダから推定されます。
+Every scan	すべてスキャン
+Everyday files	日常ファイル
+Everything else	他のすべて
+Example	例
+Example file	例のファイル
+Example folders	フォルダの例
+Examples only. Select a file to preview it.	例のみです。プレビューするファイルを選択してください。
+Examples: *.mp4, size:10mb..50mb, or date:2024-01..2024-06. Turn on .* for a regular expression.	Examples: *.mp4, size:10mb..50mb, or date:2024-01..2024-06. Turn on .* for a regular expression.
+Exclude files and folders throughout SpaceTide.	ファイルとフォルダを SpaceTide 内で除外します。
+Execute or traverse	実行または横断
+Existing files are skipped.	既存のファイルはスキップされます。
+Existing names are skipped.	既存の名前は省略されます。
+Exit	終了
+Exit SpaceTide	閉じる SpaceTide
+Exit full screen (Esc)	フルスクリーンを終了 (Esc)
+Expand	拡大
+Expand or collapse folder	フォルダを展開または折り畳む
+Expand the folder tree to a depth, or collapse all folders	フォルダツリーを深さまで展開するか、すべてのフォルダを折り畳む
+Explicit	明示的
+Explore	参照
+Explore charts	チャートを探索
+Explore leaves out what the filters hide. Other pages show every file.	探索はフィルタが隠しているものを表示します。他のページはすべてのファイルを表示します
+Explore results	検索結果を探す
+Explore scan	エクスプローラースキャン
+Export	エクスポート
+Export chart, current view or full scan	チャート、現在のビューまたはフルスキャンをエクスポート
+Export current view to CSV…	現在のビューを CSV にエクスポート…
+Export full scan to CSV…	完全スキャンを CSV にエクスポート…
+Export matching permission entries	マッチする権限エントリをエクスポート
+Export report…	レポートをエクスポート…
+Export stopped.	エクスポートを停止しました。
+Exporting permissions	権限をエクスポート
+Extension	拡張
+Extensions	拡張子
+Extensions to replace	置換する拡張子
+Extra wide	エクストラワイド
+F5 uses the Windows change journal when available. Press Ctrl+F5 for a full scan.	F5 は利用可能な場合 Windows の変更日誌を使用します。Ctrl+F5 を押すとフルスキャンします。
+Failed	失敗
+Fast access	ファストアクセス
+Fast scan	ファストスキャン
+Fast scan is off	ファストスキャンはオフ
+Fast scan is on	ファストスキャンがオン
+Fast scan reads the drive's file index.	ファストスキャンはドライブのファイルインデックスを読みます。
+Fast scan reminder	速いスキャンリマインダー
+Faster rescans enabled	速い再スキャンを有効にしました
+Fewer older scans	古いスキャンを減らす
+Fewer options	オプションが少ない
+Fewer readings	読み込みが少ない
+Fewer tools	ツールを折りたたむ
+File	ファイル
+File Explorer shortcut	ファイルエクスプローラのショートカット
+File Proportion	ファイル比率
+File action log	ファイルアクションログ
+File and folder paths	ファイルとフォルダのパス
+File change tracking is off on this drive. See how it speeds up your next scan.	このドライブでファイル変更追跡を無効にしました。次回のスキャンの速度を向上させます。
+File changes made by SpaceTide on this PC	SpaceTide がこの PC 上でファイルを変更しました
+File changes made by SpaceTide on this PC, newest first.	この PC 上で SpaceTide によって変更されたファイルは、最新のものを先に表示します。
+File changes missing from log	ログからファイルの変更が消えています
+File compression	ファイル圧縮
+File count	ファイル数
+File dates	ファイルの日付
+File or folder	ファイルまたはフォルダ
+File size unavailable	ファイルサイズが利用できません
+File sizes	ファイルサイズ
+File sizes, dates and the number of results per page.	ファイルサイズ、日付、ページ当たりの結果の数を表示します。
+File types	ファイルの種類
+Files	ファイル
+Files SpaceTide could not read or recover, including files with only a name left	SpaceTide が読み取りまたは回復できなかったファイル、名前のみ残っているファイルを含む
+Files and folders	ファイルとフォルダ
+Files and folders in permission report	権限レポートのファイルとフォルダ
+Files checked	チェックしたファイル
+Files checked on searched drives	検索したドライブでチェックされたファイル
+Files inside	内部のファイル
+Files only	ファイルのみ
+Files stay in place and keep their names and contents.	ファイルはその場所に留まり、名前と内容を保持する。
+Filter by access, right or item status	アクセス、権限、アイテムの状態でフィルタ
+Filter by account name or security ID (SID)	アカウント名またはセキュリティ ID (SID) でフィルタ
+Filter by date, drive or recovery status	日付、ドライブまたは復旧状態でフィルタ
+Filter by installation location	インストール先でフィルタ
+Filter by name or path	名前またはパスでフィルタ
+Filter by name, size, or date	名前、サイズ、日付でフィルタ
+Filter by owner	所有者によるフィルタ
+Filter by size. For folders, this is the total size of their contents.	サイズでフィルタリングします。フォルダの場合は、その内容の総サイズです。
+Filter folders...	フォルダをフィルタ...
+Filter largest files	最大ファイルをフィルタ
+Filter listed names	フィルタリスト名
+Filter physical drives by volume	ボリューム別の物理ドライブをフィルタ
+Filter results	フィルタ結果
+Filter results by name	結果を名前でフィルタ
+Filter the listed items by size. A folder’s size includes its contents.	アイテムをサイズでフィルタリングします。フォルダのサイズにはその内容も含まれます。
+Filter the results by drive	ドライブで結果をフィルタ
+Filtered by	フィルタ
+Filtering permissions	フィルタリング権限
+Filtering renamed items	名前を変更したアイテムをフィルタリング
+Filters	フィルタ
+Filters apply when the scan finishes	スキャンが終了したときにフィルタを適用
+Filters change only what Explore shows. Other pages and the scan keep every file.	フィルタはエクスプローラが表示するもののみを変更します。他のページとスキャンはすべてのファイルを保持します。
+Filters hide nothing here	フィルタはここで何も隠しません
+Filters need fixing	フィルタの修正が必要です
+Filters paused	一時停止中のフィルタ
+Find account or SID	アカウントまたは SID を検索
+Find duplicates	重複を検索
+Find duplicates in the selected locations (Enter).	選択した場所で重複したファイルを検索します (Enter)
+Find duplicates in this folder	このフォルダの重複ファイルを検索
+Find files and folders by name (Ctrl+F).	名前でファイルやフォルダを検索します (Ctrl+F)
+Find part of a name and type its replacement. Leave the second box empty to remove the match.	Find part of a name and type its replacement. Leave the second box empty to remove the match.
+Find project build folders	プロジェクトのビルドフォルダを検索
+Find text or pattern	テキストまたはパターンを検索
+Find the text only with the same capitals	同じ大文字のテキストのみを検索
+Finding build folders	ビルドフォルダを見つける
+Finding the largest files	最も大きいファイルを探す
+Finish active tasks, then start waiting tasks one at a time.	アクティブなタスクを終了し、待ちのタスクを一つずつ開始します。
+Finish arranging (Esc). SpaceTide saves changes automatically.	整理を終了 (Esc)。SpaceTide は変更を自動的に保存します。
+Finish the current file operation before adding more files.	他のファイルを追加する前に現在のファイル操作を終了します。
+Finished	完了
+Finished with errors	エラーで終了
+Finishing	仕上げ
+First day to include. Leave empty to include earlier dates.	含める最初の日。より早い日を含めるには空にしておく。
+Flat	平坦
+Flow	フロー
+Fold these away again	折りたたんで
+Folder	フォルダ
+Folder cleanup	フォルダのクリーンアップ
+Folder contents reviewed	フォルダの内容を見直しました
+Folder highlights, proportion bars and filters.	フォルダの強調表示、比率バー、フィルタ。
+Folder list	フォルダリスト
+Folder map	フォルダマップ
+Folder map drive capacity	フォルダマップドライブ容量
+Folder map levels	フォルダマップレベル
+Folder map options	フォルダマップのオプション
+Folder paths	フォルダのパス
+Folder shown in the chart	グラフに表示されるフォルダ
+Folder totals from scan	スキャン中のフォルダ総数
+Folder tree	フォルダツリー
+Folder unavailable	フォルダは利用できません
+Folders	フォルダ
+Folders inside	フォルダ内
+Folders only	フォルダのみ
+Folders read at once	一度に読み込むフォルダ
+Folders with the largest changes appear first. Select one to open it in Explore.	最も変更が大きいフォルダが最初に表示されます。探索で開くには、そのフォルダを選択してください。
+Follow Windows	ウィンドウをフォロー
+Follow Windows to use the same theme as your other apps.	他のアプリケーションと同じテーマを使うには Windows に従ってください。
+Follow the choice below the items to add.	追加する項目の下の選択肢に従ってください。
+For a custom date range, type date:2024-01..2024-06 in the search field.	For a custom date range, type date:2024-01..2024-06 in the search field.
+For example, replace IMG with Trip, then add a number. Switch a rule off to compare, or use the arrows to change the order.	例えば、IMG を Trip に置き換え、次に数字を追加します。比較するにはルールをオフにしてください。順序を変更するには矢印を使ってください。
+For frequently opened files that rarely change.	頻繁に開くが変更されることの少ないファイルのためのものです。
+For moves to another drive, SpaceTide verifies each copy before deleting the original.	他のドライブに移動する場合、SpaceTideはオリジナルを削除する前にそれぞれのコピーを確認する。
+For older magnetic disks. Uses eight random passes and 27 shuffled recording patterns.	For older magnetic disks. Uses eight random passes and 27 shuffled recording patterns.
+For standard scans, Automatic chooses how many folders to read in parallel on each drive.	標準スキャンの場合、自動は各ドライブで並列に読み込むフォルダの数を選択します。
+Format	フォーマット
+Found in the drive's records. Its folder and recovery information are being checked.	ドライブのレコードで見つかりました。フォルダと回復情報をチェックしています。
+Free space	自由空間
+Free up space	空き容量を確保
+Free-space search	自由空間探索
+Free-space search stopped.	空き領域の検索を停止しました。
+Frequency	周波数
+From	送信者
+From and To are outside the chart range.	From と To はチャート範囲外です。
+From date	日付から
+From each folder, add	各フォルダから追加
+From end	終わりから
+From is outside the chart range.	From はチャート範囲外です。
+From the other folders, add	他のフォルダから追加
+From time	時間から
+Full control	完全制御
+Full file or folder path	ファイルまたはフォルダの完全なパス
+Full preview in progress	フルプレビュー中
+Full previews can skip unchanged photos without usable tags on local NTFS drives. SpaceTide saves only fingerprints of those files, without names, paths or photo contents.	ローカル NTFS ドライブ上の使用可能なタグのない変更されていない写真はフルプレビューでスキップできます。SpaceTide はそのファイルのフィンガープリントのみを保存しますが、名前、パス、写真の内容は保存しません。
+Full screen	フルスクリーン
+Games	ゲーム
+Games from Steam, Battle.net, Epic, GOG, EA, Ubisoft Connect, Riot and the Xbox app	Steam、Battle.net、Epic、GOG、EA、Ubisoft Connect、Riot、Xboxアプリからのゲーム
+Gathering files to move	移動するファイルを集めています
+Gathering items to rename	名前を変更するアイテムを集めています
+General	全般
+Give each file extension a consistent color across folders	フォルダ間でファイル拡張子に一貫した色を付ける
+Give each file or folder at this level a color. Items inside a folder inherit its hue.	このレベルのすべてのファイルやフォルダに色を割り当てます。フォルダ内のアイテムはその色を継承します。
+Give individual files colors and use a muted color for folders.	個々のファイルに色を割り当て、フォルダには暗い色を使います。
+Glow	グロー
+Go	ゴー
+Go to year	年に移動
+Goes to	移動先
+Grew	グルー
+Guide to rules and variables	ルールと変数のガイド
+Gutmann (35 passes)	グットマン（35回）
+Hard link - this file's space is counted at its other location.	ハードリンク - このファイルの空間は他の場所で計算されます。
+Hard links need a copy on the same drive	ハードリンクは同じドライブにコピーが必要です
+Hard links work within a single volume.	ハードリンクは単一のボリューム内で動作する。
+Health readings are unavailable. This is common for USB drives, memory cards and drives connected through RAID.	状態の読み取りは利用できません。これは USB ドライブ、メモリカード、RAID で接続されたドライブでよく起こります。
+Held in .NET objects	.NET オブジェクトに保存
+Hidden	隠し
+Hidden files	隠しファイル
+Hidden folders	隠しフォルダ
+Hide activity details	アクティビティの詳細を隠す
+Hide drive details	ドライブの詳細を隠す
+Hide empty folders	空のフォルダを隠す
+Hide files by age	ファイルの年齢を隠す
+Hide files by size	ファイルのサイズを隠す
+Hide folder list and navigation	フォルダリストとナビゲーションを隠す
+Hide hidden items	隠しアイテムを隠す
+Hide rule details	ルールの詳細を隠す
+Hide sidebar (Ctrl+B)	サイドバーを隠す (Ctrl+B)
+Hide system items	システムアイテムを隠す
+Higher: larger.  Further left: longer untouched	高い: 大きい。 左側: 触れずに長い。
+Highest in the last 5 minutes	過去5分の最高値
+History and data	歴史とデータ
+History on this PC	このPCの履歴
+Hold Ctrl to select multiple items.	複数のアイテムを選択するには Ctrl キーを押してください。
+How drives are scanned	ドライブのスキャン方法
+How scanning works	スキャンの仕組み
+If Fast scan is unavailable at startup, offer to restart as administrator or enable it.	起動時にファストスキャンが利用できない場合は、管理者として再起動を提案するか、有効にします。
+If a file is already there	ファイルが既に存在する場合
+If a name is taken	名前が取られたら
+Ignore list	除外リスト
+Ignore list changed	無視リストの変更
+Ignored paths	無視されたパス
+In a restore point	復元ポイントで
+In shorter months, use the last day of the month.	月が短い場合は月の最終日を使う。
+In the Recycle Bin	ごみ箱に
+Include all drives	すべてのドライブを含める
+Include available space in the size and percentages of each whole drive when showing size on disk.	ディスクのサイズを表示するとき、各ドライブ全体のサイズと割合に利用可能な空き容量を含めます。
+Include available space in the size and percentages of each whole drive. Choose Size on disk.	各ドライブ全体のサイズと割合に利用可能な空間を含めます。ディスク上のサイズを選択してください。
+Include every ready local drive	準備済みのすべてのローカルドライブを含める
+Include extension	拡張子を含める
+Include one level	一つのレベルを含める
+Include subfolders	サブフォルダを含める
+Include the extension when matching. For photo.jpeg, $ then matches the end of .jpeg.	拡張子を含む。photo.jpegの場合、$は.jpegファイルの末尾にマッチします。
+Included with a folder above	上のフォルダに含まれる
+Index locations for duplicates	複製のインデックス位置
+Inheritance	継承
+Inheritance disabled	継承を無効に
+Inherited	継承
+Insert a copy below this rule.	このルールの下にコピーを挿入します。
+Insert at the cursor or replace selected text	カーソル位置で挿入または選択したテキストを置換
+Insert variable…	変数を挿入…
+Inspect NTFS permissions	NTFS の権限を検証
+Install location	インストール先
+Installed	インストール
+Installed app	インストールされたアプリケーション
+Interface size	インターフェースサイズ
+Interval	間隔
+Item no longer available	もはや使用できないアイテム
+Items	アイテム
+Items return to their original locations. If a name is already in use, that item stays in the Recycle Bin.	アイテムは元の場所に戻ります。名前が既に使われている場合は、そのアイテムはごみ箱に残ります。
+Items to add	追加するアイテム
+Its disk file is not there	ディスクのファイルはそこにありません
+Its own memory in RAM, counted the way Task Manager’s Memory column counts it.	タスクマネージャのメモリカラムで数えたように，ＲＡＭ内の自身のメモリーを数えた。
+Jump to year	年に移動
+Junction / symbolic link - its target is counted where it really lives.	ジャンクション/シンボルリンク - ターゲットが実際に居る場所を数える。
+Just found: a .jpg of 4.59 MB, put together from 2 pieces	見つかったのは 4.59 MB の .jpg で、2 つの部分から構成されています
+Keep SpaceTide running in the system tray?	SpaceTide をシステムトレイで実行し続けますか？
+Keep both	両方持ってて
+Keep every scan, or keep all scans for 24 hours, then one per day for a month and one per week after that.	全てのスキャンを24時間保存し １ヶ月間は１日１回 それ以降は週に１回
+Keep fewer of the older scans?	古いスキャンを少なくする？
+Keep fewer rename and move runs?	名前変更と移動の回数を減らしますか？
+Keep fewer runs	少ないランを保持
+Keep fewer snapshots	スナップショットを少なく保存
+Keep folder structure	フォルダ構造を保持
+Keep in tray	トレイに保存
+Keep newest	新しいものを保持
+Keep oldest	古いものを保持
+Keep rename and move history	名前変更と移動の履歴を保持
+Keep results on this PC and open the last scan at startup.	結果をこのPCに保存し、起動時に最後のスキャンを開きます。
+Keep running in the system tray	システムトレイで実行を続ける
+Keep scanning	スキャンを続ける
+Keep shortest path	最短経路を保持
+Keep spaces	スペースを保持
+Keep tasks running after the window closes and enable disk space alerts. Reopen from the icon by the clock.	ウィンドウが閉じた後もタスクを実行し続け、ディスク空間の警告を有効にします。時計回りにアイコンから再開します。
+Keep the details already read. No files will be renamed.	詳細を既読に保持します。ファイルの名前を変更しません。
+Keep the folder structure below the files' common parent.	フォルダ構造をファイルの共通親の下に保持します。
+Keep the ignore list, saved locations, results, history, searches, chart presets and the File Explorer shortcut.	無視リスト、保存した場所、結果、履歴、検索、チャートプリセット、ファイルエクスプローラのショートカットを保持します。
+Keep the name and add a date. Choose its position and where the date comes from.	名前を保持し、日付を追加します。日付の位置と出所を選択します。
+Keep the name and add the same text to every item. Include any spaces you want.	名前を保持し、すべてのアイテムに同じテキストを追加します。空白を含むこともできます。
+Keep the spaces the replacement leaves, including repeated spaces. Windows file names still cannot end in a space.	空白を含む置換のスペースを保持します。Windows ファイル名はスペースで終わることはできません。
+Keeps every file name but stores the content only once (NTFS, same drive). Editing one copy changes all of them.	すべてのファイル名を保持しますが、内容は一度だけ保存します (NTFS, 同じドライブ)。一つのコピーを編集すると、すべてが変更されます。
+Kind	子供
+Kinds	種類
+Kinds of files in this folder	このフォルダのファイルの種類
+Labels	ラベル
+Language	言語
+Large	大型
+Larger blocks for files you read less often.	読む頻度が少ないファイルの場合はより大きなブロックを使用します。
+Larger names show items that use more space.	長い名前は、より多くのスペースを占めるアイテムを示します。
+Larger than	より大きい
+Larger tiles show files that use more space.	大きいタイルは、より多くの空間を使用しているファイルを表示します。
+Largest	最大
+Largest files	大きなファイル
+Largest files in the Explore scan	探索スキャンで最大のファイル
+Largest files in this folder	このフォルダの最大ファイル
+Last 30 days	過去30日間
+Last 7 days	過去7日間
+Last 90 days	過去90日間
+Last change	最後の変更
+Last change anywhere in the project	プロジェクトのどこかでの最後の変更
+Last changed	変更日
+Last day to include. Leave empty to include later dates.	含める最後の日。後の日付を含めるには空にしてください。
+Last hour	ラスト・アワー
+Last scan here	ここで最後にスキャン
+Later rules are skipped for this item. Edit or turn off this rule.	このアイテムの後のルールはスキップされます。このルールを編集または無効にします。
+Latest file	最近のファイル
+Layout	レイアウト
+Leave blank to include every name. Turn on .* to match a regular expression.	すべての名前を含めるには空白にしてください。正規表現にマッチするには .* を有効にしてください
+Leave folders with these names, and everything in them, out of Explore. A full path hides one folder. Separate patterns with semicolons.	これらの名前のフォルダとその中のすべてのものを探索から除外します。完全なパスはフォルダを隠します。パターンをセミコロンで分けてください。
+Leave out files and folders that Windows marks as hidden.	Windows が隠しとしてマークしたファイルとフォルダを除外します。
+Leave out files and folders that Windows marks as system files.	Windows がシステムファイルとしてマークしたファイルとフォルダを省略します。
+Leave out files below or above a size. Leave the size empty to show all sizes.	一定サイズ以上のファイルを除外します。すべてのサイズを表示するにはサイズを空にしてください。
+Leave out files changed before or within a number of days. Leave it empty to show all.	この日数以前に変更されたファイルを除外します。すべて表示するには空にしてください。
+Leave out files with these names. In wildcard mode, use * for any text and ? for one character.	Leave out files with these names. In wildcard mode, use * for any text and ? for one character.
+Leave the original where it is.	原本はそのままにしておけ。
+Level colors	レベルの色
+Levels	レベル
+Life used	使用済み寿命
+Light	ライト
+Light or dark	明かりか暗か
+Light palette	照明パレット
+Link duplicate copies	リンク重複コピー
+Linux (WSL)	Linux (WSL)
+Linux freed this space, but its disk file has not shrunk.	Linuxはこの空間を解放したが、ディスクファイルは縮小していない。
+Listing files	ファイルのリスト
+Listing files...	ファイルのリストを表示中...
+Listing names, sizes and Windows dates	名前、サイズ、Windows の日付を表示
+Listing names, sizes and Windows dates…	名前、サイズ、Windows の日付をリストしています…
+Listing source files	ソースファイルのリスト
+Live scan	ライブスキャン
+Loading app icons	アプリケーションアイコンを読み込み中
+Loading file changes…	ファイルの変更を読み込み中…
+Loading folder contents…	フォルダの内容を読み込み中…
+Loading history…	履歴を読み込み中…
+Loading scan history…	スキャン履歴を読み込み中…
+Loading search locations	検索場所を読み込み中
+Loading the next page…	次のページを読み込み中…
+Location	位置
+Location progress	ロケーション進捗
+Locations	ロケーション
+Locations to check	チェックする場所
+Logical	論理
+Logical size	論理サイズ
+Look for deleted files	削除されたファイルを検索
+Look for project build folders here	ここでプロジェクトのビルドフォルダを検索
+Look in	中を見ろ
+Look up permission account names	権限アカウント名を検索
+Looking for local drives…	ローカルドライブを探しています…
+Looking through the scan...	スキャン中...
+Looking up account names	アカウント名を検索
+Looking up account names…	アカウント名を検索中…
+Looks complete	完了
+Low space only	低スペースのみ
+Low space warning	低空間警告
+Lower	下
+Lower gives other apps more processor time. Scans may take longer.	低くすると、他のアプリケーションのプロセッサ時間が増加します。スキャンに時間がかかる場合があります。
+Made up	作り上げ
+Mark	マーク
+Mark every item on this page	このページのすべてのアイテムをマーク
+Mark extra copies	余分なコピーをマーク
+Mark extra copies using this rule. Program files are skipped.	このルールを使って余分なコピーをマークします。プログラムファイルはスキップされます。
+Mark files with multiple names and list their paths together. Their space is counted once.	複数の名前を持つファイルをマークし、それらのパスを一緒に表示します。それらの空間は一度計算されます。
+Mark files with several names and list their paths together. Space is counted once.	複数の名前のファイルをマークし、それらのパスを一緒にリストします。空白は一度計算されます。
+Mark this copy for removal or replacement with a hard link	このコピーを削除またはハードリンクで置き換えるためにマーク
+Match	マッチ
+Match all words in the name, or use a pattern such as *.jpg or IMG_20??*.	名前のすべての単語にマッチするか、*.jpg または IMG_20??* のようなパターンを使用してください。
+Match case	マッチケース
+Match case, include the extension or keep spaces	大文字と小文字を一致させる、拡張子を含める、スペースを保つ
+Match the text, use the accent color or give tools distinct colors.	テキストにマッチさせる、アクセント色を使う、またはツールに特定の色を付ける。
+Matches appear as the scan finds them.	スキャンが見つけたときに一致が表示されます。
+Matching files will appear here as they are found.	一致するファイルが見つかったら、ここに表示されます。
+Matching rename variables	変数の名前変更にマッチ
+Maximize	最大化
+Maximum	最大値
+Maximum size	最大サイズ
+Maximum size unit	最大サイズ単位
+Measure again	もう一度計測
+Measure app sizes	アプリケーションのサイズを測定
+Measure cleanup items	計測クリーニングアイテム
+Measure install locations	測定インストール位置
+Measurement queued	測定キュー
+Measuring cleanup items	クリーンアップ項目の測定
+Measuring eligible files…	有効なファイルを測定中…
+Measuring installed apps	インストールされたアプリケーションの測定
+Measuring remaining files	残りのファイルを計測中
+Measuring...	測定中...
+Medium	メディア
+Memory	メモリ
+Memory SpaceTide is using	SpaceTide が使用しているメモリ
+Memory SpaceTide used in the last 5 minutes	過去 5 分間に使用された SpaceTide メモリ
+Memory use	メモリ使用量
+Method	メソッド
+Minimize	最小化
+Minimum size	最小サイズ
+Missing album	失われたアルバム
+Missing artist	行方不明の芸術家
+Missing camera model	カメラモデルが見つかりません
+Missing date taken	撮影日が欠けています
+Missing title	タイトル不明
+Missing track number	トラック番号が欠落
+Mixed scan methods	混合スキャン法
+Modified	修正
+Monthly	月別
+More	モア
+More filters	フィルタを追加
+More legend entries	説明文のエントリを追加
+More room for the chart	チャートのための余裕
+More room for the tree	木のためのスペースを増やす
+More space	スペースを増やす
+More tools	その他のツール
+Motion and status	運動と状態
+Move	移動
+Move and sort files	ファイルを移動・ソート
+Move complete	移動完了
+Move copies to the Recycle Bin?	ごみ箱にコピーを移動しますか？
+Move down	下へ移動
+Move down (Alt+Down). Hold Ctrl to move to the bottom.	下へ移動 (Alt+Down)。Ctrl キーを押して下へ移动します。
+Move files on this page…	このページのファイルを移動…
+Move matching files…	マッチするファイルを移動…
+Move or sort...	移動またはソート...
+Move rule down	ルールを下へ移動
+Move rule up	ルールを上へ移動
+Move the selected chart down (Alt+Down)	選択したチャートを下へ移動 (Alt+Down)
+Move the selected chart up (Alt+Up)	選択したチャートを上へ移動 (Alt+Up)
+Move to Recycle Bin	ごみ箱に移動
+Move to Recycle Bin?	ごみ箱に移動しますか？
+Move up	上へ移動
+Move up (Alt+Up). Hold Ctrl to move to the top.	上へ移動 (Alt+Up)。Ctrl を押して上へ移动します。
+Move...	移動...
+Move…	移動…
+Moving	移動
+Moving chomper	モービング・チョンパー
+Moving files	ファイルを移動
+Moving files there would write them into the free space where the deleted files are. Recover what you need and leave Recover first, then move them.	ファイルをそこに移動すると、削除されたファイルがある空き領域に書き込まれます。必要なファイルを復元し、まず復元を終了してから移動してください。
+Moving to the Recycle Bin...	ごみ箱に移動中...
+Multicolor	マルチカラー
+Music and document tags	音楽と文書のタグ
+My presets	私のプリセット
+My rules	私のルール
+NTFS file-system metadata (managed by Windows).	NTFS ファイルシステムのメタデータ (Windows によって管理)。
+NTFS permissions	NTFSの権限
+Name	名前
+Name cloud	名前クラウド
+Name filter	名前フィルタ
+Name only	名前のみ
+Name or *.jpg	名前または *.jpg
+Names only	名前のみ
+Narrow	狭い
+Needs administrator rights.	管理者権限が必要です。
+Nested folders by size, with a color for each level	レベルごとに色付けされたサイズ別に並べたフォルダ
+Neutral	中立
+Never	ネバー
+New extension	新しい拡張子
+New name	新しい名前
+New name with variables	変数を含む新しい名前
+Newer than	以下より新しい
+Newest	最新
+Newest first	新しい順
+Next	次へ
+Next page of matching files	マッチするファイルの次のページ
+Next range	次の範囲
+Next scan for the selected endpoint (Right arrow)	選択したエンドポイントの次のスキャン (右矢印)
+No	いいえ
+No Explore scan yet	まだ探索スキャンはありません
+No change	変更なし
+No duplicates found	重複が見つかりません
+No earlier scans of this set of drives and folders.	このセットのドライブとフォルダの以前のスキャンはありません。
+No earlier scans yet	以前のスキャンはまだありません
+No eligible files found here.	適切なファイルが見つかりません。
+No eligible files in this selection	この選択範囲には適切なファイルがありません
+No explicit entries.	明示的なエントリはありません。
+No file changes match these filters.	ファイルの変更はこれらのフィルタに一致しません。
+No files changed.	ファイルは変更されていません。
+No files found	ファイルが見つかりません
+No files match this name filter.	この名前フィルタにマッチするファイルはありません。
+No files to move	移動するファイルがありません
+No files to move or sort.	移動・ソートするファイルがありません。
+No files were changed.	ファイルは変更されていません。
+No filters are on.	フィルタはついてない
+No folder changed by 1 MB or more.	フォルダが 1 MB 以上変更されていません。
+No folder matches these filters.	このフィルタにマッチするフォルダはありません。
+No folders selected	フォルダが選択されていません
+No health issues reported.	健康問題は報告されていない。
+No ignored paths	無視されたパスはありません
+No inherited entries.	継承エントリはありません。
+No installed apps found.	インストールされたアプリケーションが見つかりません。
+No items match these filters.	これらのフィルタにマッチするアイテムはありません。
+No local drives are ready	ローカルドライブが準備できていません
+No local drives are ready.	ローカルドライブは準備ができていません。
+No locations selected	場所が選択されていません
+No matches yet	まだマッチしません
+No matching files to open.	開くファイルが見つかりません。
+No matching items	一致するアイテムがありません
+No matching variable. Try name, number or date.	一致する変数が見つかりません。名前、番号、日付を試してください。
+No new paths to ignore. See Settings → Ignore list.	無視する新しいパスがありません。 設定→無視リストを参照してください。
+No older scans.	古いスキャンはない
+No physical drive matches the selected locations.	選択した場所に一致する物理ドライブがありません。
+No renames or moves recorded yet.	まだ名前変更や移動が記録されていません。
+No rules	ルールなし
+No saved results	結果を保存していません
+No saved scans in this year.	今年はスキャンを保存していません。
+No scans recorded yet.	まだスキャンはありません
+No shell commands are available.	シェルコマンドはありません。
+No size is known for this app.	このアプリケーションのサイズは知られていません。
+No snapshots recorded yet.	まだスナップショットはありません。
+No subfolders	サブフォルダなし
+No suggestions from the readings available for this drive.	このドライブの読み出しからの推奨はありません。
+None	なし
+Normal	通常
+Not checked yet	まだチェックされていません
+Not enough room	余裕がない
+Not everything was removed	すべてが削除されたわけではありません
+Not set	設定されていません
+Nothing found	何も見つかりません
+Nothing in this scan matches.	このスキャンで一致するものはない
+Nothing is replaced: a copy whose name is taken gets a number after it.	何も置き換えられない: 名前が取られたコピーはその後に番号を与えられる。
+Nothing recorded yet	まだ何も録音されていません
+Nothing scanned yet	まだ何もスキャンされていません
+Nothing significant was written in this period.	この時代の著作はほとんどない。
+Nothing to add	何も言うことはない
+Nothing to add yet. Check the notes under the items to add.	まだ追加するものはありません。追加する項目の下のメモをチェックしてください。
+Nothing to clean	掃除するものがない
+Nothing to compare with yet	まだ比較できるものはない
+Nothing to show here	ここに表示するものはありません
+Nothing was restored	何も復元されませんでした
+Now	ナウ
+Numbers follow the list: click a column header to sort it.	数字はリストに従います: 列のヘッダをクリックしてソートします。
+OK	いいわ
+Of location	位置
+Of parent	親
+Off	オフ
+Offer your last searches again on the Search page. Turn this off to stop keeping new ones.	検索ページで最近の検索を再度提供します。新しい検索を保存しない場合は、このオプションを無効にします。
+Older runs lose Undo when this limit is reached.	この制限に達すると、古い実行は Undo を失います。
+Older snapshots	古いスナップショット
+Older than	以下より古い
+Older than 1 year	1年以上
+Older than 3 years	3年以上
+Older than 6 months	6ヶ月以上
+On	オン
+On disk	ディスク上
+On disk shows space used on the drive. Logical shows the full file size, including cloud-only content.	ディスク上はドライブ上で使用されている空間を表示します。論理的には、クラウドのみのコンテンツを含むファイルの全体のサイズを表示します
+One level below the chart root	チャートのルートの一レベル下
+One ring per folder level. Larger slices use more space.	One ring per folder level. Larger slices use more space.
+Only files listed in this scan are included. Folder settings stay the same.	このスキャンでリストされたファイルのみを含む。フォルダの設定は変更しません。
+Only files named	名前の付いたファイルのみ
+Only items with a known size can match a size filter. Choose Any size to include unmeasured folders.	サイズフィルタは既知のサイズのアイテムにのみ適合します。サイズのないフォルダを含めるには 任意のサイズを選択してください。
+Only matching items are included. Enter words or a pattern, or turn on .* for a regular expression.	一致するアイテムのみを含む。単語やパターンを入力し、正規表現の場合は * を有効にします。
+Open	オープン
+Open Optimize Drives	ドライブの最適化を開く
+Open SpaceTide	オープン SpaceTide
+Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	オープン SpaceTide
+Open a chart before exporting it.	エクスポートする前にチャートを開きます。
+Open calendar	カレンダーを開く
+Open current permissions and the option to copy the security descriptor	現在の権限を開き、セキュリティディスクリプタをコピーするオプション
+Open folder	フォルダを開く
+Open folder in Rename	名前変更でフォルダを開く
+Open in Explorer	エクスプローラで開く
+Open in File Explorer	ファイルエクスプローラで開く
+Open in Rename	名前を変更するプログラムで開く
+Open inspector	オープンインスペクタ
+Open its files in Rename	名前変更でファイルを開く
+Open locations	オープンロケーション
+Open results	オープン結果
+Open saved results or scan the group again.	保存した結果を開くか、グループを再スキャンします。
+Open the list of installed apps in Windows Settings	Windows 設定でインストールされたアプリケーションのリストを開く
+Open the selected files in Copy / Move to move or sort them.	選択したファイルをコピー/移動で開き、移動またはソートします。
+Opening saved scan results	保存したスキャン結果を開いています
+Opening scan results	スキャン結果を開く
+Opening the folder…	フォルダを開いています…
+Optimize Drives	ドライブを最適化
+Optional local time, using the 24-hour clock.	24時間時計を使ったオプションのローカルタイム。
+Optional local time. Includes the entire minute.	オプションのローカル時間。全分を含む。
+Options	オプション
+Ordering the remaining files	残りのファイルを並べ替え
+Ordering the remaining search results	残りの検索結果を並べ替え
+Original folder	オリジナルのフォルダ
+Other variables	その他の変数
+Overview	概要
+Overwrite and delete	上書きして削除
+Overwrite passes	上書きパス
+Overwrite with random data	ランダムなデータで上書き
+Overwrite with zeros	ゼロで上書き
+Overwritten	上書き
+Owner	所有者
+Owner name or SID	所有者名または SID
+Parallel tasks	パラレルタスク
+Parent folder	親フォルダ
+Partial	部分的
+Partial files	部分ファイル
+Partially saved	部分的に保存
+Path	パス
+Pause	一時停止
+Pause filters	フィルタを一時停止
+Pause the scan	スキャンを一時停止
+Paused	一時停止
+Paused. Explore shows everything.	一時停止。エクスプローラはすべてを表示します。
+Per folder	フォルダごと
+Percentage	パーセント
+Percentage of the drive's rated write life used. It can still work past 100%.	使用されているドライブの定格書き込み寿命の割合。100% を超えても動作します。
+Percentage of the parent folder, using the last selected size measure	親フォルダの割合 (最後に選択したサイズを使って)
+Permanent deletion cannot be undone.	完全な削除は元に戻せません。
+Permanently deleted	永久に削除
+Permission entries	権限エントリ
+Permission report	許可レポート
+Permission report for selected items…	選択したアイテムの権限レポート…
+Permission report…	権限レポート…
+Permissions	権限
+Photo EXIF original date, then date digitized, or video creation time. A scan can record the scanning date.	写真 EXIF の元の日付、デジタル化の日付またはビデオの作成時刻。スキャンはスキャンの日付を記録できます。
+Photos	写真
+Pick From or To, then click a scan dot or drag a marker.	出発点または到着点を選択し、スキャンドットをクリックまたはマーカーをドラッグします。
+Pick a marked day	マークされた日を選択
+Pick a value for each item. Insert at the cursor or replace the selected text.	各アイテムの値を選択します。カーソル位置に挿入します。または選択したテキストを置き換えます。
+Pie	パイ
+Place a shaded treemap below the tree. Each color represents a file extension, ranked by size.	ツリーの下にシャドウされたツリーマップを表示します。それぞれの色はファイルの拡張子を表し、サイズ順に並べます。
+Powered on	パワーオン
+Preparing examples…	例を準備中…
+Preparing folder review	フォルダのレビューを準備中
+Preparing preview…	プレビューを準備中…
+Preparing rename preview…	名前変更プレビューを準備中…
+Preparing results	結果の準備
+Preparing the full preview…	フルプレビューを準備中…
+Preparing the preview…	プレビューを準備中…
+Preparing to copy	コピーの準備中
+Preparing to move	移動準備中
+Preset name	プリセット名
+Preset saved in My presets.	私のプリセットに保存されたプリセット。
+Preset to delete	削除するプリセット
+Presets…	プリセット…
+Press F5 to refresh your last scan.	最後のスキャンを更新するには F5 を押してください。
+Press F5 to scan this location. Changes appear once it has two recorded scans.	Press F5 to scan this location. Changes appear once it has two recorded scans.
+Press Find duplicates to try again.	重複を検索を押してもう一度試してください。
+Preview	プレビュー
+Preview all names	すべての名前をプレビュー
+Preview and choose an animation for running tasks.	実行中のタスクのアニメーションをプレビューして選択します。
+Preview and rename multiple files	複数のファイルのプレビューと名前変更
+Preview files by size	ファイルのサイズでプレビュー
+Preview new names for the selected files and folders.	選択したファイルとフォルダの新しい名前のプレビューを表示します。
+Preview new names for the selected files.	選択したファイルの新しい名前のプレビューを表示します。
+Preview paused	プレビュー一時停止
+Preview paused. Edit or turn off this rule to continue.	プレビューが一時停止しました。続行するには、このルールを編集または無効にしてください。
+Preview the rules using the current file names	現在のファイル名を使ってルールをプレビューします
+Preview while the amount of work is unknown	作業量が不明なときのプレビュー
+Previous	前
+Previous page of matching files	マッチするファイルの前のページ
+Previous range	前の範囲
+Previous scan for the selected endpoint (Left arrow)	選択したエンドポイントの前のスキャン (左矢印)
+Progress bar preview	プログレスバーのプレビュー
+Progress bars	進捗表示
+Project build folders	プロジェクトのビルドフォルダ
+Properties	プロパティ
+Protected	保護
+Protected item	保護アイテム
+Pulse	パルス
+Put every match, on every page, among the items to add.	すべてのページのすべてを追加する項目に入れてください。
+Put numbered months inside each year.	各年の中に月の番号を入れます。
+Put the typed paths among the items to add.	追加するアイテムの中に入力したパスを入力します。
+Putting files back	ファイルを戻す
+Putting items back...	アイテムを戻しています...
+Putting the files back...	ファイルを戻しています...
+Queued	キュー
+Queued tasks	キュー中のタスク
+Quoted paths	引用パス
+RECENT SEARCHES	最近の検索
+Read	レッド
+Read drive health	ドライブの状態を読み込む
+Read duplicates directly from the drive	複製をドライブから直接読み込みます
+Read each copy back from the drive and compare it with the original. A copy that differs is removed and reported.	ドライブから各コピーを読み戻し、オリジナルと比較します。異なるコピーは削除され、報告されます。
+Read once a second while the window shows. Turn off “Memory use” in Settings, under Appearance, to hide it.	Read once a second while the window shows. Turn off “Memory use” in Settings, under Appearance, to hide it.
+Read or list	読み込みまたはリスト
+Read selected files first to check what can be recovered.	選択したファイルを読み込み、回復可能なものをチェックします。
+Read the remaining file details and check all names. You can review them before renaming.	残りのファイルの詳細を読み、すべての名前をチェックします。名前を変更する前にチェックしてください。
+Read the whole file back and compare its contents before deleting it.	ファイル全体を読み戻し、削除する前に内容を比較します。
+Reading Recycle Bin items	ごみ箱のアイテムを読み込み中
+Reading available drives	利用可能なドライブを読み込み
+Reading drive health	ドライブの健康状態を読み込む
+Reading file headers	ファイルヘッダを読み込み
+Reading file history	ファイルの履歴を読み込み
+Reading file record	ファイルレコードを読み込み
+Reading file tags	ファイルタグの読み込み
+Reading folder contents	フォルダの内容を読み込み中
+Reading folder…	フォルダを読み込み中…
+Reading installed apps and games	インストールされたアプリケーションとゲームを読み込み
+Reading permissions	読み取り権限
+Reading permissions and accounts	読み取り権限とアカウント
+Reading permissions…	読み取り権限…
+Reading project folders	プロジェクトフォルダを読み込み
+Reading scan history	スキャン履歴の読み込み
+Reading the drives...	ドライブを読み込み中...
+Reading the full file index can take longer on a hard disk.	ファイルインデックスの読み込みはハードディスク上では時間がかかります。
+Reading the list of apps and games...	アプリケーションとゲームのリストを読み込み中...
+Reading the selected locations	選択した場所を読み込み中
+Reading undo history	元に戻す履歴を読み込み
+Reads inside files once. Items missing a value keep their names.	ファイル内部を一度読み込みます。値が欠けたアイテムは名前を保持します。
+Ready	レディ
+Ready to browse	ブラウズする準備ができました
+Ready to compare files	ファイルを比較する準備ができました
+Ready to restore	復元準備完了
+Ready to scan	スキャン準備完了
+Ready, scanned	準備完了
+Recent	最近
+Recent scan groups	最近のスキャングループ
+Recent searches	最近の検索
+Recent searches cleared	最近の検索をクリア
+Recent writes	最近の書き込み
+Recently written data	最近書かれたデータ
+Reclaimable space	回収可能空間
+Record every scan	スキャン毎に記録
+Recorded drives and folders	記録されたドライブとフォルダ
+Records found	見つかったレコード
+Recover	復元
+Recover is searching that drive	復元はそのドライブを検索しています
+Recover is searching that drive. Choose a different drive for the CSV.	復元はそのドライブを検索しています。 CSV のために別のドライブを選択してください。
+Recover is searching that drive. Finish recovery before moving files there.	復元はそのドライブを検索しています。ファイルを移動する前に復元を完了してください。
+Recovery status	回復状態
+Recreate the folders below the files’ common parent at the destination.	ファイルの共通親の下のフォルダを再生成します。
+Recycle Bin	ごみ箱
+Recycle Bin emptied	ごみ箱を空にしました
+Recycle Bin left as it is	ごみ箱をそのままに
+Recycle selected items	選択したアイテムをリサイクル
+Refresh	更新
+Refresh changed folders	変更されたフォルダを更新
+Refresh health, temperature and free space for each drive	各ドライブの健康状態、温度、空き容量を更新します
+Refresh on startup	起動時に更新
+Refresh permissions	権限を更新
+Refresh readings	読み取りを更新
+Refresh scan	スキャンを更新
+Refresh scan results (F5). During a scan, choose whether to stop or restart. Ctrl+F5 runs a full scan.	スキャン結果を更新 (F5)。スキャン中に停止するか再開するかを選択します。Ctrl+F5 はフルスキャンを実行します。
+Refreshing results	結果を更新
+Refreshing saved results	保存した結果を更新中
+Regular expression	正規表現
+Remember recent searches	最近の検索を記憶
+Remove	削除
+Remove all rules and keep the items in the preview.	すべてのルールを削除し、プレビューのアイテムを保持します。
+Remove compression	圧縮を削除
+Remove duplicate copies	重複したコピーを削除
+Remove from list	一覧から除外
+Remove from recent searches	最近の検索から削除
+Remove from selection	選択から削除
+Remove from the items to add	追加するアイテムから削除
+Remove marked copies…	マークされたコピーを削除…
+Remove rule	ルールを削除
+Remove selected	選択したものを削除
+Remove the selected rule. To pause it, use its switch.	選択したルールを削除します。一時停止するには、そのスイッチを使ってください。
+Remove this filter	このフィルタを削除
+Remove this group from Overview. Its scan history is kept.	概要からこのグループを削除します。スキャン履歴は保持されます。
+Removed from queue.	キューから削除
+Removed only	削除のみ
+Removing the saved scan	保存したスキャンを削除
+Rename	名前の変更
+Rename and move history	名前変更と移動履歴
+Rename applies to matching items across all pages.	名前変更はすべてのページで一致するアイテムに適用されます。
+Rename files on this page…	このページのファイルの名前を変更…
+Rename is disabled until the check finishes.	チェックが完了するまで名前変更は無効になります。
+Rename matching files…	マッチするファイルの名前を変更…
+Rename matching folders…	一致するフォルダの名前を変更…
+Rename or move every file on this page.	このページのすべてのファイルの名前を変更または移動します。
+Rename preview	プレビューの名前を変更
+Rename rules	名前変更ルール
+Rename rules in order	順番にルールの名前を変更
+Rename, move or export all matching files across every page.	ページごとに一致するすべてのファイルの名前を変更、移動、エクスポートします。
+Rename, move or export all matching results across every page.	すべてのページで一致する結果の名前を変更、移動、エクスポートします。
+Reopen the latest results for each location without scanning again.	すべての場所の最近の結果をスキャンせずに再開します。
+Replace	置換
+Replace copies with hard links?	ハードリンクでコピーを置き換えますか？
+Replace extension	拡張子を置換
+Replace it	置き換え
+Replace it if older	古い場合は置き換え
+Replace list	置換リスト
+Replace preset	プリセットを置換
+Replace preset?	プリセットを置き換えますか？
+Replace with hard links	ハードリンクで置き換え
+Replacement text	置換テキスト
+Report stopped.	報告を停止
+Reselect child	子を再選択
+Reset	リセット
+Reset app preferences, including the theme, scan schedule and run mode. The ignore list, saved locations, results, search history, chart presets and the File Explorer shortcut are kept.	テーマ、スキャンスケジュール、実行モードを含むアプリケーションの設定をリセットします。無視リスト、保存された場所、結果、検索履歴、チャートプレセット、ファイルエクスプローラのショートカットは保持されます。
+Reset layout	レイアウトをリセット
+Reset level colors	レベルの色をリセット
+Reset light direction	光の方向をリセット
+Reset order	順序をリセット
+Reset zoom	ズームをリセット
+Reset zoom to 100%	ズームを 100% にリセット
+Resize panes horizontally	パネルのサイズを水平方向に変更
+Resize panes vertically	パネルのサイズを垂直に変更
+Resize sidebar	サイドバーのサイズを変更
+Restart SpaceTide as administrator to clean Windows Temp.	SpaceTide を管理者として再起動して Windows Temp を消去します。
+Restart SpaceTide to use the new language.	新しい言語を使用するには SpaceTide を再起動してください。
+Restart as administrator	管理者として再起動
+Restart as administrator to read the drive’s file index directly.	ドライブのファイルインデックスを直接読むには、管理者として再起動してください。
+Restart as administrator to scan the drive’s file index directly.	管理者として再起動してドライブのファイルインデックスを直接スキャンします。
+Restart as administrator to search the drive for permanently deleted files.	管理者として再起動して、永久に削除されたファイルをドライブで検索します。
+Restart as administrator?	管理者として再起動しますか？
+Restart as administrator…	管理者として再起動…
+Restart numbering in each folder	フォルダごとに番号をつける
+Restore	復元
+Restore default lighting	デフォルトの照明を復元
+Restore default settings	デフォルトの設定を復元
+Restore default settings?	デフォルトの設定を復元しますか？
+Restore defaults	デフォルトに戻す
+Restore files from the Recycle Bin until you empty it to free the space.	ごみ箱を空にするまで、ごみ箱からファイルを復元します。
+Restore into a folder on another drive	他のドライブのフォルダに復元
+Restore items from the Recycle Bin or look for deleted files	ごみ箱からアイテムを復元または削除されたファイルを検索します
+Restore items to their original locations. Files deleted from removable or network drives may have skipped the Recycle Bin.	アイテムを元の場所に復元します。リムーバブルまたはネットワークドライブから削除されたファイルはごみ箱をスキップしたかもしれません。
+Restore the light, brightness, heights, grid and outline.	光、明るさ、高さ、グリッド、輪郭を復元します。
+Restore the original locations. You can also undo later in Settings.	元の場所に復元します。設定で後で元に戻すこともできます。
+Restore the original names and locations of verified items.	確認されたアイテムの元の名前と場所を復元します。
+Restore the original names and locations? SpaceTide reports items it skips when they changed, moved again or their original name is taken.	元の名前と場所を復元しますか？SpaceTide は、変更されたり、再び移動されたり、元の名称が取られたりしたときにスキップしたアイテムを報告します。
+Restore the original names. You can also undo later in Settings.	元の名前に戻します。設定で後で元に戻すこともできます。
+Restore this page’s original section order and sizes	このページの元のセクション順序とサイズを復元
+Restore uncompressed storage. Requires free space.	圧縮されていないストレージを復元します。空きスペースが必要です。
+Restore...	復元...
+Restored	復元
+Restoring original names	元の名前を復元
+Resume	再開
+Resume the task to continue reading this location.	この場所の読み込みを続けるためにタスクを再開します。
+Retention and recorded locations	保存・記録場所
+Retry undo	元に戻す
+Return to the folder list (Esc)	フォルダリストに戻る (Esc)
+Reuse scanned locations and read only missing ones. New or resized files can be missed. Matching content is checked now.	スキャンした場所を再利用し、欠けているもののみを読み込む。新しいファイルやサイズ変更されたファイルは見逃すこともできます。一致するコンテンツはチェックされます。
+Review and apply the names shown in the preview (Enter or Ctrl+Enter).	プレビューで表示された名前を確認して適用します (Enter または Ctrl+Enter)。
+Review deletion options…	削除オプションを確認…
+Review destinations before moving. Protected files stay in place. Undo is available in Settings.	移動する前に目的地を確認します。保護されたファイルはその場所に残ります。設定で元に戻すことができます。
+Review files inside the listed folders and their subfolders. The folders themselves stay in place.	フォルダとそのサブフォルダ内のファイルを検索します。フォルダ自体はそのままにします。
+Review marked copies before recycling or permanently deleting them. At least one copy in each set stays.	マークされたコピーをリサイクルまたは永久に削除する前にチェックします。各セットの少なくとも一つのコピーが残ります。
+Review move	移動を見直す
+Review move…	移動を見直す…
+Review selection…	選択範囲を見直す…
+Review stopped. No items added.	レビューを停止しました。アイテムを追加していません。
+Review temporary files and caches for this Windows installation.	この Windows インストールの一時ファイルとキャッシュをチェックします。
+Review the build folders again	ビルドフォルダを再度チェック
+Review the paths before confirming (Enter).	確認 (Enter) する前にパスを確認してください。
+Review the results	結果を見直す
+Review the selected files before recycling them (Del) or deleting them permanently (Shift+Del).	選択したファイルをリサイクル (Del) または永久に削除 (Shift+Del)する前にチェックします。
+Review the selection again	選択範囲をもう一度確認
+Review the selection before moving it to the Recycle Bin (Del) or deleting it permanently (Shift+Del).	ごみ箱に移動する前に選択したファイルを確認します。
+Review what will be removed.	削除されるものを確認します。
+Review, recycle or overwrite files in bulk	バルクでファイルを見直し、リサイクル、または上書きします
+Reviewing current folder contents	現在のフォルダの内容を見る
+Right	右
+Right-click a file or folder and choose “Add to ignore list”. Ignoring a path never deletes it.	ファイルまたはフォルダを右クリックして「無視リストに追加」を選択します。パスを無視すると削除されません。
+Rules that need details inside files automatically sample up to eight files and the selected file. Select a file to see its example.	Rules that need details inside files automatically sample up to eight files and the selected file. Select a file to see its example.
+Run SpaceTide as administrator to include items marked ADMIN in the cleanup estimate.	管理者として SpaceTide を実行して、クリーニング予測に ADMIN にマークされたアイテムを含めます。
+Run independent tasks together or one at a time. File changes always run one at a time.	独立したタスクを一緒にまたは一度に一つ実行します。ファイルの変更は常に一度に実行します
+Run on the selected days at this PC's local time.	選択した日にこの PC のローカルタイムで実行します。
+Running as administrator	管理者として実行
+Running with standard permissions	標準の権限で実行中
+SUGGESTED CLEANUP ESTIMATE	推奨クリーニング予測
+Same as the other folders	他のフォルダと同じ
+Sample	サンプル
+Sampling	サンプリング
+Save	保存
+Save PNG…	PNG を保存…
+Save a chart image or export the current view or full scan to CSV	チャート画像を保存または現在のビューまたはフルスキャンを CSV にエクスポート
+Save a snapshot of folder sizes after each scan so you can compare them on the Changes page.	スキャン毎にフォルダサイズのスナップショットを保存し、変更ページで比較できます。
+Save and reopen scans	スキャンを保存して再開
+Save every file and folder in all scanned locations, regardless of the view or filters.	ビューやフィルタに関係なく、すべてのファイルとフォルダをすべてスキャンした場所に保存します。
+Save high-resolution PNG (2×)…	高解像度 PNG (2x) を保存…
+Save preset	プリセットを保存
+Save preset…	プリセットを保存…
+Save recovered files to a drive outside this selection.	回復したファイルをこの選択範囲以外のドライブに保存します。
+Save the selected rule or the full sequence for later.	選択したルールまたは全てのシーケンスを後で使うために保存します。
+Saved locations	保存された場所
+Saved scan deleted	保存したスキャンを削除しました
+Saved scan results	保存されたスキャン結果
+Saved scans deleted	保存されたスキャンを削除しました
+Saved scans, undo history and other data on this PC.	このPCの保存されたスキャン、元に戻す履歴、その他のデータ。
+Saving chart image	チャート画像を保存
+Scan	スキャン
+Scan This PC	この PC をスキャン
+Scan a drive or folder to explore its files by size.	ドライブまたはフォルダをスキャンして、そのファイルのサイズを探索します。
+Scan a drive or folder, then scan it again to compare folder sizes.	ドライブまたはフォルダをスキャンし、フォルダのサイズを比較するために再スキャンします。
+Scan a drive to see which kinds of files take the most space.	どの種類のファイルが最も空間を占めているかを見るためにドライブをスキャンします。
+Scan again	もう一度スキャン
+Scan all drives together	すべてのドライブを一緒にスキャン
+Scan and open	スキャンして開く
+Scan changed	スキャン変更
+Scan history	スキャン履歴
+Scan history deleted	スキャン履歴が削除されました
+Scan history is turned off in Settings.	設定でスキャン履歴を無効にします。
+Scan in progress	スキャン中
+Scan in progress. Files, sizes, and charts are still updating.	スキャン中です。ファイル、サイズ、図表はまだ更新中です。
+Scan locations	スキャン位置
+Scan locations…	スキャン場所を選択…
+Scan method	スキャン方法
+Scan method and performance	スキャン方法と性能
+Scan priority	スキャン優先度
+Scan progress	スキャンの進捗
+Scan refresh	スキャン更新
+Scan schedule	スキャンスケジュール
+Scan speed, refresh and access to files.	スキャン速度、更新、ファイルへのアクセス。
+Scan stopped	スキャンを停止
+Scan the selected locations to measure installed apps on disk.	選択した場所をスキャンしてディスク上のインストールアプリケーションを測定します。
+Scan time	スキャン時間
+Scan times	スキャン時間
+Scanning	スキャン
+Scanning folders	フォルダをスキャン中
+Scanning location	スキャン位置
+Scans and storage	スキャンとストレージ
+Scans older than the new limit are deleted now. This cannot be undone.	新しい制限より古いスキャンは削除されます。これは元に戻せません。
+Scans read folder by folder, which takes longer. Turn Fast scan on to read supported drives directly.	フォルダごとに読み込みをスキャンしますが、時間がかかります。サポートされているドライブを直接読み込むには、ファストスキャンを有効にしてください。
+Scans show up here from the next one on.	次のスキャンから ここに表示される
+Scatter	散乱
+Scheduled scans	スケジュールスキャン
+Scope	範囲
+Search	検索
+Search a scan, browse or paste paths.	パスをスキャン、ブラウズ、または貼り付けて検索します。
+Search apps by name or publisher	アプリケーションを名前または出版社で検索
+Search by name	名前で検索
+Search by name or publisher…	名前または出版者で検索…
+Search by name, size, or date	名前、サイズ、日付で検索
+Search every folder below the open one.	開いているフォルダの下のすべてのフォルダを検索します。
+Search for	検索
+Search for files and folders	ファイルとフォルダを検索Name
+Search free space	空き領域を検索
+Search interrupted	検索中断
+Search paused	検索一時停止
+Search progress and locations of files found	検索の進捗と見つかったファイルの場所
+Search scanned files and folders by name (Ctrl+F)	スキャンしたファイルとフォルダを名前で検索 (Ctrl+F)
+Search settings	検索設定
+Search settings (Ctrl+F)	検索の設定 (Ctrl+F)
+Search stopped	検索を停止
+Search stopped.	捜索を停止しました。
+Search suggests these terms when its search box is empty.	検索ボックスが空いているときは、検索結果を提案します。
+Search the Explore scan	探索スキャンを検索
+Search this location	この場所を検索
+Search...	検索...
+Searching drives	ドライブを検索
+Searching file names	ファイル名を検索中
+Searching for deleted files	削除されたファイルを検索中
+Searching for duplicates	重複を検索
+See all extensions and sizes in this folder	このフォルダのすべての拡張子とサイズを表示
+See what changed	何が変わったかを見る
+See what uses space on your drives.	ドライブの空き容量を見る
+See which folders contain recently changed files, even on your first scan.	最近変更されたファイルを含むフォルダを最初のスキャンでも見ることができます。
+See which folders use the most space.	どのフォルダが最も空き容量を使っているかを見る
+Select Find duplicates to compare files in these locations.	これらの場所にあるファイルを比較するには、重複ファイルを検索を選択してください。
+Select a swatch to edit its color.	編集する色を選択します。
+Select a whole drive and use Look for deleted files first. Files found in free space have no original folder.	ドライブ全体を選択し、まず削除されたファイルを探すを使用します。空き領域にあるファイルには元のフォルダがありません。
+Select date	日付を選択
+Select folders	フォルダを選択
+Select items to clean together, or use the button beside an item.	一緒に掃除するアイテムを選択するか、アイテムの隣のボタンを使ってください。
+Select none	何も選択しない
+Select one or more drives or folders above.	上の一つ以上のドライブまたはフォルダを選択してください。
+Select parent	親を選択
+Select suggested	提案されたものを選択
+Select text to replace it or place the cursor where you want a variable. The extension stays.	置換するテキストを選択し、または変数を置く場所にカーソルを置きます。拡張子は変わりません。
+Select this item in File Explorer	ファイルエクスプローラでこのアイテムを選択
+Select this rule to edit it or turn it off.	このルールを選択して編集または無効にします。
+Select to preview	プレビューするものを選択
+Select untouched 3+ months	3ヶ月以上の未使用を選択
+Select up to 65,535 items at a time.	一度に最大65,535項目を選択できます。
+Selected drives	選択したドライブ
+Selected folders	選択したフォルダ
+Selected items	選択したアイテム
+Selecting this row includes the entire Temp location. Use Choose folders to select specific folders.	この行を選択すると、一時的な場所全体が含まれます。特定のフォルダを選択したい場合は、フォルダ選択を使用してください。
+Sentence case	句形
+Separate paths with semicolons or new lines (Shift+Enter). Put quotes around paths containing a semicolon.	セミコロンまたは新しい行 (Shift+Enter) でパスを分離します。セミコロンを含むパスは引用符で囲みます。
+Separator	セパレータ
+Set aside for it (Commit size)	それに割り当てる (コミットサイズ)
+Set how high each tile rises in the middle. Lower is flatter.	中央のタイルの高さを設定します。低いほど平らです。
+Set how high tiles inside a folder rise compared with the folder. Lower makes the folders stand out.	フォルダ内のタイルがフォルダに比べてどれくらい高くなるかを設定します。低くするとフォルダが目立ちます。
+Set how many levels of subfolders appear on the map.	マップに表示されるサブフォルダのレベル数を設定します。
+Set the number of digits, separator and numbering per folder	フォルダごとの桁数、セパレータ、番号を設定します
+Setting up change tracking	変更追跡の設定
+Settings	設定
+Settings restored to their defaults	設定をデフォルトに戻しましたName
+Share of the eligible space in this folder	このフォルダの利用可能な空間の割合
+Shared color presets	共有色プレセット
+Show	ショー
+Show Overview, Explore, Search and Rename. Select More tools for the full sidebar and chart controls.	概要、探索、検索、名前変更を表示します。サイドバーとチャートのコントロールを表示するには もっとツールを選択してください。
+Show activity details	アクションの詳細を表示
+Show all	すべて表示
+Show all locations on this PC	このPCのすべての場所を表示
+Show all tools and Explore chart controls	すべてのツールと探索チャートコントロールを表示
+Show as many levels as fit.	適切なレベルを表示します。
+Show chart	チャートを表示
+Show chart labels (N)	チャートラベルを表示(N)
+Show complete files, including copies found in restore points	復元ポイントで見つかったコピーを含む完全なファイルを表示します
+Show current memory use in the title bar. Point to it for a five-minute graph.	Show current memory use in the title bar. Point to it for a five-minute graph.
+Show drive details	ドライブの詳細を表示
+Show drives	ドライブを表示
+Show empty folders	空のフォルダを表示
+Show everything in Explore for now and keep the filters for later.	現在はエクスプローラのすべてを表示し、フィルタを後で使うために保存します。
+Show file, folder and size filters.	ファイル、フォルダ、サイズフィルタを表示します。
+Show files that can be partly recovered. Recoverable parts are saved in a separate folder.	部分的に復元可能なファイルを表示します。復元可能部分は別のフォルダに保存されます。
+Show files that match any checked kind	チェックされた種類にマッチするファイルを表示します
+Show filters	フィルタを表示
+Show free and unaccounted space in the on-disk view of a whole drive.	ドライブ全体のディスク上のビューで空き領域と未使用領域を表示します。
+Show free space	空きスペースを表示
+Show free space when viewing a whole drive by size on disk.	ディスク上のすべてのドライブをサイズ別に表示するときに空き領域を表示します。
+Show hard links	ハードリンクを表示
+Show in Explore	エクスプローラで表示
+Show in File Explorer	ファイルエクスプローラで表示
+Show in chart	チャートに表示
+Show installed programs. Games and Microsoft Store apps have separate filters.	インストールされたプログラムを表示します。ゲームと Microsoft Store アプリケーションには別々のフィルタがあります。
+Show labels	ラベルを表示
+Show legend	説明を表示
+Show more legend entries	説明文のエントリをもっと表示
+Show names in NTFS permission reports. Turn this off to use security IDs without contacting a domain controller.	NTFS 権限レポートに名前を表示します。ドメインコントローラに連絡しないでセキュリティ ID を使用するには、このオプションを無効にしてください。
+Show only files with these names. Leave empty to show all files.	これらの名前のファイルのみを表示します。すべてのファイルを表示するには空にしてください。
+Show only the main tools: Overview, Explore, Search and Rename	メインツールのみ表示: 概要、探索、検索、名前変更
+Show or hide permission filters	権限フィルタを表示/隠す
+Show or hide progress for each location	各位置の進捗を表示または隠す
+Show progress during startup refresh. Turn this off to browse saved results while they update.	起動時の更新の進捗を表示します。更新中に保存された結果をブラウズするには、このオプションを無効にしてください。
+Show progress or stop the refresh	進捗を表示または更新を停止
+Show reminder at startup	起動時にリマインダーを表示する(L)
+Show rule details	ルールの詳細を表示
+Show sidebar (Ctrl+B)	サイドバーを表示 (Ctrl+B)
+Show sizes	サイズを表示
+Show sizes below names (N)	名前の下にサイズを表示する(N)
+Show space in use outside the files in a completed, unfiltered drive scan. Choose Size on disk.	フィルタなしで完了したドライブスキャンでファイル以外の使用されている空間を表示します。ディスクのサイズを選択してください。
+Show startup scan progress	起動スキャンの進捗を表示
+Show the age or local date and time in Explore, Search, Largest files and Rename.	探索、検索、最大ファイル、名前変更で年代またはローカルの日付と時間を表示します。
+Show the calendar day of the current scan	現在のスキャンの日付を表示します
+Show the chart full screen (F11). Press Esc to return.	図表をフルスクリーンで表示 (F11)。戻るには Esc を押してください。
+Show the color key under the chart.	グラフの下にカラーキーを表示します。
+Show the commands Windows and installed apps provide for this selection.	Windows とインストールされたアプリケーションがこの選択に対して提供するコマンドを表示します。
+Show the drive's free space in the chart	グラフにドライブの空き容量を表示します
+Show the time spent scanning each drive	各ドライブのスキャン時間を表示します
+Show the usual columns at their usual widths	通常の列を通常の幅で表示
+Show this item in Explore. You can also double-click it.	このアイテムをエクスプローラに表示します。ダブルクリックすることもできます。
+Show this message when SpaceTide starts without Fast scan.	ファストスキャンなしで SpaceTide を起動したときにこのメッセージを表示します。
+Show unaccounted space	計算されていない空間を表示
+Show used space outside the scanned files, such as restore points. Applies to whole drives by size on disk.	復元ポイントのようなスキャンされたファイル以外の使用されている空間を表示します。ディスク上の全てのドライブに適用します。
+Show used space the scan could not match to files.	スキャン中に使用された空間を表示します。スキャン中に一致しなかったファイルは表示されません。
+Shown where this location has installed apps.	この場所にアプリケーションがインストールされている場所を表示します。
+Shrank	シュランク
+Sidebar icon colors	サイドバーアイコンの色
+Sidebar width	サイドバーの幅
+Simple view	シンプルビュー
+Size	サイズ
+Size Proportion	サイズ比
+Size and layout	大きさと配置
+Size in the starting and ending scans	スキャン開始と終了時のサイズ
+Size in the starting scan and the current scan	開始スキャンと現在スキャンのサイズ
+Size labels in name cloud	名前空間のラベルのサイズ
+Size on disk	ディスクのサイズ
+Size reported by the installer. Scan the drive to measure it.	インストーラが報告したサイズです。ドライブをスキャンして測定してください。
+Size unit	単位
+Sizes	サイズ
+Sizes and lists	大きさとリスト
+Sizes so far	これまでのサイズ
+Skip Windows, Program Files, ProgramData and app data folders. Apps may need those copies.	Windows、プログラムファイル、ProgramData、アプリケーションデータフォルダをスキップします。アプリケションはこれらのコピーを必要とするかもしれません。
+Skip automatic refresh the next time SpaceTide opens. The current refresh continues.	次回 SpaceTide を起動するときの自動更新をスキップします。現在の更新は続きます。
+Skip empty folders in the list.	リストの空のフォルダをスキップします。
+Skip file	ファイルをスキップ
+Skip files smaller than this size.	このサイズより小さいファイルをスキップします。
+Skip it	スキップ
+Skip system folders	システムフォルダをスキップ
+Skip the Recycle Bin. Recovery software may still find the file contents.	ごみ箱をスキップしてください。復元ソフトウェアはまだファイルの内容を見つけるかもしれません。
+Skip the Recycle Bin. This cannot be undone.	ごみ箱をスキップします。これは元に戻せません。
+Slower compression for files you rarely open.	稀に開くファイルの圧縮を遅くします。
+Smaller than	以下より小さい
+Smallest file	最小ファイル
+Soft	ソフト
+Some copies were skipped	いくつかのコピーがスキップされました
+Some files were not restored	一部のファイルは復元されませんでした
+Some items could not be removed (they may be in use).	いくつかの項目は削除できなかった（使用されている可能性がある）。
+Some items could not be restored	いくつかのアイテムを復元できませんでした
+Some items were not added	追加されなかった項目がある
+Some items were not moved	いくつかのアイテムは移動されませんでした
+Some older undo records could not be removed yet	いくつかの古い元に戻すレコードはまだ削除できませんでした
+Some saved scans could not be deleted	保存されたスキャンの一部を削除できませんでした
+Sort	ソート
+Sort files into subfolders…	ファイルをサブフォルダにソート…
+Sort in current folders	現在のフォルダでソート
+Sort into	以下にソート
+Sort the files in here...	ファイルをここにソート...
+Source	ソース
+Source code	ソースコード
+Space available on this drive at scan time.	スキャン時のこのドライブの空き容量です。
+Space by kind of file	ファイルタイプ別の空間
+Space by the size of the files it is in	ファイルのサイズによる空き容量
+Space by when its files were last changed	ファイルが最後に変更された時の間隔
+Space the files actually occupy on disk	ファイルがディスク上で実際に占めるスペース
+Space used by each file type.	各ファイルタイプが使用する空間。
+Space used by files in each size range.	各サイズ範囲のファイルが使用する空間。
+Space used by month or year of last change.	最後に変更された月または年によって使用された空間。
+Space used by the app's folder in this scan.	このスキャンでアプリケーションのフォルダが使用した空間。
+SpaceTide can scan folders your Windows account can open. Fast scan needs administrator access.	SpaceTide は Windows アカウントで開くことができるフォルダをスキャンできます。高速スキャンには管理者権限が必要です。
+SpaceTide checks each file to see what remains.	SpaceTideは 残りのファイルをチェックします
+SpaceTide could not read the rename and move history.	SpaceTide は名前変更と移動の履歴を読めませんでした。
+SpaceTide could not scan this location.	SpaceTide はこの場所をスキャンできませんでした。
+SpaceTide could not tell whether this drive erases deleted data. It checks each file it finds.	SpaceTide は、このドライブが削除されたデータを削除するかどうかを判断できませんでした。見つかったすべてのファイルをチェックします。
+SpaceTide has permission to read drive indexes directly for Fast scan on supported drives.	SpaceTide はサポートされているドライブの Fast scan のためにドライブインデックスを直接読み込む権限を持っています。
+SpaceTide is checking this location’s saved scan for changes.	SpaceTideはこの場所の保存されたスキャンの変更をチェックしています。
+SpaceTide is reading this location. The results update as it scans.	SpaceTide がこの場所を読み込んでいます。スキャン中に結果が更新されます。
+SpaceTide is running without administrator rights	SpaceTide は管理者権限なしで実行中です
+SpaceTide reads each file and frees whole 64 KB blocks containing only zeros. The file keeps its full length. This helps with partially filled disk images and other files with large empty regions.	SpaceTide reads each file and frees whole 64 KB blocks containing only zeros. The file keeps its full length. This helps with partially filled disk images and other files with large empty regions.
+SpaceTide reads this Linux distribution from its folder on the Windows drive.	SpaceTide は Windows ドライブ上のフォルダからこの Linux ディストリビューションを読み込む。
+SpaceTide skips these paths in results and file tools. Ignoring a folder also hides its contents.	SpaceTide は結果とファイルツールでこれらのパスをスキップします。フォルダを無視すると、その内容も隠されます。
+SpaceTide starts the Linux distribution if needed and reads its file list.	SpaceTideは必要に応じてLinuxディストリビューションを起動し、そのファイルリストを読み込む。
+Sparsify	分散化
+Sparsify files	分散ファイル
+Sparsify…	分散…
+Speed test results	スピードテスト結果
+Speed test stopped.	スピードテストを停止しました。
+Speed tests cleared	スピードテストクリア
+Speed up duplicate searches as administrator. SpaceTide still compares files byte for byte before removal.	管理者としての重複検索を速くします。SpaceTide は削除する前にファイルをバイトごとに比較します。
+Spinner	スピナー
+Split equally	均等に分割
+Squares	正方形
+Standard	標準
+Standard NTFS compression. Stays on as you edit.	標準の NTFS 圧縮。編集中も有効になります。
+Standard scan	標準スキャン
+Start	スタート
+Start (Enter).	始める(Enter)
+Start a helper at Windows sign-in to remember changed folders. This helps standard scans refresh after a long break.	Windows ログイン時にフォルダの変更を記憶するためのヘルパーを起動します。これは長い休止後の標準スキャンの更新に役立ちます。
+Start a new move?	新しい動きを始めますか？
+Start as administrator	管理者として起動
+Start at	開始時刻
+Start in the tray at sign-in	ログイン時にトレイで起動
+Start independent tasks as soon as they are ready.	独立したタスクを準備ができたらすぐに開始します。
+Start now	今すぐ始める
+Start scan	スキャンを開始
+Start uninstaller	アンインストーラを開始
+Start with Presets for a common task, or choose + Add a rule. A rule makes one change to every matching name. Select a file to follow it through the rules from top to bottom.	普通のタスクのプリセットから始めるか、+ ルールを追加を選択してください。ルールは一致する名前に一つずつ変更を加えます。ルールを上から下まで追跡するファイルを選択します。
+Starting...	起動中...
+Startup and File Explorer	起動とファイルエクスプローラ
+Startup refresh is off. Press F5 in scan results to refresh.	起動時の更新は無効です。スキャン結果で F5 を押して更新します。
+Startup, background tasks and Windows integration.	スタートアップ、バックグラウンドタスク、Windows統合。
+State	州
+Static	静的
+Status	ステータス
+Step progress	ステッププログレス
+Still	スティル
+Stop	停止
+Stop after the current item.	現在のアイテムの後に停止します。
+Stop and refresh	停止して更新
+Stop and rescan	停止して再スキャン
+Stop preview	プレビューを停止
+Stop review	レビューを停止
+Stop scan	スキャンを停止
+Stop searching all selected drives and pause file checks. Results from finished drives stay available.	選択したすべてのドライブの検索を停止し、ファイルのチェックを一時停止します。完了したドライブの結果は利用可能になります。
+Stop the scan	スキャンを停止
+Stopped	停止
+Stopping scan…	スキャンを停止中…
+Stopping search	検索を停止
+Stopping search…	検索を停止中…
+Stopping the location read…	位置読みを停止中…
+Stopping…	停止中…
+Store	ストア
+Stored on this PC	このPCに保存
+Strong	ストロング
+Sunburst	サンバースト
+Swap tree and chart	スワップツリーとチャート
+Sweep	スイープ
+Switch to Fast scan	ファストスキャンに切り替え
+Switching scan location	スキャン位置を変更
+System tray and alerts	システムトレイと警告
+TRIM is on. This SSD can erase permanently deleted files before recovery software can read them.	TRIM が有効です。この SSD は、復旧ソフトウェアが読み込む前に永久に削除されたファイルを消去できます。
+Take every item off the list, including those a filter hides. Nothing on the disk changes.	フィルタで隠したものも含めてリストからすべてのアイテムを削除します。ディスク上の何も変更しません。
+Task animation	タスクアニメーション
+Task animation…	タスクアニメーション…
+Task scheduling	タスクスケジューリング
+Temperature	温度
+Test again	もう一度テスト
+Test speed	テスト速度
+Testing drive speed	テストドライブ速度
+That pattern cannot be used	そのパターンは使えません
+That scan is no longer in history	スキャンはもう歴史に残っていない
+The 1995 DoD 5220.22-M pattern writes zeros, then ones, then a repeated random byte. The final pass is read back before deletion.	The 1995 DoD 5220.22-M pattern writes zeros, then ones, then a repeated random byte. The final pass is read back before deletion.
+The DoD-style preset always reads back and verifies the final write.	DoDスタイルのプリセットは常に読み戻しを行い、最終書き込みを検証する。
+The Windows clipboard is unavailable. Try copying again.	Windows クリップボードは利用できません。コピーをやり直してください。
+The check found damage but could not locate it within the file.	チェックは損傷を見つけましたが、ファイルの中に位置づけることはできませんでした。
+The copy gets a number after its name, such as Report (2).docx.	例えば、Report (2).docx のようにコピーの名前の後に番号が付けられる。
+The copy takes the place of the file that is there only when it was changed more recently.	このコピーは、最近変更されたときにしか存在しないファイルの場所を取ります。
+The copy takes the place of the file that is there, once it is whole and checked. You confirm how many files that is first.	完了したら、コピーは既存のファイルの代わりになります。 どれだけのファイルをコピーするかを確認してください。
+The current folder and everything under it that passes the Explore filters.	現在のフォルダとその下のすべてのエクスプローラフィルタを通過したもの。
+The desktop did not open the menu. Try starting SpaceTide without administrator rights.	デスクトップはメニューを開けませんでした。管理者権限なしで SpaceTide を起動してみてください。
+The drive reports no health issues.	ドライブは健康問題を報告していない。
+The drive reused this file's record. SpaceTide can still check restore points for a copy.	ドライブはこのファイルのレコードを再利用しました。SpaceTide はコピーのために復元ポイントを確認できます。
+The file changed since review. Add it again.	ファイルは見直し以来変更されました。もう一度追加してください。
+The file's space is free. A check will show what can be recovered.	ファイルの空き容量がありません。何が復元できるかをチェックします。
+The folder the items go into. It is made if it is not there.	アイテムを保存するフォルダです。フォルダがない場合は作成します。
+The free space is shown with sizes on disk. Choose On disk to see it.	ディスク上の空き容量はサイズで表示されます。ディスク上を選択して表示します。
+The interval starts after each location's last scan or check.	間隔は各位置の最後のスキャンまたはチェックの後に始まる。
+The item changed. Refresh and select it again.	アイテムが変更されました。更新して再選択してください。
+The item is in the Recycle Bin and can be restored to its original location.	このアイテムはごみ箱にあり、元の場所に復元できます。
+The larger the name, the more space	名前が大きければ大きいほどスペースが増える
+The largest items in order, with each bar showing its contents.	最大の項目を順に並べ、各バーにその内容を示す。
+The location was scanned again. Search again to add those results.	場所を再スキャンしました。結果を追加するには、もう一度検索してください。
+The memory Windows has set aside for it (Task Manager’s Commit size). This version of Windows does not count a program’s own memory in RAM.	Windows がそれに割り当てたメモリ (タスクマネージャのコミットサイズ)。このバージョンの Windows はプログラム自身のメモリを RAM に計算しません。
+The open results changed during the scan. Your current results are still open.	スキャン中に開いた結果が変更されました。現在の結果はまだ開いています。
+The originals stay where they are.	オリジナルはそこに残る
+The pattern takes too long on some names.	名前のパターンが長すぎます。
+The preset will be saved when recovery releases the drive.	プリセットは、回復がドライブをリリースするときに保存されます。
+The results changed. Choose the files again.	結果が変更されました。ファイルをもう一度選択してください。
+The scan changed. Export the updated results again.	スキャンが変更されました。更新された結果をもう一度エクスポートしてください。
+The scan changed. Open the matching files again.	スキャンが変更されました。一致するファイルをもう一度開きます。
+The scan changed. Select the build folders again.	スキャンが変更されました。ビルドフォルダを再選択してください。
+The scan changed. Select the files again.	スキャンが変更されました。ファイルを再選択してください。
+The scan changed. Select the item again.	スキャンが変更されました。アイテムを再選択してください。
+The scan changed. Select the items again.	スキャンが変更されました。アイテムを再選択してください。
+The scan changed. Select those items again.	スキャンが変更されました。これらのアイテムをもう一度選択してください。
+The search stopped before it finished checking these locations.	捜索は終わる前に中止された
+The selected folder is unavailable.	選択したフォルダは利用できません。
+The selection changed. Select the files again.	選択範囲が変更されました。ファイルをもう一度選択してください。
+The test file could overwrite deleted data. Recover any files you need before testing this drive.	テストファイルは削除されたデータを上書きする可能性があります。 このドライブをテストする前に必要なファイルを復元してください。
+The treemap is zoomed to this folder	ツリーマップをこのフォルダにズームします
+Theme	テーマ
+Theme colors	テーマの色
+These drives and folders over time	これらのドライブとフォルダは時間の経過と共に削除されます
+These files have no common parent. Choose files on one drive or turn off Keep folder structure.	These files have no common parent. Choose files on one drive or turn off Keep folder structure.
+These folders hold nothing to add now.	これらのフォルダには現在追加するものがありません。
+This PC	このPC
+This SSD supports TRIM, but Windows has it turned off. Deleted data may remain until its space is reused.	この SSD は TRIM をサポートしていますが、Windows ではオフにしています。削除されたデータはそのスペースが再利用されるまで残るかもしれません。
+This cannot be copied	これはコピーできません
+This cannot be moved	これは移動できません
+This drive is asleep.	このドライブはスリープ状態です。
+This drive's file system	このドライブのファイルシステム
+This file changed since the scan. Refresh and select it again.	このファイルはスキャン後に変更されました。更新して再選択してください。
+This file has more than one name (hard links). Its space is counted once, here.	このファイルは複数の名前 (ハードリンク) を持っています。その空間は一度計算されます。
+This folder can’t be renamed	このフォルダの名前を変更できません
+This folder has its own choice. Change what it adds	このフォルダには独自の選択肢があります。追加するものを変更してください。
+This folder is empty.	このフォルダは空です。
+This folder is not in the scan. Choose Refresh scan, or go up one folder.	このフォルダはスキャンされていません。 スキャンを更新を選択するか、一フォルダ上へ移動します。
+This folder over time	このフォルダの時間経過
+This item changed since the scan. Select it again.	このアイテムはスキャン後に変更されました。もう一度選択してください。
+This location has finished scanning. Its results are ready to browse.	この場所のスキャンが完了しました。結果をブラウズする準備ができました。
+This page	このページ
+This scan is already in the activity list	このスキャンは既にアクティビティリストにあります
+This year is outside the date range.	この年は日付範囲外です。
+Through	スルー
+Through date	通過日付
+Through time	トゥルー・タイム
+Time between checks	チェック間隔
+Timeline	タイムライン
+Title Case	タイトルケース
+To filter by size, try *.zip size:10mb..50mb for ZIP files between 10 and 50 MB.	ファイルサイズをフィルタリングするには、10MBから50MBのZIPファイルの場合は *.zip size:10mb..50mbを使ってください。
+Today	今日
+Too little free space for a test file.	テストファイルの空き容量が足りません。
+Toolbar	ツールバー
+Tools	ツール
+Top-level files	トップレベルファイル
+Total written	書き込み合計
+Track changes while SpaceTide is closed	SpaceTide が閉じている間は変更を追跡します
+Transfer progress	転送プロセス
+Tray settings	トレイの設定
+Tree options	ツリーオプション
+Treemap	ツリーマップ
+Treemap brightness	ツリーマップの明るさ
+Treemap free space	ツリーマップのフリースペース
+Treemap gradient	ツリーマップグラデーション
+Treemap gradient strength	ツリーマップの勾配強度
+Treemap grid	ツリーマップグリッド
+Treemap inner tile height	ツリーマップの内部タイルの高さ
+Treemap legend	ツリーマップの説明
+Treemap light direction	ツリーマップの光の方向
+Treemap lighting defaults	デフォルトのツリーマップ照明
+Treemap options	ツリーマップのオプション
+Treemap selection outline	ツリーマップ選択の輪郭
+Treemap tile height	ツリーマップタイルの高さ
+Treemap unaccounted space	ツリーマップの未計算空間
+Trim a fixed number of characters. Removing the first 4 turns IMG_1234 into 1234.	Trim a fixed number of characters. Removing the first 4 turns IMG_1234 into 1234.
+Try a preset for dates, numbering or name cleanup.	日付、番号、名前のクリーニングのプリセットを試してください。
+Try as a regular expression	正規表現として試してみる
+Try as a wildcard pattern	ワイルドカードパターンとして試す
+Turn off startup refresh	起動時の更新を無効にする
+Turn on Fast scan	ファストスキャンを有効にする
+Turn on “Record every scan” in Settings to compare future scans.	将来のスキャンを比較するには、設定で「すべてのスキャンの記録」を有効にします。
+Turn this rule on or off.	このルールを有効/無効にします。
+Type	タイプ
+Type or paste a full path	完全なパスを入力または貼り付け
+Type or paste folder paths separated by semicolons	セミコロンで隔てたフォルダのパスを入力または貼り付け
+Type or paste paths	パスをタイプまたは貼り付け
+UPPER CASE	大文字
+Unavailable	利用できません
+Undo	元に戻す
+Undo completed	元に戻す完了
+Undo file moves	ファイル移動を無効にする
+Undo here or in Settings to restore the original names.	元の名前を復元するには、ここか設定で「元に戻す」をクリックしてください。
+Undo history	元に戻す履歴
+Undo record unavailable	元に戻すレコードが利用できません
+Undo restores names and locations when SpaceTide can verify the items. Restore recycled items from the Recycle Bin.	SpaceTide がアイテムを確認できたら、元に戻すと名前と場所を復元します。ごみ箱からリサイクルされたアイテムは復元されます。
+Undo the last run	最後の実行を元に戻す
+Uninstall	アンインストール
+Units	単位
+Unknown	未知
+Unknown date	日付不明
+Unreadable	読み込めない
+Up one folder	一つ上のフォルダ
+Up one folder (Alt+Up)	フォルダを一つ上へ移動 (Alt+Up)
+Up one folder (Backspace)	フォルダを一つ上へ移動 (Backspace)
+Up one level	一レベル上げる
+Upcoming scans in local time	ローカル時間での次のスキャン
+Updating	更新中
+Updating folder tree	フォルダツリーを更新中
+Updating preview…	プレビューを更新中…
+Updating undo history	元に戻す履歴を更新中
+Uppercase	大文字
+Use Windows display language	Windows と同じ
+Use classic treemap	古典的なツリーマップを使う
+Use current scan	現在のスキャンを使う
+Use default	デフォルトを使う
+Use existing scan	既存のスキャンを使う
+Use local time, for example 14:30. Press Enter to save.	ローカルタイムを使用します。例えば 14:30。保存するには Enter を押してください。
+Use locations	使用場所
+Use one color or a separate color for each folder level.	フォルダレベルごとに一つの色か別の色を使います。
+Use square corners and tighter spacing without changing text size.	テキストサイズを変更することなく、四角い角度と狭い間隔を使う。
+Use the drive’s file index for faster full scans.	ドライブのファイルインデックスを使って、より速いフルスキャンを行う。
+Use the recorded date when available. Otherwise use Windows date modified. Check the source below the editor.	利用可能な場合は記録された日付を使用します。それ以外の場合は Windows の日付変更を使用してください。エディタの下のソースを確認してください。
+Use the same style for tools, charts, files and folders.	ツール、チャート、ファイル、フォルダに同じスタイルを使用します。
+Use the year each file was last changed.	ファイルが最後に変更された年を使用します。
+Use this PC's local time.	この PC のローカル時間を使用します。
+Use this completed location in Explore and the other tools	探索や他のツールでこの完了した場所を使う
+Used	使用
+Used space outside the scanned files, such as restore points, protected files and file system reserves.	復元ポイント、保護されたファイル、ファイルシステム予備など、スキャンされたファイル以外の使用されている空間。
+Uses the deletion or Recycle Bin date when known, otherwise the last change or a date recorded in the file.	既知の場合は削除またはごみ箱の日付を使用します。それ以外の場合は最後の変更またはファイルに記録された日付を使います。
+Verify each copy	各コピーを検証
+Verify each copy (required)	各コピーを検証 (必須)
+Verify each copy before removing the original	オリジナルを削除する前にコピーを確認する(C)
+Verify final write	最終書き込みを確認
+Verify final write (required)	最終書き込みを確認 (必須)
+Verifying and linking duplicates...	複製を検証してリンクしています...
+Verifying duplicates...	重複をチェック中...
+Version	バージョン
+View	ビュー
+View file types in this folder	このフォルダのファイルタイプを表示
+View or remove individual filters	個々のフィルタを表示または削除
+WSL 1	WSL1
+WSL 1: Linux files kept as ordinary files in a folder of the Windows drive	WSL 1: Linux ファイルは Windows ドライブのフォルダに普通のファイルとして保存
+WSL 2: a Linux file system inside one disk file on the Windows drive	WSL 2: Windows ドライブ上のディスクファイル内の Linux ファイルシステム
+Wait for Copy / Move to finish before adding more.	追加する前にコピー/移動が完了するまで待ってください。
+Wait for the copy to finish before adding more.	追加する前にコピーが完了するまで待ってください。
+Wait for the current drive speed test to finish.	現在のドライブ速度テストが終了するまで待つ。
+Wait for the current scan or file operation to finish.	現在のスキャンまたはファイル操作が終了するまで待つ。
+Wait for the deleted file checks to finish.	削除されたファイルのチェックが完了するまで待ってください。
+Wait for the scan to finish.	スキャンが完了するまで待ってください。
+Waiting for Windows to finish the current operation. Completed changes will remain.	Windows が現在の操作を終了するのを待っています。完了した変更は残ります。
+Waiting for folder totals	フォルダの合計を待っています
+Waiting for the current file changes to finish	現在のファイルの変更が完了するのを待っています
+Waiting for the current scan to finish	現在のスキャンが終了するのを待っています
+Waiting for this location’s scan to start.	この場所のスキャンを開始するのを待っています。
+Waiting in the queue	待ち行列
+Waiting in the queue…	待ち行列で待っています…
+Wake drive	ウェイク・ドライブ
+Wake this drive to read its health. This can take a few seconds.	このドライブを起動して状態を読み取ります。これには数秒かかるかもしれません。
+Waking the drive	ドライブを起こす
+Warn about low space only, or also when used space grows by this much between checks.	空き容量が少ないときだけ警告するか、またはチェック間隔で使用されている空き容積がこの程度増加したときも警告します。
+Warn when a drive drops below this much free space. The warning only repeats after space recovers.	ドライブの空き容量がこの値以下になったときに警告します。空き容積が回復した後に警告を繰り返します。
+Weekly	週間
+Weekly average	週平均
+What each rule does	それぞれのルールが何をするか
+What is using	何が使われているのか
+What you can do	あなたができることは
+When Windows created this copy. Copying can change the date.	Windows がこのコピーを作成した日。コピーすると日付が変更される可能性があります。
+When to check for changes and which locations to scan.	変更をチェックする時期とスキャンする場所。
+Which date should I use?	どの日付を使うべきですか。
+Which files	ファイル
+Wide	広い
+Widest	最も広い
+Windows Explorer menu by folder	Windows エクスプローラのメニュー
+Windows Explorer menu…	Windows エクスプローラ…
+Windows already tracks file changes on this drive. Let SpaceTide use that record when you scan again? This applies to every drive that supports it.	Windows は既にこのドライブのファイル変更を追跡しています。次回のスキャン時に SpaceTide にそのレコードを使用させますか？これはサポートするすべてのドライブに適用されます。
+Windows app settings	Windowsアプリケーションの設定
+Windows compresses these files in place. Open and edit them as usual. Photos, video and archives often save little space.	Windows はこれらのファイルをその場で圧縮します。通常通り開いて編集してください。写真、ビデオ、アーカイブはしばしばスペースを節約しません。
+Windows could not report whether it tracks changes on this drive.	Windows はこのドライブの変更を追跡するかどうかを報告できませんでした。
+Windows date modified (no date taken)	Windows の更新日時 (更新日はありません)
+Windows dates come from the folder listing. Date taken can take longer because SpaceTide opens each relevant file. It checks up to the first 64 KB of a photo or looks for the creation date in a video header.	Windows の日付はフォルダのリストから取得します。SpaceTide は関連するファイルを開くために時間がかかります。写真の最初の 64 KB までチェックし、ビデオのヘッダで作成日を検索します。
+Windows dates from the file or folder	ファイルまたはフォルダの Windows 日付
+Windows expands a file when you edit it. Use this for files that rarely change. Choose Everyday files for documents you edit often.	Windows は編集するときにファイルを展開します。変更が少ないファイルにはこれを使用してください。頻繁に編集する文書には 日常ファイルを選択してください。
+Windows last change time. Shown in the Last change column.	最後に変更されたウィンドウの時間。最後の変更の列に表示されます。
+Windows tracks changes on this drive. Turn on faster rescans in SpaceTide to use them.	Windows はこのドライブの変更を追跡します。これを使うには SpaceTide で速い再スキャンを有効にしてください。
+Windows uses 1,024 MB per GB. Drive manufacturers use 1,000 MB per GB on the label.	Windows uses 1,024 MB per GB. Drive manufacturers use 1,000 MB per GB on the label.
+Windows will expand compressed files in place. Allow enough free space for their full size.	Windows は圧縮されたファイルをその場で展開します。ファイルのサイズに合わせて十分な空き領域を確保してください。
+With everything inside	全てが中に入っている
+With seconds	セコンド付き
+With the Windows files it shares	Windowsのファイルを共有して
+Within one drive nothing is copied. To another drive, an original is removed only after its copy has been read back.	一つのドライブ内では何もコピーしません。他のドライブでは、オリジナルはそのコピーが読み戻された後に削除されます。
+Within one drive, items change folders and nothing is copied. To another drive, an original is removed only after its copy has been read back.	一つのドライブ内では、アイテムはフォルダを変更し、何もコピーされません。他のドライブでは、オリジナルはコピーが読み戻された後に削除されます。
+Write	書き込み
+Write each file 1 to 35 times before deleting it.	削除する前に各ファイルを 1 回から 35 回書き込む。
+Write new random data on each pass, then delete the file.	パスごとに新しいランダムデータを書き込み、ファイルを削除します。
+Write zeros across each file before deleting it. One pass covers its current contents on a conventional hard disk.	ファイルを削除する前にそれぞれのファイルにゼロを書き込みます。通常のハードディスク上の現在の内容を一度にカバーします。
+Writing permission report…	権限レポートを書き込み中…
+Yes	はい
+Yesterday	昨日
+You can restore these items until the bin is emptied.	ごみ箱を空にするまで、これらのアイテムを復元できます。
+Your drive over time	あなたのドライブは時間と共に
+Zoom	ズーム
+Zoom in	拡大
+Zoom out	ズームアウト
+_Passes	_パス(_P)
+_To	_送信先
+a number added: the name was taken	数字が追加されました 名前は
+by name	名前で
+change-journal refresh is switched off	change-journal の更新がオフになります
+done by Windows' own tools	Windows自身のツールで
+edition only	編集のみ
+file	ファイル
+file or folder	ファイルまたはフォルダ
+files	ファイル
+files and folders	ファイルとフォルダ
+folder	フォルダ
+folders	フォルダ
+free	フリー
+in	·
+in their current folders	現在のフォルダにある
+in this scan	このスキャンでは
+item	アイテム
+items	アイテム
+just now	ちょうど今
+keep	続けて
+less than a day of history	歴史の一日も足りない
+names would swap. Rename one item to a temporary name first	まず一つのアイテムを一時的な名前に変えます
+no scan from 30 days ago or earlier	30日前かそれ以前のスキャンなし
+no usable change journal for this scan	このスキャンに使える変更日誌がありません
+of	/
+since the first scan	最初のスキャン以来
+subfolder	サブフォルダ
+subfolders	サブフォルダ
+the Copy / Move list	リストをコピー/移動
+the Delete list	削除リスト
+the Rename preview	名前変更のプレビュー
+the size of its disk file	ディスクファイルのサイズは
+this name is taken	この名前は
+used	使われた
+used on the drive	ドライブに使われています
+whole folder	フォルダ全体
+whole folders	フォルダ全体
+yesterday	昨日
+↑ ↓  Select      Tab or Enter  Insert      Esc  Close	↑↓ 選択 タブまたは Enter 挿入 Esc 閉じる

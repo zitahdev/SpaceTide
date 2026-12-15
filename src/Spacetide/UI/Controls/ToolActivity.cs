@@ -65,11 +65,11 @@ namespace Spacetide.UI.Controls
             _pauseButton.Unchecked += PauseToggled;
             if (queued)
             {
-                _stop = new Button { Content = "Remove", Padding = V.Space(10, 2, 10, 2) };
+                _stop = new Button { Content = Words.Get("Remove"), Padding = V.Space(10, 2, 10, 2) };
                 controls.Children.Add(new Border { Width = 28 });
                 _pauseButton.Visibility = Visibility.Hidden;
             }
-            else _stop = new Button { Content = "Stop", Style = V.StyleOf("TaskStopButton") };
+            else _stop = new Button { Content = Words.Get("Stop"), Style = V.StyleOf("TaskStopButton") };
             AutomationProperties.SetName(_stop, "Stop " + title);
             _stop.Click += (s, e) => RequestStop();
             if (!queued) controls.Children.Add(_stop);
@@ -101,7 +101,7 @@ namespace Spacetide.UI.Controls
         {
             if (_start == null)
             {
-                _start = V.Button("Start now", (s, e) => start(), "Ghost");
+                _start = V.Button(Words.Get("Start now"), (s, e) => start(), "Ghost");
                 _start.Padding = V.Space(8, 2, 8, 2);
                 DockPanel.SetDock(_start, Dock.Right);
                 var panel = _panel;
@@ -110,7 +110,7 @@ namespace Spacetide.UI.Controls
             _start.IsEnabled = blockedReason == null;
             _start.ToolTip = blockedReason ?? "Run this job now";
             Update($"Queued #{position}   {title}", remove, false);
-            _stop.Content = "Remove";
+            _stop.Content = Words.Get("Remove");
             AutomationProperties.SetName(_stop, "Remove " + title + " from queue");
         }
 
@@ -123,7 +123,7 @@ namespace Spacetide.UI.Controls
             stack.Children.Add(_detail);
             var map = new DockPanel();
             var bar = new PartsBar { Width = 140, Height = 7, Margin = V.Space(right: 10),
-                ToolTip = "Search progress and locations of files found" };
+                ToolTip = Words.Get("Search progress and locations of files found") };
             map.Children.Add(bar);
             latest = V.Text("", "Caption");
             latest.TextTrimming = TextTrimming.CharacterEllipsis;
@@ -159,9 +159,9 @@ namespace Spacetide.UI.Controls
         internal void SetStopping(bool stopping, string stopLabel = null)
         {
             _stop.IsEnabled = !stopping;
-            _stop.Content = stopping ? "Stopping…" : stopLabel ?? "Stop";
+            _stop.Content = stopping ? Words.Get("Stopping…") : stopLabel ?? "Stop";
             if (Queued) return;
-            _stop.ToolTip = stopping ? "Stopping…" : stopLabel ?? "Stop " + _title;
+            _stop.ToolTip = stopping ? Words.Get("Stopping…") : stopLabel ?? "Stop " + _title;
             _stopping = stopping;
             Loading.SetHeld(_meter, stopping || Paused);
             if (stopping) _pauseButton.IsEnabled = false;

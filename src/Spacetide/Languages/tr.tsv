@@ -1,0 +1,1981 @@
+% of folder	Dizinin %'si
+% of location	Konumun %'i
+% of parent	Ana' nın %' si
++ Add a rule	+ Bir kural ekle
+, is in a restore point.	, geri yükleme noktasında.
+1 active filter	1 aktif filtre
+1 entry	1 giriş
+1 hour	1 saat
+1 item	1 öğe
+1 item already checked or skipped	1 öğe zaten seçildi ya da atlandı
+1 item has its old name back	1 madde eski adını geri aldı
+1 level	1 seviye
+1 month	1 ay
+1 recovery task	1 kurtarma görevi
+1 rule on	1 kural
+1 search	1 arama
+1 selected	1 seçildi
+1 setting matches your search.	Aramanıza 1 ayar eşleşiyor.
+1 test	1 test
+1 year	1 yıl
+12 hours	12 saat.
+24 hours	24 saat.
+3 months	3 ay.
+6 hours	6 saat.
+A balance between read speed and space saved.	Okuma hızı ve tasarruf edilen alan arasında bir denge.
+A band is as wide as what it leads to is large	Bir bant o kadar geniştir ki, o bant nereye götürürse oraya kadar geniştir.
+A circle's area is its size	Bir dairenin alanı onun büyüklüğüdür.
+A drive can’t be renamed	Bir sürücünün adı değiştirilemez
+A drive letter is required for the speed test.	Hız testi için bir sürüş harfi gereklidir.
+A file that is already there is replaced if the one copied was changed more recently.	Eğer kopyalanan dosya daha yakın zamanda değiştirilmişse, zaten orada bulunan bir dosya değiştirilir.
+A file that is already there is replaced, once its copy is whole and checked.	Zaten orada olan bir dosya, kopyasının tamamen tamam olduğu ve kontrol edildiği zaman değiştirilir.
+A file that is already there stays as it is, and is not copied.	Zaten orada olan bir dosya olduğu gibi kalır ve kopyalanmaz.
+A file that is already there stays as it is, and is not copied. Run the same copy again to add only what is missing.	Zaten var olan bir dosya olduğu gibi kalır ve kopyalanmaz. Sadece eksik olanları eklemek için aynı kopyayı tekrar çalıştırın.
+A folder is added with everything inside it.	İçindeki her şeyle birlikte bir klasör ekleniyor.
+A move always reads each copy back before its original is removed.	Bir hareket her zaman orijinali silinmeden önce her kopyayı geri okur.
+A name, or a pattern such as *.jpg	Bir isim, ya da *.jpg gibi bir örnek
+A rename is in progress. Add these items when it finishes.	Yeniden isimlendirme süreci devam ediyor. Bu öğeleri bitince ekleyin.
+A scan changed. Check the items to add, then choose Add again.	Bir tarama değişti. Eklenecek öğeleri seçin, sonra Ekle'yi tekrar seçin.
+A scan changed. Choose the locations again.	Bir tarama değişti. Konumları tekrar seçin.
+A selected folder is unavailable. Choose the locations again.	Seçilen bir klasör mevcut değil. Lütfen konumları tekrar seçin.
+A shorter limit takes effect immediately. Future scans clear snapshots past that age.	Kısa bir sınır derhal etki eder. Gelecek bu yaştan sonraki net fotoğrafları tarar.
+About	Hakkında
+Accent	Aksan
+Accent color	Aksent rengi
+Access	Erişim
+Access rules for the selected item	Seçilen öğe için erişim kuralları
+Action log	Etkinlik günlüğü
+Actions	Etkinlikler
+Activity	Etkinlik
+Add	Ekle
+Add 1 item	1 öğe ekle
+Add Copy with SpaceTide and Move with SpaceTide for one file or folder. On Windows 11, choose Show more options.	Bir dosya veya dizin için SpaceTide ile kopyala ve SpaceTide'le taşı ekle. Windows 11'de, Daha fazla seçenek göster'i seçin.
+Add a number (2)	Bir sayı ekle (2)
+Add a number to the name of the incoming file.	Gelen dosyanın adına bir sayı ekle.
+Add a rule at the end.	Sonuna bir kural ekle.
+Add a scan command to the right-click menu for folders and drives in your Windows account.	Windows hesabınızdaki dizinler ve sürücüler için sağ tıkla menüye bir tarama komutu ekleyin.
+Add a sequence in list order. For 001, 002, 003, set Digits to 3 in Options.	Add a sequence in list order. For 001, 002, 003, set Digits to 3 in Options.
+Add all matching	Tüm eşleşenleri ekle
+Add another chart of this folder	Bu dizin için başka bir grafik ekle
+Add chart	Grafik Ekle
+Add destination to ignore list	Göz ardı listesine hedef ekle
+Add files or folders	Dosya veya dizin ekle
+Add files or folders, choose how to change their names, then review the results before confirming.	Dosya veya dizinleri ekleyin, isimlerinin nasıl değiştirileceğini seçin, sonra doğrulamadan önce sonuçları inceleyin.
+Add files or folders, choose where they go, then copy or move them. Each copy is read back from the drive and compared.	Dosya veya dizinleri ekleyin, nereye gideceklerini seçin, sonra kopyalayın veya taşıyın. Her kopya sürücüden okunur ve karşılaştırılır.
+Add files or folders, then review the list and deletion method before confirming.	Dosya veya dizinleri ekleyin, sonra doğrulamadan önce listeyi ve silme yöntemini gözden geçirin.
+Add files or folders…	Dosya veya Dizin Ekle…
+Add files…	Dosyaları Ekle…
+Add folders	Dizinleri Ekle
+Add folders…	Dizinleri Ekle…
+Add items	Nesne Ekle
+Add items to Copy / Move	Nesneleri kopyala / taşı' ya ekle
+Add items to Delete	Nesneleri Sil' e Ekle
+Add items to Rename	Yeniden Adlandırmak İçin Nesneleri Ekle
+Add items to copy or move	Kopyalamak veya taşımak için öğeleri ekle
+Add items to preview new names	Yeni adları önizlemek için öğeleri ekle
+Add items to review for deletion	Silmek için gözden geçirilecek nesneleri ekle
+Add kept file to ignore list	Göz ardı listesine saklanan dosya ekle
+Add original path to ignore list	Göz ardı listesine orijinal yolu ekle
+Add path	Yolu Ekle
+Add preset rules after the current rules. Check the preview before renaming.	Mevcut kuralların ardından önceden belirlenmiş kuralları ekle. Adını değiştirmeden önce önizlemeyi kontrol edin.
+Add this folder	Bu dizini ekle
+Add to Copy / Move…	Ekle / Kopyala / Taşı…
+Add to Delete…	Sil…
+Add to ignore list	Göz ardı listesine ekle
+Add typed paths	Yazılmış yollar ekle
+Adjust dividers ▾	Ayrıcıları ayarla ▾
+Adjust the grab area between columns and panes for all sections or for one section.	Tüm bölümler veya tek bir bölüm için sütunlar ve paneller arasındaki tutma alanını ayarlayınız.
+Adjust the highlights and shadows across the tiles.	Fayansların üzerindeki aydınlatma ve gölgeleri ayarlayabilirsiniz.
+Adjust the whole window with Ctrl and the mouse wheel or Ctrl +/−. Press Ctrl+0 to reset.	Tüm pencereyi Ctrl ve fare tekerleği ya da Ctrl +/− ile ayarlayabilirsiniz. Yeniden başlatmak için Ctrl+0 basın.
+Administrator rights needed	Yönetici hakları gerekiyor
+Advanced scan options	Gelişmiş tarama seçenekleri
+After a full scan, SpaceTide can check the Windows change journal when you refresh the results.	Tam bir taramadan sonra, SpaceTide sonuçları güncellediğinizde Windows değişiklik günlüğünü kontrol edebilir.
+After name	Adından sonra
+After one full scan, SpaceTide can use the NTFS change journal to check only what changed.	Bir tam taramadan sonra, SpaceTide sadece değişen şeyleri kontrol etmek için NTFS değişiklik gazetesini kullanabilir.
+After the first day, only one snapshot per day will remain. After the first month, only one per week will remain. This permanently deletes the others.	İlk günden sonra, günde sadece bir saniyelik görüntü kalacak. İlk aydan sonra, haftada sadece bir görüntü kalıyor. Bu diğerlerini kalıcı olarak siliyor.
+Age	Yaş
+All	Hepsi
+All changes	Tüm değişiklikler
+All charts	Tüm grafikler
+All drives	Tüm sürücüler
+All files and folders	Tüm dosyalar ve dizinler
+All folders	Tüm Dizinler
+All items	Tüm nesneler
+All levels	Tüm seviyeler
+All listed paths will be included again.	Listedeki tüm yollar tekrar dahil edilecek.
+All locations	Tüm konumlar
+All matches	Tüm eşleşmeler
+All readings	Tüm okumalar
+All results on every page with the current filters applied.	Her sayfadaki tüm sonuçlar mevcut filtreler uygulanarak.
+All rules	Tüm kurallar
+All runs	Tüm çalışmalar
+All scanned locations, files and folders, including entries hidden by view filters.	Gösterim filtreleri tarafından gizlenmiş girdiler de dahil olmak üzere tüm taranan yerler, dosyalar ve dizinler.
+All sections	Tüm bölümler
+All sources	Tüm kaynaklar
+Allow	İzin Ver
+Already in list	Listede zaten var
+Already on this side	Bu tarafta zaten.
+Alternate zeros and ones for six passes, then write random data on the seventh.	Altı defa sıfır ve birleri değiştir, sonra yedinci defa rastgele veri yazın.
+Alternating (7 passes)	Alternatif (7 geçiş)
+Always shown. Choose what the tree measures with the button above it.	Her zaman gösterilir. Üzerindeki düğmeyle ağacın neyi ölçtüğünü seçin.
+Animate section swaps, page changes and notifications. Turn this off to show changes immediately.	Bölüm değişimleri, sayfa değişiklikleri ve bildirimleri animasyonlu göster. Değişiklikleri derhal göstermek için bunu kapatın.
+Animations	Animasyonlar
+Another file uses part of its space. Reading the rest will show how much is left.	Başka bir dosya boşluğunun bir kısmını kullanıyor. Geri kalanını okumak ne kadar boşluk kaldığını gösterecektir.
+Another folder	Başka bir dizin
+Another location already includes one folder.	Başka bir konumda zaten bir dizin var.
+Any right	Herhangi bir hak
+Any time	Her zaman.
+App	Uygulama
+Appearance	Görünüm
+Application	Uygulama
+Applies to the next scan you open.	Açtığınız bir sonraki taramaya uygulanır.
+Applies when the scan finishes.	Tarama tamamlandığında uygulanır.
+Apply	Uygula
+Apply filter	Filtreyi Uygula
+Apply size	Boyutu Uygula
+Apps	Uygulamalar
+Apps & games	Uygulamalar ve oyunlar
+Apps from the Microsoft Store	Microsoft Store'dan uygulamalar
+Arrange chart shortcuts	Grafik kısayollarını düzenle
+Arrange chart shortcuts…	Grafik Kısayollarını Düzenle…
+Arrange charts	Diyagramları düzenle
+Arrange folder tree	Dizin ağacını düzenle
+Arrange layout	Düzenle
+Arrange the folder tree and the chart	Dizin ağacını ve çizelgeyi düzenle
+Ask Windows for permission at every launch, so Fast scan is ready without a restart.	Her başlatmada Windows'a izin iste, böylece Hızlı tarama yeniden başlatmadan hazır olur.
+At least	En azından
+Automatic	Otomatik
+Automatic fits your screen. Compact fits more content. Large makes text and controls bigger.	Otomatik ekranınıza uyum sağlar. Kompakt daha fazla içeriğe yer verir. Büyük metin ve kontrolleri büyütür.
+Automatic follows the Still setting for task icons. Other styles work independently.	Otomatik, Görev simgeleri için Still ayarını izler. Diğer tarzlar bağımsız olarak çalışır.
+Automatic picks a unit for each size. Choose a fixed unit to compare values across rows.	Otomatik her bir boyut için bir birim seçer. Değerleri sıralar arasında karşılaştırmak için sabit bir birim seçiniz.
+Automatic shows more digits for small numbers. Bytes are always whole.	Otomatik küçük sayılar için daha fazla rakam gösterir. Baytlar her zaman tam sayılardır.
+Automatic uses Fast scan on supported NTFS, FAT and exFAT drives as administrator. Otherwise it reads folder by folder.	Otomatik desteklenen NTFS, FAT ve exFAT sürücülerinde yönetici olarak Hızlı tarama kullanır. Aksi takdirde dizin ardışık olarak okur.
+Automatically checking examples	Örnekler otomatik olarak kontrol ediliyor
+Average	Ortalama
+Back	Geri!
+Back to preview	Önizlemeye geri dön
+Back to the previous folder (Alt+Left)	Önceki dizine dön (Alt+Sol)
+Back to the previous pane (Alt+Left)	Önceki paneye geri dön (Alt+Sol)
+Background drive check	Arka plan sürücü kontrolü
+Background work	Arka plan çalışması
+Backup settings	Yedekleme ayarları
+Balanced	Dengeli
+Bands connect folders to their contents. Wider bands use more space.	Bandlar dizinleri içeriklerine bağlar. Daha geniş bandlar daha fazla alan kullanır.
+Bar color	Bar rengi
+Bars	Barlar
+Best match	En iyi eşleşme
+Bigger wins	Daha büyük kazançlar
+Blocks	Bloklar
+Bold large folders	Kalın büyük dizinler
+Both	İkisi de.
+Browse scan	Araştırma taraması
+Browse scans	Taramaları görüntüle
+Browse…	Araştır…
+Bubbles	Balonlar
+Build a new name	Yeni bir isim oluştur
+Build folder search queued	Dizin arama kuyruğunu inşa et
+Build folder search stopped.	İnşa dizini arama durduruldu.
+By folder level	Dizin seviyesine göre
+By kind	Türe göre
+By year	Yıla göre
+By year and month	Yıl ve ay
+CSV export stopped.	CSV ihracatı durduruldu.
+Caches, temp files and build folders.	Önbellekler, geçici dosyalar ve inşa dizinleri.
+Cancel	İptal
+Cancel tree expansion	Ağaç genişlemesini iptal et
+Change capitalization. Title Case turns summer trip into Summer Trip.	Büyük harfleri değiştir. "Title Case" yaz tatilini yaz tatiline çeviriyor.
+Change location…	Konum değiştir…
+Change permissions	İzinleri Değiştir
+Change the ending of a file name, such as .jpeg to .jpg. The file contents stay the same.	Bir dosya adının sonunu değiştir, örneğin .jpeg'i .jpg'e. Dosya içeriği aynı kalır.
+Change tracking takes room in the drive's free space, where the deleted files are. Turn it on after you leave Recover.	Değişiklik izleme, silinmiş dosyaların olduğu diskin boş alanını alır. Geri Alma'dan çıktıktan sonra bunu etkinleştirin.
+Change tracking unavailable	Değişiklik izleme mevcut değil
+Change-journal check stopped	Değişiklik günlüğü kontrolü durduruldu
+Changes	Değişiklikler
+Changes over time	Zaman içindeki değişimler
+Changes save automatically.	Değişiklikler otomatik olarak kaydedilir.
+Changes shows history for the group and each location.	Değişiklikler grubun ve her bir yerin geçmişini gösterir.
+Changes will appear when this location finishes scanning.	Bu konum taramayı tamamladığında değişiklikler görünecek.
+Characters	Karakterler
+Chart	Grafik
+Chart image copied	Grafik görüntüsü kopyalandı
+Chart labels	Grafik etiketleri
+Chart order	Grafik sırası
+Chart settings	Grafik ayarları
+Chart shortcuts	Grafik Kısayolları
+Chart shortcuts, palettes and detail in Explore.	Keşfet'te çizelge kısayolları, paletler ve detaylar.
+Chart to customize	Özelleştirmek istediğiniz grafik
+Charts	Grafikler
+Check	Kontrol.
+Check drive health and test read and write speeds	Diskin sağlığını kontrol edin ve okuma ve yazma hızlarını test edin
+Check drive health, temperature and speed.	Sürücünün sağlığını, sıcaklığını ve hızını kontrol et.
+Check for changes while SpaceTide is open or in the tray. A missed check runs once when the app reopens.	SpaceTide açılmış ya da tepsi içindeyken değişiklikleri kontrol et. Kaçırılmış bir kontrol uygulama yeniden açıldığında bir kez yapılır.
+Check now	Şimdi kontrol et.
+Check saved scan	Kayıtlı taramayı kontrol et
+Check the Recycle Bin or look for permanently deleted files.	Geri Dönüşüm Kutusunu kontrol edin veya kalıcı olarak silinmiş dosyaları arayın.
+Check the copies you want to change. One copy in each set stays.	Değiştirmek istediğiniz kopyaları işaretleyin. Her setteki bir kopya kalır.
+Check the custom size	Özel boyutu kontrol et
+Check the last scan and saved groups from Overview. “Include all drives” also checks each drive separately.	Son taramayı ve Genel Bakış'tan kaydedilmiş grupları kontrol edin. "Tüm sürücüleri dahil et" ayrıca her sürücüyü ayrı ayrı kontrol eder.
+Check the last scan for changes when SpaceTide opens. Press F5 to refresh at any time.	SpaceTide açıldığında son taramayı değişiklikler için kontrol edin. Her zaman yenilemek için F5'e basın.
+Check the path	Yolu kontrol et
+Check the rules	Kuralları kontrol et.
+Check the rules before applying the changes.	Değişiklikleri uygulamadan önce kuralları kontrol edin.
+Check the spelling, or try one of these:	Lütfen imlayı kontrol edin, ya da aşağıdakilerden birini deneyin:
+Check this rule	Bu kuralı kontrol et
+Checking existing scans	Mevcut taramalar kontrol ediliyor
+Checking files	Dosyalar kontrol ediliyor
+Checking files and available space…	Dosyalar ve boş alan kontrol ediliyor…
+Checking for blocks of zeros…	Sıfır blokları kontrol ediliyor…
+Checking for existing scan results…	Mevcut tarama sonuçları kontrol ediliyor…
+Checking installed app folders	Kurulu uygulama dizinleri kontrol ediliyor
+Checking items to add	Eklenecek öğeler kontrol ediliyor
+Checking items to rename	Yeniden adlandırmak için öğeler seçiliyor
+Checking names for conflicts…	Çatışmalar için isimler kontrol ediliyor…
+Checking paths	Yollar kontrol ediliyor
+Checking proposed moves	Önerilen hamleler kontrol ediliyor
+Checking saved results. Files, sizes, and charts may change as drives finish.	Kaydedilen sonuçlar kontrol ediliyor. Dosyalar, boyutlar ve grafikler sürücüler bittikçe değişebilir.
+Checking selected items...	Seçilenler kontrol ediliyor...
+Checking selected locations	Seçilen konumlar kontrol ediliyor
+Checking the Recycle Bin	Geri Dönüşüm Kutusu Kontrol Ediliyor
+Checking the Windows change journal. You can keep using the current results.	Windows değişiklik günlüğü kontrol ediliyor. Mevcut sonuçları kullanmaya devam edebilirsiniz.
+Checking where files will go	Dosyaların nereye gideceği kontrol ediliyor
+Checking...	Kontrol ediliyor...
+Checking…	Kontrol ediliyor…
+Chomper	Chomper.
+Choose Add next to the typed paths to put them among the items to add.	Yazılmış yolların yanındaki Ekle'yi seçerek onları eklenecek öğeler arasına koyun.
+Choose Both to show the share of the location in front and the share of the parent folder behind it.	Öndeki konum paylaşımını ve arkasındaki ana dizinin paylaşımını göstermek için Her İkisini de seçin.
+Choose By folder level to edit the swatches. The first color represents the top folder.	Renk örneklerini düzenlemek için Dizin seviyesine göre'yi seçin. İlk renk üst dizini temsil eder.
+Choose Find duplicates to search again with the new exclusions.	Yeni dışlamalarla tekrar arama yapmak için İkizleri Bul' u seçin.
+Choose Permanently deleted to search free space.	Boş alan aramak için Kalıcı olarak silinmiş'i seçin.
+Choose Preview all names to check the remaining files and name conflicts. Rename stays disabled until the check finishes. Items missing a required value keep their names.	Geri kalan dosyaları ve isim çatışmalarını kontrol etmek için Tüm adların önizlemesini seçin. Kontrol tamamlanana kadar isim değiştirme etkinleştirilmemiştir. Gereken değeri eksik olan nesneler isimlerini korurlar.
+Choose a category or extension to open its files in Largest files.	En Büyük Dosyalar' daki dosyaları açmak için bir kategori veya uzantı seçin.
+Choose a chart or arrange shortcuts	Bir grafik seç veya kısayolları düzenle
+Choose a chart or arrange shortcuts (C shows the next chart)	Bir grafik seçin veya kısayolları düzenleyin (C bir sonraki grafiği gösterir)
+Choose a chart to preview and edit.	Önizlemek ve düzenlemek için bir grafik seçin.
+Choose a destination folder	Hedef dizinini seçin
+Choose a drive in Windows to optimize it or change its schedule.	Windows'ta bir sürücüyü optimize etmek veya planını değiştirmek için seçiniz.
+Choose a drive or folder for project build folders	Proje inşa dizinleri için bir sürücüyü veya dizini seç
+Choose a drive or folder to find project build folders.	Proje inşa dizinlerini bulmak için bir sürücü veya dizini seçiniz.
+Choose a drive to scan	Taranacak sürücüyü seçin
+Choose a folder	Bir klasör seçin
+Choose a folder and preview how its files will be grouped by type or date.	Bir klasör seçin ve dosyaların tür veya tarihe göre nasıl gruplanacağını önizleyin.
+Choose a folder on another drive	Başka bir sürücüdeki bir klasörü seçin
+Choose a folder pattern using file names, kinds or dates.	Dosya adları, türleri veya tarihleri kullanarak bir dizin örneği seçin.
+Choose a palette. Custom starts with the current colors.	Bir palet seçin. Özelleştirme mevcut renklerle başlar.
+Choose a project folder…	Bir proje dizini seçin…
+Choose a ready local drive or folder	Hazır yerel bir sürücü veya dizini seç
+Choose a ready location above to see its changes. The combined comparison will appear when the scan finishes.	Değişiklikleri görmek için yukarıda hazır bir konum seçin. Tarama tamamlandığında birleşik karşılaştırma görünecektir.
+Choose a scan after From.	Gönderici'den sonra bir tarama seçin.
+Choose a start scan, then select To to complete the range.	Başlangıç taramasını seçin, sonra aralığı tamamlamak için To'yu seçin.
+Choose a start scan. Select To when you want to edit the end.	Başlangıç taramasını seçin. Sonu düzenlemek istediğinizde To'yu seçin.
+Choose at least one day to schedule a scan.	Bir tarama planlamak için en az bir gün seçin.
+Choose columns, free space, unaccounted space, hard links, empty folders, filters and units	Sütunları, boş alanı, hesaplanmamış alanı, sabit bağlantıları, boş dizinleri, filtreleri ve birimleri seçin
+Choose comparison dates and manage saved scans	Karşılaştırma tarihlerini seçin ve kaydedilmiş taramaları yönetin
+Choose drives or folders to scan, or open a drive below.	Taranacak sürücüleri veya dizinleri seçin veya aşağıda bir sürücü açın.
+Choose drives or folders to scan, then search their files and folders here.	Taranacak sürücüleri veya dizinleri seçin, sonra bu dizin ve dosyaları burada arayın.
+Choose drives or folders to scan, then see their largest files here.	Taranacak sürücüleri veya dizinleri seçin, sonra en büyük dosyalarını burada görüntüleyin.
+Choose files to ignore	Göz ardı edilecek dosyaları seç
+Choose folders	Dizinleri seç
+Choose folders and drives	Dizinleri ve sürücüleri seç
+Choose folders and drives to scan together. Select Enable Fast scan on a drive below to scan large drives faster.	Birlikte taranacak dizinleri ve sürücüleri seçin. Büyük sürücüleri daha hızlı taramak için aşağıda bir sürücü üzerinde Hızlı Taramayı Etkinleştir'i seçin.
+Choose folders to ignore	Göz ardı edilecek dizinleri seç
+Choose how light falls across file tiles.	Dosya taşlarının üzerine düşen ışığı seçin.
+Choose how tasks are scheduled	Görevlerin nasıl planlandığını seçin
+Choose locations	Konumları seç
+Choose locations for Duplicates	Düzeltmeler için konumları seçin
+Choose locations for Recover	Geri Almak İçin Konumları Seç
+Choose locations to search for permanently deleted files.	Kalıcı olarak silinmiş dosyaları aramak için konumları seçin.
+Choose locations…	Konumları Seç…
+Choose month	Ay seçin
+Choose search locations	Arama konumlarını seç
+Choose size units and decimal places	Boyut birimlerini ve ondalık yerlerini seçin
+Choose source folders or drives.	Kaynak dizinleri veya sürücüleri seçin.
+Choose source locations	Kaynak konumlarını seçin
+Choose source locations to preview each file and its destination.	Her bir dosya ve hedefini önizlemek için kaynak konumlarını seçin.
+Choose the color of the outline around the selected tile.	Seçilen karenin etrafındaki çizginin rengini seçin.
+Choose the columns of the folder tree (or right-click a column header)	Dizin ağacının sütunlarını seçin (veya bir sütun başlığına sağ tıklayın)
+Choose the date format and separator	Tarih biçimini ve ayırıcıyı seçin
+Choose the default color mode. A chart’s Explore menu can override it for that pane.	Varsayılan renk modunu seçin. Bir grafikin Keşfet menüsü bu paneli değiştirebilir.
+Choose the folder the items go into.	Nesnelerin gideceği dizini seçin.
+Choose the four charts on the Explore toolbar and the order of the chart menu.	Keşfet araç çubuğunda dört grafik ve Grafik menüsünün sırasını seçin.
+Choose the small icon beside a running task or drive.	Çalışan bir görev veya sürücünün yanındaki küçük simgeyi seçin.
+Choose what the chart colors represent	Grafik renklerinin neyi temsil ettiğini seçin
+Choose what the folder tree measures	Dizin ağacının neyi ölçtüğünü seçin
+Choose what to add from this folder	Bu dizinden eklenecek şeyi seçin
+Choose what to scan	Neyi taramayı seç
+Choose where the items go	Nesnelerin gideceği yeri seçin
+Choose where they go.	Nereye gideceklerini sen seç.
+Choose where to look for duplicates	İkizleri nerede arayacağınızı seçin
+Choose which copy to keep and mark the others. Program files are skipped.	Hangi kopyayı tutacağınızı seçin ve diğerlerini işaretleyin. Program dosyaları atlatılacaktır.
+Choose year	Yıl seç
+Choose...	Seç...
+Classic	Klasik
+Classic dark	Klasik karanlık
+Classic layout	Klasik düzen
+Classic treemap	Klasik ağaç haritası
+Clean selected	Seçilenleri temizle
+Clean selected items	Seçilen öğeleri temizle
+Clean the selected folders?	Seçilen dizinler temizlenir mi?
+Clean the selected items together	Seçilen öğeleri birlikte temizle
+Clean up names in one step. Copy of Summer_trip (2) becomes Summer trip.	Adları tek bir adımla temizle. Yaz_seyahati (2)'nin kopyası Yaz_seyahati olur.
+Cleanup	Temizleme
+Cleanup preview	Temizleme önizlemesi
+Clear	Açık.
+Clear (Esc)	Sil (Esc)
+Clear date	Tarihi sil
+Clear filters	Filtreleri temizle
+Clear list	Listeyi temizle
+Clear marks	İşaretleri sil.
+Clear recent searches on this PC	Bu bilgisayardaki son aramaları sil
+Clear recent searches?	Son aramaları silmek ister misiniz?
+Clear results	Sonuçları temizle
+Clear rules	Kuralları açıkla.
+Clear searches	Aramaları sil
+Clear selection	Seçimi sil
+Clear speed test results?	Hız testi sonuçları net mi?
+Clear the current selection	Mevcut seçimi temizle
+Clear the ignore list?	Göz ardı listesini temizle?
+Clear the search results and selection.	Arama sonuçlarını ve seçilileri temizle.
+Click the first column heading to group rows by status.	Satırları duruma göre gruplamak için ilk sütun başlığına tıklayın.
+Close	Kapat
+Close (Esc)	Kapat (Esc)
+Close chart	Grafiği kapat
+Close message	Mesajı kapat
+Close scan history	Tarama geçmişini kapat
+Close this chart	Bu diyagramı kapa
+Close to refresh the scan.	Taramayı yenilemek için kapatın.
+Closing the window stops scheduled checks. Turn on the system tray to keep checking and get low space warnings.	Pencereyi kapatmanız planlanan kontrolleri durdurur. Kontrolleri sürdürmek ve boşluk azlığı uyarılarını almak için sistem çubuğunu etkinleştirin.
+Cloud file - not stored on this PC.	Bulut dosyası - bu bilgisayarda depolanmadı.
+Cloud-only or compressed files here use much less space on disk than their size.	Burada sadece bulut veya sıkıştırılmış dosyalar disk üzerinde boyutlarından çok daha az alan kullanır.
+Collapse all	Hepsini küçült
+Color	Renk
+Color by file type	Dosya türüne göre renk
+Color by when items last changed	Nesnelerin son değiştirildiği zamana göre renklendir
+Colors, icons, layout, zoom and motion.	Renkler, simgeler, düzenleme, büyütme ve hareket.
+Columns	Sütunlar
+Combining scan results	Tarama sonuçları birleştiriliyor
+Compact	Kompakt
+Compare bars with	Çubukları şuyla karşılaştır
+Compare file size with the date last changed.	Dosya büyüklüğünü son değişim tarihi ile karşılaştır.
+Compare files across folders and drives. Games and apps may need a copy at every path.	Dosyaları dizinler ve sürücüler arasında karşılaştır. Oyunlar ve uygulamalar her mesafede bir kopyaya ihtiyaç duyabilir.
+Compare files and folders at one level by their share of space.	Bir seviyedeki dosya ve dizinleri boşluk payları ile karşılaştır.
+Compare folder sizes between scans or see which files changed recently.	Dizin boyutlarını taramalar arasında karşılaştır veya hangi dosyaların son zamanlarda değiştiğini görün.
+Compare folder sizes in columns, one per level.	Dizin büyüklüklerini sütunlar halinde, her seviye için birer tane karşılaştır.
+Compare installed apps by size.	Kurulan uygulamaları boyutlarına göre karşılaştır.
+Compare with earlier scans.	Daha önceki taramalarla karşılaştırın.
+Comparing completed locations	Tamamlanmış konumlar karşılaştırılır
+Comparing saved scans	Kayıtlı taramalar karşılaştırılıyor
+Comparing...	Karşılaştırıyorum...
+Complete	Tamam.
+Completed	Bitti
+Completed transfers are kept. Check the destination before retrying.	Bitiren transferler korunur. Yeniden denemeden önce hedefi kontrol edin.
+Compress	Sıkıştır
+Compressing…	Sıkıştırılıyor…
+Connection	Bağlantı
+Containing folders	Dizinleri içeren
+Contains	İçerir
+Contents	İçerikler
+Continue in background	Arka planda devam et
+Copies	Kopyalar
+Copy	Kopyala
+Copy / Move	Kopyala / Taşı
+Copy SDDL	SDDL kopyala
+Copy and move in File Explorer	Dosya Görev Yöneticisi'nde kopyala ve taşı
+Copy as	Aynı adla kopyala
+Copy chart image	Grafik görüntüsünü kopyala
+Copy complete	Kopyalama tamamlandı
+Copy destination path	Hedef yolu kopyala
+Copy extension	Uzantı kopyala
+Copy kept file path	Kaydedilen dosya yolunu kopyala
+Copy or move files fast, each copy read back and compared	Dosyaları hızlıca kopyala veya taşı, her kopya geri okunur ve karşılaştırılır
+Copy original path	Orijinal yolu kopyala
+Copy path	Yolu kopyala
+Copy paths	Yolları kopyala
+Copy row	Satırı kopyala
+Copy the full Windows security descriptor (SDDL), including restrictions and conditional rules	Tüm Windows güvenlik tanımlayıcısı (SDDL), kısıtlamalar ve şartlı kurallar dahil olmak üzere kopyala
+Copying	Kopyalanıyor
+Could not add this selection	Bu seçim eklenemedi
+Could not be read without administrator rights - size may be incomplete.	Yönetici hakları olmadan okunamamıştır - büyüklük eksik olabilir.
+Could not copy the security descriptor	Güvenlik tanımlayıcısı kopyalanamadı
+Could not delete preset	Önayar silinemedi
+Could not empty the Recycle Bin	Geri Dönüşüm Kutusu boşaltılamadı
+Could not export chart	Grafik ihraç edilemedi
+Could not export permissions	İzinler ihraç edilemedi
+Could not export to CSV	CSV'ye ihraç edilemedi
+Could not read	Okunamadı
+Could not read the whole folder	Tüm dizini okunamadı
+Could not read this folder	Bu dizin okunamadı
+Could not save preset	Önayar kaydedilemedi
+Could not save the ignore list. Your previous list is still in use.	Göz ardı listesi kaydedilemedi. Önceki listeniz hala kullanılıyor.
+Could not uninstall	Kurulum kaldırılamadı
+Could not verify	Onaylanamadı
+Couldn’t open Optimize Drives	Optimize Drives açılamadı
+Couldn’t open this folder. Choose a different location.	Bu klasör açılamadı. Lütfen başka bir yer seçin.
+Count files in this folder and its subfolders	Bu dizin ve alt dizinlerindeki dosyaları say
+Count the bytes in each file	Her dosyadaki bayt sayısını göster
+Counting files by type	Dosyalar türüne göre sayılıyor
+Counting files in the scan…	Taramadaki dosyalar sayılıyor…
+Counting folder contents	Dizin içerikleri sayılıyor
+Counting the items to add…	Eklenecek nesneler sayılıyor…
+Counting…	Sayılıyor…
+Create folders such as Images, Video and Documents.	Resimler, Video ve Belgeler gibi dizinler oluşturun.
+Create subfolders beside each file, without choosing another destination.	Başka bir hedef seçmeden her dosyanın yanında alt dizinler oluştur.
+Created	Yaratıldı
+Creates folders such as Images, Video and Documents.	Resimler, Video ve Belgeler gibi dizinler oluşturur.
+Credits	Teşekkürler
+Current folders	Mevcut dizinler
+Current path	Mevcut yol
+Current step	Mevcut adım
+Cushion	Yastık.
+Custom	Özel
+Custom minimum size	Özel minimum boyut
+Custom range	Özel aralık
+Custom size	Özel Boyut
+Custom subfolders	Özel alt dizinler
+Customize a chart	Bir grafik özelleştir
+Custom…	Özel…
+Daily	Günlük
+Daily average	Günlük ortalama
+Damaged sectors	Hasar görmüş sektörler
+Dark	Karanlık
+Dark palette	Koyu palet
+Darken or lighten every tile. 100% shows the colors as chosen.	Darken or lighten every tile. 100% shows the colors as chosen.
+Data folder	Veri dizisi
+Date	Tarih
+Date and time	Tarih ve Saat
+Date taken	Alınan Tarih
+Date, time and number formats	Tarih, zaman ve sayı biçimleri
+Day and time	Tarih ve Saat
+Day of the month	Ayın günü
+Days and time	Günler ve saatler
+Decimal places	Ondalık yerler
+Decompress	Sıkıştırma
+Decompressing…	Sıkıştırma kaldırılıyor…
+Default	Öntanımlı
+Del removes rows from this list only. Ctrl+V adds copied files and folders.	Del sadece bu listeden satırları silecektir. Ctrl+V kopyalanmış dosya ve dizinleri ekler.
+Delete	Sil
+Delete a preset from all chart types. Any chart using it will return to its original colors.	Tüm grafik türlerinden önceden ayarlanmış bir değeri siler. Bu değeri kullanan herhangi bir grafik orijinal renklerine geri dönecektir.
+Delete all saved scans?	Tüm kaydedilmiş taramaları silmek ister misiniz?
+Delete copies permanently?	Kopyaları kalıcı olarak sil?
+Delete history	Geçmişi sil
+Delete older scans?	Eski taramaları sil?
+Delete permanently	Kalıcı olarak sil
+Delete permanently...	Kalıcı olarak sil...
+Delete permanently?	Kalıcı olarak Sil?
+Delete preset	Önayarları Sil
+Delete preset?	Önayar silinsin mi?
+Delete preset…	Önayarları Sil…
+Delete saved scans	Kaydedilmiş taramaları sil
+Delete scan	Taramayı sil
+Delete selected	Seçilenleri sil
+Delete selected build folders	Seçilen inşa dizinlerini sil
+Delete selected items	Seçili öğeleri sil
+Delete snapshots older than	Daha eski fotoğrafları sil
+Delete the whole scan history?	Tüm tarama geçmişini silmek ister misiniz?
+Delete them	Sil onları.
+Delete this saved scan?	Bu kaydedilmiş taramayı silmek ister misiniz?
+Delete...	Sil...
+Deleting build folders...	İnşa dizinleri siliniyor...
+Deletion interrupted	Silme durduruldu
+Deletion stopped.	Silme durdu.
+Deny	Reddedildi.
+Deselect a copy on each volume where you want to create hard links.	Katı bağlantılar oluşturmak istediğiniz her bir sürümde bir kopyayı seçmeyi kaldırın.
+Destination	Hedef
+Destination folder	Hedef Dizin
+Device Manager	Aygıt YöneticisiName
+Digits	Sayılar
+Disabled	Engellenmiş
+Disk sectors that were replaced or are hard to read.	Disk sektörleri değiştirildi veya okunması zor.
+Disk space alerts	Disk boşluğu uyarıları
+Disk space, over time	Disk alanı, zaman içinde
+Dismiss	İptal et
+Dismiss dialog	Diyalogları kapa
+Display language	Görüntüleme dili
+Divider size	Bölücü büyüklüğü
+DoD-style (3 passes)	DoD tarzı (3 geçiş)
+Done	Bitti.
+Double-click a file to show it in File Explorer	Dosya Gözlemcisinde göstermek için bir dosyaya çift tıklayın
+Drag charts into order. The first four appear on the toolbar.	Diyagramları sıraya koyun. İlk dört tanesi araç çubuğunda görünür.
+Drag onto another section to swap places, or use the arrow keys.	Yer değiştirmek için başka bir bölüme çekin veya ok tuşlarını kullanın.
+Drag or use the arrow keys to resize. Double-click to restore sizes.	Boyutları değiştirmek için çekin veya ok tuşlarını kullanın. Boyutları geri almak için çift tıklayın.
+Drag the dot to where the light comes from. Glow and Cushion each keep their own.	Noktayı ışığın geldiği yere çekin. Glow ve Cushion her biri kendisini koruyor.
+Drag the sidebar edge for a custom width. Double-click it to return to Standard.	Özel bir genişlik için yan çubuğunu çekin. Standart' a dönmek için ona çift tıklayın.
+Drag to a side of Explore or press an arrow key to dock here.	Keşfet'in bir tarafına çekin veya buraya bağlamak için bir ok tuşuna basın.
+Drag to resize the sidebar. Double-click for the standard width.	Yan çubuğun boyutunu değiştirmek için çekin. Standart genişlik için çift tıklayın.
+Drag to resize the tree and charts. Double-click to restore the split.	Ağacı ve grafikleri yeniden boyutlandırmak için çekin. Bölümü geri almak için çift tıklayın.
+Draw a line between all tiles, in the color of your choice.	Tüm taşlar arasında, seçtiğiniz renkte bir çizgi çiz.
+Draw folder slices. Files count toward their folder's size, and loose files share a Files here slice.	Dizin parçaları çiz. Dosyalar dizin büyüklüğüne dahil edilir ve boş dosyalar buradaki Dosyalar parçasını paylaşırlar.
+Drive	Sürüyorsun.
+Drive details	Sürücü ayrıntıları
+Drive free space in the chart	Grafikte boş alan sürükle
+Drive health	Disk sağlığı
+Drive health check queued	Diskin sağlığı kontrol kuyruğunda
+Drive health read stopped.	Sürücü sağlığı okunması durduruldu.
+Drive health uses past results to compare a drive's speed over time.	Drive health, zaman içinde bir sürücünün hızını karşılaştırmak için geçmiş sonuçları kullanır.
+Drive label	Sürücü etiketi
+Drive scans can take longer. Restart to make Fast scan available on supported drives.	Disk sürücü taramaları daha uzun sürebilir. Desteklenen disk sürücülerde Hızlı tarama kullanılabilir hale getirmek için yeniden başlatın.
+Drive speed test	Sürüş hızı testi
+Drives	Diskler
+Drives and folders	Diskler ve klasörler
+Drop files and folders here.	Dosya ve dizinleri buraya bırakın.
+Drop files or folders here, or paste with Ctrl+V.	Dosya veya dizinleri buraya bırakın veya Ctrl+V ile yapıştırın.
+Duplicate files	Dosyaları kopyala
+Duplicate names get a number.	İkiz isimlere bir numara verilir.
+Duplicate rule	Kuralı kopyala
+Duplicate search	Çift arama
+Duplicate search failed	Çift arama başarısız oldu
+Duplicates	Yinelenen dosyalar
+Each bar shows a folder's contents. Click a bar to zoom in or its title to go up.	Her bir çubuk bir dizinin içeriğini gösterir. Büyükleştirmek için bir çubuğa tıklayın ya da yukarı gitmek için başlığına tıklanın.
+Each folder is a circle containing its files and subfolders.	Her dizin, dosyaları ve alt dizinlerini içeren bir dairedir.
+Each square represents the same amount of space.	Her kare aynı miktarda alanı temsil eder.
+Each swatch colors one folder level. Select it to change its color.	Her örnek bir dizin seviyesini renklendirir. Renk değiştirmek için seç.
+Edit	Düzenle
+Edit filters…	Filtreleri Düzenle…
+Edit this group. The new group starts its own scan history.	Bu grubu düzenleyiniz. Yeni grup kendi tarama geçmişini başlatır.
+Editing From	Düzenleniyor
+Editing To	Düzenleniyor
+Eject	Çıkarın
+Eject requested. Wait for Windows to confirm you can remove the media.	Çıkarma istendi. Windows'un medyayı çıkarabileceğinizi doğrulamasını bekleyin.
+Eject…	Çıkarın…
+Elapsed time	Geçen zaman
+Elapsed time for this drive, excluding pauses. Drives run at the same time.	Bu sürücü için geçen zaman, duraklar hariç. sürücüler aynı anda çalışır.
+Eligible size	Kabul Edilebilir Boyut
+Emphasize folders at or above this share of the location, using the current size or file count.	Mevcut boyutu veya dosya sayısını kullanarak, konumun bu paylaşımında veya üzerindeki dizinleri vurgula.
+Empty Recycle Bin	Zibil Kutusunu Boşalt
+Empty folder	Boş Dizin
+Empty name	Boş isim
+Empty the Recycle Bin?	Geri Dönüşüm Kutusunu Boşalt?
+Emptying the Recycle Bin...	Geri Dönüşüm Kutusu boşaltılıyor...
+Enable Fast scan	Hızlı taramayı etkinleştir
+Enable Fast scan…	Hızlı taramayı etkinleştir…
+Enable faster rescans in SpaceTide?	SpaceTide'de daha hızlı tekrar taramaları etkinleştir?
+Enable faster rescans…	Daha hızlı tekrar taramaları etkinleştir…
+Enabled	Etkinleştirildi
+Enter 1 to 35 passes.	1'den 35'e kadar giriş yapın.
+Enter a day from 1 to 31. Press Enter to save.	1 ile 31 arasında bir gün girin. Kaydetmek için Enter tuşuna basın.
+Enter a file or folder path.	Bir dosya veya dizin yolunu girin.
+Enter a number of zero or more, such as 1.5. The size must be below 8 EB.	Sıfır veya daha büyük bir sayı giriniz, örneğin 1. 5. Boyut 8 EB' den küçük olmalıdır.
+Enter a subfolder pattern.	Bir alt dizin örneği giriniz.
+Enter a valid size.	Lütfen geçerli bir boyutu giriniz.
+Enter a year from 1 to 9999.	1 ile 9999 arasında bir yıl giriniz.
+Enter part of a file or folder name. Use *.mp4 to find MP4 files.	Bir dosya veya dizin adının bir kısmını girin. MP4 dosyalarını bulmak için *. mp4 kullanın.
+Enter valid sizes with the minimum first.	Lütfen önce en küçük ile geçerli boyutları girin.
+Entries per page	Sayfa başına girişler
+Erased	Silildi
+Esc or F11 leaves full screen	Esc veya F11 tam ekrandan çıkıyor
+Estimated from a folder with a matching name.	Eşleşen bir adla bir dizinden tahmin edildi.
+Every scan	Her taramada.
+Everyday files	Günlük dosyalar
+Everything else	Diğer her şeyi.
+Example	Örnek
+Example file	Örnek dosyası
+Example folders	Örnek dizinler
+Examples only. Select a file to preview it.	Sadece örnekler. Önizlemek için bir dosya seçin.
+Examples: *.mp4, size:10mb..50mb, or date:2024-01..2024-06. Turn on .* for a regular expression.	Examples: *.mp4, size:10mb..50mb, or date:2024-01..2024-06. Turn on .* for a regular expression.
+Exclude files and folders throughout SpaceTide.	SpaceTide'de dosya ve dizinleri dışla.
+Execute or traverse	Yürüt ya da geçiş
+Existing files are skipped.	Mevcut dosyalar atlanır.
+Existing names are skipped.	Mevcut isimler atlanır.
+Exit	Çık
+Exit SpaceTide	Kapat SpaceTide
+Exit full screen (Esc)	Tamam ekrandan çıkın (Esc)
+Expand	Genişlet
+Expand or collapse folder	Dizini genişlet veya küçült
+Expand the folder tree to a depth, or collapse all folders	Dizin ağacını bir derinliğe kadar genişlet, ya da tüm dizinleri küçült
+Explicit	Açıkça
+Explore	Göz at
+Explore charts	Grafikleri incele
+Explore leaves out what the filters hide. Other pages show every file.	Keşfet filtrelerin sakladığı şeyleri gösterir. Diğer sayfalar her dosyayı gösterir.
+Explore results	Sonuçları incele
+Explore scan	Taramayı keşfedin
+Export	İhraç Et
+Export chart, current view or full scan	Grafik, mevcut görünüm veya tam tarama ihraç et
+Export current view to CSV…	Mevcut görünümü CSV' ye ihraç et…
+Export full scan to CSV…	Tam taramayı CSV'ye ihraç et…
+Export matching permission entries	Uyumlu izin girdilerini ihraç et
+Export report…	Raporu İhraç Et…
+Export stopped.	İhracat durdu.
+Exporting permissions	İzinler ihraç ediliyor
+Extension	Uzantı
+Extensions	Uzantılar
+Extensions to replace	Değiştirilecek uzantılar
+Extra wide	Çok geniş
+F5 uses the Windows change journal when available. Press Ctrl+F5 for a full scan.	F5, mevcut olduğunda Windows değişiklik günlüğünü kullanır. Tam bir tarama için Ctrl+F5 tuşuna basın.
+Failed	Başarısız
+Fast access	Hızlı erişim
+Fast scan	Hızlı tarama
+Fast scan is off	Hızlı tarama kapalı
+Fast scan is on	Hızlı tarama etkin
+Fast scan reads the drive's file index.	Hızlı tarama sürücünün dosya indeksini okur.
+Fast scan reminder	Hızlı tarama hatırlatması
+Faster rescans enabled	Daha hızlı tekrar tarama etkinleştirildi
+Fewer older scans	Daha az eski tarama
+Fewer options	Daha az seçenek
+Fewer readings	Daha az okunma
+Fewer tools	Daha az araç
+File	Dosya
+File Explorer shortcut	Dosya Görev Yöneticisi Kılavuzları
+File Proportion	Dosya Oranı
+File action log	Dosya eylem günlüğü
+File and folder paths	Dosya ve dizin yolları
+File change tracking is off on this drive. See how it speeds up your next scan.	Bu sürücüde dosya değişim izleme kapalı. Bir sonraki taramanın nasıl hızlandığını görün.
+File changes made by SpaceTide on this PC	SpaceTide tarafından bu bilgisayarda yapılan dosya değişiklikleri
+File changes made by SpaceTide on this PC, newest first.	Bu bilgisayarda SpaceTide tarafından yapılan dosya değişiklikleri, en yenisi önce.
+File changes missing from log	Dosya değişiklikleri günlüğünde eksik
+File compression	Dosya sıkıştırması
+File count	Dosya Sayısı
+File dates	Dosya tarihleri
+File or folder	Dosya veya Dizin
+File size unavailable	Dosya boyutu mevcut değil
+File sizes	Dosya boyutları
+File sizes, dates and the number of results per page.	Dosya boyutları, tarihler ve sayfa başına sonuç sayısı.
+File types	Dosya türleri
+Files	Dosyalar
+Files SpaceTide could not read or recover, including files with only a name left	SpaceTide, sadece bir isim bırakan dosyalar da dahil olmak üzere dosyaları okuyamadı veya geri alamadı
+Files and folders	Dosyalar ve Dizinler
+Files and folders in permission report	İzin raporundaki dosyalar ve dizinler
+Files checked	Dosyalar kontrol edildi
+Files checked on searched drives	Aranan sürücülerdeki dosyalar kontrol edildi
+Files inside	Dosyalar içinde
+Files only	Sadece dosyalar
+Files stay in place and keep their names and contents.	Dosyalar yerinde kalır ve isimlerini ve içeriklerini korurlar.
+Filter by access, right or item status	Erişim, hak veya öğe durumuna göre filtreleme
+Filter by account name or security ID (SID)	Hesap adı veya güvenlik kimliği (SID) ile filtreleme
+Filter by date, drive or recovery status	Tarih, sürücü ya da geri alma durumuna göre filtreleme
+Filter by installation location	Kurulum konumuyla filtreleme
+Filter by name or path	Adı veya yolu ile filtreleme
+Filter by name, size, or date	Adı, boyutu veya tarihi ile filtreleme
+Filter by owner	Sahip tarafından filtreleme
+Filter by size. For folders, this is the total size of their contents.	Boyutlara göre filtreleme. Dizinler için, bu içeriklerinin toplam boyutudur.
+Filter folders...	Dizinleri Filtrele...
+Filter largest files	En büyük dosyaları filtrele
+Filter listed names	Listelenen isimleri filtreleme
+Filter physical drives by volume	Fiziksel sürücüleri hacimlerine göre filtreler
+Filter results	Filtreleme sonuçları
+Filter results by name	Sonuçları isimle filtreleme
+Filter the listed items by size. A folder’s size includes its contents.	Listedeki nesneleri boyutlarına göre filtre et. Bir dizin boyutu içeriğini de içerir.
+Filter the results by drive	Sonuçları sürücüye göre filtrele
+Filtered by	Filtrele
+Filtering permissions	İzinler filtreleniyor
+Filtering renamed items	Yeniden adlandırılan nesneler filtreleniyor
+Filters	Filtreler
+Filters apply when the scan finishes	Filtreler tarama bittikten sonra uygulanır
+Filters change only what Explore shows. Other pages and the scan keep every file.	Filtreler sadece Keşfet'in gösterdiği şeyleri değiştirir. Diğer sayfalar ve tarama tüm dosyaları tutar.
+Filters hide nothing here	Filtreler burada hiçbir şeyi gizlemez
+Filters need fixing	Filtrelerin düzeltilmesi gerekiyor
+Filters paused	Filtreler durduruldu
+Find account or SID	Hesap veya SID bul
+Find duplicates	İkizleri Bul
+Find duplicates in the selected locations (Enter).	Seçilen konumlardaki kopyaları bul (Enter).
+Find duplicates in this folder	Bu dizinde kopyaları bul
+Find files and folders by name (Ctrl+F).	Dosya ve dizinleri isimleriyle bul (Ctrl+F).
+Find part of a name and type its replacement. Leave the second box empty to remove the match.	Adın bir kısmını bul ve yerine yenisini yazın. İkinci kutucuğu boş bırakın eşleşeni silmek için.
+Find project build folders	Proje inşa dizinlerini bul
+Find text or pattern	Metin veya örneği bul
+Find the text only with the same capitals	Sadece aynı büyük harfle başlayan metni bul
+Finding build folders	İnşa dizinleri bulunuyor
+Finding the largest files	En büyük dosyalar bulunuyor
+Finish active tasks, then start waiting tasks one at a time.	Aktif görevleri bitir, sonra bekleyen görevleri tek tek başlat.
+Finish arranging (Esc). SpaceTide saves changes automatically.	Düzenlemeyi bitirin (Esc). SpaceTide değişiklikleri otomatik olarak kaydeder.
+Finish the current file operation before adding more files.	Daha fazla dosya eklemeden önce mevcut dosya işlemini bitir.
+Finished	Bitti.
+Finished with errors	Hatalarla bitti
+Finishing	Bitiriyorum.
+First day to include. Leave empty to include earlier dates.	Eklenecek ilk gün. Daha önceki tarihleri eklemek için boş bırak.
+Flat	Düz
+Flow	Akış
+Fold these away again	Bunları tekrar katla.
+Folder	Dizinler
+Folder cleanup	Dizin temizleme
+Folder contents reviewed	Dizin içeriği incelendi
+Folder highlights, proportion bars and filters.	Dizin aydınlatmaları, oran çubukları ve filtreler.
+Folder list	Dizin listesi
+Folder map	Dizin Haritası
+Folder map drive capacity	Dizin haritası sürücü kapasitesi
+Folder map levels	Dizin harita seviyeleri
+Folder map options	Dizin haritası seçenekleri
+Folder paths	Dizin yolları
+Folder shown in the chart	Grafikte gösterilecek dizin
+Folder totals from scan	Taramadan dizin toplamları
+Folder tree	Dizin ağacı
+Folder unavailable	Dizin kullanılamaz
+Folders	Dizinler
+Folders inside	İçindeki dizinler
+Folders only	Sadece Dizinler
+Folders read at once	Dizinler aynı anda okunur
+Folders with the largest changes appear first. Select one to open it in Explore.	En büyük değişikliklere sahip dizinler ilk olarak görüntülenir. Araştırma' da açmak için bir tanesini seçin.
+Follow Windows	Pencereleri takip et
+Follow Windows to use the same theme as your other apps.	Diğer uygulamalarınızla aynı temayı kullanmak için Windows'u izleyin.
+Follow the choice below the items to add.	Eklenecek öğelerin altındaki seçimi izleyin.
+For a custom date range, type date:2024-01..2024-06 in the search field.	For a custom date range, type date:2024-01..2024-06 in the search field.
+For example, replace IMG with Trip, then add a number. Switch a rule off to compare, or use the arrows to change the order.	Örneğin, IMG'yi Trip ile değiştirin, sonra bir sayı ekleyin. Karşılaştırmak için bir kuralı kapatın, veya sırayı değiştirmek için okları kullanın.
+For frequently opened files that rarely change.	Sıklıkla açılan ve nadiren değişen dosyalar için.
+For moves to another drive, SpaceTide verifies each copy before deleting the original.	Başka bir sürücüye taşınmak için, SpaceTide orijinali silmeden önce her kopyayı doğrular.
+For older magnetic disks. Uses eight random passes and 27 shuffled recording patterns.	Daha eski manyetik diskler için, sekiz rastgele geçiş ve 27 karıştırılmış kayıt modeli kullanır.
+For standard scans, Automatic chooses how many folders to read in parallel on each drive.	Standart taramalar için, Otomatik her sürücüde paralel olarak kaç klasörü okumayı seçer.
+Format	Düzenle
+Found in the drive's records. Its folder and recovery information are being checked.	Diskin kayıtlarında bulundu.
+Free space	Boş alan
+Free up space	Boşluk bırak
+Free-space search	Boş alan arama
+Free-space search stopped.	Boş alan arama durduruldu.
+Frequency	Frekans
+From	Gönderici
+From and To are outside the chart range.	Gönderici ve Alıcı haritanın dışındadır.
+From date	Tarihten
+From each folder, add	Her bir dizinden, ekle
+From end	Sondan
+From is outside the chart range.	Gönderici, grafik aralığının dışında.
+From the other folders, add	Diğer dizinlerden, ekle
+From time	Zamandan.
+Full control	Tam kontrol
+Full file or folder path	Dosya veya dizin yolunun tamamı
+Full preview in progress	Tamamlayıcı önizleme devam ediyor
+Full previews can skip unchanged photos without usable tags on local NTFS drives. SpaceTide saves only fingerprints of those files, without names, paths or photo contents.	Tam önizlemeler yerel NTFS sürücülerinde kullanılabilir etiketleri olmayan değiştirilmemiş fotoğrafları atlayabilir. SpaceTide sadece bu dosyaların parmak izini kaydeder, isimler, yollar veya fotoğraf içerikleri olmadan.
+Full screen	Tamam ekran
+Games	Oyunlar
+Games from Steam, Battle.net, Epic, GOG, EA, Ubisoft Connect, Riot and the Xbox app	Steam, Battle.net, Epic, GOG, EA, Ubisoft Connect, Riot ve Xbox uygulamasından oyunlar
+Gathering files to move	Taşınması gereken dosyalar toplanıyor
+Gathering items to rename	Yeniden adlandırmak için nesneler toplanıyor
+General	Genel
+Give each file extension a consistent color across folders	Her dosya uzantısına dizinler arasında tutarlı bir renk ver
+Give each file or folder at this level a color. Items inside a folder inherit its hue.	Bu seviyedeki her dosya veya dizin için bir renk ver. Dizin içindeki nesneler bu rengi miras alır.
+Give individual files colors and use a muted color for folders.	Bireysel dosyalara renk ver ve dizinler için sessiz bir renk kullan.
+Glow	Parıltı
+Go	Git.
+Go to year	Yıla git
+Goes to	Gider:
+Grew	Büyüdük.
+Guide to rules and variables	Kural ve değişkenlere rehber
+Gutmann (35 passes)	Gutmann (35 pas)
+Hard link - this file's space is counted at its other location.	Katı bağlantı - bu dosyanın alanı diğer konumda sayılır.
+Hard links need a copy on the same drive	Katı bağlantıların aynı sürücüde bir kopyaya ihtiyacı var
+Hard links work within a single volume.	Katı bağlantılar tek bir cilt içinde çalışır.
+Health readings are unavailable. This is common for USB drives, memory cards and drives connected through RAID.	Sağlık okumaları mevcut değil. Bu USB sürücüleri, bellek kartları ve RAID üzerinden bağlanan sürücüler için yaygındır.
+Held in .NET objects	.NET nesnelerinde tutulur
+Hidden	Gizli
+Hidden files	Gizli Dosyalar
+Hidden folders	Gizli Dizinler
+Hide activity details	Etkinlik ayrıntılarını gizle
+Hide drive details	Diskin ayrıntılarını gizle
+Hide empty folders	Boş dizinleri gizle
+Hide files by age	Dosyaları yaşlarına göre gizle
+Hide files by size	Dosyaları boyuta göre gizle
+Hide folder list and navigation	Dizin listesi ve yönlendirmeyi gizle
+Hide hidden items	Gizli nesneleri gizle
+Hide rule details	Kural ayrıntılarını gizle
+Hide sidebar (Ctrl+B)	Yan Çubuğu Gizle (Ctrl+B)
+Hide system items	Sistem öğelerini gizle
+Higher: larger.  Further left: longer untouched	Daha fazla: daha büyük. Daha fazla sol: daha fazla dokunmamış.
+Highest in the last 5 minutes	Son 5 dakikadaki en yüksek
+History and data	Tarih ve veri
+History on this PC	Bu bilgisayardaki geçmiş
+Hold Ctrl to select multiple items.	Birden fazla öğe seçmek için Ctrl tuşunu basılı tutun.
+How drives are scanned	Disklerin nasıl tarandığı
+How scanning works	Taramanın Nasıl Çalıştığı
+If Fast scan is unavailable at startup, offer to restart as administrator or enable it.	Hızlı tarama başlatma sırasında kullanılamazsa, yönetici olarak yeniden başlatmayı teklif et veya etkinleştir.
+If a file is already there	Bir dosya zaten varsa
+If a name is taken	Eğer bir isim alınırsa
+Ignore list	Hariç tutulanlar
+Ignore list changed	Göz ardı listesi değiştirildi
+Ignored paths	Göz ardı edilen yollar
+In a restore point	Geri yükleme noktasında
+In shorter months, use the last day of the month.	Kısa olan aylarda ise ayın son gününe kadar oruç tutun.
+In the Recycle Bin	Geri Dönüşüm Kutusunda
+Include all drives	Tüm sürücüleri dahil et
+Include available space in the size and percentages of each whole drive when showing size on disk.	Disk boyutunu gösterdiği zaman her bir sürücünün büyüklüğü ve yüzdesi içinde mevcut alanı da göster.
+Include available space in the size and percentages of each whole drive. Choose Size on disk.	Her bir sürücünün büyüklüğü ve yüzdesine mevcut alanı dahil et. Diskteki Boyut' u seçin.
+Include every ready local drive	Her hazır yerel sürücüyü dahil et
+Include extension	Uzantı dahil et
+Include one level	Bir seviye ekle
+Include subfolders	Alt dizinleri dahil et
+Include the extension when matching. For photo.jpeg, $ then matches the end of .jpeg.	Uzantıyı eşleştirirken dahil et. photo.jpeg için, $ .jpeg'in sonuna eşleşir.
+Included with a folder above	Yukarıdaki bir dizinle birlikte
+Index locations for duplicates	Düzeltmeler için indeks konumları
+Inheritance	Miras
+Inheritance disabled	Kalıtım engellendi
+Inherited	Kalıtsal
+Insert a copy below this rule.	Bu kuralın altına bir kopya ekle.
+Insert at the cursor or replace selected text	Seçilen metni işaretleyiciye ekle veya değiştir
+Insert variable…	Değişken Ekle…
+Inspect NTFS permissions	NTFS izinlerini incele
+Install location	Kurulum yeri
+Installed	Kuruldu
+Installed app	Kurulan uygulama
+Interface size	Arayüz boyutu
+Interval	Ara
+Item no longer available	Ürün artık mevcut değil
+Items	Elementler
+Items return to their original locations. If a name is already in use, that item stays in the Recycle Bin.	Nesneler orijinal konumlarına geri döner. Eğer bir isim zaten kullanılıyorsa, o nesne çöp kutusunda kalır.
+Items to add	Eklenecek öğeler
+Its disk file is not there	Disk dosyası orada yok
+Its own memory in RAM, counted the way Task Manager’s Memory column counts it.	RAM'deki kendi belleği, Task Manager'ın bellek sütununun saydığı şekilde sayıldı.
+Jump to year	Yıla geçin
+Junction / symbolic link - its target is counted where it really lives.	Junction / sembolik bağlantı - hedefi gerçekten yaşadığı yerde sayılır.
+Just found: a .jpg of 4.59 MB, put together from 2 pieces	Just found: a .jpg of 4.59 MB, put together from 2 pieces
+Keep SpaceTide running in the system tray?	SpaceTide'i sistem tepsisinde çalıştırmayı sürdür?
+Keep both	İkisini de tut.
+Keep every scan, or keep all scans for 24 hours, then one per day for a month and one per week after that.	Her taramayı ya da tüm taramaları 24 saat sakla, sonra bir ay boyunca günde bir tane ve ondan sonra haftada bir tane.
+Keep fewer of the older scans?	Daha eski taramalardan daha azını mı saklayacağız?
+Keep fewer rename and move runs?	Daha az isim değiştirme ve taşıma işlemi yap?
+Keep fewer runs	Daha az yürü.
+Keep fewer snapshots	Daha az fotoğraf tut
+Keep folder structure	Dizin yapısını koru
+Keep in tray	Tepsi içinde tut
+Keep newest	En yenisini tut
+Keep oldest	En eskisini tut
+Keep rename and move history	Geri isimlendirme ve taşıma geçmişini tut
+Keep results on this PC and open the last scan at startup.	Sonuçları bu bilgisayarda tut ve başlatma sırasında son taramayı aç.
+Keep running in the system tray	Sistem çubuğunda çalışmaya devam et
+Keep scanning	Taramaya devam et.
+Keep shortest path	En kısa yolu tut
+Keep spaces	Boşlukları sakla
+Keep tasks running after the window closes and enable disk space alerts. Reopen from the icon by the clock.	Pencere kapandıktan sonra görevleri çalıştır ve disk boşluğu uyarılarını etkinleştir. Saat yönündeki simgeden yeniden açın.
+Keep the details already read. No files will be renamed.	Daha önce okunan detayları sakla. Hiçbir dosyanın adı değiştirilmeyecek.
+Keep the folder structure below the files' common parent.	Dizin yapısını dosyaların ortak ana dizininin altında tut.
+Keep the ignore list, saved locations, results, history, searches, chart presets and the File Explorer shortcut.	Göz ardı listesini, kaydedilmiş konumları, sonuçları, geçmişi, aramaları, grafik önayarlarını ve Dosya Görüntüleyici kısayolunu tut.
+Keep the name and add a date. Choose its position and where the date comes from.	Adını koru ve bir tarih ekle. Konumunu ve tarihin nereden geldiğini seçin.
+Keep the name and add the same text to every item. Include any spaces you want.	Adını koru ve her bir öğeye aynı metni ekle. İstediğiniz boşlukları ekleyin.
+Keep the spaces the replacement leaves, including repeated spaces. Windows file names still cannot end in a space.	Tekrarlanan boşluklar da dahil olmak üzere, değiştirmenin bıraktığı boşlukları koru. Windows dosya adları hala boşlukla bitmez.
+Keeps every file name but stores the content only once (NTFS, same drive). Editing one copy changes all of them.	Her dosya adını koru, ama içeriği sadece bir kez kaydet (NTFS, aynı sürücü). Bir kopyayı düzenlemek hepsini değiştirir.
+Kind	Çocuk.
+Kinds	Türler
+Kinds of files in this folder	Bu dizindeki dosya türleri
+Labels	Etiketler
+Language	Dil
+Large	Büyük
+Larger blocks for files you read less often.	Daha az sıklıkla okuduğunuz dosyalar için daha büyük bloklar.
+Larger names show items that use more space.	Daha büyük isimler daha fazla alan kullanan öğeleri gösterir.
+Larger than	Daha büyük
+Larger tiles show files that use more space.	Daha büyük taşlar daha fazla alan kullanan dosyaları gösterir.
+Largest	En Büyük
+Largest files	En büyük dosyalar
+Largest files in the Explore scan	Keşfet taramasındaki en büyük dosyalar
+Largest files in this folder	Bu dizindeki en büyük dosyalar
+Last 30 days	Son 30 gün
+Last 7 days	Son 7 gün
+Last 90 days	Son 90 gün
+Last change	Son Değişiklik
+Last change anywhere in the project	Projenin herhangi bir yerinde yapılan son değişiklik
+Last changed	Son Değişiklik
+Last day to include. Leave empty to include later dates.	Eklenecek son gün. Daha sonraki tarihleri eklemek için boş bırak.
+Last hour	Son saat
+Last scan here	Son tarama burada.
+Later rules are skipped for this item. Edit or turn off this rule.	Bu öğe için daha sonraki kurallar atlatılacaktır. Bu kuralı değiştirin veya kapatın.
+Latest file	Son Dosya
+Layout	Düzenleme
+Leave blank to include every name. Turn on .* to match a regular expression.	Her ismi içermek için boş bırak. Düzenli bir ifade ile eşleşmek için .* 'ı etkinleştir.
+Leave folders with these names, and everything in them, out of Explore. A full path hides one folder. Separate patterns with semicolons.	Bu isimlerle olan dizinleri ve içindeki her şeyi Keşfet'in dışında bırak. Tam bir yol bir dizini gizler. Örnekleri noktalama işareti ile ayırın.
+Leave out files and folders that Windows marks as hidden.	Windows'un gizli olarak işaretlediği dosyaları ve dizinleri dışarı bırak.
+Leave out files and folders that Windows marks as system files.	Windows'un sistem dosyaları olarak işaretlediği dosyaları ve dizinleri bırakın.
+Leave out files below or above a size. Leave the size empty to show all sizes.	Bir boyut altında veya üzerindeki dosyaları dışla. Tüm boyutları göstermek için boyut kutusunu boş bırak.
+Leave out files changed before or within a number of days. Leave it empty to show all.	Birkaç günden önce veya içinde değiştirilen dosyaları dışla. Hepsini göstermek için boş bırak.
+Leave out files with these names. In wildcard mode, use * for any text and ? for one character.	Bu isimlerle dosyaları bırakın. Wildcard modunda, herhangi bir metin için * ve tek karakter için ? kullanın.
+Leave the original where it is.	Orijinal kopyayı bırakın.
+Level colors	Derece renkleri
+Levels	Dereceler
+Life used	Hayat kullanıldı.
+Light	Işık
+Light or dark	Işık mı karanlık mı?
+Light palette	Işık paleti
+Link duplicate copies	Bağlantılı çift kopyalar
+Linux (WSL)	Linux (WSL)
+Linux freed this space, but its disk file has not shrunk.	Linux bu alanı serbest bıraktı, ancak disk dosyası küçülmedi.
+Listing files	Dosyalar listeleniyor
+Listing files...	Dosyalar listeleniyor...
+Listing names, sizes and Windows dates	Windows isimleri, boyutları ve tarihleri listeleniyor
+Listing names, sizes and Windows dates…	Windows isimleri, boyutları ve tarihleri listeleniyor…
+Listing source files	Kaynak dosyaları listeleniyor
+Live scan	Canlı tarama
+Loading app icons	Uygulama simgeleri yükleniyor
+Loading file changes…	Dosya değişiklikleri yükleniyor…
+Loading folder contents…	Dizin içeriği yükleniyor…
+Loading history…	Tarih yükleniyor…
+Loading scan history…	Tarama geçmişi yükleniyor…
+Loading search locations	Arama konumları yükleniyor
+Loading the next page…	Bir sonraki sayfa yükleniyor…
+Location	Konum
+Location progress	Konum ilerlemesi
+Locations	Konumlar
+Locations to check	Kontrol edilecek yerler
+Logical	Mantıklı
+Logical size	Mantıksal büyüklük
+Look for deleted files	Sililmiş dosyaları ara
+Look for project build folders here	Proje inşa dizinlerini burada arayın
+Look in	İçeri bak.
+Look up permission account names	İzin hesap adlarını ara
+Looking for local drives…	Yerel sürücüler aranıyor…
+Looking through the scan...	Taramaya bakıyorum...
+Looking up account names	Hesap adları aranıyor
+Looking up account names…	Hesap adları aranıyor…
+Looks complete	Tamam gibi.
+Low space only	Sadece az boşluk
+Low space warning	Az boşluk uyarısı
+Lower	Aşağı
+Lower gives other apps more processor time. Scans may take longer.	Düşük diğer uygulamalara daha fazla işlemci zamanı verir. Taramalar daha uzun sürebilir.
+Made up	Uydurdum.
+Mark	Mark.
+Mark every item on this page	Bu sayfadaki her nesneyi işaretle
+Mark extra copies	Ek kopyaları işaretle
+Mark extra copies using this rule. Program files are skipped.	Bu kuralı kullanarak ekstra kopyaları işaretle. Program dosyaları atlatılacaktır.
+Mark files with multiple names and list their paths together. Their space is counted once.	Birden fazla isimli dosyaları işaretle ve yollarını bir araya getir. Boşlukları bir kez sayılır.
+Mark files with several names and list their paths together. Space is counted once.	Birden fazla isimle dosyaları işaretle ve yollarını bir araya getir. Boşluk bir kez sayılır.
+Mark this copy for removal or replacement with a hard link	Bu kopyayı silmek veya sabit bir bağlantı ile değiştirmek için işaretle
+Match	Uyumlu
+Match all words in the name, or use a pattern such as *.jpg or IMG_20??*.	Adındaki tüm kelimelerle eşle, ya da *.jpg veya IMG_20??* gibi bir örneği kullan.
+Match case	Büyük harf ile küçük harfi karşılaştır.
+Match case, include the extension or keep spaces	Büyük/küçük harf uyumluluğu, uzantıyı dahil et veya boşluk bırak
+Match the text, use the accent color or give tools distinct colors.	Metinle eşle, vurgu rengini kullan veya araçlara farklı renkler ver.
+Matches appear as the scan finds them.	Tarama onları bulduğunda kıyafetler ortaya çıkar.
+Matching files will appear here as they are found.	Uyumlu dosyalar bulunduğunda burada görünecek.
+Matching rename variables	Uyumlu yeniden adlandırma değişkenleri
+Maximize	Genişlet
+Maximum	Maksimum
+Maximum size	Maksimum boyut
+Maximum size unit	Maksimum büyüklük birimi
+Measure again	Tekrar ölç.
+Measure app sizes	Uygulama boyutlarını ölç
+Measure cleanup items	Temizleme öğelerini ölç
+Measure install locations	Kurulum konumlarını ölç
+Measurement queued	Ölçüm kuyruğu
+Measuring cleanup items	Temizleme öğeleri ölçülüyor
+Measuring eligible files…	Yeterli dosyalar ölçülüyor…
+Measuring installed apps	Kurulan uygulamaların ölçülmesi
+Measuring remaining files	Geri kalan dosyalar ölçülüyor
+Measuring...	Ölçülüyor...
+Medium	Orta
+Memory	Bellek
+Memory SpaceTide is using	SpaceTide hafıza kullanıyor
+Memory SpaceTide used in the last 5 minutes	Son 5 dakikada kullanılan SpaceTide belleği
+Memory use	Bellek kullanımı
+Method	Yöntem
+Minimize	Minimize Et
+Minimum size	Asgari boyut
+Missing album	Eksik albüm
+Missing artist	Kayıp sanatçı
+Missing camera model	Kayıp kamera modeli
+Missing date taken	Kayıp tarih alınmış
+Missing title	Eksik başlık
+Missing track number	Eksik parça numarası
+Mixed scan methods	Karışık tarama yöntemleri
+Modified	Değiştirildi
+Monthly	Aylık
+More	Daha fazla
+More filters	Daha fazla filtre
+More legend entries	Daha fazla efsane girişi
+More room for the chart	Grafik için daha fazla yer
+More room for the tree	Ağaç için daha fazla yer.
+More space	Daha fazla alan
+More tools	Diğer araçlar
+Motion and status	Hareket ve durum
+Move	Taşı
+Move and sort files	Dosyaları hareket ettirin ve sıralayın
+Move complete	Hareket tamamlandı
+Move copies to the Recycle Bin?	Kopyaları Geri Dönüşüm Kutusuna Taşındır?
+Move down	Aşağı çekil.
+Move down (Alt+Down). Hold Ctrl to move to the bottom.	Aşağı taşı (Alt+Aşağı). Alt' a taşımak için Ctrl tuşunu basılı tutun.
+Move files on this page…	Bu sayfadaki dosyaları taşı…
+Move matching files…	Eşleşen dosyaları taşı…
+Move or sort...	Hareket et veya sırala...
+Move rule down	Kural aşağı taşı
+Move rule up	Kural yukarı taşı
+Move the selected chart down (Alt+Down)	Seçilen grafiği aşağıya taşı (Alt+Aşağı)
+Move the selected chart up (Alt+Up)	Seçilen grafiği yukarı taşı (Alt+Yukarı)
+Move to Recycle Bin	Geri Dönüşüm
+Move to Recycle Bin?	Geri Dönüşüm Kutusuna Taşınması İsteniyor Mu?
+Move up	Yukarı çık.
+Move up (Alt+Up). Hold Ctrl to move to the top.	Yukarı taşı (Alt+Yukarı). Yukarı taşımak için Ctrl tuşunu basılı tutun.
+Move...	Hareket et...
+Move…	Hareket Et…
+Moving	Taşıyorum.
+Moving chomper	Hareketli şoför
+Moving files	Dosyalar taşınıyor
+Moving files there would write them into the free space where the deleted files are. Recover what you need and leave Recover first, then move them.	Dosyaları oraya taşımak, onları silinmiş dosyaların bulunduğu boş alana yazacak. İhtiyacınız olanları geri getirin ve önce Geri Al'ı bırakın, sonra da taşıyın.
+Moving to the Recycle Bin...	Geri Dönüşüm Kutusuna Taşınıyor...
+Multicolor	Çok Renkli
+Music and document tags	Müzik ve belge etiketleri
+My presets	Ön ayarlarım
+My rules	Benim kurallarım.
+NTFS file-system metadata (managed by Windows).	NTFS dosya sistemi meta verileri (Windows tarafından yönetilmektedir).
+NTFS permissions	NTFS izinleri
+Name	Adı
+Name cloud	Ad bulutu
+Name filter	Ad Filtresi
+Name only	Sadece isim
+Name or *.jpg	Adı veya *.jpg
+Names only	Sadece isimler
+Narrow	Dar
+Needs administrator rights.	Yönetici hakları gerekiyor.
+Nested folders by size, with a color for each level	Her seviye için bir renk ile, büyüklüğe göre kümelenmiş dizinler
+Neutral	Nötr
+Never	Asla.
+New extension	Yeni Uzantı
+New name	Yeni isim
+New name with variables	Değişkenlerle yeni isim
+Newer than	Daha yenisi
+Newest	En Yeni
+Newest first	En yenisi önce
+Next	Sıradaki
+Next page of matching files	Eşleşen dosyaların bir sonraki sayfası
+Next range	Bir sonraki araç
+Next scan for the selected endpoint (Right arrow)	Seçilen son nokta için bir sonraki tarama (Sağ ok)
+No	Hayır.
+No Explore scan yet	Henüz tarama yapılmadı
+No change	Değişiklik yok
+No duplicates found	Düzeltmeler bulunmadı
+No earlier scans of this set of drives and folders.	Bu sürücüler ve dizinler kümesinin daha önce taraması yok.
+No earlier scans yet	Daha önceki taramalar yok
+No eligible files found here.	Burada uygun bir dosya bulunmadı.
+No eligible files in this selection	Bu seçimde uygun dosyalar yok
+No explicit entries.	Açık bir giriş yok.
+No file changes match these filters.	Bu filtrelere uyan hiçbir dosya değişikliği yoktur.
+No files changed.	Dosya değişmedi.
+No files found	Dosya bulunamıyor
+No files match this name filter.	Bu isim filtresine uyan hiçbir dosya yok.
+No files to move	Taşılacak dosya yok
+No files to move or sort.	Taşıyacak veya sıralayacak dosya yok.
+No files were changed.	Dosyalar değiştirilmedi.
+No filters are on.	Hiç filtre yok.
+No folder changed by 1 MB or more.	Hiçbir dizin 1 MB veya daha fazla değişmedi.
+No folder matches these filters.	Bu filtrelere uyan bir dizin yok.
+No folders selected	Dizin seçilmedi
+No health issues reported.	Sağlık sorunları bildirilmedi.
+No ignored paths	Göz ardı edilen yollar yok
+No inherited entries.	Miras alınmış girişler yok.
+No installed apps found.	Kurulan uygulamalar bulunamıyor.
+No items match these filters.	Bu filtrelere uyan hiçbir şey yok.
+No local drives are ready	Yerel sürücü hazır değil
+No local drives are ready.	Yerel sürücüler hazır değil.
+No locations selected	Konum seçilmedi
+No matches yet	Henüz eşleşme yok
+No matching files to open.	Açacak eşleşen bir dosya yok.
+No matching items	Eşleşen bir şey yok
+No matching variable. Try name, number or date.	Uyumlu değişken yok. Adı, numarasını veya tarihini deneyin.
+No new paths to ignore. See Settings → Ignore list.	Göz ardı edilecek yeni yollar yok. Görünümler → Göz önüne alma listesine bakınız.
+No older scans.	Daha eski taramalar yok.
+No physical drive matches the selected locations.	Seçilen konumlarla eşleşen fiziksel bir sürücü yok.
+No renames or moves recorded yet.	Henüz isim değiştirme veya hareket kayıtları yapılmadı.
+No rules	Kural yok.
+No saved results	Kaydedilmiş sonuç yok
+No saved scans in this year.	Bu yıl kaydedilmiş tarama yok.
+No scans recorded yet.	Henüz tarama kaydedilmiş değil.
+No shell commands are available.	Shell komutları mevcut değil.
+No size is known for this app.	Bu uygulama için bilinen bir boyut yok.
+No snapshots recorded yet.	Henüz fotoğraf kaydedilmedi.
+No subfolders	Alt dizinler yok
+No suggestions from the readings available for this drive.	Bu sürücü için mevcut okumalardan herhangi bir öneri yok.
+None	Hiçbiri
+Normal	Normal
+Not checked yet	Henüz kontrol edilmedi
+Not enough room	Yeterince yer yok.
+Not everything was removed	Her şey kaldırılmadı.
+Not set	Ayarlanmamış
+Nothing found	Hiçbir şey bulunmadı
+Nothing in this scan matches.	Bu taramada hiçbir şey uyuşmuyor.
+Nothing is replaced: a copy whose name is taken gets a number after it.	Hiçbir şey değiştirilmez: ismi alınan bir kopya, ardından bir numara alır.
+Nothing recorded yet	Henüz hiçbir şey kaydedilmedi
+Nothing scanned yet	Henüz hiçbir şey taranamadı
+Nothing significant was written in this period.	Bu dönemde önemli bir şey yazılmamıştır.
+Nothing to add	Ekleyecek bir şey yok.
+Nothing to add yet. Check the notes under the items to add.	Daha eklenecek bir şey yok. Eklenecek şeylerin altındaki notları kontrol edin.
+Nothing to clean	Temizleyecek bir şey yok.
+Nothing to compare with yet	Karşılaştıracak hiçbir şey yok.
+Nothing to show here	Burada gösterilecek bir şey yok
+Nothing was restored	Hiçbir şey geri getirilmedi.
+Now	Şimdi
+Numbers follow the list: click a column header to sort it.	Sayılar listeyi izler: sıralamak için bir sütun başlığına tıklayın.
+OK	Tamam.
+Of location	Konum
+Of parent	Annenin
+Off	Kapalı
+Offer your last searches again on the Search page. Turn this off to stop keeping new ones.	Son aramalarınızı Arama sayfasında tekrar sun. Yeni aramaların saklanmasını durdurmak için bunu kapatın.
+Older runs lose Undo when this limit is reached.	Bu sınıra ulaşıldığında eski çalışmalar Undo'yu kaybeder.
+Older snapshots	Eski fotoğraflar
+Older than	Daha eski
+Older than 1 year	1 yıldan eski
+Older than 3 years	3 yıldan eski
+Older than 6 months	6 aydan eski
+On	On.
+On disk	Diskte
+On disk shows space used on the drive. Logical shows the full file size, including cloud-only content.	Diskte sürücüde kullanılan alanı gösterir. Mantıksal sadece bulut içeriği dahil olmak üzere dosya büyüklüğünü gösterir.
+One level below the chart root	Diyagram kökünün altındaki bir seviye
+One ring per folder level. Larger slices use more space.	Dizin seviyesine göre bir halka. Daha büyük parçalar daha fazla alan alır.
+Only files listed in this scan are included. Folder settings stay the same.	Sadece bu taramada listelenen dosyalar dahil edilir. Dizin ayarları aynı kalır.
+Only files named	Sadece isimli dosyalar
+Only items with a known size can match a size filter. Choose Any size to include unmeasured folders.	Sadece bilinen boyuttaki nesneler bir boyut filtresine uyum sağlayabilir. Ölçülü olmayan dizinleri de dahil etmek için Herhangi Bir Boyut'u seçin.
+Only matching items are included. Enter words or a pattern, or turn on .* for a regular expression.	Sadece eşleşenler dahil edilir. Sözcükleri veya bir örneği girin, ya da düzenli bir ifade için .*'ı etkinleştirin.
+Open	Aç
+Open Optimize Drives	Aç Optimize Diskler
+Open SpaceTide	Aç SpaceTide
+Open SpaceTide with Windows using standard permissions. Scheduled scans can run before you open the window.	Aç SpaceTide
+Open a chart before exporting it.	İhraç etmeden önce bir grafik açın.
+Open calendar	Takvimi Aç
+Open current permissions and the option to copy the security descriptor	Mevcut izinleri ve güvenlik tanımlayıcısı kopyalama seçeneğini aç
+Open folder	Dizini Aç
+Open folder in Rename	Dizini Adı Değiştir'de Aç
+Open in Explorer	Explorer' da Aç
+Open in File Explorer	Dosya Görev Yöneticisi'nde Aç
+Open in Rename	Yeni Adı ile Aç
+Open inspector	İnceleyicisi Aç
+Open its files in Rename	Dosyalarını Adı Değiştir'de aç
+Open locations	Açık konumlar
+Open results	Açık sonuçlar
+Open saved results or scan the group again.	Kaydedilmiş sonuçları aç veya grubu tekrar tara.
+Open the list of installed apps in Windows Settings	Kurulan uygulamaların listesini Windows Ayarları'nda aç
+Open the selected files in Copy / Move to move or sort them.	Seçilen dosyaları taşımak veya düzenlemek için Kopyala / Taşı' da aç.
+Opening saved scan results	Kayıtlı tarama sonuçları açılıyor
+Opening scan results	Tarama sonuçları açılıyor
+Opening the folder…	Dizin açılıyor…
+Optimize Drives	Diskler Optimize Et
+Optional local time, using the 24-hour clock.	24 saatlik saat kullanarak yerel zaman seçici.
+Optional local time. Includes the entire minute.	Yerel zaman seçeneği. Tüm dakikayı içerir.
+Options	Opsiyonlar
+Ordering the remaining files	Geri kalan dosyalar sıralanıyor
+Ordering the remaining search results	Geri kalan arama sonuçları sıralanıyor
+Original folder	Orijinal dizin
+Other variables	Diğer değişkenler
+Overview	Genel bakış
+Overwrite and delete	Üzerine yaz ve sil
+Overwrite passes	Geçenleri üst üste yaz
+Overwrite with random data	Rastgele veriler ile üst üste yaz
+Overwrite with zeros	Sıfırlarla üst üste yaz
+Overwritten	Üzerine yazılmıştır
+Owner	Sahibi
+Owner name or SID	Sahip adı veya SID
+Parallel tasks	Paralel görevler
+Parent folder	Ana dizin
+Partial	Kısmi
+Partial files	Kısmi dosyalar
+Partially saved	Kısmen kaydedildi
+Path	Yolu
+Pause	Duraklat
+Pause filters	Filtreleri durdur
+Pause the scan	Taramayı durdur
+Paused	Durduruldu
+Paused. Explore shows everything.	Durduruldu. Keşfet her şeyi gösteriyor.
+Per folder	Dizin başına
+Percentage	Yüzde
+Percentage of the drive's rated write life used. It can still work past 100%.	Percentage of the drive's rated write life used. It can still work past 100%.
+Percentage of the parent folder, using the last selected size measure	Ana dizinin yüzdesi, son seçilen boyut ölçüsünü kullanarak
+Permanent deletion cannot be undone.	Kalıcı silme işlemi geri alınamaz.
+Permanently deleted	Kalıcı olarak silinmiş
+Permission entries	İzin girişleri
+Permission report	İzin raporu
+Permission report for selected items…	Seçili nesneler için izin raporu…
+Permission report…	İzin raporu…
+Permissions	İzinler
+Photo EXIF original date, then date digitized, or video creation time. A scan can record the scanning date.	Fotoğraf EXIF orijinal tarihi, daha sonra dijitalleştirilmiş tarihi, ya da video oluşturma zamanı. Bir tarama tarama tarihini kaydedebilir.
+Photos	Fotoğraflar
+Pick From or To, then click a scan dot or drag a marker.	Gönderici veya Alıcı'yı seçin, sonra bir tarama noktasına tıklayın veya bir işaretçi çekin.
+Pick a marked day	Bir gün seç
+Pick a value for each item. Insert at the cursor or replace the selected text.	Her bir öğe için bir değer seçin. Kursörün yerine ekle veya seçili metni değiştir.
+Pie	Pie.
+Place a shaded treemap below the tree. Each color represents a file extension, ranked by size.	Ağacın altına gölgelendirilmiş bir ağaç haritası koyun. Her renk, boyuta göre sıralanmış bir dosya uzantısını temsil eder.
+Powered on	Güçlendirildi
+Preparing examples…	Örnekler hazırlanıyor…
+Preparing folder review	Dizin incelemesi hazırlanıyor
+Preparing preview…	Önizleme hazırlanıyor…
+Preparing rename preview…	Adı değiştirme önizlemesi hazırlanıyor…
+Preparing results	Sonuçlar hazırlanıyor
+Preparing the full preview…	Tam önizleme hazırlanıyor…
+Preparing the preview…	Önizleme hazırlanıyor…
+Preparing to copy	Kopyalamaya hazırlanıyor
+Preparing to move	Taşınmaya hazırlanıyorum
+Preset name	Önden belirlenmiş isim
+Preset saved in My presets.	Önayar Benim Önayarlarım' da kaydedildi.
+Preset to delete	Silmek için önayar
+Presets…	Önayarlamalar…
+Press F5 to refresh your last scan.	Son taramanızı güncellemek için F5 tuşuna basın.
+Press F5 to scan this location. Changes appear once it has two recorded scans.	Bu konumda taramak için F5 tuşuna basın. İki kayıtlı tarama yapıldıktan sonra değişiklikler görüntülenir.
+Press Find duplicates to try again.	Tekrar denemek için İkizleri Bul' a basın.
+Preview	Önizleme
+Preview all names	Tüm isimleri önizle
+Preview and choose an animation for running tasks.	Çalışan görevler için bir önizleme ve animasyon seçin.
+Preview and rename multiple files	Birden fazla dosyayı önizle ve yeniden adlandır
+Preview files by size	Dosyaları boyuta göre önizle
+Preview new names for the selected files and folders.	Seçilen dosya ve dizinlerin yeni isimlerinin önizlemesini yap.
+Preview new names for the selected files.	Seçilen dosyalar için yeni isimlerin önizlemesini yap.
+Preview paused	Önizleme durduruldu
+Preview paused. Edit or turn off this rule to continue.	Önizleme durduruldu. Devam etmek için bu kuralı düzenleyin veya kapatınız.
+Preview the rules using the current file names	Mevcut dosya adlarını kullanarak kuralları önizle
+Preview while the amount of work is unknown	İş miktarı bilinmediği sürece önizleme
+Previous	Önceki
+Previous page of matching files	Eşleşen dosyaların önceki sayfası
+Previous range	Önceki aralık
+Previous scan for the selected endpoint (Left arrow)	Seçilen son nokta için önceki tarama (Sol ok)
+Progress bar preview	İlerleme çubuğu önizlemesi
+Progress bars	İlerleme çubukları
+Project build folders	Proje inşa dizinleri
+Properties	Özellikler
+Protected	Korunmuş
+Protected item	Korunmuş nesne
+Pulse	Pulse
+Put every match, on every page, among the items to add.	Her sayfadaki her eşleşmeyi eklenecek şeyler arasına koy.
+Put numbered months inside each year.	Her yılın içine sayılı aylar koy.
+Put the typed paths among the items to add.	Eklenecek öğeler arasında yazdığınız yolları yerleştirin.
+Putting files back	Dosyalar geri konuluyor
+Putting items back...	Nesneler geri konuluyor...
+Putting the files back...	Dosyaları geri koyuyorum...
+Queued	Kuyruk
+Queued tasks	Kuyruktaki görevler
+Quoted paths	Alıntılanmış yollar
+RECENT SEARCHES	Son Aramalar
+Read	Oku.
+Read drive health	Diskin durumunu oku
+Read duplicates directly from the drive	Düzenleyiciden doğrudan kopyaları oku
+Read each copy back from the drive and compare it with the original. A copy that differs is removed and reported.	Her bir kopyayı sürücüden geri oku ve orijinalle karşılaştır. Farklı bir kopya çıkarılır ve rapor edilir.
+Read once a second while the window shows. Turn off “Memory use” in Settings, under Appearance, to hide it.	Pencere göründüğü sürece saniyede bir kez okunur. Pencereyi gizlemek için "Gösterim" altındaki "Aygıt Kullanımı" özelliğini kapatınız.
+Read or list	Oku veya listele
+Read selected files first to check what can be recovered.	Geri alınabilecekleri kontrol etmek için önce seçili dosyaları oku.
+Read the remaining file details and check all names. You can review them before renaming.	Geri kalan dosya ayrıntılarını oku ve tüm adları kontrol et. Adlarını değiştirmeden önce onları inceleyebilirsiniz.
+Read the whole file back and compare its contents before deleting it.	Tüm dosyayı geri oku ve silmeden önce içeriğini karşılaştır.
+Reading Recycle Bin items	Geri Dönüşüm Kutusu öğelerini oku
+Reading available drives	Kullanabilir sürücüleri oku
+Reading drive health	Diskin durumunu oku
+Reading file headers	Dosya başlıklarını oku
+Reading file history	Dosya geçmişini oku
+Reading file record	Dosya kaydı okunuyor
+Reading file tags	Dosya etiketlerini oku
+Reading folder contents	Dizin içeriği okunmaktadır
+Reading folder…	Dizini oku…
+Reading installed apps and games	Kurulan uygulama ve oyunları oku
+Reading permissions	Okuma izinleri
+Reading permissions and accounts	Okuma izinleri ve hesaplar
+Reading permissions…	Okuma izinleri…
+Reading project folders	Proje dizinlerini oku
+Reading scan history	Tarama geçmişini oku
+Reading the drives...	Diskler okunuyor...
+Reading the full file index can take longer on a hard disk.	Tam dosya indeksini okumak bir sabit diskte daha uzun sürebilir.
+Reading the list of apps and games...	Uygulama ve oyun listesi okunıyor...
+Reading the selected locations	Seçilen konumlar okunıyor
+Reading undo history	Geri alma geçmişini oku
+Reads inside files once. Items missing a value keep their names.	Dosyaların içinden bir kez okur. Değeri olmayan nesneler isimlerini korurlar.
+Ready	Hazır.
+Ready to browse	Görüntülemeye Hazır
+Ready to compare files	Dosyaları karşılaştırmaya hazır
+Ready to restore	Geri yüklemeye hazır
+Ready to scan	Taramaya hazır
+Ready, scanned	Hazır, taradık.
+Recent	Son
+Recent scan groups	Son tarama grupları
+Recent searches	Son aramalar
+Recent searches cleared	Son Aramalar Silildi
+Recent writes	Son Yazılar
+Recently written data	Son Yazılan Veriler
+Reclaimable space	Geri alınabilir alan
+Record every scan	Her taramayı kaydet
+Recorded drives and folders	Kayıtlı sürücüler ve dizinler
+Records found	Kayıtlar Bulundu
+Recover	Kurtar
+Recover is searching that drive	Geri Alma bu sürücüyü arıyor
+Recover is searching that drive. Choose a different drive for the CSV.	Geri Alma bu sürücüyü arıyor. CSV için başka bir sürücüyü seçin.
+Recover is searching that drive. Finish recovery before moving files there.	Geri Alma bu sürücüyü arıyor. Dosyaları oraya taşımadan önce geri alma işlemini tamamlayın.
+Recovery status	Geri alma durumu
+Recreate the folders below the files’ common parent at the destination.	Hedefteki dosyaların ortak ana dizinlerinin altındaki dizinleri yeniden yarat.
+Recycle Bin	Geri Dönüşüm
+Recycle Bin emptied	Geri Dönüşüm Kutusu boşaltıldı
+Recycle Bin left as it is	Geri Dönüşüm Kutusu olduğu gibi bırakıldı
+Recycle selected items	Seçili öğeleri geri dönüştür
+Refresh	Yenile
+Refresh changed folders	Değiştirilen dizinleri yenile
+Refresh health, temperature and free space for each drive	Her sürücünün sağlığı, sıcaklığı ve boş alanını yenile
+Refresh on startup	Başlangıçta yenile
+Refresh permissions	İzinleri Yenile
+Refresh readings	Okumaları yenile
+Refresh scan	Taramayı Yenile
+Refresh scan results (F5). During a scan, choose whether to stop or restart. Ctrl+F5 runs a full scan.	Tarama sonuçlarını yenile (F5). Bir tarama sırasında, durdurmayı veya yeniden başlatmayı seçin. Ctrl+F5 tam bir tarama yürütür.
+Refreshing results	Sonuçların yenilenmesi
+Refreshing saved results	Kaydedilen sonuçlar güncelleniyor
+Regular expression	Düzenli ifade
+Remember recent searches	Son aramalarınızı hatırla
+Remove	& Sil
+Remove all rules and keep the items in the preview.	Tüm kuralları kaldır ve öğeleri önizlemede tut.
+Remove compression	Sıkıştırmayı kaldır
+Remove duplicate copies	İkiz kopyaları sil
+Remove from list	Listeden çıkar
+Remove from recent searches	Son aramalardan sil
+Remove from selection	Seçimden sil
+Remove from the items to add	Eklenecek öğelerden sil
+Remove marked copies…	İşaretlenen kopyaları sil…
+Remove rule	Kural sil
+Remove selected	Seçilenleri sil
+Remove the selected rule. To pause it, use its switch.	Seçilen kuralı sil. Onu durdurmak için, onun anahtarını kullanın.
+Remove this filter	Bu filtreyi sil
+Remove this group from Overview. Its scan history is kept.	Bu grubu Genel Bakış' tan kaldır. Tarama geçmişi korunur.
+Removed from queue.	Kuyruktan çıkarıldı.
+Removed only	Sadece kaldırıldı
+Removing the saved scan	Kayıtlı tarama siliniyor
+Rename	Yeniden adlandır
+Rename and move history	Geçmişi yeniden adlandır ve taşı
+Rename applies to matching items across all pages.	Yeniden Adlandırma tüm sayfalardaki eşleşen öğelere uygulanır.
+Rename files on this page…	Bu sayfadaki dosyaların adını değiştir…
+Rename is disabled until the check finishes.	Değerlendirme tamamlanana kadar yeniden isimlendirme engellenir.
+Rename matching files…	Uyumlu dosyaların adını değiştir…
+Rename matching folders…	Eşleşen dizinlerin adını değiştir…
+Rename or move every file on this page.	Bu sayfadaki tüm dosyaların adını değiştir veya taşı.
+Rename preview	Önizlemenin adını değiştir
+Rename rules	Kuralların adını değiştir
+Rename rules in order	Kuralların ismini sırayla değiştir
+Rename, move or export all matching files across every page.	Her sayfada eşleşen tüm dosyaların adını değiştir, taşı veya ihraç et.
+Rename, move or export all matching results across every page.	Her sayfada eşleşen tüm sonuçların adını değiştir, taşı veya ihraç et.
+Reopen the latest results for each location without scanning again.	Her konum için en son sonuçları tekrar taramadan yeniden açın.
+Replace	Değiştir
+Replace copies with hard links?	Kopyaların yerine katı bağlantılar konsun mu?
+Replace extension	Uzantıyı değiştir
+Replace it	Yerine koy.
+Replace it if older	Eğer eskiyse değiştir
+Replace list	Listeyi değiştir
+Replace preset	Önayarları değiştir
+Replace preset?	Önayar değiştirilsin mi?
+Replace with hard links	Katı bağlantılarla değiştir
+Replacement text	Yer değiştirme metni
+Report stopped.	Rapor durduruldu.
+Reselect child	Çocuğu yeniden seç
+Reset	Başlat
+Reset app preferences, including the theme, scan schedule and run mode. The ignore list, saved locations, results, search history, chart presets and the File Explorer shortcut are kept.	Teması, tarama planı ve çalışma modu dahil olmak üzere uygulama tercihlerini geri yükler. Göz ardı listesi, kaydedilmiş konumlar, sonuçlar, arama geçmişi, grafik önayarları ve Dosya Gözlemcisi kısayolları korunur.
+Reset layout	Yapılandırmayı Geri Yükle
+Reset level colors	Düzey renklerini yeniden başlat
+Reset light direction	Işık yönünü geri ayarla
+Reset order	Sırayı geri al
+Reset zoom	Büyüklüğü ayarla
+Reset zoom to 100%	Reset zoom to 100%
+Resize panes horizontally	Panelleri yatay olarak yeniden boyutlandır
+Resize panes vertically	Panelleri dikey olarak yeniden boyutlandır
+Resize sidebar	Yan çubuğu yeniden boyutlandır
+Restart SpaceTide as administrator to clean Windows Temp.	Windows Temp'i temizlemek için SpaceTide'i yönetici olarak yeniden başlatın.
+Restart SpaceTide to use the new language.	Yeni dili kullanmak için SpaceTide’ı yeniden başlatın.
+Restart as administrator	Yönetici olarak yeniden başlat
+Restart as administrator to read the drive’s file index directly.	Diskin dosya indeksini doğrudan okumak için yönetici olarak yeniden başlat.
+Restart as administrator to scan the drive’s file index directly.	Diskin dosya indeksini doğrudan taramak için yönetici olarak yeniden başlat.
+Restart as administrator to search the drive for permanently deleted files.	Kalıcı olarak silinmiş dosyaları bulmak için sürücüyü yönetici olarak yeniden başlat.
+Restart as administrator?	Yönetici olarak yeniden başlat?
+Restart as administrator…	Yönetici olarak yeniden başlat…
+Restart numbering in each folder	Her dizinde numaralandırmayı yeniden başlat
+Restore	Geri Al
+Restore default lighting	Varsayılan aydınlatmayı geri yükle
+Restore default settings	Varsayılan ayarları geri getir
+Restore default settings?	Öntanımlı ayarları geri getir?
+Restore defaults	Öntanımlıları geri al
+Restore files from the Recycle Bin until you empty it to free the space.	Geri Dönüşüm Kutusu' ndan dosyaları boşaltmaya kadar geri döndür.
+Restore into a folder on another drive	Başka bir sürücüdeki bir dizine geri döndür
+Restore items from the Recycle Bin or look for deleted files	Geri Dönüşüm Kutusu'ndan nesneleri geri getir veya silinmiş dosyaları ara
+Restore items to their original locations. Files deleted from removable or network drives may have skipped the Recycle Bin.	Nesneleri orijinal konumlarına geri döndür. Değiştirilebilir veya ağ sürücülerinden silinmiş dosyalar çöp kutusunu atlamış olabilir.
+Restore the light, brightness, heights, grid and outline.	Işıkları, parlaklığı, yükseklikleri, çizgileri ve çizgileri geri getir.
+Restore the original locations. You can also undo later in Settings.	Orijinal konumları geri getir. Daha sonra Ayarlar'da da geri alabilirsiniz.
+Restore the original names and locations of verified items.	Doğrulanmış nesnelerin orijinal isimlerini ve konumlarını geri getir.
+Restore the original names and locations? SpaceTide reports items it skips when they changed, moved again or their original name is taken.	Orijinal isimler ve konumlar geri getirilsin mi? SpaceTide, değiştiklerinde, tekrar taşındıklarında veya orijinal isimleri alındığında atladıkları nesneleri rapor eder.
+Restore the original names. You can also undo later in Settings.	Orijinal isimleri geri getir. Daha sonra Ayarlar'da da geri alabilirsiniz.
+Restore this page’s original section order and sizes	Bu sayfanın orijinal bölüm sırasını ve boyutlarını geri getir
+Restore uncompressed storage. Requires free space.	Sıkıştırılmamış depolamayı geri yükle. Boş alan gerektirir.
+Restore...	Geri Al...
+Restored	Geri getirildi
+Restoring original names	Orijinal isimler geri getiriliyor
+Resume	Sürdür
+Resume the task to continue reading this location.	Bu konumda okumaya devam etmek için görevi devam et.
+Retention and recorded locations	Saklama ve kaydedilmiş konumlar
+Retry undo	Tekrar Dene
+Return to the folder list (Esc)	Dizin listesine geri dön (Esc)
+Reuse scanned locations and read only missing ones. New or resized files can be missed. Matching content is checked now.	Taranan konumları tekrar kullan ve sadece eksik olanları oku. Yeni veya yeniden boyutlandırılmış dosyalar göz ardı edilebilir. Eşleşen içerikler şimdi kontrol edilir.
+Review and apply the names shown in the preview (Enter or Ctrl+Enter).	Önizlemede gösterilen isimleri incele ve uygula (Enter veya Ctrl+Enter).
+Review deletion options…	Silme seçeneklerini gözden geçir…
+Review destinations before moving. Protected files stay in place. Undo is available in Settings.	Hareket etmeden önce hedefleri gözden geçirin. Korunan dosyalar yerinde kalır. Geri al seçeneği Ayarlar'da mevcuttur.
+Review files inside the listed folders and their subfolders. The folders themselves stay in place.	Listelenen dizinler ve alt dizinler içindeki dosyaları incele. Dizinler kendileri yerinde kalır.
+Review marked copies before recycling or permanently deleting them. At least one copy in each set stays.	Geri dönüştürmeden veya kalıcı olarak silmeden önce işaretlenen kopyaları gözden geçir. Her set içinde en az bir kopya kalır.
+Review move	Hareket inceleme
+Review move…	Hareketleri gözden geçir…
+Review selection…	Seçimi gözden geçir…
+Review stopped. No items added.	İnceleme durduruldu. Nesne eklenmedi.
+Review temporary files and caches for this Windows installation.	Bu Windows kurulumu için geçici dosyaları ve önbellekleri incele.
+Review the build folders again	İnşa dizinlerini tekrar incele
+Review the paths before confirming (Enter).	Doğrulamadan önce yolları gözden geçirin (Enter).
+Review the results	Sonuçları gözden geçir
+Review the selected files before recycling them (Del) or deleting them permanently (Shift+Del).	Geri dönüştürmeden önce (Del) veya kalıcı olarak silmeden önce (Shift+Del) seçili dosyaları gözden geçir.
+Review the selection again	Seçimi tekrar gözden geçir
+Review the selection before moving it to the Recycle Bin (Del) or deleting it permanently (Shift+Del).	Geri Dönüşüm Kutusuna (Del) veya kalıcı olarak silmeden önce (Shift+Del) seçimi gözden geçirin.
+Review what will be removed.	Nelerin kaldırılacağını gözden geçir.
+Review, recycle or overwrite files in bulk	Dosyaları toplu olarak gözden geçir, geri dönüştür veya üstlerine yazın
+Reviewing current folder contents	Mevcut dizin içeriği gözden geçiriliyor
+Right	Doğru.
+Right-click a file or folder and choose “Add to ignore list”. Ignoring a path never deletes it.	Bir dosya veya dizin üzerinde sağ tıklayın ve "Gözardı Listesine Ekle" seçin. Bir yolu görmezden gelmek onu asla silmez.
+Rules that need details inside files automatically sample up to eight files and the selected file. Select a file to see its example.	Dosyaların içindeki detaylara ihtiyaç duyan kurallar otomatik olarak sekiz dosya ve seçili dosyayı örnekler. Örneğini görmek için bir dosya seçin.
+Run SpaceTide as administrator to include items marked ADMIN in the cleanup estimate.	Temizleme tahmininde ADMIN olarak işaretlenen öğeleri içermek için SpaceTide'i yönetici olarak çalıştırın.
+Run independent tasks together or one at a time. File changes always run one at a time.	Bağımsız görevleri birlikte ya da tek tek çalıştır. Dosya değişiklikleri her zaman tek tek çalıştırılmalıdır.
+Run on the selected days at this PC's local time.	Seçilmiş günlerde bu bilgisayarın yerel saatinde çalıştır.
+Running as administrator	Yönetici olarak çalıştır
+Running with standard permissions	Standart izinlerle çalışıyor
+SUGGESTED CLEANUP ESTIMATE	ÖNERİLEN TEMİZLİK TAKDİMİ
+Same as the other folders	Diğer dizinlerle aynı
+Sample	Örnek
+Sampling	Örnekleme
+Save	Kaydet
+Save PNG…	PNG olarak Kaydet…
+Save a chart image or export the current view or full scan to CSV	Bir grafik resmini kaydet veya mevcut görünümü veya tam taramayı CSV'ye ihraç et
+Save a snapshot of folder sizes after each scan so you can compare them on the Changes page.	Her taramadan sonra, Değişiklikler sayfasında karşılaştırabileceğiniz dizin boyutlarının bir görüntüsünü kaydet.
+Save and reopen scans	Taramaları kaydet ve yeniden aç
+Save every file and folder in all scanned locations, regardless of the view or filters.	Görünüm ya da filtrelerden bağımsız olarak tüm taranan yerlerde her dosya ve dizini kaydet.
+Save high-resolution PNG (2×)…	Save high-resolution PNG (2×)…
+Save preset	Önayarları Kaydet
+Save preset…	Önayarları Kaydet…
+Save recovered files to a drive outside this selection.	Geri alınan dosyaları bu seçimin dışındaki bir sürücüye kaydet.
+Save the selected rule or the full sequence for later.	Seçilen kuralı ya da bütün dizilimi daha sonraki kullanım için kaydet.
+Saved locations	Kaydedilmiş konumlar
+Saved scan deleted	Kayıtlı tarama silindi
+Saved scan results	Tarama sonuçları kaydedildi
+Saved scans deleted	Kayıtlı taramalar silindi
+Saved scans, undo history and other data on this PC.	Bu bilgisayarda kaydedilmiş taramalar, geri alma geçmişi ve diğer veriler.
+Saving chart image	Grafik görüntüsü kaydedilir
+Scan	Tara
+Scan This PC	Bu bilgisayarı tara
+Scan a drive or folder to explore its files by size.	Bir sürücüyü veya dizini, dosyalarını büyüklüğüne göre incelemek için tarayın.
+Scan a drive or folder, then scan it again to compare folder sizes.	Bir sürücüyü veya klasörü tara, sonra klasör büyüklüklerini karşılaştırmak için tekrar tara.
+Scan a drive to see which kinds of files take the most space.	Hangi dosya türlerinin en çok alan aldığını görmek için bir sürücüyü tarayın.
+Scan again	Tekrar tara
+Scan all drives together	Tüm sürücüleri birlikte tara
+Scan and open	Tara ve aç
+Scan changed	Tarama değişti
+Scan history	Geçmişi tara
+Scan history deleted	Tarama geçmişi silindi
+Scan history is turned off in Settings.	Tarama geçmişi Ayarlar'da kapatılmıştır.
+Scan in progress	Tarama devam ediyor
+Scan in progress. Files, sizes, and charts are still updating.	Tarama devam ediyor. Dosyalar, boyutlar ve haritalar hala güncelleniyor.
+Scan locations	Konumları tara
+Scan locations…	Konumları tara…
+Scan method	Tarama yöntemi
+Scan method and performance	Tarama yöntemi ve performansı
+Scan priority	Tarama önceliği
+Scan progress	Tarama ilerlemesi
+Scan refresh	Tarama güncelleme
+Scan schedule	Tarama takvimi
+Scan speed, refresh and access to files.	Tarama hızı, güncelleme ve dosyalara erişim.
+Scan stopped	Tarama durduruldu
+Scan the selected locations to measure installed apps on disk.	Diskte kurulan uygulamaları ölçmek için seçili konumları tara.
+Scan time	Tarama zamanı
+Scan times	Tarama zamanları
+Scanning	Tarama
+Scanning folders	Dizinler taranıyor
+Scanning location	Konum taranıyor
+Scans and storage	Tarama ve depolama
+Scans older than the new limit are deleted now. This cannot be undone.	Yeni sınırdan daha eski taramalar şimdi silinecek. Bu geri alınamaz.
+Scans read folder by folder, which takes longer. Turn Fast scan on to read supported drives directly.	Daha uzun süren okunan dizinler halinde tarama. Desteklenen sürücüleri doğrudan okumak için Hızlı taramayı etkinleştirin.
+Scans show up here from the next one on.	Bir sonraki taramadan itibaren burada görünecek.
+Scatter	Dağıt
+Scheduled scans	Planlanmış taramalar
+Scope	Kapsam
+Search	Ara
+Search a scan, browse or paste paths.	Bir tarama arayın, seyredin veya yolları yapıştırın.
+Search apps by name or publisher	Uygulamaları isim veya yayıncı ile ara
+Search by name	Adı ile Ara
+Search by name or publisher…	Ad veya yayıncı ile ara…
+Search by name, size, or date	Adı, boyutu veya tarihi ile ara
+Search every folder below the open one.	Açık olan dizinlerin altındaki tüm dizinleri ara.
+Search for	Ara
+Search for files and folders	Dosya ve dizinleri ara
+Search free space	Boş alan ara
+Search interrupted	Arama durduruldu
+Search paused	Arama durduruldu
+Search progress and locations of files found	Bulunan dosyaların ilerlemesi ve konumları
+Search scanned files and folders by name (Ctrl+F)	Taranan dosya ve dizinleri isimle ara (Ctrl+F)
+Search settings	Arama ayarları
+Search settings (Ctrl+F)	Arama ayarları (Ctrl+F)
+Search stopped	Arama durduruldu
+Search stopped.	Arama durduruldu.
+Search suggests these terms when its search box is empty.	Arama, arama kutusu boş olduğunda bu terimleri önerir.
+Search the Explore scan	Keşfet taramasını ara
+Search this location	Bu konumda ara
+Search...	Ara...
+Searching drives	Diskler aranıyor
+Searching file names	Dosya adları aranıyor
+Searching for deleted files	Sililmiş dosyalar aranıyor
+Searching for duplicates	İkizleri arılıyor
+See all extensions and sizes in this folder	Bu dizindeki tüm uzantıları ve boyutları görüntüle
+See what changed	Bak ne değişti.
+See what uses space on your drives.	Disk sürücülerinizde nelerin boşluk kullandığını görün.
+See which folders contain recently changed files, even on your first scan.	İlk taramada bile, hangi dizinlerin son zamanlarda değiştirilen dosyaları içerdiğini görüntüle.
+See which folders use the most space.	Hangi dizinlerin en çok alan kullandığını görüntüle.
+Select Find duplicates to compare files in these locations.	Bu konumlardaki dosyaları karşılaştırmak için İkizleri Bul'u seçin.
+Select a swatch to edit its color.	Renk düzenlemek için bir örnek seç.
+Select a whole drive and use Look for deleted files first. Files found in free space have no original folder.	Tüm bir sürücüyü seçin ve öncelikle Sililmiş Dosyaları Ara'yı kullanın. Boş alan içinde bulunan dosyaların orijinal dizini yoktur.
+Select date	Tarihi seçin
+Select folders	Dizinleri seç
+Select items to clean together, or use the button beside an item.	Birlikte temizlenecek öğeleri seçin veya bir öğenin yanındaki düğmeyi kullanın.
+Select none	Hiçbirini Seçme
+Select one or more drives or folders above.	Yukarıda bir veya daha fazla sürücüyü veya dizini seçiniz.
+Select parent	Ebeveyni seç
+Select suggested	Önerileni seçin
+Select text to replace it or place the cursor where you want a variable. The extension stays.	Değişkenin yerini değiştirmek için bir metin seçin ya da değişkeni istediğiniz yere kursoru koyun. Uzantı kalacak.
+Select this item in File Explorer	Bu öğeyi Dosya Görev Yöneticisi'nde seç
+Select this rule to edit it or turn it off.	Düzenlemek veya kapatmak için bu kuralı seçin.
+Select to preview	Önizlemek için seç
+Select untouched 3+ months	Dokunmamış 3+ ay seç
+Select up to 65,535 items at a time.	Bir kerede 65.535'e kadar öğe seçebilirsiniz.
+Selected drives	Seçilen sürücüler
+Selected folders	Seçilen dizinler
+Selected items	Seçili Nesneler
+Selecting this row includes the entire Temp location. Use Choose folders to select specific folders.	Bu satırı seçmek tüm geçici konumları içerir. Belirli dizinleri seçmek için Dizinleri Seç' i kullanın.
+Sentence case	Ceza davası
+Separate paths with semicolons or new lines (Shift+Enter). Put quotes around paths containing a semicolon.	Yolları noktalama işaretleriyle veya yeni satırlarla ayırın (Shift+Enter). Bir noktalama işareti içeren yolların etrafını alıntılarla çevirin.
+Separator	Ayrıştırıcı
+Set aside for it (Commit size)	Bunun için ayır (Gönderme boyutu)
+Set how high each tile rises in the middle. Lower is flatter.	Ortadaki her karenin ne kadar yüksek çıkacağını seçin. Daha düşük daha düzdür.
+Set how high tiles inside a folder rise compared with the folder. Lower makes the folders stand out.	Bir dizin içindeki fayansların dizine göre ne kadar yüksek yükseldiğini ayarlar. Daha düşükse dizinler ön plana çıkar.
+Set how many levels of subfolders appear on the map.	Haritada görünen alt dizinlerin kaç seviyesini ayarlar.
+Set the number of digits, separator and numbering per folder	Dizin başına rakam sayısı, ayırıcı ve numaralandırmayı ayarla
+Setting up change tracking	Değişim izleme ayarlanıyor
+Settings	Ayarlar
+Settings restored to their defaults	Ayarlar varsayılanlarına geri döndü
+Share of the eligible space in this folder	Bu dizindeki uygun alan payını göster
+Shared color presets	Paylaşılmış renk önayarları
+Show	Göster
+Show Overview, Explore, Search and Rename. Select More tools for the full sidebar and chart controls.	Genel Bakış, Keşfet, Ara ve Yeniden Adlandır' ı göster. Tam yan çubuğu ve grafik kontrolleri için Daha Fazla Araç' ı seçin.
+Show activity details	Etkinlik ayrıntılarını göster
+Show all	Hepsini göster
+Show all locations on this PC	Bu bilgisayardaki tüm konumları göster
+Show all tools and Explore chart controls	Tüm araçları ve Keşfet grafik kontrollerini göster
+Show as many levels as fit.	Yeterince seviye göster.
+Show chart	Grafiği göster
+Show chart labels (N)	Grafik etiketlerini göster (N)
+Show complete files, including copies found in restore points	Geri yükleme noktalarında bulunan kopyalar dahil tüm dosyaları göster
+Show current memory use in the title bar. Point to it for a five-minute graph.	Mevcut bellek kullanımını başlık çubuğunda göster. Beş dakikalık bir grafik için üzerine işaretle.
+Show drive details	Diskin ayrıntılarını göster
+Show drives	Disk sürücülerini göster
+Show empty folders	Boş dizinleri göster
+Show everything in Explore for now and keep the filters for later.	Şimdilik Keşfet' te her şeyi göster ve filtreleri daha sonra için sakla.
+Show file, folder and size filters.	Dosya, dizin ve boyut filtrelerini göster.
+Show files that can be partly recovered. Recoverable parts are saved in a separate folder.	Kısmen geri kazanılabilir dosyaları göster. Geri kazanılabilir parçalar ayrı bir klasörde kaydedilir.
+Show files that match any checked kind	Herhangi bir seçili türle eşleşen dosyaları göster
+Show filters	Filtreleri göster
+Show free and unaccounted space in the on-disk view of a whole drive.	Tüm bir sürücünün disk üzerindeki görüntüsünde boş ve hesaplanmamış alanı göster.
+Show free space	Boş alan göster
+Show free space when viewing a whole drive by size on disk.	Tüm bir sürücüyü disk boyutuna göre görüntülerken boş alanı göster.
+Show hard links	Katı bağlantıları göster
+Show in Explore	Keşfet'te göster
+Show in File Explorer	Dosya Gözlemcisinde Göster
+Show in chart	Grafikte göster
+Show installed programs. Games and Microsoft Store apps have separate filters.	Kurulu programları göster. Oyunlar ve Microsoft Store uygulamalarının ayrı filtreleri vardır.
+Show labels	Etiketleri göster
+Show legend	Efsaneyi Göster
+Show more legend entries	Daha fazla efsane girdisi göster
+Show names in NTFS permission reports. Turn this off to use security IDs without contacting a domain controller.	NTFS izin raporlarında adları göster. Bir alan denetleyicisi ile temas etmeden güvenlik kimliklerini kullanmak için bunu kapatın.
+Show only files with these names. Leave empty to show all files.	Sadece bu isimlerle dosyaları göster. Tüm dosyaları görüntülemek için boş bırak.
+Show only the main tools: Overview, Explore, Search and Rename	Sadece ana araçları göster: Genel Bakış, Keşfet, Ara ve Adı Değiştir
+Show or hide permission filters	İzin filtrelerini göster veya sakla
+Show or hide progress for each location	Her konum için ilerlemeyi göster veya sakla
+Show progress during startup refresh. Turn this off to browse saved results while they update.	Başlatma güncelleme sırasında ilerlemeyi göster. Güncellenirken kaydedilmiş sonuçları görüntülemek için bunu kapatın.
+Show progress or stop the refresh	İlerilemeyi göster veya yenilemeyi durdur
+Show reminder at startup	Başlangıçta hatırlatıcı göster
+Show rule details	Kural ayrıntılarını göster
+Show sidebar (Ctrl+B)	Yan çubuğu göster (Ctrl+B)
+Show sizes	Boyutları göster
+Show sizes below names (N)	Boyutları isimlerin altında göster (N)
+Show space in use outside the files in a completed, unfiltered drive scan. Choose Size on disk.	Tamamlanmış, filtrelenmemiş bir sürücü taramasında dosyaların dışında kullanılan alanı göster. Diskteki Boyut'u seçin.
+Show startup scan progress	Başlangıç tarama ilerlemesini göster
+Show the age or local date and time in Explore, Search, Largest files and Rename.	Tespit, Arama, En Büyük Dosyalar ve Yeniden Adlandırma' da yaş veya yerel tarih ve saati göster.
+Show the calendar day of the current scan	Mevcut taramanın takvim gününü göster
+Show the chart full screen (F11). Press Esc to return.	Grafiği tam ekranda göster (F11). Geri dönmek için Esc tuşuna basın.
+Show the color key under the chart.	Grafiğin altındaki renk anahtarını göster.
+Show the commands Windows and installed apps provide for this selection.	Windows ve yüklü uygulamaların bu seçim için sağladığı komutları göster.
+Show the drive's free space in the chart	Grafikte sürücünün boş alanını göster
+Show the time spent scanning each drive	Her sürücünün tarama süresini göster
+Show the usual columns at their usual widths	Normal sütunları normal genişliklerinde göster
+Show this item in Explore. You can also double-click it.	Bu öğeyi Keşfet'te göster. Üzerine çift tıklayarak da gösterebilirsiniz.
+Show this message when SpaceTide starts without Fast scan.	SpaceTide Hızlı tarama olmadan başlatıldığında bu mesajı göster.
+Show unaccounted space	Hesaplanmamış boşluğu göster
+Show used space outside the scanned files, such as restore points. Applies to whole drives by size on disk.	Geri yükleme noktaları gibi taranan dosyaların dışında kullanılan alanı göster. Diskteki tüm sürücülere boyuta göre uygulanır.
+Show used space the scan could not match to files.	Taramanın eşleşemeyen dosyalar için kullandığı boşluğu göster.
+Shown where this location has installed apps.	Bu konumda uygulamaların nerede yüklendiği gösterilir.
+Shrank	Shrank.
+Sidebar icon colors	Yan çubuğun simge renkleri
+Sidebar width	Yan çubuğun genişliği
+Simple view	Basit görünüm
+Size	Boyut
+Size Proportion	Boyut Oranı
+Size and layout	Boyut ve düzen
+Size in the starting and ending scans	Başlangıç ve bitiş taramalarının boyutu
+Size in the starting scan and the current scan	Başlangıç taraması ve mevcut taramanın boyutu
+Size labels in name cloud	Ad bulutundaki etiketlerin boyutları
+Size on disk	Diskte Boyut
+Size reported by the installer. Scan the drive to measure it.	Kurulum programı tarafından bildirilen boyut. Ölçüm için sürücüyü tarayın.
+Size unit	Size unit
+Sizes	Boyutlar
+Sizes and lists	Boyutlar ve listeler
+Sizes so far	Şu ana kadarki boyutları
+Skip Windows, Program Files, ProgramData and app data folders. Apps may need those copies.	Windows, Program Files, ProgramData ve uygulama veri dizinlerini atla. Uygulamaların bu kopyalara ihtiyacı olabilir.
+Skip automatic refresh the next time SpaceTide opens. The current refresh continues.	SpaceTide bir daha açıldığında otomatik güncellemeyi atla. Mevcut güncelleme devam eder.
+Skip empty folders in the list.	Listedeki boş dizinleri atla.
+Skip file	Dosyayı Atla
+Skip files smaller than this size.	Bu boyuttan küçük dosyaları atla.
+Skip it	Atla.
+Skip system folders	Sistem dizinlerini atla
+Skip the Recycle Bin. Recovery software may still find the file contents.	Geri Dönüşüm Kutusunu Atlayın. Geri Döndürme yazılımları yine de dosya içeriğini bulabilir.
+Skip the Recycle Bin. This cannot be undone.	Geri Döndürülemez.
+Slower compression for files you rarely open.	Nadiren açtığınız dosyalar için daha yavaş sıkıştırma.
+Smaller than	Daha Küçük
+Smallest file	En küçük dosya
+Soft	Yumuşak
+Some copies were skipped	Bazı kopyalar atlandı
+Some files were not restored	Bazı dosyalar geri yüklenmedi
+Some items could not be removed (they may be in use).	Bazı nesneler kaldırılamadı (onlar kullanılmakta olabilir).
+Some items could not be restored	Bazı nesneler geri yüklenemedi
+Some items were not added	Bazı nesneler eklenmedi
+Some items were not moved	Bazı nesneler taşınmadı
+Some older undo records could not be removed yet	Bazı eski geri alma kayıtları henüz silinmedi
+Some saved scans could not be deleted	Bazı kaydedilmiş taramalar silinemedi
+Sort	Sıralama
+Sort files into subfolders…	Dosyaları alt dizinlere sırala…
+Sort in current folders	Mevcut dizinlerde sırala
+Sort into	Sırala
+Sort the files in here...	Dosyaları buraya yerleştir...
+Source	Kaynak
+Source code	Kaynak kodu
+Space available on this drive at scan time.	Tarama sırasında bu sürücüde boş alan var.
+Space by kind of file	Dosya türüne göre boşluk
+Space by the size of the files it is in	İçindeki dosyaların büyüklüğüne göre boşluk
+Space by when its files were last changed	Dosyaların son değişim tarihi arasındaki boşluk
+Space the files actually occupy on disk	Dosyaların diskte gerçekten doldurduğu alan
+Space used by each file type.	Her dosya türü tarafından kullanılan alan.
+Space used by files in each size range.	Her boyut aralığındaki dosyaların kullandığı alan.
+Space used by month or year of last change.	Son değişimin yılı veya ayı tarafından kullanılan alan.
+Space used by the app's folder in this scan.	Bu taramada uygulamanın dizini tarafından kullanılan alan.
+SpaceTide can scan folders your Windows account can open. Fast scan needs administrator access.	SpaceTide, Windows hesabınızın açtığı dizinleri tarayabilir. Hızlı tarama için yönetici erişimi gerekiyor.
+SpaceTide checks each file to see what remains.	SpaceTide her dosyayı kontrol ederek neler kaldığını görür.
+SpaceTide could not read the rename and move history.	SpaceTide isim değiştirme ve taşıma geçmişini okuyamadı.
+SpaceTide could not scan this location.	SpaceTide bu konumda tarama yapamadı.
+SpaceTide could not tell whether this drive erases deleted data. It checks each file it finds.	SpaceTide bu sürücünün silinmiş verileri silip silmediğini söyleyemedi. Bulduğu her dosyayı kontrol ediyor.
+SpaceTide has permission to read drive indexes directly for Fast scan on supported drives.	SpaceTide, desteklenen sürücülerde Hızlı tarama için sürücü indekslerini doğrudan okuma iznine sahiptir.
+SpaceTide is checking this location’s saved scan for changes.	SpaceTide bu konumdaki kaydedilmiş taramayı değişiklikler için kontrol ediyor.
+SpaceTide is reading this location. The results update as it scans.	SpaceTide bu yeri okuyor.
+SpaceTide is running without administrator rights	SpaceTide yönetici hakları olmadan çalışıyor
+SpaceTide reads each file and frees whole 64 KB blocks containing only zeros. The file keeps its full length. This helps with partially filled disk images and other files with large empty regions.	SpaceTide her dosyayı okur ve sadece sıfırları içeren 64 KB'lık blokları serbest bırakır. Dosya tam uzunluğunu koruyor. Bu kısmen dolu disk görüntüleri ve büyük boş alanları olan diğer dosyalarda yardımcı olur.
+SpaceTide reads this Linux distribution from its folder on the Windows drive.	SpaceTide bu Linux dağıtımını Windows sürücüsündeki dizininden okur.
+SpaceTide skips these paths in results and file tools. Ignoring a folder also hides its contents.	SpaceTide bu yolları sonuçlar ve dosya araçlarında atlatır. Bir dizini görmezden gelmek içeriğini de gizler.
+SpaceTide starts the Linux distribution if needed and reads its file list.	SpaceTide, gerektiğinde Linux dağıtımını başlatır ve dosya listesini okur.
+Sparsify	Parçalama
+Sparsify files	Dosyaları parçala
+Sparsify…	Parçala…
+Speed test results	Hız testi sonuçları
+Speed test stopped.	Hız testi durdu.
+Speed tests cleared	Hız testleri geçerli
+Speed up duplicate searches as administrator. SpaceTide still compares files byte for byte before removal.	Yönetici olarak çift aramaları hızlandır. SpaceTide silmeden önce dosyaları bayt byte karşılaştırıyor.
+Spinner	Spinner.
+Split equally	Eşit olarak böl.
+Squares	Kareler
+Standard	Standart
+Standard NTFS compression. Stays on as you edit.	Standart NTFS sıkıştırması. Düzenlerken açık kalır.
+Standard scan	Standart tarama
+Start	Başlat
+Start (Enter).	Başla (Enter).
+Start a helper at Windows sign-in to remember changed folders. This helps standard scans refresh after a long break.	Değişen dizinleri hatırlamak için Windows girişinde bir yardımcı başlat. Bu, standart taramaların uzun bir aranın ardından yenilenmesine yardımcı olur.
+Start a new move?	Yeni bir hareket mi?
+Start as administrator	Yönetici olarak başlat
+Start at	Başla
+Start in the tray at sign-in	Giriş sırasında tepsi içinde başlat
+Start independent tasks as soon as they are ready.	Hazır oldukları anda bağımsız görevleri başlat.
+Start now	Şimdi başla.
+Start scan	Taramayı başlat
+Start uninstaller	Yükleyiciyi başlat
+Start with Presets for a common task, or choose + Add a rule. A rule makes one change to every matching name. Select a file to follow it through the rules from top to bottom.	Yaygın bir görev için Ön Belirlemeler ile başlayın, ya da + Bir Kural Ekle' yi seçin. Bir kural her eşleşen isimde bir değişiklik yapar. Kuralları üstten aşağı takip etmek için bir dosya seçin.
+Starting...	Başlıyor...
+Startup and File Explorer	Başlatma ve Dosya Gözlemeci
+Startup refresh is off. Press F5 in scan results to refresh.	Başlangıçta yenileme kapatıldı. Yenilemek için tarama sonuçlarında F5 tuşuna basın.
+Startup, background tasks and Windows integration.	Başlatma, arka plan görevleri ve Windows entegrasyonu.
+State	Devlet
+Static	Statik
+Status	Durum
+Step progress	Adım ilerleme
+Still	Hala.
+Stop	Durdur
+Stop after the current item.	Mevcut öğeden sonra durdur.
+Stop and refresh	Durdur ve yenile
+Stop and rescan	Durdur ve tekrar tara
+Stop preview	Önizlemeyi Durdur
+Stop review	Gözden geçirmeyi durdur
+Stop scan	Taramayı durdur
+Stop searching all selected drives and pause file checks. Results from finished drives stay available.	Seçilen tüm sürücülerde arama yapmayı durdur ve dosya kontrolünü durdur. Sonuçta tamamlanan sürücüler kullanılabilir kalacak.
+Stop the scan	Taramayı durdur
+Stopped	Durduruldu
+Stopping scan…	Tarama durduruluyor…
+Stopping search	Arama durduruluyor
+Stopping search…	Arama durduruluyor…
+Stopping the location read…	Konum okuma durduruluyor…
+Stopping…	Durduruluyor…
+Store	Depo
+Stored on this PC	Bu bilgisayarda depolanmıştır
+Strong	Güçlü
+Sunburst	Güneş Parıltısı
+Swap tree and chart	Ağaç ve diagramı değiştir
+Sweep	Süpür.
+Switch to Fast scan	Hızlı taramaya geçiş
+Switching scan location	Tarama yeri değiştiriliyor
+System tray and alerts	Sistem çubuğu ve uyarı
+TRIM is on. This SSD can erase permanently deleted files before recovery software can read them.	TRIM etkinleştirildi. Bu SSD kalıcı olarak silinmiş dosyaları kurtarma yazılımı okumadan önce silebilir.
+Take every item off the list, including those a filter hides. Nothing on the disk changes.	Bir filtrenin gizlediği de dahil olmak üzere tüm öğeleri listeden çıkar. Diskteki hiçbir şey değişmez.
+Task animation	Görev animasyonu
+Task animation…	Görev animasyonu…
+Task scheduling	Görev planlaması
+Temperature	Sıcaklık
+Test again	Tekrar dene
+Test speed	Test hızı
+Testing drive speed	Sürücü hızı test ediliyor
+That pattern cannot be used	Bu motif kullanılamaz
+That scan is no longer in history	O tarama artık geçmişte kaldı.
+The 1995 DoD 5220.22-M pattern writes zeros, then ones, then a repeated random byte. The final pass is read back before deletion.	1995 DoD 5220.22-M modeli sıfırları, sonra birleri, sonra tekrarlanan rastgele bir bayt yazıyor. son geçiş silmeden önce geri okunur.
+The DoD-style preset always reads back and verifies the final write.	DoD-stilinde önceden ayarlanmış her zaman geri okur ve son yazmayı doğrular.
+The Windows clipboard is unavailable. Try copying again.	Windows ara sayfası kullanılamaz. Tekrar kopyalamaya çalışın.
+The check found damage but could not locate it within the file.	Kontrol hasar buldu ama dosya içindeki yeri tespit edemedi.
+The copy gets a number after its name, such as Report (2).docx.	Kopya, adından sonra bir sayı alır, örneğin Rapor (2).docx.
+The copy takes the place of the file that is there only when it was changed more recently.	Bu kopya, sadece daha yakın zamanda değiştirildiğinde mevcut olan dosyanın yerini alır.
+The copy takes the place of the file that is there, once it is whole and checked. You confirm how many files that is first.	Bu kopya, eksiksiz ve kontrol edildikten sonra, mevcut dosyanın yerini alır. Önceki dosyanın kaç tane olduğunu doğrularsınız.
+The current folder and everything under it that passes the Explore filters.	Mevcut dizin ve altındaki filtreleri geçen her şey.
+The desktop did not open the menu. Try starting SpaceTide without administrator rights.	Masaüstü menüyü açmadı. SpaceTide'i yönetici hakları olmadan başlatmaya çalışın.
+The drive reports no health issues.	Sağlık sorunu bildirilmedi.
+The drive reused this file's record. SpaceTide can still check restore points for a copy.	Disk bu dosyanın kayıtlarını tekrar kullandı. SpaceTide hala geri yükleme noktalarını bir kopya için kontrol edebilir.
+The file changed since review. Add it again.	Dosya gözden geçirmeden beri değişti. Tekrar ekle.
+The file's space is free. A check will show what can be recovered.	Dosyada boş alan var. Bir kontrol neyin geri alınabileceğini gösterecektir.
+The folder the items go into. It is made if it is not there.	Nesnelerin gideceği dizin. Eğer orada yoksa oluşturulur.
+The free space is shown with sizes on disk. Choose On disk to see it.	Boş alan diskteki boyutlarla gösterilir. Görmek için Diskte seçiniz.
+The interval starts after each location's last scan or check.	Bu ara her konumda son tarama veya kontrolden sonra başlar.
+The item changed. Refresh and select it again.	Birim değiştirildi. Yenile ve tekrar seç.
+The item is in the Recycle Bin and can be restored to its original location.	Nesne Geri Dönüşüm Kutusundadır ve orijinal konuma geri döndürülebilir.
+The larger the name, the more space	İsim ne kadar büyükse, o kadar boşluk var.
+The largest items in order, with each bar showing its contents.	En büyük maddeler sırayla, her bar içeriğini gösterir.
+The location was scanned again. Search again to add those results.	Konum tekrar taratıldı. Bu sonuçları eklemek için tekrar arayın.
+The memory Windows has set aside for it (Task Manager’s Commit size). This version of Windows does not count a program’s own memory in RAM.	Windows' un ona ayırdığı bellek (Görev Yöneticisi' nin Gönderme Boyutu). Bu Windows sürümü, bir programın RAM' deki kendi belleğini saymaz.
+The open results changed during the scan. Your current results are still open.	Tarama sırasında açılan sonuçlar değişti. Mevcut sonuçlarınız hala açık.
+The originals stay where they are.	Orijinaller olduğu yerde kalıyor.
+The pattern takes too long on some names.	Bazı isimler çok uzun sürüyor.
+The preset will be saved when recovery releases the drive.	Önayar, geri yükleme sürücüyü serbest bıraktığında kaydedilecek.
+The results changed. Choose the files again.	Sonuçlar değişti. Dosyaları tekrar seçin.
+The scan changed. Export the updated results again.	Tarama değişti. Güncellenmiş sonuçları tekrar ihraç et.
+The scan changed. Open the matching files again.	Tarama değişti. Uyumlu dosyaları tekrar açın.
+The scan changed. Select the build folders again.	Tarama değişti. İnşa dizinlerini tekrar seçin.
+The scan changed. Select the files again.	Tarama değişti. Dosyaları tekrar seçin.
+The scan changed. Select the item again.	Tarama değişti. Nesneyi tekrar seçin.
+The scan changed. Select the items again.	Tarama değişti. Nesneleri tekrar seçin.
+The scan changed. Select those items again.	Tarama değişti. Bu öğeleri tekrar seçin.
+The search stopped before it finished checking these locations.	Arama bu yerleri kontrol etmeyi bitirmeden durdu.
+The selected folder is unavailable.	Seçilen dizin mevcut değil.
+The selection changed. Select the files again.	Seçim değişti. Dosyaları tekrar seçin.
+The test file could overwrite deleted data. Recover any files you need before testing this drive.	Test dosyası silinmiş verilerin üzerine yazabilir. Bu sürücüyü test etmeden önce ihtiyacınız olan herhangi bir dosyayı geri getirin.
+The treemap is zoomed to this folder	Ağaç haritası bu dizin için büyütüldü
+Theme	Temalar
+Theme colors	Temanın renkleri
+These drives and folders over time	Bu sürücüler ve dizinler zaman içinde
+These files have no common parent. Choose files on one drive or turn off Keep folder structure.	Bu dosyaların ortak bir ebeveyni yoktur. Bir sürücüdeki dosyaları seçiniz veya Dizin yapısını korumayı kapatınız.
+These folders hold nothing to add now.	Bu dizinlerde şimdi eklenecek bir şey yok.
+This PC	Bu bilgisayar
+This SSD supports TRIM, but Windows has it turned off. Deleted data may remain until its space is reused.	Bu SSD TRIM'i destekler, ancak Windows bunu kapattı. Sililmiş veriler boşluk tekrar kullanılana kadar kalabilir.
+This cannot be copied	Bu kopyalanamaz
+This cannot be moved	Bu taşınamaz.
+This drive is asleep.	Bu sürücü uyuyor.
+This drive's file system	Bu sürücünün dosya sistemi
+This file changed since the scan. Refresh and select it again.	Bu dosya taramadan bu yana değişti. Lütfen yeniden yükle ve yeniden seçin.
+This file has more than one name (hard links). Its space is counted once, here.	Bu dosyanın birden fazla adı vardır (katı bağlantılar). Buradaki boşluğu bir kez sayılır.
+This folder can’t be renamed	Bu dizin yeniden adlandırılamaz
+This folder has its own choice. Change what it adds	Bu dizin kendi seçimine sahiptir. Eklediği şeyi değiştir
+This folder is empty.	Bu dizin boş.
+This folder is not in the scan. Choose Refresh scan, or go up one folder.	Bu dizin taramada yok. Taramayı Yenile'yi seçin veya bir dizin yukarı gidin.
+This folder over time	Bu dizin zaman içinde
+This item changed since the scan. Select it again.	Bu öğe taramadan beri değişti. Tekrar seç.
+This location has finished scanning. Its results are ready to browse.	Bu konum taramasını tamamladı. Sonuçları görüntülemeye hazır.
+This page	Bu sayfa
+This scan is already in the activity list	Bu tarama faaliyet listesinde zaten var
+This year is outside the date range.	Bu yıl tarih aralığı dışında.
+Through	Geçen
+Through date	Tarihi
+Through time	Zaman içinde
+Time between checks	Kontroller arası zaman
+Timeline	Zaman çizgisi
+Title Case	Başlık büyüklüğü
+To filter by size, try *.zip size:10mb..50mb for ZIP files between 10 and 50 MB.	Boyut olarak filtrelemek için, 10 ile 50 MB arasında ZIP dosyaları için *.zip size:10mb..50mb deneyin.
+Today	Bugün
+Too little free space for a test file.	Bir test dosyası için boş alan çok az.
+Toolbar	Araç Çubuğu
+Tools	Araçlar
+Top-level files	Üst seviye dosyaları
+Total written	Toplam yazılmış
+Track changes while SpaceTide is closed	SpaceTide kapalı iken değişiklikleri takip et
+Transfer progress	Nakil ilerlemesi
+Tray settings	Tepsi ayarları
+Tree options	Ağaç seçenekleri
+Treemap	Ağaç Haritası
+Treemap brightness	Treemap parlaklığı
+Treemap free space	Ağaç haritasında boş alan
+Treemap gradient	Ağaç harita gradient
+Treemap gradient strength	Ağaç harita gradiyent gücü
+Treemap grid	Ağaç Haritası
+Treemap inner tile height	Ağaç haritası iç taş yüksekliği
+Treemap legend	Ağaç haritası efsanesi
+Treemap light direction	Treemap ışık yönü
+Treemap lighting defaults	Treemap aydınlatma varsayımları
+Treemap options	Treemap seçenekleri
+Treemap selection outline	Ağaç haritası seçme çizgisi
+Treemap tile height	Ağaç Haritası Fayans Yüksekliği
+Treemap unaccounted space	Ağaç haritasının hesaplanmamış alanı
+Trim a fixed number of characters. Removing the first 4 turns IMG_1234 into 1234.	Trim a fixed number of characters. Removing the first 4 turns IMG_1234 into 1234.
+Try a preset for dates, numbering or name cleanup.	Tarihler, numaralandırma veya isim temizliği için bir önayar deneyin.
+Try as a regular expression	Düzenli ifade olarak dene
+Try as a wildcard pattern	Wildcard motif olarak deneyin
+Turn off startup refresh	Başlatma güncellemesini kapat
+Turn on Fast scan	Hızlı taramayı etkinleştir
+Turn on “Record every scan” in Settings to compare future scans.	Gelecekteki taramaları karşılaştırmak için Ayarlar'da "Her taramayı kaydet" i etkinleştirin.
+Turn this rule on or off.	Bu kuralı etkinleştir veya devre dışı bırak.
+Type	Tipi
+Type or paste a full path	Tam bir yol yazın ya da yapıştırın
+Type or paste folder paths separated by semicolons	Dizin yollarını noktalama işaretleri ile ayırarak yazın veya yapıştırın
+Type or paste paths	Yollar yazın veya yapıştırın
+UPPER CASE	BÜYÜK HARF
+Unavailable	Ulaşılamaz
+Undo	Geri al
+Undo completed	Geri alma tamamlandı
+Undo file moves	Dosya hareketlerini geri al
+Undo here or in Settings to restore the original names.	Orijinal isimlere geri dönmek için burada veya Ayarlar'da geri al.
+Undo history	Geçmişi geri al
+Undo record unavailable	Geri al kaydı mevcut değil
+Undo restores names and locations when SpaceTide can verify the items. Restore recycled items from the Recycle Bin.	Geri al seçeneği, SpaceTide nesneleri doğruladığında isim ve konumları geri alır. Geri dönüştürülmüş nesneler çöp kutusundan geri alınır.
+Undo the last run	Son yürütmeyi geri al
+Uninstall	Yüklemeyi Kaldır
+Units	Birimleri
+Unknown	Bilinmiyor
+Unknown date	Bilinmeyen tarih
+Unreadable	Okunamaz
+Up one folder	Bir dizin yukarı
+Up one folder (Alt+Up)	Bir dizin yukarı (Alt+Yukarı)
+Up one folder (Backspace)	Bir dizin yukarı (Backspace)
+Up one level	Bir seviye yukarı
+Upcoming scans in local time	Gelecek taramalar yerel saatle
+Updating	Güncelleniyor
+Updating folder tree	Dizin ağacı güncelleniyor
+Updating preview…	Önizleme güncelleniyor…
+Updating undo history	Geri alma geçmişi güncelleniyor
+Uppercase	Büyük harf
+Use Windows display language	Windows dili
+Use classic treemap	Klasik ağaç haritasını kullan
+Use current scan	Mevcut taramayı kullan
+Use default	Varsayılanları kullan
+Use existing scan	Mevcut taramayı kullan
+Use local time, for example 14:30. Press Enter to save.	Yerel saat kullan, örneğin 14:30. Kaydetmek için Enter tuşuna basın.
+Use locations	Konumları kullan
+Use one color or a separate color for each folder level.	Her dizin seviyesi için tek renk ya da ayrı renk kullan.
+Use square corners and tighter spacing without changing text size.	Metin büyüklüğünü değiştirmeden kare köşeler ve daha sıkı boşluklar kullan.
+Use the drive’s file index for faster full scans.	Daha hızlı tam taramalar için sürücünün dosya indeksini kullan.
+Use the recorded date when available. Otherwise use Windows date modified. Check the source below the editor.	Kayıt tarihi mevcut olduğunda kullanılır. Aksi takdirde Windows değiştirme tarihi kullanılır. Düzenleyicinin altındaki kaynağı kontrol edin.
+Use the same style for tools, charts, files and folders.	Araçlar, grafikler, dosyalar ve dizinler için aynı stili kullan.
+Use the year each file was last changed.	Her dosyanın son değiştirildiği yılı kullan.
+Use this PC's local time.	Bu bilgisayarın yerel saatini kullan.
+Use this completed location in Explore and the other tools	Bu tamamlanmış konumları Keşfet ve diğer araçlarda kullan
+Used	Kullanılmış
+Used space outside the scanned files, such as restore points, protected files and file system reserves.	Geri yükleme noktaları, korunmuş dosyalar ve dosya sistemi rezervleri gibi taranan dosyaların dışında kullanılan alan.
+Uses the deletion or Recycle Bin date when known, otherwise the last change or a date recorded in the file.	Bilindiği takdirde silinme veya çöp kutusu tarihini kullanır, aksi takdirde son değişikliği veya dosyada kaydedilmiş bir tarihi kullanır.
+Verify each copy	Her kopyayı doğrula
+Verify each copy (required)	Her kopyayı doğrula (gerekli)
+Verify each copy before removing the original	Orijinal silmeden önce her kopyayı doğrula
+Verify final write	Son Yazıyı Onayla
+Verify final write (required)	Son yazmayı doğrula (gerekli)
+Verifying and linking duplicates...	Düzeltmeler onaylanıyor ve bağlantı kuruluyor...
+Verifying duplicates...	Düzeltmeler kontrol ediliyor...
+Version	Sürüm
+View	Görünüm
+View file types in this folder	Bu dizindeki dosya türlerini göster
+View or remove individual filters	Bireysel filtreleri görüntüle veya kaldır
+WSL 1	WSL 1
+WSL 1: Linux files kept as ordinary files in a folder of the Windows drive	WSL 1: Linux dosyaları Windows sürücüsünün bir klasöründe sıradan dosyalar gibi tutulur
+WSL 2: a Linux file system inside one disk file on the Windows drive	WSL 2: Windows sürücüsünde bir disk dosyası içinde bir Linux dosya sistemi
+Wait for Copy / Move to finish before adding more.	Daha fazla eklemeden önce Copy / Move tamamlanana kadar bekleyin.
+Wait for the copy to finish before adding more.	Daha fazlasını eklemeden önce kopyalama tamamlanana kadar bekleyin.
+Wait for the current drive speed test to finish.	Mevcut sürücü hız testinin bitmesini bekle.
+Wait for the current scan or file operation to finish.	Mevcut tarama veya dosya işleminin bitmesini bekle.
+Wait for the deleted file checks to finish.	Silinen dosyaların kontrolünün bitmesini bekleyin.
+Wait for the scan to finish.	Tarama bitene kadar bekleyin.
+Waiting for Windows to finish the current operation. Completed changes will remain.	Windows'un mevcut işlemi tamamlamasını bekliyorum. Tamamlanan değişiklikler kalacak.
+Waiting for folder totals	Dizin toplamları bekleniyor
+Waiting for the current file changes to finish	Mevcut dosya değişikliklerinin bitmesini bekliyorum
+Waiting for the current scan to finish	Mevcut taramanın bitmesini bekliyorum
+Waiting for this location’s scan to start.	Bu konumdaki taramanın başlamasını bekliyorum.
+Waiting in the queue	Kuyrukta beklemek
+Waiting in the queue…	Kuyrukta bekliyorum…
+Wake drive	Uyandır.
+Wake this drive to read its health. This can take a few seconds.	Bu sürücüyü uyandır ve durumunu oku. Bu birkaç saniye sürebilir.
+Waking the drive	Sürücüyü uyandırıyor
+Warn about low space only, or also when used space grows by this much between checks.	Sadece az boşluk olduğunda veya kullanılan alan kontroller arasında bu kadar büyüdüğünde uyar.
+Warn when a drive drops below this much free space. The warning only repeats after space recovers.	Bir sürücü bu boş alan miktarının altına düştüğünde uyar. Uyarı yalnızca boş alan arttıktan sonra tekrarlanır.
+Weekly	Haftalık
+Weekly average	Haftalık ortalama
+What each rule does	Her kuralın ne yaptığını
+What is using	Ne kullanılıyor?
+What you can do	Ne yapabilirsin?
+When Windows created this copy. Copying can change the date.	Windows'un bu kopyayı ne zaman yarattığı. Kopyalama tarihi değiştirebilir.
+When to check for changes and which locations to scan.	Değişiklikler için ne zaman kontrol etmek ve hangi yerleri taramak.
+Which date should I use?	Hangi tarihi kullanmalıyım?
+Which files	Hangi dosyalar
+Wide	Geniş
+Widest	En Geniş
+Windows Explorer menu by folder	Windows Explorer menüsünü dizinler halinde göster
+Windows Explorer menu…	Windows Explorer menüsü…
+Windows already tracks file changes on this drive. Let SpaceTide use that record when you scan again? This applies to every drive that supports it.	Windows bu sürücüdeki dosya değişikliklerini zaten takip ediyor. SpaceTide'in tekrar tararken bu kaydı kullanmasına izin ver? Bu onu destekleyen her sürücü için geçerlidir.
+Windows app settings	Windows uygulama ayarları
+Windows compresses these files in place. Open and edit them as usual. Photos, video and archives often save little space.	Windows bu dosyaları yerinde sıkıştırır. Her zamanki gibi aç ve düzenle. Fotoğraflar, videolar ve arşivler genellikle çok az alan tasarrufu sağlar.
+Windows could not report whether it tracks changes on this drive.	Windows bu sürücüdeki değişiklikleri takip edip etmediğini bildiremedi.
+Windows date modified (no date taken)	Windows güncelleme tarihi (güncelleme tarihi alınmadı)
+Windows dates come from the folder listing. Date taken can take longer because SpaceTide opens each relevant file. It checks up to the first 64 KB of a photo or looks for the creation date in a video header.	Windows tarihleri dizin listesinden gelir. SpaceTide her ilgili dosyayı açtığı için alınan tarih daha uzun sürebilir. Bir fotoğrafın ilk 64 KB'sine kadar kontrol eder ya da video başlığında oluşturma tarihini arar.
+Windows dates from the file or folder	Dosya veya dizindeki Windows tarihleri
+Windows expands a file when you edit it. Use this for files that rarely change. Choose Everyday files for documents you edit often.	Windows bir dosyayı düzenlediğinizde genişletir. Bunu nadiren değişen dosyalar için kullanın. Sıkça düzenlediğiniz belgeler için Her Gün Dosyaları' nı seçin.
+Windows last change time. Shown in the Last change column.	Windows'un son değişim zamanı. Son Değişim sütununda gösterilir.
+Windows tracks changes on this drive. Turn on faster rescans in SpaceTide to use them.	Windows bu sürücüdeki değişiklikleri takip ediyor. Bunları kullanmak için SpaceTide'de daha hızlı tekrar taramaları etkinleştirin.
+Windows uses 1,024 MB per GB. Drive manufacturers use 1,000 MB per GB on the label.	Windows uses 1,024 MB per GB. Drive manufacturers use 1,000 MB per GB on the label.
+Windows will expand compressed files in place. Allow enough free space for their full size.	Windows sıkıştırılmış dosyaları yerinde genişletecektir. Tamam büyüklüklerinde yeterli boşluk bırakın.
+With everything inside	İçinde her şeyle
+With seconds	Saniyeler ile
+With the Windows files it shares	Windows dosyalarını paylaşıyor.
+Within one drive nothing is copied. To another drive, an original is removed only after its copy has been read back.	Bir sürücünün içinde hiçbir şey kopyalanmaz. Başka bir sürücüye, orijinal sadece kopyasını geri okuduktan sonra kaldırılır.
+Within one drive, items change folders and nothing is copied. To another drive, an original is removed only after its copy has been read back.	Bir sürücünün içindeki nesneler dizin değiştirir ve hiçbir şey kopyalanmaz. Diğer bir sürücüye, orijinal sadece kopyası geri okunduktan sonra kaldırılır.
+Write	Yaz
+Write each file 1 to 35 times before deleting it.	Her dosyayı silmeden önce 1 ile 35 arasında kez yaz.
+Write new random data on each pass, then delete the file.	Her geçişte yeni rastgele veri yaz, sonra dosyayı sil.
+Write zeros across each file before deleting it. One pass covers its current contents on a conventional hard disk.	Her dosyayı silmeden önce üzerinde sıfır yazın. Bir geçişle geleneksel bir sabit diskteki mevcut içeriği kapatılır.
+Writing permission report…	İzin raporu yazılmakta…
+Yes	Evet.
+Yesterday	Dün.
+You can restore these items until the bin is emptied.	Bu öğeleri çöp kutusu boşaltılana kadar geri getirebilirsiniz.
+Your drive over time	Zaman içindeki sürüşünüz
+Zoom	Zoom
+Zoom in	Yakınlaştır
+Zoom out	Uzaklaştır
+_Passes	_Geçti
+_To	_Buraya
+a number added: the name was taken	bir sayı eklendi: isim alınmış
+by name	adı
+change-journal refresh is switched off	change-journal refresh kapatıldı
+done by Windows' own tools	Windows' un kendi araçlarıyla yapılmıştır
+edition only	sadece sürüm
+file	dosya
+file or folder	dosya veya dizin
+files	dosyalar
+files and folders	dosyalar ve dizinler
+folder	dizinler
+folders	dizinler
+free	Özgür
+in	·
+in their current folders	mevcut dizinlerinde
+in this scan	bu taramada
+item	öğe
+items	elementler
+just now	Daha şimdi
+keep	tut
+less than a day of history	Tarihin bir gününden daha az
+names would swap. Rename one item to a temporary name first	isimler değişiyor. Önce bir nesnenin adını geçici bir isimle değiştirin
+no scan from 30 days ago or earlier	30 gün veya daha eskiden tarama yok
+no usable change journal for this scan	bu tarama için kullanılabilir değişiklik günlüğü yok
+of	/
+since the first scan	İlk taramadan beri
+subfolder	alt dizin
+subfolders	alt dizinler
+the Copy / Move list	Kopyalama / Taşı listesi
+the Delete list	Sil listesi
+the Rename preview	Adı Değiştir önizlemesi
+the size of its disk file	disk dosyasının boyutu
+this name is taken	Bu isim kullanılıyor
+used	kullanılmış
+used on the drive	sürücüde kullanıldı
+whole folder	Tüm dizin
+whole folders	Tüm dizinler
+yesterday	dün
+↑ ↓  Select      Tab or Enter  Insert      Esc  Close	↑ ↓ Seç Tab veya Enter Ekle Esc Kapat

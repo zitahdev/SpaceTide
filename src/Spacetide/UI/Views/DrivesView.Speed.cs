@@ -30,9 +30,9 @@ namespace Spacetide.UI.Views
             var row = new StackPanel { Orientation = Orientation.Horizontal };
             if (_testing == d.Number)
             {
-                _testStep = V.Text("Starting...", brush: V.Res("Text"));
+                _testStep = V.Text(Words.Get("Starting..."), brush: V.Res("Text"));
                 _testStep.VerticalAlignment = VerticalAlignment.Center;
-                _speedStop = V.Button(_test.IsCancellationRequested ? "Stopping…" : "Stop", (s, e) => _test?.Cancel(),
+                _speedStop = V.Button(_test.IsCancellationRequested ? Words.Get("Stopping…") : Words.Get("Stop"), (s, e) => _test?.Cancel(),
                     tests.Count > 0 ? "Quiet" : "Primary");
                 _speedStop.MinWidth = _speedButtonWidth;
                 _speedStop.IsEnabled = !_test.IsCancellationRequested;
@@ -44,7 +44,7 @@ namespace Spacetide.UI.Views
             {
                 char l = vol.Info.Letter;
                 long size = SpeedTest.SizeFor(vol.Info.FreeBytes);
-                var go = V.Button(tests.Count > 0 ? "Test again" : "Test speed", async (s, e) =>
+                var go = V.Button(tests.Count > 0 ? Words.Get("Test again") : Words.Get("Test speed"), async (s, e) =>
                 {
                     _speedButtonWidth = ((Button)s).ActualWidth;
                     // the test file goes into free space, where deleted files may still be waiting to be recovered
@@ -57,20 +57,20 @@ namespace Spacetide.UI.Views
                     if (!Dialogs.Confirm(Window.GetWindow(this), $"Test the speed of {l}:?",
                         $"SpaceTide writes a {Format.Bytes(size)} test file on {l}: for 15 to 30 seconds, then removes it.\n\n" +
                         $"The test file can overwrite deleted files on {l}: for good. If you want to recover anything from this drive, do that first.",
-                        "Test speed", review: true)) return;
+                        Words.Get("Test speed"), review: true)) return;
                     await TestSpeedAsync(d, l);
                 }, tests.Count > 0 ? "Quiet" : "Primary", "IcBolt");
                 go.IsEnabled = _test == null;
-                go.ToolTip = _test != null ? "Wait for the current drive speed test to finish." : null;
+                go.ToolTip = _test != null ? Words.Get("Wait for the current drive speed test to finish.") : null;
                 row.Children.Add(go);
                 var note = V.Text($"Writes a {Format.Bytes(size)} test file on {l}: for 15 to 30 seconds, then removes it.", "Caption");
                 note.VerticalAlignment = VerticalAlignment.Center;
                 note.Margin = V.Space(left: 12);
-                note.ToolTip = "The test file could overwrite deleted data. Recover any files you need before testing this drive.";
+                note.ToolTip = Words.Get("The test file could overwrite deleted data. Recover any files you need before testing this drive.");
                 row.Children.Add(note);
             }
             else
-                row.Children.Add(V.Text(d.Volumes.Count == 0 ? "A drive letter is required for the speed test." : "Too little free space for a test file.", "Caption"));
+                row.Children.Add(V.Text(d.Volumes.Count == 0 ? Words.Get("A drive letter is required for the speed test.") : Words.Get("Too little free space for a test file."), "Caption"));
             sp.Children.Add(row);
             if (tests.Count > 0) sp.Children.Add(Results(d, tests[0], tests.Skip(1).FirstOrDefault()));
             return sp;
@@ -81,7 +81,7 @@ namespace Spacetide.UI.Views
         async Task TestSpeedAsync(DriveHealth d, char letter)
         {
             if (_test != null) return;
-            using var loading = Loading.Begin(this, "Testing drive speed", report: false);
+            using var loading = Loading.Begin(this, Words.Get("Testing drive speed"), report: false);
             using var cts = new CancellationTokenSource();
             _test = cts;
             _testing = d.Number;
@@ -93,10 +93,10 @@ namespace Spacetide.UI.Views
             using var turn = _main.ScheduleWork("drives", "Test drive speed on " + letter + ":", cts.Token, "drives");
             using var stopping = cts.Token.Register(() =>
             {
-                if (_speedStop != null) { _speedStop.Content = "Stopping…"; _speedStop.IsEnabled = false; }
+                if (_speedStop != null) { _speedStop.Content = Words.Get("Stopping…"); _speedStop.IsEnabled = false; }
                 Report();
             });
-            using var history = new ScanHistory.BackgroundRun("Drive speed test", letter + @":\");
+            using var history = new ScanHistory.BackgroundRun(Words.Get("Drive speed test"), letter + @":\");
             try
             {
                 if (!await turn.Ready) { await history.FinishAsync("Stopped", "Removed from queue."); return; }
@@ -176,7 +176,7 @@ namespace Spacetide.UI.Views
                 for (int c = 0; c < 2; c++)
                 {
                     double v = c == 0 ? x.Read : x.Write;
-                    var t = i == 0 ? V.Text(c == 0 ? "Read" : "Write", "Label") : V.Text(Speed(v), weight: FontWeights.SemiBold);
+                    var t = i == 0 ? V.Text(c == 0 ? Words.Get("Read") : Words.Get("Write"), "Label") : V.Text(Speed(v), weight: FontWeights.SemiBold);
                     t.Margin = V.Space(top: 3, bottom: 3);
                     t.HorizontalAlignment = HorizontalAlignment.Right;
                     if (i > 0 && x.Small) t.ToolTip = $"{SpeedResult.Iops(v):N0} blocks a second";

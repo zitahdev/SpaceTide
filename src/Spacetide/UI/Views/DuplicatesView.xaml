@@ -1,6 +1,6 @@
 <UserControl x:Class="Spacetide.UI.Views.DuplicatesView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:Spacetide.UI" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:c="clr-namespace:Spacetide.UI.Controls">
     <Grid>
         <Grid x:Name="Main" Margin="{DynamicResource ListMargin}">
@@ -12,9 +12,9 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
             <StackPanel>
-                <TextBlock Text="Duplicate files" Style="{StaticResource H1}" />
+                <TextBlock Text="{ui:Tr 'Duplicate files'}" Style="{StaticResource H1}" />
                 <TextBlock Style="{StaticResource Sub}" Margin="0,4,0,0"
-                           Text="Compare files across folders and drives. Games and apps may need a copy at every path." />
+                           Text="{ui:Tr 'Compare files across folders and drives. Games and apps may need a copy at every path.'}" />
             </StackPanel>
             <c:SectionGrid Grid.Row="1" Grid.RowSpan="4" Section="dupes" Labels="Scan options|Duplicates|Selection" FillIndex="1" Margin="0,16,0,0">
             <StackPanel>
@@ -32,12 +32,12 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <c:LocationButton x:Name="ScopeButton" Click="ChangeScope_Click" MinHeight="{DynamicResource FieldHeight}" Margin="0,2,16,2" />
-                            <CheckBox x:Name="UseExistingScan" Grid.Column="1" Content="Use existing scan" VerticalAlignment="Center" Margin="0,2,16,2"
-                                      ToolTip="Reuse scanned locations and read only missing ones. New or resized files can be missed. Matching content is checked now." />
-                            <c:ToggleSwitch x:Name="ShowOptions" Grid.Column="2" Content="Show filters" Padding="0,0,0,1" VerticalAlignment="Center" Margin="0,2" />
+                            <CheckBox x:Name="UseExistingScan" Grid.Column="1" Content="{ui:Tr 'Use existing scan'}" VerticalAlignment="Center" Margin="0,2,16,2"
+                                      ToolTip="{ui:Tr 'Reuse scanned locations and read only missing ones. New or resized files can be missed. Matching content is checked now.'}" />
+                            <c:ToggleSwitch x:Name="ShowOptions" Grid.Column="2" Content="{ui:Tr 'Show filters'}" Padding="0,0,0,1" VerticalAlignment="Center" Margin="0,2" />
                         </Grid>
                         <Button x:Name="FindBtn" Grid.Column="1" Style="{StaticResource ToolFind}" Click="Find_Click"
-                                Content="Find duplicates" ToolTip="Find duplicates in the selected locations (Enter)." />
+                                Content="{ui:Tr 'Find duplicates'}" ToolTip="{ui:Tr 'Find duplicates in the selected locations (Enter).'}" />
                     </Grid>
                     <WrapPanel Margin="0,8,0,0">
                         <WrapPanel.Style>
@@ -50,9 +50,9 @@
                             </Style>
                         </WrapPanel.Style>
                         <ContentControl x:Name="SizeControls" Margin="0,2,16,2" VerticalAlignment="Center"
-                                        ToolTip="Skip files smaller than this size." />
-                        <CheckBox x:Name="SkipSystem" Content="Skip system folders" IsChecked="True" VerticalAlignment="Center" Margin="0,2"
-                                  ToolTip="Skip Windows, Program Files, ProgramData and app data folders. Apps may need those copies." />
+                                        ToolTip="{ui:Tr 'Skip files smaller than this size.'}" />
+                        <CheckBox x:Name="SkipSystem" Content="{ui:Tr 'Skip system folders'}" IsChecked="True" VerticalAlignment="Center" Margin="0,2"
+                                  ToolTip="{ui:Tr 'Skip Windows, Program Files, ProgramData and app data folders. Apps may need those copies.'}" />
                     </WrapPanel>
                 </StackPanel>
             </Border>
@@ -84,7 +84,7 @@
                         <TextBlock x:Name="EmptyText" Style="{StaticResource Sub}" TextAlignment="Center" />
                     </StackPanel>
                     <ListView x:Name="Results" SelectionMode="Extended" Margin="8,4" VirtualizingPanel.CacheLength="0"
-                              MouseDoubleClick="Results_MouseDoubleClick" ToolTip="Double-click a file to show it in File Explorer">
+                              MouseDoubleClick="Results_MouseDoubleClick" ToolTip="{ui:Tr 'Double-click a file to show it in File Explorer'}">
                         <ListView.ItemContainerStyle>
                             <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
                                 <Style.Triggers>
@@ -97,12 +97,12 @@
                         </ListView.ItemContainerStyle>
                         <ListView.View>
                             <GridView AllowsColumnReorder="False">
-                                <GridViewColumn x:Name="MarkColumn" Header="Mark" Width="54">
+                                <GridViewColumn x:Name="MarkColumn" Header="{ui:Tr 'Mark'}" Width="54">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <CheckBox IsChecked="{Binding Marked, Mode=TwoWay}" VerticalAlignment="Center"
                                                       AutomationProperties.Name="{Binding Title, StringFormat='Mark {0} as an extra copy'}"
-                                                      ToolTip="Mark this copy for removal or replacement with a hard link">
+                                                      ToolTip="{ui:Tr 'Mark this copy for removal or replacement with a hard link'}">
                                                 <CheckBox.Style>
                                                     <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
                                                         <Style.Triggers>
@@ -116,7 +116,7 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn x:Name="PathColumn" Header="File" Width="420">
+                                <GridViewColumn x:Name="PathColumn" Header="{ui:Tr 'File'}" Width="420">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
@@ -124,7 +124,7 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn x:Name="ModifiedColumn" Header="Last change" Width="170">
+                                <GridViewColumn x:Name="ModifiedColumn" Header="{ui:Tr 'Last change'}" Width="170">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding Sub}" Style="{StaticResource Caption}" TextTrimming="CharacterEllipsis"
@@ -132,15 +132,15 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn x:Name="CopiesColumn" Header="Copies" Width="70" DisplayMemberBinding="{Binding Copies}" />
-                                <GridViewColumn x:Name="ReclaimableColumn" Header="Reclaimable space" Width="145"
+                                <GridViewColumn x:Name="CopiesColumn" Header="{ui:Tr 'Copies'}" Width="70" DisplayMemberBinding="{Binding Copies}" />
+                                <GridViewColumn x:Name="ReclaimableColumn" Header="{ui:Tr 'Reclaimable space'}" Width="145"
                                                 DisplayMemberBinding="{Binding Reclaimable}" />
-                                <GridViewColumn x:Name="StatusColumn" Header="Status" Width="76">
+                                <GridViewColumn x:Name="StatusColumn" Header="{ui:Tr 'Status'}" Width="76">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <Border Style="{StaticResource Badge}" Visibility="{Binding KeepVisibility}"
                                                     Background="{DynamicResource SuccessSoft}" HorizontalAlignment="Left">
-                                                <TextBlock Text="keep" FontSize="10.5" Foreground="{DynamicResource Success}" FontWeight="SemiBold" />
+                                                <TextBlock Text="{ui:Tr 'keep'}" FontSize="10.5" Foreground="{DynamicResource Success}" FontWeight="SemiBold" />
                                             </Border>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
@@ -151,9 +151,9 @@
                     <Border Grid.Row="1" Padding="12,5" BorderBrush="{DynamicResource CardLine}" BorderThickness="0,1,0,0"
                             Visibility="{Binding Visibility, ElementName=ResultHeader}">
                         <DockPanel>
-                            <Button x:Name="ClearList" DockPanel.Dock="Right" Content="Clear list" Click="ClearList_Click"
+                            <Button x:Name="ClearList" DockPanel.Dock="Right" Content="{ui:Tr 'Clear list'}" Click="ClearList_Click"
                                     VerticalAlignment="Center" Margin="8,0,0,0" IsEnabled="False"
-                                    ToolTip="Clear the search results and selection." />
+                                    ToolTip="{ui:Tr 'Clear the search results and selection.'}" />
                             <StackPanel VerticalAlignment="Center">
                                 <TextBlock x:Name="ResultSummary" Style="{StaticResource ListSummary}" TextWrapping="Wrap" />
                                 <TextBlock x:Name="SelectionText" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,3,0,0" />
@@ -171,25 +171,25 @@
                     </Grid.ColumnDefinitions>
                     <DockPanel x:Name="SelectTools" HorizontalAlignment="Left" Margin="0,0,12,0" VerticalAlignment="Center" Visibility="Collapsed"
                                KeyboardNavigation.TabNavigation="Local">
-                        <Button x:Name="ClearMarks" DockPanel.Dock="Right" Content="Clear marks" Click="Clear_Click" IsEnabled="False"
+                        <Button x:Name="ClearMarks" DockPanel.Dock="Right" Content="{ui:Tr 'Clear marks'}" Click="Clear_Click" IsEnabled="False"
                                 MinHeight="{DynamicResource FieldHeight}" Margin="8,2,0,2" KeyboardNavigation.TabIndex="1" />
-                        <c:OverflowGroup x:Name="MarkTools" Label="Mark extra copies" Margin="0,2" KeyboardNavigation.TabIndex="0"
-                                         MenuTip="Choose which copy to keep and mark the others. Program files are skipped.">
-                            <TextBlock Text="Mark extra copies" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                        <c:OverflowGroup x:Name="MarkTools" Label="{ui:Tr 'Mark extra copies'}" Margin="0,2" KeyboardNavigation.TabIndex="0"
+                                         MenuTip="{ui:Tr 'Choose which copy to keep and mark the others. Program files are skipped.'}">
+                            <TextBlock Text="{ui:Tr 'Mark extra copies'}" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,0,8,0" />
                             <c:Picker x:Name="KeepRule" MinWidth="145" Margin="0,0,8,0">
-                                <RadioButton Content="Keep newest" IsChecked="True" />
-                                <RadioButton Content="Keep oldest" />
-                                <RadioButton Content="Keep shortest path" />
+                                <RadioButton Content="{ui:Tr 'Keep newest'}" IsChecked="True" />
+                                <RadioButton Content="{ui:Tr 'Keep oldest'}" />
+                                <RadioButton Content="{ui:Tr 'Keep shortest path'}" />
                             </c:Picker>
-                            <Button Content="Mark" Click="Select_Click" MinHeight="{DynamicResource FieldHeight}"
-                                    ToolTip="Mark extra copies using this rule. Program files are skipped." />
+                            <Button Content="{ui:Tr 'Mark'}" Click="Select_Click" MinHeight="{DynamicResource FieldHeight}"
+                                    ToolTip="{ui:Tr 'Mark extra copies using this rule. Program files are skipped.'}" />
                         </c:OverflowGroup>
                     </DockPanel>
                     <StackPanel x:Name="CopyActions" Grid.Column="1" Orientation="Horizontal" Margin="0,2"
                                 MinHeight="{DynamicResource FieldHeight}" VerticalAlignment="Top" Visibility="Hidden">
-                        <Button x:Name="LinkBtn" Content="Replace with hard links" Margin="0,0,8,0" Click="HardLink_Click" IsEnabled="False"
-                                ToolTip="Keeps every file name but stores the content only once (NTFS, same drive). Editing one copy changes all of them." />
-                        <Button x:Name="RemoveBtn" Style="{StaticResource Danger}" Content="Remove marked copies…" Click="Remove_Click" IsEnabled="False" ToolTip="Review marked copies before recycling or permanently deleting them. At least one copy in each set stays." />
+                        <Button x:Name="LinkBtn" Content="{ui:Tr 'Replace with hard links'}" Margin="0,0,8,0" Click="HardLink_Click" IsEnabled="False"
+                                ToolTip="{ui:Tr 'Keeps every file name but stores the content only once (NTFS, same drive). Editing one copy changes all of them.'}" />
+                        <Button x:Name="RemoveBtn" Style="{StaticResource Danger}" Content="{ui:Tr 'Remove marked copies…'}" Click="Remove_Click" IsEnabled="False" ToolTip="{ui:Tr 'Review marked copies before recycling or permanently deleting them. At least one copy in each set stays.'}" />
                     </StackPanel>
                 </Grid>
             </Border>

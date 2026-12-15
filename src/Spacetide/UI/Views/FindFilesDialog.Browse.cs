@@ -33,7 +33,7 @@ namespace Spacetide.UI.Views
         }
 
         readonly TextBlock _here = V.Text("");
-        readonly CheckBox _addHere = new CheckBox { Content = "Add this folder", VerticalAlignment = VerticalAlignment.Center, Margin = V.Space(left: 12) };
+        readonly CheckBox _addHere = new CheckBox { Content = Words.Get("Add this folder"), VerticalAlignment = VerticalAlignment.Center, Margin = V.Space(left: 12) };
         Button _up, _addAll;
         int _batchesMade;
         string _at;                       // the open folder, or null at the list of locations
@@ -66,14 +66,14 @@ namespace Spacetide.UI.Views
         FrameworkElement BuildHere()
         {
             var arrow = V.Icon("IcArrowUp", 14, null);
-            _up = new Button { Content = arrow, MinWidth = 36, ToolTip = "Up one folder (Alt+Up)" };
+            _up = new Button { Content = arrow, MinWidth = 36, ToolTip = Words.Get("Up one folder (Alt+Up)") };
             arrow.SetBinding(Shape.FillProperty, new Binding(nameof(Control.Foreground)) { Source = _up });
-            AutomationProperties.SetName(_up, "Up one folder");
+            AutomationProperties.SetName(_up, Words.Get("Up one folder"));
             _up.Click += (s, e) => GoUp();
             DockPanel.SetDock(_addHere, Dock.Right);
             _addHere.Click += (s, e) => { if (_hereRow != null) Mark(new[] { _hereRow }, !_hereRow.Marked); };
             // One row says where the list is: the location, then the way down from it to the open folder.
-            var lookIn = V.Text("Look in", "Caption");
+            var lookIn = V.Text(Words.Get("Look in"), "Caption");
             lookIn.VerticalAlignment = VerticalAlignment.Center;
             lookIn.Margin = V.Space(left: 10);
             _source.Margin = V.Space(left: 8);
@@ -226,13 +226,13 @@ namespace Spacetide.UI.Views
             int folder = NodeAt(at);
             if (tree != null && at != null && folder < 0)
             {
-                _empty.Text = "This folder is not in the scan. Choose Refresh scan, or go up one folder.";
+                _empty.Text = Words.Get("This folder is not in the scan. Choose Refresh scan, or go up one folder.");
                 return;
             }
             int version = tree?.Version ?? 0;
             string items = kind == NameSearch.Kind.Files ? "files" : kind == NameSearch.Kind.Folders ? "folders" : "items";
             using var edit = _typing = new CancellationTokenSource();
-            _activity.Text = first != null ? "Loading the next page…" : searching ? $"Finding matching {items}…" : "Opening the folder…";
+            _activity.Text = first != null ? Words.Get("Loading the next page…") : searching ? $"Finding matching {items}…" : Words.Get("Opening the folder…");
             if (first == null) _status.Text = "";
             using var loading = Loading.Begin(_window, _activity.Text, report: false, delayBar: true);
             try
@@ -304,16 +304,16 @@ namespace Spacetide.UI.Views
                 _searching = searching;
                 _total = count;
                 _offset = offset < count ? offset : 0;
-                _where.Header = searching ? "Location" : "Contains";
+                _where.Header = searching ? Words.Get("Location") : Words.Get("Contains");
                 _addAll.Visibility = searching && tree != null && count > 0 ? Visibility.Visible : Visibility.Collapsed;
                 if (searching) _status.Text = count > 0 ? $"{count:N0} matching {items}" :
                     tree != null ? $"No matching {items} in this location." :
                     at == null ? $"No matching {items}." : $"No matching {items} in this folder. Choose Scan now to search the folders inside it.";
                 else
                 {
-                    _status.Text = count == 0 ? "" : count == 1 ? "1 item" : $"{count:N0} items";
-                    _empty.Text = count > 0 ? "" : at != null ? "This folder is empty." :
-                        source.Length == 0 ? "No local drives are ready." : "";
+                    _status.Text = count == 0 ? "" : count == 1 ? Words.Get("1 item") : $"{count:N0} items";
+                    _empty.Text = count > 0 ? "" : at != null ? Words.Get("This folder is empty.") :
+                        source.Length == 0 ? Words.Get("No local drives are ready.") : "";
                 }
                 Page();
             }
@@ -335,7 +335,7 @@ namespace Spacetide.UI.Views
             string what = string.Join(", ", new[] { name.Length == 0 ? null : "“" + name + "”",
                 kind == NameSearch.Kind.Files ? "files only" : kind == NameSearch.Kind.Folders ? "folders only" : null, _size.FilterLabel }
                 .Where(part => part != null));
-            string where = _at != null ? ScanSet.ShortName(_at) : Source.Length == 0 ? "This PC" : LocationButton.Label(Source);
+            string where = _at != null ? ScanSet.ShortName(_at) : Source.Length == 0 ? Words.Get("This PC") : LocationButton.Label(Source);
             Busy(true);
             try
             {
@@ -417,7 +417,7 @@ namespace Spacetide.UI.Views
             else
             {
                 var files = FolderListing.List(folder);
-                if (files == null) throw new IOException("Couldn’t open this folder. Choose a different location.");
+                if (files == null) throw new IOException(Words.Get("Couldn’t open this folder. Choose a different location."));
                 token.ThrowIfCancellationRequested();
                 // Use the listing's metadata before sorting. A name alone cannot answer file:,
                 // folder:, size:, date: or path:, and no second disk read is needed.

@@ -38,7 +38,7 @@ namespace Spacetide.UI.Views
 
         static PermissionReportDialog Create(Window owner, FileTree tree, int[] nodes)
         {
-            var w = Dialogs.NewWindow(owner, "Permission report");
+            var w = Dialogs.NewWindow(owner, Words.Get("Permission report"));
             double scale = MainWindow.UiScale;
             var view = new PermissionReportDialog(w, tree, nodes);
             w.SizeToContent = SizeToContent.Manual;
@@ -97,7 +97,7 @@ namespace Spacetide.UI.Views
         void Refresh_Click(object sender, RoutedEventArgs e) => Read();
         void Stop_Click(object sender, RoutedEventArgs e)
         {
-            Status.Text = "Stopping…";
+            Status.Text = Words.Get("Stopping…");
             _read?.Cancel(); _export?.Cancel();
         }
 
@@ -107,7 +107,7 @@ namespace Spacetide.UI.Views
             using var current = new CancellationTokenSource();
             _read = current;
             var scope = (PermissionReport.Scope)Index(ScopePicker);
-            using var reading = Loading.Begin(this, "Reading permissions", report: false);
+            using var reading = Loading.Begin(this, Words.Get("Reading permissions"), report: false);
             var progress = new PermissionReport.Progress();
             var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(160) };
             timer.Tick += (s, e) =>
@@ -122,7 +122,7 @@ namespace Spacetide.UI.Views
             };
             _matches = null; _report = null; Results.ItemsSource = null;
             Count.Text = ""; Pages.Visibility = Visibility.Collapsed; DetailPane.Visibility = Visibility.Hidden;
-            Status.Text = "Reading permissions…"; Message.Text = "";
+            Status.Text = Words.Get("Reading permissions…"); Message.Text = "";
             Save.IsEnabled = Inspect.IsEnabled = Pages.IsEnabled = false;
             Stop.Visibility = Visibility.Visible;
             timer.Start();
@@ -143,7 +143,7 @@ namespace Spacetide.UI.Views
                 timer.Stop();
                 if (_read == current)
                 {
-                    if (current.IsCancellationRequested) Status.Text = "Report stopped.";
+                    if (current.IsCancellationRequested) Status.Text = Words.Get("Report stopped.");
                     _read = null;
                     Stop.Visibility = Visibility.Collapsed;
                 }
@@ -153,7 +153,7 @@ namespace Spacetide.UI.Views
         async void Resolve(PermissionReport data)
         {
             using var current = new CancellationTokenSource();
-            using var lookup = Loading.Begin(this, "Looking up account names", report: false, delayBar: true);
+            using var lookup = Loading.Begin(this, Words.Get("Looking up account names"), report: false, delayBar: true);
             _lookup = current;
             LookupStatus.Visibility = Visibility.Visible;
             try
@@ -192,7 +192,7 @@ namespace Spacetide.UI.Views
             };
             int active = (f.Owner.Length > 0 ? 1 : 0) + (f.Origin != PermissionReport.Source.All ? 1 : 0)
                 + (f.Access.HasValue ? 1 : 0) + (f.Permission != PermissionReport.Right.Any ? 1 : 0) + (Index(State) != 0 ? 1 : 0);
-            FilterButton.Content = active == 0 ? "Filters" : $"Filters ({active})";
+            FilterButton.Content = active == 0 ? Words.Get("Filters") : $"Filters ({active})";
             ActiveFilters.Show(ResetFilters, ActiveChoice(Origin), ActiveChoice(Access), ActiveChoice(Rights), ActiveChoice(State),
                 (f.Owner.Length == 0 ? null : "Owner: " + f.Owner, OwnerSearch.Clear, null),
                 (f.Account.Length == 0 ? null : "Account: " + f.Account, Account.Clear, null));
@@ -201,7 +201,7 @@ namespace Spacetide.UI.Views
                 if ((f.OwnerFilter.Problem ?? f.AccountFilter.Problem) is string invalid) throw new FormatException(invalid);
                 if (typing) await _pace.Pause(current.Token);
                 var clock = System.Diagnostics.Stopwatch.StartNew();
-                using var filtering = Loading.Begin(this, "Filtering permissions", report: false, delayBar: true);
+                using var filtering = Loading.Begin(this, Words.Get("Filtering permissions"), report: false, delayBar: true);
                 var found = await Task.Run(() => report.Find(f, current.Token), current.Token);
                 _pace.Took(clock.ElapsedMilliseconds, finished: !current.IsCancellationRequested);
                 if (current.IsCancellationRequested) return;
@@ -264,7 +264,7 @@ namespace Spacetide.UI.Views
             Pages.Update(start, PageSize, total);
             Save.IsEnabled = total > 0 && _export == null;
             Status.Text = total == _report.Items.Length ? $"Permissions read at {_readAt:t}" : $"{total:N0} of {_report.Items.Length:N0} items match";
-            Message.Text = total == 0 ? "No items match these filters." : "";
+            Message.Text = total == 0 ? Words.Get("No items match these filters.") : "";
         }
         void Selection_Changed(object sender, SelectionChangedEventArgs e)
         {
@@ -280,9 +280,9 @@ namespace Spacetide.UI.Views
             ItemName.Text = row.Name; ItemName.ToolTip = row.Name;
             ItemPath.Text = row.Path; ItemPath.ToolTip = row.Path;
             var acl = row.Profile.Acl;
-            DetailOwner.Text = string.IsNullOrEmpty(row.Owner) ? "Unavailable" : row.Owner;
+            DetailOwner.Text = string.IsNullOrEmpty(row.Owner) ? Words.Get("Unavailable") : row.Owner;
             DetailOwner.ToolTip = acl?.Owner?.Value;
-            DetailState.Text = acl == null ? "Unavailable" : acl.InheritanceEnabled ? "Enabled" : "Disabled";
+            DetailState.Text = acl == null ? Words.Get("Unavailable") : acl.InheritanceEnabled ? Words.Get("Enabled") : Words.Get("Disabled");
             var rules = acl?.Entries.Where(rule => _report.Matches(rule, _matches.Filter)).ToArray() ?? Array.Empty<FilePermissions.Entry>();
             foreach (var rule in rules) if (rule.Identity != null) rule.SetAccount(_report.Name(rule.Identity));
             RulesTitle.Text = (_matches.Filter.HasRuleFilter ? "Matching rules" : "Access rules") + $" ({rules.Length:N0})";
@@ -301,7 +301,7 @@ namespace Spacetide.UI.Views
             var data = _report;
             var matches = _matches;
             if (data == null || matches == null || _export != null) return;
-            var dialog = new SaveFileDialog { Title = "Export matching permission entries", FileName = "SpaceTide permissions",
+            var dialog = new SaveFileDialog { Title = Words.Get("Export matching permission entries"), FileName = "SpaceTide permissions",
                 Filter = "Excel workbook (*.xlsx)|*.xlsx|CSV (*.csv)|*.csv|HTML (*.html)|*.html|Text (*.txt)|*.txt", AddExtension = true, OverwritePrompt = true };
             if (dialog.ShowDialog(_window) != true) return;
             string file = dialog.FileName;
@@ -309,15 +309,15 @@ namespace Spacetide.UI.Views
             _export = current;
             Refresh.IsEnabled = ScopePicker.IsEnabled = Account.IsEnabled = FilterButton.IsEnabled = Filters.IsEnabled = Save.IsEnabled = false;
             Stop.Visibility = Visibility.Visible;
-            Status.Text = "Writing permission report…";
+            Status.Text = Words.Get("Writing permission report…");
             try
             {
-                using var exporting = Loading.Begin(this, "Exporting permissions", report: false);
+                using var exporting = Loading.Begin(this, Words.Get("Exporting permissions"), report: false);
                 await Task.Run(() => PermissionExport.Write(file, data, matches, current.Token));
                 Status.Text = "Saved " + Path.GetFileName(file);
             }
-            catch (OperationCanceledException) { Status.Text = "Export stopped."; }
-            catch (Exception ex) { if (_window.IsVisible) Dialogs.Info(_window, "Could not export permissions", ex.Message); }
+            catch (OperationCanceledException) { Status.Text = Words.Get("Export stopped."); }
+            catch (Exception ex) { if (_window.IsVisible) Dialogs.Info(_window, Words.Get("Could not export permissions"), ex.Message); }
             finally
             {
                 _export = null;

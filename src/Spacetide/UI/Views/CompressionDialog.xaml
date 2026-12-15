@@ -1,6 +1,6 @@
 <UserControl x:Class="Spacetide.UI.Views.CompressionDialog" x:ClassModifier="internal"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:ui="clr-namespace:Spacetide.UI" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <UserControl.Resources>
         <Style x:Key="Method" TargetType="RadioButton">
             <Setter Property="Margin" Value="0,1"/>
@@ -39,9 +39,9 @@
     <DockPanel>
         <ContentControl DockPanel.Dock="Top" x:Name="Heading"/>
         <DockPanel DockPanel.Dock="Bottom" Margin="0,16,0,0">
-            <Button DockPanel.Dock="Right" x:Name="Apply" Content="Compress" Style="{StaticResource Primary}"
+            <Button DockPanel.Dock="Right" x:Name="Apply" Content="{ui:Tr 'Compress'}" Style="{StaticResource Primary}"
                     Margin="8,0,0,0" MinWidth="108" Click="Apply_Click" IsEnabled="False"/>
-            <Button DockPanel.Dock="Right" x:Name="Cancel" Content="Cancel" MinWidth="80" Click="Cancel_Click"/>
+            <Button DockPanel.Dock="Right" x:Name="Cancel" Content="{ui:Tr 'Cancel'}" MinWidth="80" Click="Cancel_Click"/>
             <TextBlock x:Name="Count" Style="{StaticResource Sub}" Margin="0,0,12,0" VerticalAlignment="Center"/>
         </DockPanel>
         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
@@ -57,7 +57,7 @@
                     </DockPanel>
                 </Border>
                 <StackPanel x:Name="Options">
-                    <CheckBox x:Name="Nested" Content="Include subfolders" IsChecked="True" Margin="0,11,0,0"/>
+                    <CheckBox x:Name="Nested" Content="{ui:Tr 'Include subfolders'}" IsChecked="True" Margin="0,11,0,0"/>
                     <StackPanel x:Name="Methods" Margin="0,12,0,0"/>
                     <TextBlock x:Name="Explanation" Margin="0,12,0,0" TextWrapping="Wrap"/>
                     <TextBlock x:Name="Limits" Margin="0,6,0,0" Style="{StaticResource Sub}"/>

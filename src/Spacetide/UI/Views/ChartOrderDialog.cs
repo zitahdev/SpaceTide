@@ -12,17 +12,17 @@ namespace Spacetide.UI.Views
         public static ChartKind[] Choose(Window owner, ChartKind[] current, ChartKind selected)
         {
             var order = (ChartKind[])current.Clone();
-            var window = Dialogs.NewWindow(owner, "Arrange chart shortcuts");
+            var window = Dialogs.NewWindow(owner, Words.Get("Arrange chart shortcuts"));
             double scale = MainWindow.UiScale;
             var body = new StackPanel { Width = Math.Min(364, SystemParameters.WorkArea.Width / scale - 76) };
             body.Children.Add(Dialogs.Header(window.Title, () => window.Close()));
-            var hint = V.Text("Drag charts into order. The first four appear on the toolbar.", "Sub");
+            var hint = V.Text(Words.Get("Drag charts into order. The first four appear on the toolbar."), "Sub");
             hint.TextWrapping = TextWrapping.Wrap;
             body.Children.Add(hint);
 
             var list = new ListBox { MaxHeight = Math.Max(96, SystemParameters.WorkArea.Height / scale - 248),
                 Margin = V.Space(top: 12, bottom: 8) };
-            AutomationProperties.SetName(list, "Chart order");
+            AutomationProperties.SetName(list, Words.Get("Chart order"));
             body.Children.Add(list);
             var drag = new ChartOrderDrag(list, Orientation.Vertical, Move);
             for (int i = 0; i < order.Length; i++)
@@ -42,7 +42,7 @@ namespace Spacetide.UI.Views
                     bool shortcut = i < Charts.ShortcutCount;
                     if (shortcut)
                     {
-                        var caption = V.Text("Toolbar", "Caption");
+                        var caption = V.Text(Words.Get("Toolbar"), "Caption");
                         DockPanel.SetDock(caption, Dock.Right);
                         line.Children.Add(caption);
                     }
@@ -67,12 +67,12 @@ namespace Spacetide.UI.Views
 
             var actions = new DockPanel();
             var moves = new StackPanel { Orientation = Orientation.Horizontal };
-            var up = V.Button("Move up", (s, e) => Move(list.SelectedIndex, list.SelectedIndex - 1));
-            var down = V.Button("Move down", (s, e) => Move(list.SelectedIndex, list.SelectedIndex + 2));
+            var up = V.Button(Words.Get("Move up"), (s, e) => Move(list.SelectedIndex, list.SelectedIndex - 1));
+            var down = V.Button(Words.Get("Move down"), (s, e) => Move(list.SelectedIndex, list.SelectedIndex + 2));
             up.Margin = V.Space(right: 6);
             moves.Children.Add(up);
             moves.Children.Add(down);
-            var reset = V.Button("Reset order", (s, e) => { order = Charts.ReadOrder(null); Refresh(selected); });
+            var reset = V.Button(Words.Get("Reset order"), (s, e) => { order = Charts.ReadOrder(null); Refresh(selected); });
             DockPanel.SetDock(reset, Dock.Right);
             actions.Children.Add(reset);
             actions.Children.Add(moves);
@@ -89,12 +89,12 @@ namespace Spacetide.UI.Views
                 ((ListBoxItem)list.SelectedItem)?.Focus();
                 e.Handled = true;
             };
-            up.ToolTip = "Move the selected chart up (Alt+Up)";
-            down.ToolTip = "Move the selected chart down (Alt+Down)";
+            up.ToolTip = Words.Get("Move the selected chart up (Alt+Up)");
+            down.ToolTip = Words.Get("Move the selected chart down (Alt+Down)");
             var footer = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right,
                 Margin = V.Space(top: 18) };
-            footer.Children.Add(new Button { Content = "Cancel", IsCancel = true, Margin = V.Space(right: 8) });
-            var save = V.Button("Save", (s, e) => window.DialogResult = true, "Primary");
+            footer.Children.Add(new Button { Content = Words.Get("Cancel"), IsCancel = true, Margin = V.Space(right: 8) });
+            var save = V.Button(Words.Get("Save"), (s, e) => window.DialogResult = true, "Primary");
             save.IsDefault = true;
             footer.Children.Add(save);
             body.Children.Add(footer);

@@ -1,6 +1,6 @@
 <UserControl x:Class="Spacetide.UI.Views.AppsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:Spacetide.UI" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:c="clr-namespace:Spacetide.UI.Controls">
     <Grid Margin="{DynamicResource ListMargin}">
         <Grid.RowDefinitions>
@@ -11,13 +11,13 @@
         </Grid.RowDefinitions>
         <StackPanel>
             <DockPanel>
-                <Button DockPanel.Dock="Right" Style="{StaticResource Quiet}" Content="Windows app settings" Margin="{DynamicResource HeadingActionMargin}" VerticalAlignment="Center" Click="OpenSettings_Click" ToolTip="Open the list of installed apps in Windows Settings" />
-                <TextBlock Text="Apps &amp; games" Style="{StaticResource H1}" />
+                <Button DockPanel.Dock="Right" Style="{StaticResource Quiet}" Content="{ui:Tr 'Windows app settings'}" Margin="{DynamicResource HeadingActionMargin}" VerticalAlignment="Center" Click="OpenSettings_Click" ToolTip="{ui:Tr 'Open the list of installed apps in Windows Settings'}" />
+                <TextBlock Text="{ui:Tr 'Apps &amp; games'}" Style="{StaticResource H1}" />
             </DockPanel>
             <DockPanel Margin="0,6,0,0">
-                <TextBlock Text="Install location" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                <TextBlock Text="{ui:Tr 'Install location'}" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,0,6,0" />
                 <c:LocationFilter x:Name="Locations" Changed="Locations_Changed" Margin="0,0,8,0" />
-                <Button x:Name="MeasureLocations" DockPanel.Dock="Right" Content="Measure app sizes" ToolTip="Scan the selected locations to measure installed apps on disk." Click="MeasureLocations_Click" Visibility="Collapsed" Margin="8,0,0,0" />
+                <Button x:Name="MeasureLocations" DockPanel.Dock="Right" Content="{ui:Tr 'Measure app sizes'}" ToolTip="{ui:Tr 'Scan the selected locations to measure installed apps on disk.'}" Click="MeasureLocations_Click" Visibility="Collapsed" Margin="8,0,0,0" />
                 <TextBlock x:Name="Subtitle" Style="{StaticResource Sub}" VerticalAlignment="Center" TextWrapping="NoWrap"
                            TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
             </DockPanel>
@@ -30,14 +30,14 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <c:SearchBox x:Name="Search" Tag="Search by name or publisher…" AutomationProperties.Name="Search apps by name or publisher" FilterChanged="Filter_Changed" />
+            <c:SearchBox x:Name="Search" Tag="{ui:Tr 'Search by name or publisher…'}" AutomationProperties.Name="{ui:Tr 'Search apps by name or publisher'}" FilterChanged="Filter_Changed" />
             <!-- which kind: games are told apart by the store or launcher that installed them -->
             <Border Grid.Column="1" Style="{StaticResource SegmentHost}" Margin="12,0,0,0">
                 <StackPanel Orientation="Horizontal">
-                    <RadioButton x:Name="KindAll" Style="{StaticResource Segment}" GroupName="kind" IsChecked="True" Content="All" Checked="Filter_Changed" />
-                    <RadioButton x:Name="KindApps" Style="{StaticResource Segment}" GroupName="kind" Content="Apps" Checked="Filter_Changed" ToolTip="Show installed programs. Games and Microsoft Store apps have separate filters." />
-                    <RadioButton x:Name="KindGames" Style="{StaticResource Segment}" GroupName="kind" Content="Games" Checked="Filter_Changed" ToolTip="Games from Steam, Battle.net, Epic, GOG, EA, Ubisoft Connect, Riot and the Xbox app" />
-                    <RadioButton x:Name="KindStore" Style="{StaticResource Segment}" GroupName="kind" Content="Store" Checked="Filter_Changed" ToolTip="Apps from the Microsoft Store" />
+                    <RadioButton x:Name="KindAll" Style="{StaticResource Segment}" GroupName="kind" IsChecked="True" Content="{ui:Tr 'All'}" Checked="Filter_Changed" />
+                    <RadioButton x:Name="KindApps" Style="{StaticResource Segment}" GroupName="kind" Content="{ui:Tr 'Apps'}" Checked="Filter_Changed" ToolTip="{ui:Tr 'Show installed programs. Games and Microsoft Store apps have separate filters.'}" />
+                    <RadioButton x:Name="KindGames" Style="{StaticResource Segment}" GroupName="kind" Content="{ui:Tr 'Games'}" Checked="Filter_Changed" ToolTip="{ui:Tr 'Games from Steam, Battle.net, Epic, GOG, EA, Ubisoft Connect, Riot and the Xbox app'}" />
+                    <RadioButton x:Name="KindStore" Style="{StaticResource Segment}" GroupName="kind" Content="{ui:Tr 'Store'}" Checked="Filter_Changed" ToolTip="{ui:Tr 'Apps from the Microsoft Store'}" />
                 </StackPanel>
             </Border>
         </Grid>
@@ -61,7 +61,7 @@
                                 <EventSetter Event="PreviewKeyDown" Handler="SortHeader_PreviewKeyDown" />
                             </Style>
                         </GridView.ColumnHeaderContainerStyle>
-                        <GridViewColumn x:Name="AppColumn" Header="App" Width="320">
+                        <GridViewColumn x:Name="AppColumn" Header="{ui:Tr 'App'}" Width="320">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <Grid Margin="2,4">
@@ -84,7 +84,7 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn x:Name="BarColumn" Header="Size Proportion" Width="128">
+                        <GridViewColumn x:Name="BarColumn" Header="{ui:Tr 'Size Proportion'}" Width="128">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <!-- compared with the largest app; grey when the size is only Windows' estimate -->
@@ -92,7 +92,7 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn x:Name="SizeColumn" Header="Size" Width="96">
+                        <GridViewColumn x:Name="SizeColumn" Header="{ui:Tr 'Size'}" Width="96">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel HorizontalAlignment="Right" ToolTip="{Binding SizeTip}" Background="Transparent">
@@ -102,21 +102,21 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn x:Name="VersionColumn" Header="Version" Width="110">
+                        <GridViewColumn x:Name="VersionColumn" Header="{ui:Tr 'Version'}" Width="110">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding Version}" Foreground="{DynamicResource Text2}" TextTrimming="CharacterEllipsis" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn x:Name="InstalledColumn" Header="Installed" Width="96">
+                        <GridViewColumn x:Name="InstalledColumn" Header="{ui:Tr 'Installed'}" Width="96">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding Installed}" Foreground="{DynamicResource Text2}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn x:Name="LocationColumn" Header="Location" Width="300">
+                        <GridViewColumn x:Name="LocationColumn" Header="{ui:Tr 'Location'}" Width="300">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding Folder}" Foreground="{DynamicResource Muted}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Folder}" />
@@ -129,8 +129,8 @@
                                 <DataTemplate>
                                     <!-- on every row, so quiet: outlines only -->
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                        <Button Content="Open folder" Style="{StaticResource Quiet}" Margin="0,0,6,0" Click="Folder_Click" IsEnabled="{Binding HasFolder}" ToolTip="{Binding FolderTip}" ToolTipService.ShowOnDisabled="True" />
-                                        <Button Content="Uninstall" Style="{StaticResource RowDanger}" Click="Uninstall_Click" IsEnabled="{Binding CanUninstall}"
+                                        <Button Content="{ui:Tr 'Open folder'}" Style="{StaticResource Quiet}" Margin="0,0,6,0" Click="Folder_Click" IsEnabled="{Binding HasFolder}" ToolTip="{Binding FolderTip}" ToolTipService.ShowOnDisabled="True" />
+                                        <Button Content="{ui:Tr 'Uninstall'}" Style="{StaticResource RowDanger}" Click="Uninstall_Click" IsEnabled="{Binding CanUninstall}"
                                                 ToolTip="{Binding UninstallTip}" ToolTipService.ShowOnDisabled="True" />
                                     </StackPanel>
                                 </DataTemplate>

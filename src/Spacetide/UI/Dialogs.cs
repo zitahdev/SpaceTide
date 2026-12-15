@@ -90,7 +90,7 @@ namespace Spacetide.UI
                     Focusable = false, IsTabStop = false,
                     Template = new ControlTemplate(typeof(Button)) { VisualTree = fill },
                 };
-                AutomationProperties.SetName(shade, "Dismiss dialog");
+                AutomationProperties.SetName(shade, Words.Get("Dismiss dialog"));
                 shade.SetBinding(WidthProperty, new Binding(nameof(ActualWidth)) { Source = owner });
                 shade.SetBinding(HeightProperty, new Binding(nameof(ActualHeight)) { Source = owner });
                 shade.Click += (s, e) => window.Close();
@@ -195,7 +195,7 @@ namespace Spacetide.UI
                 Width = 30,
                 Height = 30,
                 Padding = new Thickness(9),
-                ToolTip = "Close (Esc)",
+                ToolTip = Words.Get("Close (Esc)"),
                 VerticalAlignment = VerticalAlignment.Center,
                 Margin = new Thickness(0, 0, -10, 0),
                 Focusable = false,
@@ -225,12 +225,12 @@ namespace Spacetide.UI
 
         static Window TrackingWindow(Window owner, char letter, bool driveNeedsSetup, bool appNeedsSetup, Action<bool?> answer)
         {
-            string title = driveNeedsSetup ? $"Faster rescans for {letter}:" : "Enable faster rescans in SpaceTide?";
+            string title = driveNeedsSetup ? $"Faster rescans for {letter}:" : Words.Get("Enable faster rescans in SpaceTide?");
             string message = driveNeedsSetup
                 ? "Let Windows track file changes on this drive. After one full scan, SpaceTide can check just the changes.\n\n" +
                   $"The record uses about {Core.Scanning.UsnJournal.TargetMiB} MB. It can use less on small drives or temporarily grow larger.\n\n" +
                   "In a five-drive test, a repeat check took 3 seconds instead of 30. Times vary by drive and by how much changed."
-                : "Windows already tracks file changes on this drive. Let SpaceTide use that record when you scan again? This applies to every drive that supports it.";
+                : Words.Get("Windows already tracks file changes on this drive. Let SpaceTide use that record when you scan again? This applies to every drive that supports it.");
             if (driveNeedsSetup && appNeedsSetup) message += "\n\nThis also turns on faster rescans in SpaceTide for all supported drives.";
             if (driveNeedsSetup && !Core.Elevation.IsAdministrator) message += "\n\nWindows will ask for administrator approval.";
             return MessageWindow(owner, title, message, driveNeedsSetup ? $"Turn on for {letter}:" : "Enable faster rescans", "Cancel", false, false, answer);
@@ -345,7 +345,7 @@ namespace Spacetide.UI
             var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 20, 0, 0) };
             if (cancelText != null)
             {
-                var cancel = new Button { Content = cancelText, MinWidth = 90, Margin = new Thickness(0, 0, 10, 0), IsCancel = true, IsDefault = review };
+                var cancel = new Button { Content = Words.Get(cancelText), MinWidth = 90, Margin = new Thickness(0, 0, 10, 0), IsCancel = true, IsDefault = review };
                 cancel.Click += (s, e) => { answer(false); w.Close(); };
                 buttons.Children.Add(cancel);
                 if (review) w.Loaded += (s, e) => cancel.Focus();

@@ -108,7 +108,7 @@ namespace Spacetide.UI.Views
                 token.ThrowIfCancellationRequested();
                 if (Search == null) return why ?? "The drive could not be searched.";
                 progress.PhasePercent = -1;
-                progress.Read.Phase = "Preparing results";
+                progress.Read.Phase = Words.Get("Preparing results");
                 Collect(token);
                 token.ThrowIfCancellationRequested();
                 return null;
@@ -170,7 +170,7 @@ namespace Spacetide.UI.Views
         {
             var target = InitialLocations;
             InitialLocations = null;
-            using var loading = Loading.Begin(this, "Reading available drives");
+            using var loading = Loading.Begin(this, Words.Get("Reading available drives"));
             var drives = await Task.Run(ScanSet.LocalDrives);
             if (_madeUp || _detached || _target != null) return;
             await SelectLocations(target, drives);
@@ -217,7 +217,7 @@ namespace Spacetide.UI.Views
                 if (_detached || _madeUp) return;
                 if (resolved.Missing != null)
                 {
-                    Dialogs.Info(Window.GetWindow(this), "Choose a ready local drive or folder", resolved.Missing);
+                    Dialogs.Info(Window.GetWindow(this), Words.Get("Choose a ready local drive or folder"), resolved.Missing);
                     return;
                 }
                 if (resolved.Sources.Length == 0) return;
@@ -261,7 +261,7 @@ namespace Spacetide.UI.Views
             bool previous = ShowDeleted.IsChecked == true && _searchedTarget != null &&
                 !string.Equals(_searchedTarget, _target, StringComparison.OrdinalIgnoreCase);
             Intro.Text = previous ? "Search again to update the results. Previous search included " + ScanSet.Label(_searchedTarget)
-                                  : "Check the Recycle Bin or look for permanently deleted files.";
+                                  : Words.Get("Check the Recycle Bin or look for permanently deleted files.");
             Intro.ToolTip = previous ? ScanSet.Describe(_searchedTarget) : null;
         }
 
@@ -281,7 +281,7 @@ namespace Spacetide.UI.Views
 
         async Task LoadBins(RecoverySource[] sources)
         {
-            using var loading = Loading.Begin(this, "Reading Recycle Bin items");
+            using var loading = Loading.Begin(this, Words.Get("Reading Recycle Bin items"));
             int version = ++_binVersion;
             var results = await Task.WhenAll(sources.Select(source => Task.Run(() =>
             {

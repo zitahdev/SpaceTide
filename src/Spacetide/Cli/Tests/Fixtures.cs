@@ -97,6 +97,7 @@ namespace Spacetide.Cli
             SimpleViewFixture(sb, Path.Combine(root, "simple"));
             StartupRefreshFixture(sb, Path.Combine(root, "startup"));
             DisplaySettingsFixture(sb, Path.Combine(root, "display"));
+            LanguageFixture(sb, Path.Combine(root, "language"));
             ThemeFixtures.Run(sb, Path.Combine(root, "looks"), (ok, what) => Check(sb, ok, what));
             ChartFixtures.Run(sb, Path.Combine(root, "charts"), (ok, what) => Check(sb, ok, what));
             ExploreOptionFixtures.Run(sb, Path.Combine(root, "explore-options"), (ok, what) => Check(sb, ok, what));

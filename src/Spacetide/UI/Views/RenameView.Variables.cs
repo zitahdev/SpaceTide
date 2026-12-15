@@ -101,33 +101,33 @@ namespace Spacetide.UI.Views
                 row.Children.Add(V.Text(description, "Sub"));
                 body.Children.Add(row);
             }
-            Line("Start with Presets for a common task, or choose + Add a rule. A rule makes one change to every matching name. Select a file to follow it through the rules from top to bottom.");
-            Line("For example, replace IMG with Trip, then add a number. Switch a rule off to compare, or use the arrows to change the order.");
+            Line(Words.Get("Start with Presets for a common task, or choose + Add a rule. A rule makes one change to every matching name. Select a file to follow it through the rules from top to bottom."));
+            Line(Words.Get("For example, replace IMG with Trip, then add a number. Switch a rule off to compare, or use the arrows to change the order."));
             Line("IMG.jpg   →   Trip.jpg   →   Trip 01.jpg");
-            Line("Build a new name", true);
+            Line(Words.Get("Build a new name"), true);
             Line("Choose New name, then Insert variable or type { to see suggestions. Use the arrow keys and Tab or Enter to insert one. Escape closes the list. Type spaces or words between variables. The extension stays.");
             Line("Trip {date modified} {number:3}   →   Trip 2024-07-15 001.jpg");
-            Line("Which date should I use?", true);
-            Row("{date modified}", "Windows last change time. Shown in the Last change column.");
-            Row("{date created}", "When Windows created this copy. Copying can change the date.");
-            Row("{date taken}", "Photo EXIF original date, then date digitized, or video creation time. A scan can record the scanning date.");
-            Row("{date taken or modified}", "Use the recorded date when available. Otherwise use Windows date modified. Check the source below the editor.");
-            Line("Windows dates come from the folder listing. Date taken can take longer because SpaceTide opens each relevant file. It checks up to the first 64 KB of a photo or looks for the creation date in a video header.");
-            Line("Rules that need details inside files automatically sample up to eight files and the selected file. Select a file to see its example.");
-            Line("Choose Preview all names to check the remaining files and name conflicts. Rename stays disabled until the check finishes. Items missing a required value keep their names.");
-            Line("Full previews can skip unchanged photos without usable tags on local NTFS drives. SpaceTide saves only fingerprints of those files, without names, paths or photo contents.");
-            Line("Other variables", true);
+            Line(Words.Get("Which date should I use?"), true);
+            Row("{date modified}", Words.Get("Windows last change time. Shown in the Last change column."));
+            Row("{date created}", Words.Get("When Windows created this copy. Copying can change the date."));
+            Row("{date taken}", Words.Get("Photo EXIF original date, then date digitized, or video creation time. A scan can record the scanning date."));
+            Row("{date taken or modified}", Words.Get("Use the recorded date when available. Otherwise use Windows date modified. Check the source below the editor."));
+            Line(Words.Get("Windows dates come from the folder listing. Date taken can take longer because SpaceTide opens each relevant file. It checks up to the first 64 KB of a photo or looks for the creation date in a video header."));
+            Line(Words.Get("Rules that need details inside files automatically sample up to eight files and the selected file. Select a file to see its example."));
+            Line(Words.Get("Choose Preview all names to check the remaining files and name conflicts. Rename stays disabled until the check finishes. Items missing a required value keep their names."));
+            Line(Words.Get("Full previews can skip unchanged photos without usable tags on local NTFS drives. SpaceTide saves only fingerprints of those files, without names, paths or photo contents."));
+            Line(Words.Get("Other variables"), true);
             foreach (PartKind kind in Enum.GetValues(typeof(PartKind)))
             {
                 if (kind is PartKind.Literal or PartKind.Date or PartKind.Created or PartKind.Taken or PartKind.TakenOrModified) continue;
                 var (key, label, example) = Variable(kind);
                 Row("{" + key + "}", label, example);
             }
-            Line("What each rule does", true);
+            Line(Words.Get("What each rule does"), true);
             foreach (var (_, name, tip) in Kinds) Row(name, tip);
             var scroll = new ScrollViewer { Content = body, VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
                 MaxHeight = Math.Min(540, Math.Max(180, SystemParameters.WorkArea.Height / MainWindow.UiScale - 200)) };
-            var close = V.Button("Close", (s, args) => window.Close());
+            var close = V.Button(Words.Get("Close"), (s, args) => window.Close());
             close.IsCancel = true;
             close.HorizontalAlignment = HorizontalAlignment.Right;
             close.Margin = V.Space(top: 14);
@@ -175,7 +175,7 @@ namespace Spacetide.UI.Views
                         string label = Variable(kind).Label;
                         if (kind == PartKind.Taken) label = TakenSource(_exampleTags);
                         if (kind == PartKind.TakenOrModified && values?.Length == parts.Count && values[i] != null)
-                            label = _exampleTags?.Taken > 0 ? TakenSource(_exampleTags) : "Windows date modified (no date taken)";
+                            label = _exampleTags?.Taken > 0 ? TakenSource(_exampleTags) : Words.Get("Windows date modified (no date taken)");
                         embedded |= kind >= PartKind.Taken && kind != PartKind.TakenOrModified;
                         runs.Add(new Run("{" + parts[i].Token + "}") { Foreground = V.Res("Accent2") });
                         runs.Add("  " + label);
@@ -199,9 +199,9 @@ namespace Spacetide.UI.Views
         {
             var button = new Button
             {
-                Content = "Insert variable…", ClickMode = ClickMode.Press, Height = RowHeight, FontSize = 12.5,
+                Content = Words.Get("Insert variable…"), ClickMode = ClickMode.Press, Height = RowHeight, FontSize = 12.5,
                 Padding = V.Space(left: 8, right: 8, bottom: 2),
-                ToolTip = "Pick a value for each item. Insert at the cursor or replace the selected text."
+                ToolTip = Words.Get("Pick a value for each item. Insert at the cursor or replace the selected text.")
             };
             button.Click += (s, e) => ButtonMenu.Toggle(button, () =>
             {
@@ -223,7 +223,7 @@ namespace Spacetide.UI.Views
                     };
                     parent.Items.Add(item);
                 }
-                Heading("Insert at the cursor or replace selected text");
+                Heading(Words.Get("Insert at the cursor or replace selected text"));
                 Add(menu, PartKind.Name);
                 Add(menu, PartKind.Original);
                 Add(menu, PartKind.Number);
@@ -232,18 +232,18 @@ namespace Spacetide.UI.Views
                 Add(menu, PartKind.Kind);
                 Add(menu, PartKind.Ext);
                 Add(menu, PartKind.Size);
-                Heading("Windows dates from the file or folder");
+                Heading(Words.Get("Windows dates from the file or folder"));
                 Add(menu, PartKind.Date);
                 Add(menu, PartKind.Created);
-                Heading("Reads inside files once. Items missing a value keep their names.");
+                Heading(Words.Get("Reads inside files once. Items missing a value keep their names."));
                 Add(menu, PartKind.Taken);
                 Add(menu, PartKind.TakenOrModified);
                 Add(menu, PartKind.Camera);
-                var music = new MenuItem { Header = "Music and document tags" };
+                var music = new MenuItem { Header = Words.Get("Music and document tags") };
                 foreach (var kind in new[] { PartKind.Track, PartKind.Artist, PartKind.Title, PartKind.Album }) Add(music, kind);
                 menu.Items.Add(music);
                 menu.Items.Add(new Separator());
-                var formats = new MenuItem { Header = "Date, time and number formats" };
+                var formats = new MenuItem { Header = Words.Get("Date, time and number formats") };
                 foreach (var kind in new[] { PartKind.Date, PartKind.Created, PartKind.Taken, PartKind.TakenOrModified })
                     foreach (var (format, example) in DateFormats) Add(formats, kind, format, example);
                 Add(formats, PartKind.Number, "3", "001");

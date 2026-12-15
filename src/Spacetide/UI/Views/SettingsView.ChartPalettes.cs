@@ -28,7 +28,7 @@ namespace Spacetide.UI.Views
             };
             presets.SetResourceReference(Button.BackgroundProperty, "SegmentHostBg");
             AutomationProperties.SetAutomationId(presets, kind + "Presets");
-            var deletePreset = new Button { Content = "Delete preset…" };
+            var deletePreset = new Button { Content = Words.Get("Delete preset…") };
             AutomationProperties.SetAutomationId(deletePreset, kind + "DeletePreset");
 
             void ShowPreset()
@@ -134,7 +134,7 @@ namespace Spacetide.UI.Views
                 presets.ContextMenu = menu;
                 ButtonMenu.Open(menu);
             };
-            var savePreset = V.Button("Save preset…", (s, e) =>
+            var savePreset = V.Button(Words.Get("Save preset…"), (s, e) =>
             {
                 if (NamePalettePreset(appearance)) ShowNamedPalette();
             });
@@ -193,7 +193,7 @@ namespace Spacetide.UI.Views
             {
                 appearance.Strength = value;
                 RefreshChart();
-            }, ("Soft", GradientStrength.Soft), ("Medium", GradientStrength.Medium), ("Strong", GradientStrength.Strong));
+            }, (Words.Get("Soft"), GradientStrength.Soft), (Words.Get("Medium"), GradientStrength.Medium), (Words.Get("Strong"), GradientStrength.Strong));
 
             Action<TileGradient> lighting = null;
             var gradients = Choice("treemap-gradient", appearance.Gradient, value =>
@@ -202,7 +202,7 @@ namespace Spacetide.UI.Views
                 strength.IsEnabled = value != TileGradient.Flat;
                 lighting?.Invoke(value);
                 RefreshChart();
-            }, ("Glow", TileGradient.Glow), ("Cushion", TileGradient.Cushion), ("Flat", TileGradient.Flat));
+            }, (Words.Get("Glow"), TileGradient.Glow), (Words.Get("Cushion"), TileGradient.Cushion), (Words.Get("Flat"), TileGradient.Flat));
 
             strength.IsEnabled = appearance.Gradient != TileGradient.Flat;
             rows.Add(Row("Treemap free space", "Show free space when viewing a whole drive by size on disk.",
@@ -220,16 +220,16 @@ namespace Spacetide.UI.Views
         {
             const string title = "Delete color preset?";
             var window = Dialogs.NewWindow(Window.GetWindow(this), title);
-            var message = new TextBlock { Text = "Delete a preset from all chart types. Any chart using it will return to its original colors.",
+            var message = new TextBlock { Text = Words.Get("Delete a preset from all chart types. Any chart using it will return to its original colors."),
                 Foreground = V.Res("Text2"), TextWrapping = TextWrapping.Wrap };
             var choices = new ListBox { ItemsSource = appearance.PresetNames, MaxHeight = 200, Margin = V.Space(top: 10) };
             ScrollViewer.SetHorizontalScrollBarVisibility(choices, ScrollBarVisibility.Auto);
             choices.SelectedItem = appearance.SelectedPreset ?? (choices.Items.Count == 1 ? choices.Items[0] as string : null);
-            AutomationProperties.SetName(choices, "Preset to delete");
-            var delete = V.Button("Delete preset", (s, e) => window.DialogResult = choices.SelectedItem is string, "Danger");
+            AutomationProperties.SetName(choices, Words.Get("Preset to delete"));
+            var delete = V.Button(Words.Get("Delete preset"), (s, e) => window.DialogResult = choices.SelectedItem is string, "Danger");
             delete.IsEnabled = choices.SelectedItem != null;
             choices.SelectionChanged += (s, e) => delete.IsEnabled = choices.SelectedItem != null;
-            var cancel = V.Button("Cancel", (s, e) => window.DialogResult = false);
+            var cancel = V.Button(Words.Get("Cancel"), (s, e) => window.DialogResult = false);
             cancel.IsCancel = true;
             cancel.IsDefault = true;
             var buttons = Pair(cancel, delete);
@@ -253,14 +253,14 @@ namespace Spacetide.UI.Views
             var window = Dialogs.NewWindow(Window.GetWindow(this), title);
             var name = new TextBox { MaxLength = ChartAppearance.PresetNameLimit, MinHeight = 35,
                 Padding = V.Space(left: 8, right: 8), VerticalContentAlignment = VerticalAlignment.Center };
-            var label = V.Text("Preset name");
+            var label = V.Text(Words.Get("Preset name"));
             label.Margin = V.Space(bottom: 5);
             AutomationProperties.SetLabeledBy(name, label);
             var error = new TextBlock { Foreground = V.Res("DangerBrush"), TextWrapping = TextWrapping.Wrap,
                 Visibility = Visibility.Collapsed, Margin = V.Space(top: 8) };
-            var cancel = V.Button("Cancel", (s, e) => window.DialogResult = false);
+            var cancel = V.Button(Words.Get("Cancel"), (s, e) => window.DialogResult = false);
             cancel.IsCancel = true;
-            var save = V.Button("Save preset", (s, e) =>
+            var save = V.Button(Words.Get("Save preset"), (s, e) =>
             {
                 string problem = appearance.SavePreset(name.Text);
                 if (problem == null) window.DialogResult = true;

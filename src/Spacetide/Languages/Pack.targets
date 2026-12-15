@@ -1,0 +1,65 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- Keep translations reviewable in Git. Store the English keys once and compress each
+       language independently so English launches never have to open a language pack. -->
+  <ItemGroup>
+    <Translation Include="Languages\*.tsv" />
+    <LanguagePack Include="$(IntermediateOutputPath)Languages\en.deflate;@(Translation->'$(IntermediateOutputPath)Languages\%(Filename).deflate')" />
+    <EmbeddedResource Include="@(LanguagePack)">
+      <WithCulture>false</WithCulture>
+      <LogicalName>Languages.%(Filename)</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <UsingTask TaskName="PackSpaceTideLanguages" TaskFactory="CodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Sources ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+      <Destination ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.IO.Compression" />
+      <Using Namespace="System.Text" />
+      <Using Namespace="System.Collections.Generic" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        Directory.CreateDirectory(Destination);
+        string[] keys = null;
+        foreach (var source in Sources)
+        {
+            var labels = new SortedDictionary<string, string>(StringComparer.Ordinal);
+            foreach (string line in File.ReadLines(source.ItemSpec))
+            {
+                string[] pair = line.Split('\t');
+                if (pair.Length != 2 || pair[0].Length == 0 || pair[1].Length == 0)
+                    throw new InvalidDataException("Expected a key and translation in " + source.ItemSpec);
+                labels.Add(pair[0], pair[1]);
+            }
+
+            bool first = keys == null;
+            if (first) keys = labels.Keys.ToArray();
+            else if (!keys.SequenceEqual(labels.Keys))
+                throw new InvalidDataException("Translation keys do not match in " + source.ItemSpec);
+
+            string language = Path.GetFileNameWithoutExtension(source.ItemSpec);
+            foreach (string code in first ? new[] { "en", language } : new[] { language })
+            {
+                using (var file = File.Create(Path.Combine(Destination, code + ".deflate")))
+                using (var zip = new DeflateStream(file, CompressionLevel.Optimal))
+                using (var writer = new StreamWriter(zip, new UTF8Encoding(false)))
+                    foreach (string key in keys)
+                    {
+                        writer.Write(code == "en" ? key : labels[key]);
+                        writer.Write('\n');
+                    }
+            }
+        }
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="PackLanguages" BeforeTargets="PrepareForBuild" Inputs="@(Translation);$(MSBuildThisFileFullPath)" Outputs="@(LanguagePack)">
+    <PackSpaceTideLanguages Sources="@(Translation)" Destination="$(IntermediateOutputPath)Languages" />
+    <ItemGroup>
+      <FileWrites Include="@(LanguagePack)" />
+    </ItemGroup>
+  </Target>
+</Project>

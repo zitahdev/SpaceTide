@@ -52,7 +52,7 @@ namespace Spacetide.UI.Views
         /// <summary>Files sent over while a run is at work are not taken: the list in use is the run's.</summary>
         bool StillRunning()
         {
-            if (_running) _main.Toast("A rename is in progress. Add these items when it finishes.");
+            if (_running) _main.Toast(Words.Get("A rename is in progress. Add these items when it finishes."));
             return _running;
         }
 
@@ -129,7 +129,7 @@ namespace Spacetide.UI.Views
                     // items were counted: they are added from that read, and the disk is not read for them again.
                     foreach (var part in added.Scanned)
                     {
-                        if (part.Tree.Version != part.Version) throw new IOException("The scan changed. Select those items again.");
+                        if (part.Tree.Version != part.Version) throw new IOException(Words.Get("The scan changed. Select those items again."));
                         list = list.AddScanned(part.Tree, part.Nodes, protect.Files, protect.Folders, ct);
                     }
                     return Added(list, added.Items, added.Parts, added.Known, protect.Files, ct, protect.Folders);
@@ -165,7 +165,7 @@ namespace Spacetide.UI.Views
         internal async void TakeDropped(IList<string> paths)
         {
             if (_running || paths.Count == 0) return;
-            using var reading = Loading.Begin(this, "Checking items to rename", delayBar: true);
+            using var reading = Loading.Begin(this, Words.Get("Checking items to rename"), delayBar: true);
             var found = await Task.Run(() => paths.Select(path =>
             {
                 try
@@ -220,7 +220,7 @@ namespace Spacetide.UI.Views
         /// <param name="firstPage">Start on the first page after changing the order.</param>
         async void Change(Func<RenameList, CancellationToken, RenameList> work, bool sameFiles = false, bool sorted = false, bool firstPage = false)
         {
-            using var loading = Loading.Begin(this, "Listing names, sizes and Windows dates", delayBar: true);
+            using var loading = Loading.Begin(this, Words.Get("Listing names, sizes and Windows dates"), delayBar: true);
             var before = _lastChange;
             var done = new TaskCompletionSource<bool>();
             _lastChange = done.Task;
@@ -322,7 +322,7 @@ namespace Spacetide.UI.Views
                 else if (text.Length > 0)
                 {
                     await _filterPace.Pause(edit.Token);
-                    using var filtering = Loading.Begin(this, "Filtering renamed items", delayBar: true);
+                    using var filtering = Loading.Begin(this, Words.Get("Filtering renamed items"), delayBar: true);
                     var clock = System.Diagnostics.Stopwatch.StartNew();
                     matches = await Task.Run(() =>
                     {
@@ -431,7 +431,7 @@ namespace Spacetide.UI.Views
             if (rows.Count == 1 && rows[0].Index < _list.Count)
             {
                 string path = _list.PathOf(rows[0].Index);
-                Item("Open folder", "IcOpenExternal", () => ShellOps.ShowInExplorer(path));
+                Item(Words.Get("Open folder"), "IcOpenExternal", () => ShellOps.ShowInExplorer(path));
             }
             PathCopy.Add(m, List, () => rows.Where(r => r.Index < _list.Count).Select(r => _list.PathOf(r.Index)),
                 rows.Count == 1 ? "Copy current path" : $"Copy {rows.Count:N0} current paths");

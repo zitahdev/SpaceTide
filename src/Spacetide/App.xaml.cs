@@ -111,6 +111,15 @@ namespace Spacetide
             UI.Settings.Disabled = Unattended;
             Core.Drives.SpeedHistory.Disabled = UI.Settings.Disabled;
             UI.Settings.Load();
+            string language = UI.Settings.Current.DisplayLanguage;
+#if TESTS
+            if (diagnostic)
+            {
+                int index = Array.IndexOf(e.Args, "--language");
+                language = index >= 0 && index + 1 < e.Args.Length ? e.Args[index + 1] : "en";
+            }
+#endif
+            UI.Words.Initialize(language);
             UI.Settings.Current.Apply(); // also in test modes: they must not write history
             UI.DividerSizes.Apply();
             // "Start as administrator" in Settings (off unless switched on): ask Windows now for the rights Fast scan
