@@ -301,13 +301,19 @@ namespace Spacetide.UI
             Check(AppState.I.Folder == root && back.Count > 0 && back[0].Node == root && back.Any(r => r.Node == g) && back.Any(r => r.Node == nested),
                 "Up from that drive lists both drives again, with the folder opened before still open.");
             page.TreeList.SelectedItem = back.First(r => r.Node == file);
+            if (Settings.Current.Chart == ChartKind.Treemap)
+            {
+                Check(AppState.I.Folder == root && AppState.I.Selected == file && page.TreeList.Items.Cast<TreeRow>().Any(r => r.Node == g),
+                    "Selecting a file in Treemap keeps both drives visible until zoom.");
+                page.WheelAt(120, new Point(), control: true);
+            }
             // Rerooting queues the selection after the chart has drawn.
             await Dispatcher.InvokeAsync(UpdateLayout, DispatcherPriority.ApplicationIdle);
             var inD = page.TreeList.Items.Cast<TreeRow>().ToList();
-            Check(Settings.Current.Chart == ChartKind.Treemap || AppState.I.Folder == d && AppState.I.Selected == file &&
+            Check(AppState.I.Folder == d && AppState.I.Selected == file &&
                 inD.Count > 0 && inD[0].Node == d && inD.All(r => tree.IsAncestorOrSelf(d, r.Node)) &&
                 (page.TreeList.SelectedItem as TreeRow)?.Node == file,
-                @"Clicking a file of D:\ in the combined list lists D:\ alone and keeps the file selected.");
+                @"Navigating to a file of D:\ in the combined list lists D:\ alone and keeps the file selected.");
             BackBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             Check(AppState.I.Folder == root && page.TreeList.Items.Cast<TreeRow>().Any(r => r.Node == g),
                 "Back returns to both drives.");

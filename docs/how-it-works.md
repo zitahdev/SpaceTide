@@ -3556,6 +3556,20 @@ Each `--bench-cache` comparison matched all 255,101 entries and names. Reopening
 both builds measured 80.5 MiB of private working set and 18.7 MiB of live managed memory. These are
 developer measurements, separate from launching the signed applications and reading their windows.
 
+### Memory during an NTFS scan in 1.3.2
+
+The quicker startup also let an automatic live preview start shortly before the final NTFS tree was
+ready. One trace showed a copy of more than nine million record slots at 95% read. The copy alone
+took longer than the rest of the read. After the first preview, a single drive with a measured read
+rate can now defer a repeat preview for at most one 900 ms interval if the read is likely to finish
+in that time. Pause, a newly ready location and explicitly browsing a folder bypass that deferral.
+
+Three paired developer runs of `--scan-test` on the same live system drive (about five million files),
+reversing order each pair, compared the startup changes alone against the same build with this change.
+Median peak process working set fell from 1,450.1 to 1,073.2 MiB. Median peak private commit fell from
+1,262.8 to 724.7 MiB. The engine took 1,550 and 1,494 ms respectively, with results painted at 1,677
+and 1,637 ms. Peak memory during indexing includes temporary buffers and is distinct from idle memory.
+
 ### Compiling ahead while idle
 
 A page, chart or tool used for the first time waited while .NET compiled its code, about half of what its first

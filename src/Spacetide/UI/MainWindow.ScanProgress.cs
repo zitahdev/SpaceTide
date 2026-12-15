@@ -168,6 +168,15 @@ namespace Spacetide.UI
             }
         }
 
+        const int PreviewIntervalMs = 900;
+
+        // A second preview copies every published MFT column just as the final index needs the most
+        // memory. If reading should finish within one preview interval, let the final tree take its
+        // place. A stalled read can defer at most one interval. Explicit folder requests never wait.
+        internal static bool WaitForFinalIndex(double fraction, double elapsedMs, double overdueMs, bool paused) =>
+            !paused && fraction > 0 && overdueMs < PreviewIntervalMs &&
+            elapsedMs * (1 - fraction) < PreviewIntervalMs * fraction;
+
         void PublishAvailable(ScanProgress progress)
         {
             var current = AppState.I.Tree;
@@ -179,9 +188,13 @@ namespace Spacetide.UI
             if (current.LiveSession == null && ready == 0) return;
             long entries = Interlocked.Read(ref progress.Files) + Interlocked.Read(ref progress.Dirs);
             long added = entries - _publishedEntries;
-            if (ready == _publishedReady &&
-                (DateTime.UtcNow < _nextPublication || added == 0 ||
-                 (added < _publishedEntries / 10 && DateTime.UtcNow < _nextPublication.AddSeconds(5)))) return;
+            if (ready == _publishedReady)
+            {
+                double overdue = (DateTime.UtcNow - _nextPublication).TotalMilliseconds;
+                if (overdue < 0 || added == 0 || (added < _publishedEntries / 10 && overdue < 5000)) return;
+                if (scan.Parts.Length == 1 && scan.Parts[0].Progress?.Records != null &&
+                    WaitForFinalIndex(progress.Fraction, progress.Clock.Elapsed.TotalMilliseconds, overdue, progress.Pause?.Paused == true)) return;
+            }
             _publishedEntries = entries;
             _publishedReady = ready;
             _publishing = PublishAsync(scan, null, current.Metric, current.RecentDays, _scanCts.Token, _folderRequest);
@@ -196,7 +209,7 @@ namespace Spacetide.UI
                 while (focus != null && UsingResults && request == _folderRequest && !IsClosed)
                     await Task.Delay(30, token);
                 if (token.IsCancellationRequested || ActiveScan != scan || request != _folderRequest || IsClosed) return;
-                _nextPublication = DateTime.UtcNow.AddMilliseconds(Math.Max(900, timer.ElapsedMilliseconds * 3));
+                _nextPublication = DateTime.UtcNow.AddMilliseconds(Math.Max(PreviewIntervalMs, timer.ElapsedMilliseconds * 3));
                 var state = AppState.I;
                 var old = state.Tree;
                 if (!_browseLive || old != _liveTree || UsingResults)

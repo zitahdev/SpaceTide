@@ -12,6 +12,12 @@ namespace Spacetide.Cli
     {
         public static void Run(string root, Action<bool, string> check)
         {
+            check(UI.MainWindow.WaitForFinalIndex(0.9, 1500, 50, false) &&
+                !UI.MainWindow.WaitForFinalIndex(0.9, 1500, 1000, false) &&
+                !UI.MainWindow.WaitForFinalIndex(0.9, 1500, 50, true) &&
+                !UI.MainWindow.WaitForFinalIndex(0.9, 30000, 50, false) &&
+                !UI.MainWindow.WaitForFinalIndex(-1, 1500, 50, false),
+                "A nearly complete index defers a redundant preview, but a stalled, paused, slow or unmeasured read does not.");
             foreach (var name in new[] { "first", "second", "third" })
             {
                 var path = Directory.CreateDirectory(Path.Combine(root, name)).FullName;
