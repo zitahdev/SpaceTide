@@ -3570,6 +3570,23 @@ Median peak process working set fell from 1,450.1 to 1,073.2 MiB. Median peak pr
 1,262.8 to 724.7 MiB. The engine took 1,550 and 1,494 ms respectively, with results painted at 1,677
 and 1,637 ms. Peak memory during indexing includes temporary buffers and is distinct from idle memory.
 
+In a separate check of signed SpaceTide Free 1.3.1 and 1.3.2, each version ran three times per
+workload, with the order reversed each pair. We read the Windows process memory counters eight
+seconds after launch so both versions had the same time to finish their background work.
+The figures below are medians in MiB. Working set includes shared and file-backed pages. Windows
+can reclaim them, so a single working set reading does not describe the size of the index.
+
+| Workload | Version | Peak working set | Working set at 8 s | Peak private commit | Private commit at 8 s |
+| --- | --- | ---: | ---: | ---: | ---: |
+| System drive, about five million files | 1.3.1 | 1,171.0 | 45.5 | 865.2 | 154.7 |
+| System drive, about five million files | 1.3.2 | 1,107.0 | 52.0 | 757.2 | 166.1 |
+| Folder, 250,000 files | 1.3.1 | 172.6 | 55.3 | 183.6 | 159.7 |
+| Folder, 250,000 files | 1.3.2 | 168.0 | 56.4 | 157.4 | 150.5 |
+
+Both peaks fell. At eight seconds the working set increased by 6.5 MiB on the drive and 1.1 MiB on
+the folder. Private commit at that point increased by 11.4 MiB on the drive and fell by 9.2 MiB on
+the folder.
+
 ### Compiling ahead while idle
 
 A page, chart or tool used for the first time waited while .NET compiled its code, about half of what its first

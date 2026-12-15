@@ -4,9 +4,9 @@
 
 # SpaceTide
 
-**3.3 TB drive scanned in 1.6 seconds.** One NTFS Fast scan with administrator rights on our test PC.
+[**250,000 files in 0.51 s. A 3.3 TB drive in 1.88 s.**](docs/benchmarks.md#desktop-scan-times) SpaceTide Free 1.3.2 had the shortest median time from launch to results in both tests on our PC.
 
-[**50,000 files scanned and exported to CSV in 166 ms vs. 493 ms for WizTree**](docs/benchmarks.md#scan-and-export) · Median of eight runs without elevation. Results vary by system and workload.
+[**50,000 files scanned and exported to CSV in 149 ms vs. 394.5 ms for WizTree**](docs/benchmarks.md#scan-and-export) · Median of eight runs without elevation. Results vary by system and workload.
 
 SpaceTide is a fast, offline disk explorer for Windows. Browse the same drive in **14 linked views**,
 search as you type, compare scans over time and copy files with read-back verification.
@@ -180,6 +180,18 @@ SpaceTide.exe --drives
 </details>
 
 ## How it compares
+
+| From launch to results | 3.3 TB drive (admin) | 250,000 files (standard user) |
+| --- | ---: | ---: |
+| SpaceTide Free 1.3.2 | 1.88 s | 0.51 s |
+| WizTree 4.34 | 6.57 s | 1.02 s |
+| WinDirStat 2.9.3 | 7.35 s | 0.56 s |
+| TreeSize Free 4.8.1 | 23.61 s | 1.81 s |
+
+Medians of four drive runs and eight folder runs per app on one Windows 11 desktop.
+WinDirStat finished 5 ms ahead in the last folder run. The two apps were close enough that the
+time to detect results in each window could affect their order.
+[Method and measurements](docs/benchmarks.md#desktop-scan-times) · [Comparison charts](https://www.spacetide.app/#scan-times)
 
 [WizTree](https://diskanalyzer.com/) is free for personal use. Both tools can read the NTFS Master File Table
 directly and show a treemap. [WizTree’s duplicate search](https://diskanalyzer.com/guide) matches names and sizes,

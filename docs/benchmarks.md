@@ -1,22 +1,46 @@
 # SpaceTide performance tests
 
+## Desktop scan times
+
+Zitah LLC ran all four signed desktop applications on 15 December 2026 on the same Windows 11 Pro
+PC with a Ryzen 9 9950X3D. Each app started with the target path. We measured wall time until we
+detected results in its window, including startup, prompts and the time to read the result.
+We discarded one warm-up per app and workload, rotated the order and kept every measured run.
+
+| From launch to results | 3.3 TB drive (admin) | 250,000 files (standard user) |
+| --- | ---: | ---: |
+| SpaceTide Free 1.3.2 | 1.88 s | 0.51 s |
+| WizTree 4.34 | 6.57 s | 1.02 s |
+| WinDirStat 2.9.3 | 7.35 s | 0.56 s |
+| TreeSize Free 4.8.1 | 23.61 s | 1.81 s |
+
+The drive test used administrator rights on a live NTFS system volume with about five million files
+on a Crucial T705. The folder test used ordinary permissions on a Samsung 990 PRO with 5,100
+subfolders and 250,000 generated 4 KiB files. The measurements above are medians of four drive
+runs and eight folder runs per app. The filesystem cache was warm. SpaceTide Free started with
+a new data directory each time.
+
+The 1.3.1 folder median was 3.03 s. Faster startup and a more responsive window let the accessibility
+reader see results earlier in 1.3.2. We checked the other apps using window images. The signals and
+polling delays differ, and small differences may fall within that uncertainty. WinDirStat finished
+5 ms ahead in folder round 8. Hardware, permissions and workloads can change the order.
+
+SpaceTide Free's own drive timer reported a median 1.50 s. WizTree's reported 4.58 s.
+Built-in timers may start and stop at different points. Drive capacity describes the volume, not the
+number of bytes read.
+
+[All 48 runs (CSV)](https://www.spacetide.app/scan-times-2026-12-15.csv) · [Test method](https://www.spacetide.app/scan-method-2026-12-15.txt)
+
 ## Scan and export
 
-**Full drive.** On 15 December 2026, SpaceTide 1.3.1 reported **1.6 seconds** for one
-elevated Fast scan of a 3.3 TB NTFS system drive (rounded as displayed). We used the signed Windows
-app with `--find <unique-name> C:\ --method mft --top 1 --out result.txt` and recorded the scan time
-separately from the search. This excludes startup and drawing the interface. Cache state was uncontrolled.
-Drive capacity describes the volume, not bytes read. Fast scan reads filesystem metadata.
-
-**Same-folder comparison.** SpaceTide completed the following scan and CSV export in about
-one third of WizTree’s time on this PC. Both programs ran without administrator rights on the same
-NTFS folder, with a warm filesystem cache. Each number includes process startup, scanning, CSV writing
+The full version of SpaceTide took 38% of WizTree’s time to scan and export this folder on this PC.
+Both programs ran without administrator rights on the same NTFS folder, with a warm filesystem cache. Each number includes process startup, scanning, CSV writing
 and exit. This measures the entire command, not an isolated scan of the NTFS file table.
 
 | Windows app | Elapsed milliseconds in order | Median |
 | --- | --- | ---: |
-| SpaceTide 1.3.1 | 166, 173, 185, 157, 166, 161, 167, 157 | **166 ms** |
-| WizTree 4.34 | 502, 503, 482, 496, 482, 504, 462, 490 | **493 ms** |
+| SpaceTide 1.3.2 | 157, 147, 152, 149, 152, 148, 149, 149 | **149 ms** |
+| WizTree 4.34 | 397, 397, 393, 393, 377, 396, 396, 382 | **394.5 ms** |
 
 To repeat it, create 100 subfolders, each with 500 files named image-1.jpg through image-500.jpg,
 each containing 100 zero bytes. Use an empty output folder outside that tree. Run each command once
