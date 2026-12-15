@@ -156,6 +156,7 @@ during the transfer. All nine runs passed a separate byte-for-byte comparison af
   and installed apps for the selection.
 - Right-click files or folders and choose **Add to ignore list** to exclude them from results and file tools.
   Manage full paths in **Settings → Ignore list**. A folder covers everything inside it. Saved scans keep the full index.
+- In **[Settings](docs/user-guide.md#settings)**, search all nine sections at once. Press Enter to go to the first match.
 - **Classic treemap** in Settings → Charts puts shaded tiles below the tree, with colors for file extensions.
 - **Live previews** in Settings show folder bars, bold folder names, file sizes and dates as you adjust them.
 - **Scheduled scans** show the next three daily, weekly or monthly checks. From the notification area,

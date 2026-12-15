@@ -157,11 +157,12 @@ its original positions and sizes. Choose **Done** or press **Esc** to finish arr
   damaged sectors, and whether it runs at full speed in its slot or port. It says what would help - cooling, room,
   a faster slot, Windows' own upkeep - and times the drive with a speed test, kept so the next one can be set
   beside it. See [below](#drive-health).
-- **Easy to read, and yours to color.** Four dark themes and five light ones, chosen separately, or let Windows
-  switch between them. It starts with the easiest to read of each - Graphite and Mist, where even the small gray
-  text stands at 7 to 1 against its background and no surface is white - and in every one of them a scroll bar and
-  the edge of a box to type in stand at 3 to 1. Paper is the bright white one. And a text size you choose (Ctrl and +
-  or -).
+- **Easy to read, and yours to color.** Choose from seven dark and seven light palettes, or use **Classic**
+  or **Classic dark**. SpaceTide can follow Windows to switch between your selected light and dark palettes.
+  The default palettes are Graphite and Mist. Even the small gray text has 7 to 1 contrast against its
+  background, and no surface is white. Scroll bars and text box borders
+  have at least 3 to 1 contrast in these palettes. Choose Paper for a bright white background.
+  Adjust text size with Ctrl and + or −.
 - **Keeps watch, if you want.** It can wait in the notification area and scan on a schedule you set - every few
   hours, or daily, weekly or monthly at a time; your last scan and your sets, or every drive - and tell you when
   they grew a lot, using a few tens of MB while the window is closed.
@@ -740,7 +741,7 @@ Under **General → Display language**, keep **Use Windows display language** or
 Restart SpaceTide to apply the change. Unsupported languages fall back to English. This choice affects interface text
 only. It leaves file names, search syntax and your regional date and number formats alone. Translations are in preview.
 
-Settings saves each change as you make it. The eight sections are grouped by task.
+Settings saves each change as you make it. The nine sections are grouped by task.
 
 - **Application** includes General, Appearance and Sizes and lists. In **Sizes and lists**, the example file
   shows how the size and **Last change** columns will look. Choose age, date, local date and time, or include
@@ -749,8 +750,9 @@ Settings saves each change as you make it. The eight sections are grouped by tas
   to reset just that list. Smaller pages in Recover still let SpaceTide check files on later pages.
 - **Explore results** includes Explore and Charts. Preview folder proportions and highlights, set filters
   or adjust chart shortcuts and palettes.
-- **Scans and storage** includes Scanning, Scheduled scans and History and data. Set the scan method,
-  priority and refresh behavior. **History and data** shows how much space saved results and snapshots use
+- **Scans and storage** includes Scanning, Ignore list, Scheduled scans and History and data. Set the scan method,
+  priority and refresh behavior. Use **Ignore list** to exclude files and folders from results and file tools.
+  **History and data** shows how much space saved results and snapshots use
   when present. Undo history has its own controls.
 
 **Scheduled scans** shows the next three local times for daily, weekly and monthly checks. An interval runs
