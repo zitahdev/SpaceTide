@@ -13,7 +13,7 @@ search as you type, compare scans over time and copy files with read-back verifi
 
 [**20,000 small files copied and verified in 1.12 s**](#copy-speed) · [**20,000 files renamed in 1.52 s**](#desktop-benchmarks) · [**Under 90 MiB of private memory browsing a saved scan of 3 million entries**](docs/how-it-works.md#memory-while-browsing-a-large-scan)
 
-[**Official website**](https://www.spacetide.app) · [**Get the app**](https://www.spacetide.app/#get) · [**What’s new in 1.3.1**](https://github.com/zitahdev/SpaceTide/releases/tag/v1.3.1) · [**Build from source**](#build-it-yourself) · [**User guide**](docs/user-guide.md)
+[**Official website**](https://www.spacetide.app) · [**Get the app**](https://www.spacetide.app/#get) · [**What’s new in 1.3.2**](https://github.com/zitahdev/SpaceTide/releases/tag/v1.3.2) · [**Build from source**](#build-it-yourself) · [**User guide**](docs/user-guide.md)
 
 ![Windows 7 SP1 to 11](https://img.shields.io/badge/Windows-7%20SP1%20to%2011-0078D4)
 [![License: FSL-1.1-MIT](https://img.shields.io/badge/license-FSL--1.1--MIT-green)](LICENSE.md)

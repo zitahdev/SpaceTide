@@ -3535,6 +3535,27 @@ With tray mode off, eight warm runs per developer build, alternating on the same
 278 ms from launch to the first visible window before the change and 275 ms after. Launching again previously
 took 279 ms to open another window. The second process now exits after handing off in 64 ms.
 
+### Opening a drive or folder directly in 1.3.2
+
+Opening a path goes straight to Explore. Overview discovers drives on its first activation and a completed
+scan refreshes it only if it already exists. The first frame uses WPF software rendering. The first idle
+dispatcher callback restores the previous rendering mode for browsing. This keeps graphics driver startup
+out of the first layout, including the Free edition's welcome window.
+
+With at least four logical processors, the UI thread initializes the classes used by Explore before up to
+four workers compile their instance methods. This also works before a first launch has written a JIT profile.
+The general idle compiler still uses short slices on the window thread. After about 16 ms of work it now
+leaves a gap in the queue. A continuous chain of idle callbacks could delay Windows accessibility requests
+until every method was ready, even when the file count had already been drawn.
+
+Four runs per developer build, reversing order each pair, used the same 250,000 files in 5,100 folders
+on NTFS as a standard user. The median from scan request to painted results in `--scan-test` fell from
+455 to 216.5 ms. The engine portion measured 87 and 79.5 ms. The file scanner itself is unchanged.
+Each `--bench-cache` comparison matched all 255,101 entries and names. Reopening that saved tree with
+`--reopen-test --memory` took a median 368.5 and 331 ms to ready results. After a full collection,
+both builds measured 80.5 MiB of private working set and 18.7 MiB of live managed memory. These are
+developer measurements, separate from launching the signed applications and reading their windows.
+
 ### Compiling ahead while idle
 
 A page, chart or tool used for the first time waited while .NET compiled its code, about half of what its first

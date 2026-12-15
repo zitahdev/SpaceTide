@@ -207,7 +207,7 @@ namespace Spacetide.UI
             }
             RememberScan(fresh);
             TidyUpLater(fresh);
-            (GetView("home") as HomeView)?.Refresh();
+            if (_views.TryGetValue("home", out var home)) ((HomeView)home).Refresh();
             return true;
         }
 
@@ -644,7 +644,7 @@ namespace Spacetide.UI
                 await Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle);
                 _scanTimings += $"; results painted {clock.ElapsedMilliseconds:N0} ms after the click";
             }
-            (GetView("home") as HomeView)?.Refresh();
+            if (_views.TryGetValue("home", out var home)) ((HomeView)home).Refresh();
             if (done != null && ReferenceEquals(AppState.I.Tree, done))
             {
                 RememberScan(done);

@@ -26,6 +26,7 @@ namespace Spacetide.UI
                                       BindingFlags.Public | BindingFlags.NonPublic;
         static MethodBase[] _methods;
         static int _next;
+        static long _nextBreak;
         static Dispatcher _dispatcher;
         static Stopwatch _clock;
 
@@ -34,6 +35,27 @@ namespace Spacetide.UI
         /// <summary>Methods compiled ahead, and the window's time it took (for the developer copy's timings).</summary>
         internal static int Compiled { get; private set; }
         internal static long BusyMs => _clock?.ElapsedMilliseconds ?? 0;
+
+        // An explicit scan needs these classes even on the first launch, before start.jit exists.
+        // Initialize each on the window thread. Only compile its instance methods on spare cores.
+        internal static void PrepareScan()
+        {
+            if (Environment.ProcessorCount < 4) return;
+            var types = new[] { typeof(MainWindow), typeof(Views.ExploreView), typeof(Controls.TreemapChart),
+                typeof(AppState), typeof(ExploreScope), typeof(Core.Scanning.LiveScan), typeof(GridColumns),
+                typeof(TreeRow), typeof(TreeRowList) };
+            foreach (var type in types) RuntimeHelpers.RunClassConstructor(type.TypeHandle);
+            var options = new ParallelOptions { MaxDegreeOfParallelism = Math.Min(4, Environment.ProcessorCount - 2) };
+            Task.Run(() => Parallel.ForEach(types, options, type =>
+            {
+                foreach (var method in Methods(type))
+                {
+                    if (method.IsStatic) continue;
+                    try { RuntimeHelpers.PrepareMethod(method.MethodHandle); }
+                    catch { }   // leave it for the runtime when first called
+                }
+            }));
+        }
 
         internal static void Start(Dispatcher dispatcher)
         {
@@ -74,7 +96,15 @@ namespace Spacetide.UI
                     _next++;
                     if (slice.ElapsedMilliseconds >= SliceMs)
                     {
-                        _dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(Step));
+                        // Reposting without a break can starve native window messages (including
+                        // accessibility requests) even at ApplicationIdle. Leave the queue empty regularly.
+                        if (_clock.ElapsedMilliseconds >= _nextBreak)
+                        {
+                            _nextBreak = _clock.ElapsedMilliseconds + 16;
+                            Task.Delay(1).ContinueWith(_ => _dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle,
+                                new Action(Step)), TaskScheduler.Default);
+                        }
+                        else _dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(Step));
                         return;
                     }
                 }
@@ -106,11 +136,16 @@ namespace Spacetide.UI
                             : t.Namespace.StartsWith("Spacetide.UI", StringComparison.Ordinal) ? 1 : 2)
                 .ToList();
             foreach (var type in types)
-                foreach (var method in type.GetConstructors(Declared).Cast<MethodBase>().Concat(type.GetMethods(Declared)))
-                    if (!method.IsAbstract && !method.ContainsGenericParameters &&
-                        (method.Attributes & MethodAttributes.PinvokeImpl) == 0 &&
-                        (method.GetMethodImplementationFlags() & (MethodImplAttributes.InternalCall | MethodImplAttributes.Runtime)) == 0)
-                        yield return method;
+                foreach (var method in Methods(type)) yield return method;
+        }
+
+        static IEnumerable<MethodBase> Methods(Type type)
+        {
+            foreach (var method in type.GetConstructors(Declared).Cast<MethodBase>().Concat(type.GetMethods(Declared)))
+                if (!method.IsAbstract && !method.ContainsGenericParameters &&
+                    (method.Attributes & MethodAttributes.PinvokeImpl) == 0 &&
+                    (method.GetMethodImplementationFlags() & (MethodImplAttributes.InternalCall | MethodImplAttributes.Runtime)) == 0)
+                    yield return method;
         }
     }
 }

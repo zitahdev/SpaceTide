@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.2
+
+- Folders and drives opened from File Explorer go straight to Explore. Overview reads the other drives when you visit it.
+- SpaceTide shows the first results while the graphics driver starts up. On PCs with at least four logical processors, spare cores prepare the scan window in parallel.
+- Background compilation gives Windows and assistive technology regular opportunities to read and interact with the window.
+
 ## 1.3.1
 
 - **SpaceTide Free** is the new name for the free edition. Its features and batch limits stay the same.

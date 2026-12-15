@@ -153,12 +153,16 @@ namespace Spacetide
                 return;
             }
 
+            string scan = transfer || trayStart ? null : UI.MainWindow.ScanArgument(e.Args);
+            bool directScan = !Unattended && !string.IsNullOrEmpty(scan) && !Has("--recover-locations");
+            if (directScan) UI.WarmUp.PrepareScan();
+
             // Start loading the saved scan on a background thread now so disk I/O and decompression overlap with
             // theme loading, window creation and the first frame instead of waiting until MainWindow.Loaded fires.
             if (!UI.Settings.Disabled && UI.Settings.Current.ReopenLastScan && !trayStart &&
                 (e.Args.Length == 0 || Has("--reopen-test") ||
                  (!Array.Exists(e.Args, a => a.StartsWith("--", StringComparison.Ordinal) && !string.Equals(a, "--no-elevate", StringComparison.OrdinalIgnoreCase)) &&
-                  UI.MainWindow.ScanArgument(e.Args) == null)))
+                  scan == null)))
             {
                 UI.StartupPreload.Begin(UI.Settings.Current.RecentDays);
             }
@@ -224,10 +228,17 @@ namespace Spacetide
             }
             else
             {
-                var window = new UI.MainWindow(e.Args);
+                // Don't wait for the graphics driver to start before showing a requested scan. Once the
+                // first layout is idle, return to WPF's usual acceleration for browsing and animation.
+                var rendering = System.Windows.Media.RenderOptions.ProcessRenderMode;
+                if (directScan) System.Windows.Media.RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
+                var window = new UI.MainWindow(e.Args, scan);
                 MainWindow = window;
                 ShutdownMode = ShutdownMode.OnMainWindowClose;
                 window.Show();
+                if (directScan)
+                    Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle,
+                        new Action(() => System.Windows.Media.RenderOptions.ProcessRenderMode = rendering));
             }
             UI.BackgroundTasks.Apply();   // the icon, the scheduled checks and the start with Windows, as the settings say
             _instance?.Listen();

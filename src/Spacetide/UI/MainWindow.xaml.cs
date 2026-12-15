@@ -20,6 +20,7 @@ namespace Spacetide.UI
     {
         readonly Dictionary<string, FrameworkElement> _views = new Dictionary<string, FrameworkElement>();
         readonly string[] _args;
+        readonly string _startupScan;
 
         /// <summary>Switches of the window that take no value: a folder to scan may come after them.</summary>
         static readonly string[] PlainSwitches = { "--no-elevate", "--tray" };
@@ -31,7 +32,9 @@ namespace Spacetide.UI
         string _current = "";
         readonly LocationButton _browseLocation = new LocationButton();
 
-        public MainWindow(string[] args)
+        public MainWindow(string[] args) : this(args, args == null ? null : ScanArgument(args)) { }
+
+        internal MainWindow(string[] args, string scan)
         {
             InitializeComponent();
             SourceInitialized += (s, e) => ((System.Windows.Interop.HwndSource)PresentationSource.FromVisual(this)).AddHook(DriveNotification);
@@ -40,6 +43,7 @@ namespace Spacetide.UI
             System.ComponentModel.DependencyPropertyDescriptor.FromProperty(ContentControl.ContentProperty, typeof(ContentControl))
                 .AddValueChanged(ViewHost, ViewLocationChanged);
             _args = args ?? new string[0];
+            _startupScan = scan;
             RootGrid.SizeChanged += (s, e) => { if (e.WidthChanged) FitSidebarRoom(); };
             ApplyScale(initial: true);
             bool timingTest = false;
@@ -129,8 +133,8 @@ namespace Spacetide.UI
             ApplySidebarColors();
             ApplyWorkMode();
             ApplyTaskAnimation();
-            // When reopening a saved scan, skip building HomeView upfront because OnLoaded immediately shows ExploreView.
-            if (StartupPreload.IsPending) _current = "home";
+            // A requested or saved scan goes straight to Explore. Overview discovers drives when opened.
+            if (StartupPreload.IsPending || (!Settings.Disabled && !string.IsNullOrEmpty(_startupScan))) _current = "home";
             else ShowView("home");
         }
 
@@ -183,7 +187,7 @@ namespace Spacetide.UI
 
         async void OnLoaded(object sender, RoutedEventArgs e)
         {
-            string scan = ScanArgument(_args);
+            string scan = _startupScan;
             Task<bool> testMode = null;
             RunTestMode(scan, ref testMode);
             if (testMode != null && await testMode) return;
@@ -194,8 +198,8 @@ namespace Spacetide.UI
             }
             else if (!string.IsNullOrEmpty(scan))
             {
-                GetView<HomeView>("home").LoadInitialDrives();
                 StartScan(scan);
+                if (ViewHost.Content == null && !IsClosed) ShowView("home");
             }
             else if (!Settings.Disabled && Settings.Current.ReopenLastScan)
                 await OpenLastScanAtStartup();
