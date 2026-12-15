@@ -9,9 +9,9 @@
 SpaceTide is a fast, offline disk explorer for Windows. Browse the same drive in **14 linked views**,
 search as you type, compare scans over time and copy files with read-back verification.
 
-[**2.5 million files scanned in ~3 s**](#measured-on-real-pcs) · [**20,000 small files copied and verified in 1.03 s**](docs/benchmarks.md) · [**Under 90 MiB private memory browsing 3 million entries**](docs/how-it-works.md#memory-while-browsing-a-large-scan)
+[**20,000 small files copied and verified in 1.12 s**](#copy-speed) · [**20,000 files renamed in 1.52 s**](#desktop-benchmarks) · [**Under 90 MiB of private memory browsing a saved scan of 3 million entries**](docs/how-it-works.md#memory-while-browsing-a-large-scan)
 
-[**Official website**](https://www.spacetide.app) · [**Get the app**](https://www.spacetide.app/#get) · [**Build from source**](#build-it-yourself) · [**User guide**](docs/user-guide.md)
+[**Official website**](https://www.spacetide.app) · [**Get the app**](https://www.spacetide.app/#get) · [**What’s new in 1.3.0**](https://github.com/zitahdev/SpaceTide/releases/tag/v1.3.0) · [**Build from source**](#build-it-yourself) · [**User guide**](docs/user-guide.md)
 
 ![Windows 7 SP1 to 11](https://img.shields.io/badge/Windows-7%20SP1%20to%2011-0078D4)
 [![License: FSL-1.1-MIT](https://img.shields.io/badge/license-FSL--1.1--MIT-green)](LICENSE.md)
@@ -25,9 +25,16 @@ search as you type, compare scans over time and copy files with read-back verifi
 
 ## Copy speed
 
-[![20,000 small files on one SSD. SpaceTide 1.03 s, Robocopy 1.65 s, Explorer 20.34 s.](docs/copy-benchmark.svg)](docs/benchmarks.md)
+We copied 20,000 files of 50 bytes each in 20 folders on one SSD. SpaceTide read each copy back
+during the transfer. All nine runs passed a separate byte-for-byte comparison afterwards.
 
-[All three runs and the command to repeat the test](docs/benchmarks.md) · [More file sizes](docs/how-it-works.md#copying-and-moving-fast)
+| Method | Run 1 | Run 2 | Run 3 | Median |
+| --- | ---: | ---: | ---: | ---: |
+| SpaceTide with verification | 1.15 s | 1.12 s | 1.06 s | **1.12 s** |
+| Robocopy `/E /MT:16` | 1.76 s | 1.78 s | 1.64 s | **1.76 s** |
+| File Explorer copy operation, window hidden | 24.09 s | 24.20 s | 23.40 s | **24.09 s** |
+
+[Desktop test setup](#desktop-benchmarks) · [Repeat the test](docs/benchmarks.md#run-it-yourself) · [More file sizes](docs/how-it-works.md#copying-and-moving-fast)
 
 <details>
 <summary><strong>Why SpaceTide</strong> · scan history, safety and privacy</summary>
@@ -144,8 +151,8 @@ search as you type, compare scans over time and copy files with read-back verifi
   and set the task animation and progress bar separately.
 - **Copy paths** from file lists with Ctrl+C or use Ctrl+Shift+C to quote each path. Right-click for names or containing folders.
 - In **Explore**, **Search** and **Largest files**, right-click files or folders and choose **Compress** to
-  review five in-place compression presets or remove compression. **Sparsify** frees blocks filled with
-  zeros. Both work on local NTFS files. **Windows Explorer menu** opens the commands provided by Windows
+  review five presets or choose **Remove compression**. **Sparsify…** frees blocks filled with
+  zeros. Both work on local NTFS files. **Windows Explorer menu…** opens the commands provided by Windows
   and installed apps for the selection.
 - Right-click files or folders and choose **Add to ignore list** to exclude them from results and file tools.
   Manage full paths in **Settings → Ignore list**. A folder covers everything inside it. Saved scans keep the full index.
@@ -203,16 +210,18 @@ each tool is the better choice. Corrections are welcome.
 
 </details>
 
-## Measured on real PCs
+## Desktop benchmarks
 
-| Time | Task, and the PC it was timed on |
+We ran these tests and the [small-file comparison](#copy-speed) on December 14, 2026 with a developer build
+on Windows 11, a 16-core Ryzen 9 9950X3D and a Samsung 990 PRO NVMe SSD formatted as NTFS.
+The times below are medians from tests with generated data. [See the methods and individual runs](https://www.spacetide.app/#method).
+
+| Time | Workload |
 | ---: | --- |
-| **3 s** | to read a whole drive with Fast scan (2.5 million files, NVMe SSD, laptop) |
-| **< 1 s** | for F5 afterwards, reading only what changed (same drive) |
-| **10 ms** | to find a word among 3 million file names as you type (16-core desktop) |
-| **2 s** | to rename 20,000 files, with their new names worked out in 20 ms (desktop, NVMe SSD) |
-| **9.3 s** | to copy and verify 100,000 files of 50 bytes each on one Samsung 990 PRO NVMe SSD. [Copy benchmark](docs/how-it-works.md#copying-and-moving-fast) |
-| **8 s** | to find the duplicates among 900,000 files (a home folder, as administrator) |
+| **347 ms** | Scan a generated NTFS index with 2 million records. This measures the scan engine alone. |
+| **2.2 ms** | Find 1,764 matches for “report final” among 3 million names in memory. Each run used the fastest of five attempts. |
+| **1.52 s** | List, plan and rename 20,000 files across 20 folders, including 18.2 ms to plan the names. |
+| **0.70 s** | Copy and verify 10,000 files of 16 KiB each on the same SSD. |
 
 **Memory on a saved scan of 3 million entries.** In six runs through Explore, Search and Largest files,
 peak private working set was 85.1–88.5 MiB. Including shared and mapped pages, the median peak was 216.2 MiB
